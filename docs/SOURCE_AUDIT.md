@@ -53,3 +53,18 @@ Batas kuota ✔: peringatan Cloudflare menyebut **akun** memakai 79% dari 100.00
 2. Warna: landing `#0F766E`, paket desain `#087570` (D04 PROVISIONAL); selaraskan di Tahap 1.
 3. Font: landing memuat Google Fonts; PRD §5 meminta fallback sistem sampai lisensi dan beban dicek.
 4. Belum ada "Pro", "komunitas", "sertifikat": sesuai, memang belum waktunya.
+
+## 7. Cek soal terhadap matriks resmi (22 Des 2026)
+Sumber: `pusmendik.kemendikdasmen.go.id/tka/kerangka/sd/?mapel=matematika` dan `?mapel=bahasa-indonesia` (HTTP 200, sertifikat terverifikasi).
+**Koreksi §4:** angka 30 adalah banyak *contoh soal* di halaman, bukan pernyataan jumlah soal ujian. Jumlah soal ujian dan durasi tidak dinyatakan di dua halaman ini.
+
+Matriks Matematika: Bilangan (pecahan senilai; perbandingan dan urutan; pecahan, desimal, persen; operasi cacah; tambah kurang pecahan, kali bagi pecahan dengan bilangan asli; KPK dan FPB). Geometri dan Pengukuran (bangun datar segitiga, segiempat, segi banyak; bangun ruang kubus, balok, gabungan, tampak depan/atas/samping; satuan panjang, volume, berat; waktu; kecepatan; keliling, luas, volume; sudut; penaksiran). Data (gambar, piktogram, diagram batang, tabel frekuensi; pengambilan informasi).
+
+- Tidak tercantum di matriks (7 butir): 1-29 rata-rata, 1-30 modus dan rata-rata, 2-27 dan 2-28 diagram garis, 3-11 simetri lipat, 3-14 pencerminan, 3-29 pola gambar.
+- Perlu keputusan guru (4 butir): 2-18 dan 2-19 skala peta, 3-12 dan 3-13 letak pada denah.
+- 79 butir lain: topiknya ada di matriks. Dicek dari pertanyaan dan kata kunci, bukan telaah isi penuh.
+- Elemen resmi 3 (Geometri dan Pengukuran digabung); aplikasi menampilkan 4.
+
+Bahasa Indonesia: 10 subkompetensi resmi semuanya ada di setiap paket (berdasarkan label butir). Karakteristik teks resmi: 150–200 kata kecuali puisi, 3–7 kata per kalimat. Dari 14 teks bukan puisi, hanya 2 di rentang itu (1 "Tangan Bersih", 3 "Payung Kuning"); 3 sedikit di atas 200, 9 di bawah 150. Rata-rata kalimat umumnya 8 kata ke atas. Hitungan otomatis, termasuk judul dan nomor paragraf.
+
+Bentuk soal per 30: kita 18 PG, 6 MCMA, 6 kategori. Contoh resmi: Matematika 18, 3, 9; Bahasa Indonesia 16, 6, 8.
