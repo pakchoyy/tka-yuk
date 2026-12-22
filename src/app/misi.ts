@@ -2,7 +2,7 @@
 // Server-render tanpa JavaScript. Kunci jawaban dipakai di server dan baru ditulis ke halaman setelah anak menjawab.
 import { esc } from "../util";
 import { appPage, icon } from "./layout";
-import { MISI, STATUS_KONTEN, type Butir, type Misi } from "./konten";
+import { MISI, type Butir, type Misi } from "./konten";
 import type { Catatan } from "./buku";
 
 const L = ["A", "B", "C", "D"];
@@ -12,7 +12,7 @@ const stimHtml = (m: Misi, b: { stim?: string }) => (b.stim ? `<blockquote class
 const LANGKAH = ["Materi", "Contoh", "Latihan", "Cek mandiri", "Hasil"] as const;
 const langkah = (aktif: number) => `<ol class="langkah" aria-label="Langkah misi">${LANGKAH.map((n, i) => `<li${i === aktif ? ' aria-current="step"' : ""}><span>${i + 1}</span> ${n}</li>`).join("")}</ol>`;
 const kepala = (m: Misi) => `<p class="kode">${esc(m.judul)} · ${esc(m.kode)} · ${esc(m.tag)}</p>`;
-const draft = `<p class="small muted">Butir contoh, status ${STATUS_KONTEN}. Bukan soal TKA resmi.</p>`;
+const draft = `<p class="small muted">Soal latihan, bukan soal TKA resmi.</p>`;
 const chip = (m: Misi) => `<span class="chip ${m.mapel === "Matematika" ? "mtk" : "bi"}">${esc(m.mapel)}</span>`;
 
 export function misiAwal(m: Misi): string {
@@ -104,6 +104,6 @@ export function bukuUlanganku(a: Catatan[]): string {
   };
   const mandiri = a.filter((c) => c.m === "m").length;
   return appPage({ title: "Buku Ulanganku", active: "profil", body: `<h1>Buku Ulanganku</h1>
-<p class="callout"><b>Contoh demo.</b> Catatan ini hanya tersimpan di perangkat ini (cookie), tanpa akun, dan hilang bila data situs dihapus.</p>
+<p class="callout">Catatan ini hanya tersimpan di perangkat ini (cookie), tanpa akun, dan hilang bila data situs dihapus.</p>
 ${a.length ? `<section class="card"><p>${a.length} catatan terakhir, ${mandiri} dikerjakan mandiri dan ${a.length - mandiri} dibantu.</p><ul class="sw">${a.map(baris).join("")}</ul><a class="btn block" href="/app/buku/hapus">Hapus semua catatan</a></section>` : `<section class="card"><p>Belum ada catatan. Kerjakan latihan atau cek mandiri, lalu catatannya muncul di sini.</p><a class="btn pri block" href="/app/peta">Buka peta petualangan</a></section>`}` });
 }

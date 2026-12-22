@@ -106,18 +106,18 @@ main ul{margin:0;padding-left:22px}main .sw{padding-left:0}
 @media print{.tabs,.skip,.ah .btn{display:none}body:not(.nonav){padding-left:0}body:not(.nonav) .ah .brand{position:static}.card,.btn{box-shadow:none}}
 `;
 
-export type PageOpts = { title: string; active: Tab; body: string; wide?: boolean; nav?: boolean };
+export type PageOpts = { title: string; active: Tab; body: string; wide?: boolean; nav?: boolean; contoh?: boolean };
 
 export function appPage(o: PageOpts): string {
   const nav = o.nav !== false;
   const tabs = NAV.map((n) => `<a href="${n.href}"${n.tab === o.active ? ' aria-current="page"' : ""}>${icon(n.ic)}<span>${n.label}</span></a>`).join("");
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(o.title)} · ${CONTOH_LABEL} · TKA Yuk</title><meta name="robots" content="noindex,nofollow">
+<title>${esc(o.title)}${o.contoh ? ` · ${CONTOH_LABEL}` : ""} · TKA Yuk</title><meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FBF3E1">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><style>${APP_CSS}</style></head><body${nav ? "" : ' class="nonav"'}>
 <a class="skip" href="#isi">Lewati ke isi</a>
-<header><div class="demo" role="note"><b>${CONTOH_LABEL}.</b> ${CONTOH_NOTE}</div>
-<div class="ah${o.wide ? " wide" : ""}"><a class="brand" href="/app" aria-label="TKA Yuk, beranda aplikasi">${MARK}<span>TKA <b>Yuk</b></span></a><a class="btn" href="/app/indeks">Semua layar</a></div></header>
+<header>${o.contoh ? `<div class="demo" role="note"><b>${CONTOH_LABEL}.</b> ${CONTOH_NOTE}</div>` : ""}
+<div class="ah${o.wide ? " wide" : ""}"><a class="brand" href="/app" aria-label="TKA Yuk, beranda aplikasi">${MARK}<span>TKA <b>Yuk</b></span></a>${o.contoh ? '<a class="btn" href="/app/indeks">Semua layar</a>' : ""}</div></header>
 <main id="isi" tabindex="-1"${o.wide ? ' class="wide"' : ""}>${o.body}</main>
 ${nav ? `<nav class="tabs" aria-label="Menu utama">${tabs}</nav>` : ""}
 </body></html>`;

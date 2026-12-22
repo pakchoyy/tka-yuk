@@ -77,7 +77,8 @@ test("tka-yuk: setiap layar berlabel Contoh data, satu h1, landmark, tanpa skrip
     const r = await get(path, PREVIEW); assert.equal(r.status, 200, path);
     const h = await r.text();
     assert.ok(h.includes('<html lang="id">'), path);
-    assert.ok(h.includes('class="demo" role="note"') && h.includes("Contoh data"), `label contoh data: ${path}`);
+    // Hanya layar berisi data karangan yang berlabel; tryout dan profil layar sungguhan.
+    assert.equal(h.includes('class="demo" role="note"'), !["/app/tryout", "/app/profil"].includes(path), `label contoh data: ${path}`);
     assert.equal((h.match(/<h1[ >]/g) ?? []).length, 1, `h1: ${path}`);
     assert.ok(h.includes('<a class="skip" href="#isi">') && h.includes('<main id="isi"'), path);
     assert.ok(h.includes('name="robots" content="noindex,nofollow"'), path);
@@ -228,7 +229,7 @@ test("tka-yuk T2: alur misi tanpa JavaScript, satu h1, berlabel contoh; kunci ti
     for (const p of paths) {
       const r = await page(p); assert.equal(r.status, 200, p);
       const h = await r.text();
-      assert.equal((h.match(/<h1/g) ?? []).length, 1, p); assert.ok(!/<script/i.test(h), p); assert.ok(h.includes("Contoh data"), p);
+      assert.equal((h.match(/<h1/g) ?? []).length, 1, p); assert.ok(!/<script/i.test(h), p); assert.ok(!h.includes("Contoh data") && !h.includes("DRAFT"), p);
       assert.ok(!/fonts\.(googleapis|gstatic)|https?:\/\/(?!tka-yuk)/.test(h.replace(/<style>[\s\S]*?<\/style>/, "")), p);
     }
     for (const [i, b] of m.latihan.entries()) {
@@ -265,7 +266,7 @@ test("tka-yuk T2: periksa jawaban: benar/salah, jejak mandiri vs dibantu, alasan
   // catatan dari cookie tampil di Buku Ulanganku; HTML dari cookie tidak lolos
   const catatan = encodeURIComponent(JSON.stringify([{ t: Date.UTC(2026, 11, 2), k: '<img src=x onerror=1>', j: "L", i: "MATH-FRAC-01-L1", v: 1, m: "d" }, { t: Date.UTC(2026, 11, 1), k: MISI[0].kode, j: "C", i: "x-C", v: 67, m: "m" }]));
   const buku = await (await page("/app/buku", { cookie: `buku=${catatan}` })).text();
-  assert.ok(buku.includes("&lt;img src=x onerror=1&gt;") && !buku.includes("<img src=x") && buku.includes("skor <b>67</b>") && buku.includes("Contoh demo"));
+  assert.ok(buku.includes("&lt;img src=x onerror=1&gt;") && !buku.includes("<img src=x") && buku.includes("skor <b>67</b>") && !buku.includes("Contoh demo"));
   assert.ok((await page("/app/buku", { cookie: "buku=%E0%A4%A" })).status === 200);
   const hapus = await page("/app/buku/hapus"); assert.equal(hapus.status, 302); assert.ok((hapus.headers.get("set-cookie") ?? "").includes("buku=;") || /buku=.*Max-Age=0/i.test(hapus.headers.get("set-cookie") ?? ""));
   assert.equal(bacaBuku("sampah").length, 0);

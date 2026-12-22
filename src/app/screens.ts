@@ -19,7 +19,7 @@ export function s01(): string {
   const sesi = hitungSesi();
   const tersedia = LOKASI.filter((l) => l.kode).length;
   const segera = LOKASI.filter((l) => l.status === "segera").length;
-  return appPage({
+  return appPage({ contoh: true,
     title: "Beranda anak", active: "petualangan",
     body: `<h1>Halo! Yuk lanjutkan <mark>petualanganmu</mark></h1>
 <section class="card soft" aria-labelledby="misi"><p class="kode">Misi yang sedang jalan · ${esc(aktif.kode!)}</p><h2 id="misi">${esc(aktif.nama)}</h2>
@@ -52,7 +52,7 @@ ${LOKASI.filter((l) => l.x !== undefined).map(node).join("")}</div>
   const list = `<ol class="lokasi">${LOKASI.map(
     (l, i) => `<li><div class="card"><p class="kode">Lokasi ${i + 1}${l.kode ? ` · ${esc(l.kode)}` : ""}</p><h2>${esc(l.nama)}</h2><p>${mapelChip(l.mapel)} <span class="muted">${esc(l.fokus)}</span></p><p>${statusPill(l.status)}</p>${l.status === "segera" ? "" : `<a class="btn block" href="${l.kode ? `/app/misi/${l.kode}` : "/app/latihan"}">${l.status === "berjalan" ? "Lanjutkan" : "Mulai"} ${esc(l.nama)}</a>`}</div></li>`,
   ).join("")}</ol>`;
-  return appPage({
+  return appPage({ contoh: true,
     title: "Peta petualangan", active: "petualangan",
     body: `<h1>Peta petualangan</h1>
 <nav class="seg" aria-label="Tampilan peta"><a href="/app/peta"${daftar ? "" : ' aria-current="true"'}>Peta</a><a href="/app/peta?lihat=daftar"${daftar ? ' aria-current="true"' : ""}>Daftar</a></nav>
@@ -63,7 +63,7 @@ ${daftar ? list : peta}`,
 // ---- S03 Latihan ----
 export function s03(): string {
   const b = BUTIR;
-  return appPage({
+  return appPage({ contoh: true,
     title: "Latihan", active: "latihan",
     body: `<p class="kode">${esc(b.misi)} · ${esc(b.kode)} · ${esc(b.tag)}</p>
 <h1>Latihan: pecahan senilai</h1>
@@ -89,7 +89,7 @@ export function s04(pilih: number | null): string {
       ? `<p class="status ok">${icon("cek")} Jawabanmu tepat</p>`
       : `<p class="status bad">${icon("salah")} Belum tepat. Kuncinya ${L[b.ans]}. ${esc(b.opts[b.ans].t)}</p>`;
   const salahnya = ada && !benar ? `<div class="callout"><b>Kenapa ${L[pilih!]}. ${esc(b.opts[pilih!].t)} belum tepat?</b><br>${esc(b.opts[pilih!].salah)}</div>` : "";
-  return appPage({
+  return appPage({ contoh: true,
     title: "Pembahasan", active: "latihan",
     body: `<p class="kode">${esc(b.misi)} · ${esc(b.kode)} · ${esc(b.tag)}</p>
 <h1>Pembahasan</h1>
@@ -113,7 +113,7 @@ ${salahnya}
 // ---- S05 Hasil ----
 export function s05(): string {
   const h = hitungSesi();
-  return appPage({
+  return appPage({ contoh: true,
     title: "Hasil", active: "latihan",
     body: `<h1>Hasil misi ${esc(SESI.misi)}</h1>
 <section class="card" aria-labelledby="sk"><h2 id="sk">Skor latihan</h2>
@@ -132,7 +132,7 @@ ${h.ulang.length ? `<ul class="lokasi">${h.ulang.map((k) => `<li><b>${esc(k.skil
 export function s06(): string {
   const k = hitungKelas();
   const st = (t: keyof typeof TINGKAT_TEKS) => `<span class="status ${t === "baik" ? "ok" : t === "cukup" ? "warn" : "bad"}">${icon(t === "baik" ? "cek" : t === "cukup" ? "info" : "salah")}${TINGKAT_TEKS[t]}</span>`;
-  return appPage({
+  return appPage({ contoh: true,
     title: "Laporan guru", active: "", wide: true, nav: false,
     body: `<a class="btn" style="min-height:44px" href="/app">${icon("kembali")} Tampilan anak</a>
 <h1>Laporan guru: ${esc(KELAS.nama)}</h1>
@@ -154,7 +154,7 @@ export function belumDibuka(tab: "tryout" | "profil", tema = "teal"): string {
   const t = tab === "tryout" ? "Tryout" : "Profil";
   const isi = tab === "tryout" ? "Tryout dengan timer dari server dibangun di tahap berikutnya." : "Profil anak dan akun keluarga dibangun di tahap berikutnya.";
   const warna = tab === "profil" ? `<section class="card"><h2>Warna aplikasi</h2><p class="muted">Pilih warna utama yang kamu suka. Pilihan tersimpan di perangkat ini.</p><ul class="warna">${Object.entries(TEMA).map(([k, v]) => `<li><a href="/tema/${k}?kembali=/app/profil" style="--c:${v.swatch}"${k === tema ? ' aria-current="true"' : ""}><i></i>${esc(v.nama)}${k === tema ? '<span class="sr"> (dipakai)</span>' : ""}</a></li>`).join("")}</ul></section>` : "";
-  return appPage({ title: t, active: tab, body: `<h1>${t}</h1><section class="card"><p class="status mut">${icon("kunci")} Belum dibuka</p><p>${isi}</p><a class="btn pri" href="/app">Kembali ke petualangan</a></section>${warna}<a class="btn block" href="/app/buku">Buku Ulanganku</a>` });
+  return appPage({ contoh: true, title: t, active: tab, body: `<h1>${t}</h1><section class="card"><p class="status mut">${icon("kunci")} Belum dibuka</p><p>${isi}</p><a class="btn pri" href="/app">Kembali ke petualangan</a></section>${warna}<a class="btn block" href="/app/buku">Buku Ulanganku</a>` });
 }
 
 // ---- Indeks layar (untuk review) ----
@@ -176,5 +176,5 @@ export function indeks(): string {
     ["/app/tryout", "Tryout", "Belum dibuka"],
     ["/app/profil", "Profil", "Belum dibuka"],
   ];
-  return appPage({ title: "Semua layar", active: "", nav: false, body: `<h1>Semua layar rancangan</h1><p class="muted">Tahap 1 dan 2. Semua layar memakai data buatan.</p><ul class="idx">${items.map(([h, t, d]) => `<li><a href="${h}"><span class="card"><b>${esc(t)}</b><span class="muted small">${esc(d)}</span></span></a></li>`).join("")}</ul>` });
+  return appPage({ contoh: true, title: "Semua layar", active: "", nav: false, body: `<h1>Semua layar rancangan</h1><p class="muted">Tahap 1 dan 2. Semua layar memakai data buatan.</p><ul class="idx">${items.map(([h, t, d]) => `<li><a href="${h}"><span class="card"><b>${esc(t)}</b><span class="muted small">${esc(d)}</span></span></a></li>`).join("")}</ul>` });
 }
