@@ -158,3 +158,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Diskusi khusus akun masuk (lapor, hapus milik sendiri, moderasi admin); lembar cetak soal + pembahasan (PDF lewat peramban); sertifikat latihan dengan QR dan halaman `/cek/:kode` minimal. Ketergantungan baru: `qrcode-generator`.
 - Diuji: 45 tes lulus, tsc bersih, tampilan diskusi dan sertifikat 12 kombinasi 0 masalah.
 - **Saat deploy:** migrasi `0002` sampai `0006`, secret `ADMIN_EMAILS`.
+
+## Deploy ke alamat uji (perintah pemilik)
+- Migrasi `0002`–`0006` diterapkan ke D1 `tka-yuk`, secret `ADMIN_EMAILS` dipasang, Tahap 3–8 tayang di `tka-yuk.pulsachoy.workers.dev`. Domain resmi belum disambungkan, pembayaran MATI.
+- Dicek dari luar: halaman publik 200, halaman akun meminta masuk, `/app/admin` 404 tanpa masuk, `/auth/google` mengarah ke Google. Fitur setelah masuk belum dicoba di situs sungguhan.
