@@ -99,3 +99,8 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Baru: tombol "Pakai" di Profil, `POST /app/anak/:id/pakai`, `GET /app/sinkron`.
 - Diuji: `npm test` 35 lulus, tsc bersih, uji Chromium + D1 lokal lebar 320 (2 catatan dan skor masuk database, tanpa lebar berlebih).
 - Belum: audit tampilan penuh layar akun; D1 sungguhan (jaringan sesi memblokir api.cloudflare.com).
+
+## Tahap 3 langkah 3: audit layar akun
+- Layar tamu, masuk, Google (belum aktif), profil kosong, profil penuh (5 anak, nama panjang), impor tamu: 6 lebar (320-1280) x terang/gelap, axe, target sentuh 44px.
+- Ditemukan: profil penuh dan impor melebar di HP karena nama panjang tanpa spasi; diperbaiki. Hasil akhir 72 kombinasi, 0 masalah.
+- Diuji dengan D1 lokal; D1 sungguhan belum (token Cloudflare belum punya akses akun).
