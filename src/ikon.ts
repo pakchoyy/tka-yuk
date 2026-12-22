@@ -1,4 +1,4 @@
-// Ikon final pilihan pemilik (buku tersenyum). Ikut Worker sebagai Data, disajikan di /icons/*. Jangan digambar ulang.
+// Ikon final pilihan pemilik (buku tersenyum, latar teal). Ikut Worker sebagai Data, disajikan di /icons/*. Jangan digambar ulang.
 import { Hono } from "hono";
 import icon_192 from "./icons/icon-192.png";
 import icon_512 from "./icons/icon-512.png";
@@ -22,7 +22,7 @@ const BERKAS: Record<string, ArrayBuffer> = {
   "favicon.ico": favicon_ico,
 };
 // Naikkan VERSI bila gambar ikon diganti, supaya browser mengambil yang baru.
-const VERSI = "?v=1";
+const VERSI = "?v=2";
 export const HEAD_IKON = `<link rel="icon" href="/icons/favicon.ico${VERSI}" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png${VERSI}"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png${VERSI}"><link rel="manifest" href="/manifest.webmanifest">`;
 const entri = (berkas: string, ukuran: number, purpose: string) => ({ src: `/icons/${berkas}-${ukuran}.png${VERSI}`, sizes: `${ukuran}x${ukuran}`, type: "image/png", purpose });
 const MANIFEST = JSON.stringify({

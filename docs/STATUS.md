@@ -207,3 +207,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Instal: `navigator.install` lalu `beforeinstallprompt`, hanya dari ketukan; selain itu langkah manual. Manifest tidak diubah, tidak ada service worker.
 - Uji lokal: 42 tes, tsc bersih, axe 0 pada 8 halaman di 320/360/390/430/1280 terang dan gelap, menu (fokus, Escape, klik luar, gulir), kembali setelah masuk, tema bertahan. Skenario instal memakai peristiwa tiruan; belum dicoba di HP sungguhan. Login Google sungguhan belum diuji ulang.
 - Setelah tayang: tombol instal diam bila `navigator.install` tidak memunculkan jendela; kini langkah manual muncul setelah 2,5 detik.
+
+## Logo dan ikon warna teal (menunggu review, belum di-deploy)
+- Semua berkas `src/icons/` dibuat ulang dari gambar teal kiriman pemilik (hanya potong dan ubah ukuran). Favicon 16/32/48 dipotong lebih rapat. Versi ikon naik ke `?v=2`. Manifest (id, scope, start_url) tetap.
+- Uji lokal: semua ikon terbuka, manifest tanpa galat, 42 tes, tsc bersih. Belum dicoba dipasang di HP sungguhan.
