@@ -15,6 +15,11 @@ test("guru: kelas, gabung dengan persetujuan wali, laporan tanpa data wali, akse
     if (anak) ck += `; ${kuki(await r("/app/anak", ck, { csrf, nama: anak }), "anak")}`;
     return { ck, csrf };
   };
+  assert.equal((await r("/app/guru")).headers.get("location"), "/masuk?ke=guru");
+  const ke = kuki(await r("/masuk?ke=guru"), "ke");
+  const dev = await r("/auth/dev", ke, { nama: "Pak Guru" });
+  assert.equal(dev.headers.get("location"), "/app/guru", "guru kembali ke halaman kelas");
+  assert.equal((await r("/masuk", kuki(dev, "sesi"))).headers.get("location"), "/app/profil", "sudah masuk tidak ditanya lagi");
   const guru = await masuk("Pak Guru"), lain = await masuk("Guru Lain"), wali = await masuk("Wali Rahasia", "Dika");
   await r("/app/guru/kelas", guru.ck, { csrf: guru.csrf, nama: "6A" });
   const k = { ...(raw.prepare("SELECT id, kode FROM classes").get() as { id: string; kode: string }) };

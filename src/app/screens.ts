@@ -19,8 +19,8 @@ export function beranda(p: Progres, nama?: string): string {
   return appPage({ title: "Petualangan", active: "petualangan", body: `<h1>Halo${nama ? `, ${esc(nama)}` : ""}! Yuk ${p.size ? "lanjutkan" : "mulai"} <mark>petualanganmu</mark></h1>
 ${lanjut ? `<section class="card soft" aria-labelledby="misi"><p class="kode">${st(lanjut) === "berjalan" ? "Sedang dikerjakan" : "Misi berikutnya"}</p><h2 id="misi">${esc(lanjut.nama)}</h2><p>${chip(lanjut.mapel)} <span class="muted">${esc(lanjut.fokus)}</span></p><a class="btn pri block" href="/app/misi/${lanjut.kode}">${ajakan[st(lanjut)]} misi</a></section>` : `<section class="card soft"><h2>Semua misi selesai</h2><p>Hebat! Sekarang coba tryout untuk mengukur kemampuanmu.</p><a class="btn pri block" href="/app/tryout">Buka tryout</a></section>`}
 <section class="card" aria-labelledby="jalan"><h2 id="jalan">Perjalananmu</h2><div class="mrow"><span>Misi selesai</span><b>${selesai} dari ${terbuka.length}</b><div class="meter" role="img" aria-label="${persen} persen"><i style="--v:${persen}%"></i></div></div><a class="btn block" href="/app/peta">Buka peta petualangan</a></section>
-${ulang.length ? `<section class="card" aria-labelledby="ulang"><h2 id="ulang">Yang perlu diulang</h2><ul class="sw">${ulang.map((l) => `<li><div><b>${esc(l.nama)}</b><br><span class="muted small">Skor latihan ${p.get(l.kode!)!.skor}</span></div><a class="btn" href="/app/misi/${l.kode}/materi" aria-label="Ulangi ${esc(l.nama)}">Ulangi</a></li>`).join("")}</ul></section>` : ""}
-${lanjut ? `<section class="card"><h2>Siap diuji?</h2><p>Kerjakan tryout 30 soal dengan waktu, lalu pelajari pembahasannya.</p><a class="btn block" href="/app/tryout">Pilih tryout</a></section>` : ""}` });
+${ulang.length ? `<section class="card" aria-labelledby="ulang"><h2 id="ulang">Perlu dipelajari lagi</h2><ul class="sw">${ulang.map((l) => `<li><div><b>${esc(l.nama)}</b><br><span class="muted small">Skor latihan ${p.get(l.kode!)!.skor}</span></div><a class="btn" href="/app/misi/${l.kode}/materi" aria-label="Ulangi ${esc(l.nama)}">Ulangi</a></li>`).join("")}</ul></section>` : ""}
+${lanjut ? `<section class="card"><h2>Coba tryout</h2><p>Kerjakan tryout 30 soal dengan waktu, lalu pelajari pembahasannya.</p><a class="btn block" href="/app/tryout">Pilih tryout</a></section>` : ""}` });
 }
 
 export function peta(p: Progres, daftar: boolean): string {
@@ -41,6 +41,6 @@ ${daftar ? `<ol class="lokasi">${LOKASI.map(kartu).join("")}</ol>` : gambar}` })
 
 export function latihan(p: Progres): string {
   return appPage({ title: "Latihan", active: "latihan", body: `<h1>Latihan</h1><p>Pilih topik, lalu langsung ke bagian yang kamu perlukan.</p>
-${MISI.map((m) => { const s = p.get(m.kode), u = `/app/misi/${m.kode}`; return `<section class="card"><h2>${esc(m.judul)}</h2><p>${chip(m.mapel)} ${pil(!s ? "belum" : s.selesai ? "selesai" : "berjalan")}</p><p class="muted">${esc(m.skills.join(", "))}</p>${s?.skor != null ? `<p>Skor latihan terakhir: <b>${s.skor}</b></p>` : ""}<a class="btn pri block" href="${u}/latihan/1">Kerjakan ${m.latihan.length} soal latihan</a><div class="row"><a class="btn" href="${u}/materi">Baca materi</a><a class="btn" href="${u}/cek">Cek mandiri</a></div></section>`; }).join("")}
-<a class="btn block" href="/app/buku">Buku Ulanganku</a>` });
+${MISI.map((m) => { const s = p.get(m.kode), u = `/app/misi/${m.kode}`; return `<section class="card"><h2>${esc(m.judul)}</h2><p>${chip(m.mapel)} ${pil(!s ? "belum" : s.selesai ? "selesai" : "berjalan")}</p><p class="muted">${esc(m.skills.join(", "))}</p>${s?.skor != null ? `<p>Skor latihan terakhir: <b>${s.skor}</b></p>` : ""}<a class="btn pri block" href="${u}/latihan/1">Kerjakan ${m.latihan.length} soal latihan</a><div class="row"><a class="btn" href="${u}/materi">Baca materi</a><a class="btn" href="${u}/cek">Kuis akhir</a></div></section>`; }).join("")}
+<a class="btn block" href="/app/buku">Catatan latihan</a>` });
 }

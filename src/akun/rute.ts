@@ -30,6 +30,7 @@ function asalSama(c: C): boolean { const o = c.req.header("origin"); return !o |
 const tanpaDb = (c: C) => c.text("Akun belum diaktifkan", 503);
 const ke = (c: C, url: string) => c.redirect(url, 302);
 
+const setelahMasuk = (c: C) => { const g = getCookie(c, "ke") === "guru"; deleteCookie(c, "ke", { path: "/" }); return g ? "/app/guru" : "/app/profil"; };
 async function masukkan(c: C, userId: string, now: number) {
   const token = await buatSesi(c.env.DB!, userId, c.req.header("user-agent") ?? "", now);
   setCookie(c, COOKIE_SESI, token, { path: "/", httpOnly: true, secure: aman(c), sameSite: "Lax", maxAge: MASA_SESI / 1000 });
@@ -42,7 +43,13 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     if (b && !(await b.limit({ key: c.req.header("cf-connecting-ip") ?? "lokal" })).success) return c.text("Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.", 429);
     await next();
   });
-  app.get("/masuk", (c) => c.html(layarMasuk(!!c.env.DB, c.env.DEV_LOGIN === "1"), 200, { "X-Robots-Tag": "noindex" }));
+  app.get("/masuk", async (c) => {
+    // Guru yang masuk dari tombol "guru" dikembalikan ke halaman kelas, bukan ke profil anak.
+    const guru = c.req.query("ke") === "guru";
+    if (c.env.DB && (await muat(c)).user) return ke(c, guru ? "/app/guru" : "/app/profil");
+    if (guru) setCookie(c, "ke", "guru", { path: "/", maxAge: 900, sameSite: "Lax", httpOnly: true, secure: new URL(c.req.url).protocol === "https:" }); else deleteCookie(c, "ke", { path: "/" });
+    return c.html(layarMasuk(!!c.env.DB, c.env.DEV_LOGIN === "1"), 200, { "X-Robots-Tag": "noindex" });
+  });
   const noindex = { "X-Robots-Tag": "noindex" };
   const siapGoogle = (c: C) => !!(c.env.DB && c.env.GOOGLE_CLIENT_ID && c.env.GOOGLE_CLIENT_SECRET);
   const redirectUri = (c: C) => `${new URL(c.req.url).origin}/auth/google/callback`;
@@ -65,7 +72,7 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
       return c.html(layarGoogleGagal(tidakAktif), tidakAktif ? 403 : 400, noindex);
     }
     await masukkan(c, id, now);
-    return ke(c, "/app/profil");
+    return ke(c, setelahMasuk(c));
   });
   // Masuk uji coba: hanya bila DEV_LOGIN=1 (tidak pernah diatur di produksi); dipakai tes dan pengembangan lokal.
   app.post("/auth/dev", async (c) => {
@@ -76,7 +83,7 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     try { id = await upsertPengguna(c.env.DB, { sub: `dev:${nama.toLowerCase()}`, email: "dev@example.invalid", nama }, now); }
     catch (e) { if (e instanceof Error && e.message === "akun-tidak-aktif") return c.text("Akun ini sedang tidak aktif. Hubungi admin.", 403); throw e; }
     await masukkan(c, id, now);
-    return ke(c, "/app/profil");
+    return ke(c, setelahMasuk(c));
   });
   const keluar = (semua: boolean) => async (c: C) => {
     if (!c.env.DB) return tanpaDb(c);

@@ -15,8 +15,7 @@ test("tka-yuk: beranda memuat semua paket, angka dihitung dari data, tanpa kata 
   const h = await r.text();
   for (const p of PAKET) assert.ok(h.includes(`href="/app/tryout/${p.id}"`), p.id);
   assert.ok(!/cbt-?\s?yuk/i.test(h), "semua dikerjakan di TKA Yuk");
-  const nSoal = PAKET.reduce((a, p) => a + p.qs.length, 0);
-  assert.ok(h.includes(`<b>${nSoal}</b>`) && h.includes(`<b>${PAKET.length}</b>`));
+  assert.ok(h.includes(`${PAKET[0].qs.length} soal untuk ${PAKET[0].minutes} menit`));
   assert.ok(!/gratis/i.test(h));
   assert.ok(h.includes('<link rel="canonical" href="https://tka-yuk.web.id/">'));
   assert.equal(r.headers.get("x-robots-tag"), null);
@@ -206,11 +205,11 @@ test("tka-yuk T2: petunjuk muncul bertahap (1, 2, langkah), tombol hilang di tin
 test("tka-yuk T2: periksa jawaban: benar/salah, jejak mandiri vs dibantu, alasan pilihan keliru, catatan di cookie", async () => {
   const m = MISI[0], b = m.latihan[1], u = `/app/misi/${m.kode}/latihan/2/periksa`;
   const ok = await page(`${u}?pilih=${b.ans}&h=0`); const hOk = await ok.text();
-  assert.ok(hOk.includes("Benar") && hOk.includes("Dikerjakan mandiri") && hOk.includes("Kunci"));
+  assert.ok(hOk.includes("Benar") && hOk.includes("Dikerjakan sendiri") && hOk.includes("Kunci"));
   assert.ok((ok.headers.get("set-cookie") ?? "").includes("buku="));
   const salah = (b.ans + 1) % 4;
   const bad = await (await page(`${u}?pilih=${salah}&h=2`)).text();
-  assert.ok(bad.includes("Belum tepat") && bad.includes("Dibantu") && bad.includes(b.salah[salah]) && bad.includes(b.why));
+  assert.ok(bad.includes("Belum tepat") && bad.includes("Memakai petunjuk") && bad.includes(b.salah[salah]) && bad.includes(b.why));
   assert.equal((await page(`${u}?pilih=9`)).status, 302); assert.equal((await page(u)).status, 302);
   // catatan dari cookie tampil di Buku Ulanganku; HTML dari cookie tidak lolos
   const catatan = encodeURIComponent(JSON.stringify([{ t: Date.UTC(2026, 11, 2), k: '<img src=x onerror=1>', j: "L", i: "MATH-FRAC-01-L1", v: 1, m: "d" }, { t: Date.UTC(2026, 11, 1), k: MISI[0].kode, j: "C", i: "x-C", v: 67, m: "m" }]));
@@ -249,7 +248,7 @@ test("tka-yuk T2: peta dan beranda menautkan ke misi nyata; Pulau Pecahan dan Ru
   assert.ok((await (await page("/app")).text()).includes('href="/app/misi/MATH-FRAC-01"'));
   const kue = (v: number) => ({ cookie: `buku=${encodeURIComponent(encodeURIComponent(JSON.stringify([{ t: 1, k: "MATH-FRAC-01", j: "C", i: "x", v, m: "m" }])))}` });
   const b = await (await page("/app", kue(33))).text();
-  assert.ok(b.includes("1 dari 2") && b.includes("Yang perlu diulang") && b.includes("/app/misi/INDO-EVIDENCE-01"), "beranda memakai catatan sungguhan");
+  assert.ok(b.includes("1 dari 2") && b.includes("Perlu dipelajari lagi") && b.includes("/app/misi/INDO-EVIDENCE-01"), "beranda memakai catatan sungguhan");
   assert.ok((await (await page("/app/peta", kue(100))).text()).includes('class="node selesai"'));
 });
 
