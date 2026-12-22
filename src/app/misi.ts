@@ -3,6 +3,7 @@
 import { esc } from "../util";
 import { appPage, icon } from "./layout";
 import { MISI, type Butir, type Misi } from "./konten";
+import { JUDUL, KODE } from "../kampung/data";
 import type { Catatan } from "./buku";
 
 const L = ["A", "B", "C", "D"];
@@ -97,7 +98,7 @@ const tgl = (t: number) => new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Ja
 export function bukuUlanganku(a: Catatan[]): string {
   const baris = (c: Catatan) => {
     const m = MISI.find((x) => x.kode === c.k);
-    const nama = m ? m.judul : c.k;
+    const nama = m ? m.judul : c.k === KODE ? JUDUL : c.k;
     const isi = c.j === "C" ? `Kuis akhir, skor <b>${c.v}</b>` : `Latihan ${esc(c.i.split("-L")[1] ?? "")}: ${c.v ? "benar" : "belum tepat"}`;
     const mode = c.m === "m" ? `<span class="status ok">${icon("cek")} Sendiri</span>` : `<span class="status warn">${icon("info")} Pakai petunjuk</span>`;
     return `<li><div><b>${esc(nama)}</b><br><span class="muted small">${tgl(c.t)} · ${isi}</span></div>${mode}</li>`;

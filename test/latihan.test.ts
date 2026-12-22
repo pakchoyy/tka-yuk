@@ -89,7 +89,7 @@ test("tka-yuk: setiap layar tanpa data contoh, satu h1, landmark, tanpa skrip/fo
     assert.equal((h.match(/<h1[ >]/g) ?? []).length, 1, `h1: ${path}`);
     assert.ok(h.includes('<a class="skip" href="#isi">') && h.includes('<main id="isi"'), path);
     assert.ok(h.includes('name="robots" content="noindex,nofollow"'), path);
-    assert.ok(!/<script/i.test(h.replace('<script src="/js/menu.js" defer></script>', "")), `hanya skrip menu: ${path}`);
+    assert.ok(!/<script/i.test(h.replace('<script src="/js/menu.js" defer></script>', "").replace(path === "/app/peta" ? '<script src="/js/kampung.js" defer></script>' : "", "")), `hanya skrip menu: ${path}`);
     assert.ok(!/https?:\/\/(?!www\.w3\.org)/i.test(h), `tanpa sumber luar: ${path}`);
     assert.ok(!/gratis/i.test(h) && !/data:image/.test(h), path);
   }
@@ -112,11 +112,11 @@ test("tka-yuk: radio tetap terlihat di peramban tanpa :has() (cadangan @supports
 
 test("tka-yuk: S02 peta punya tampilan daftar setara, lokasi terkunci bukan tautan", async () => {
   const peta = await (await get("/app/peta", PREVIEW)).text();
-  assert.equal((peta.match(/class="node segera"/g) ?? []).length, 3);
-  assert.ok(peta.includes('src="/img/peta-matematika.webp"') && /alt="Peta petualangan Matematika/.test(peta));
-  assert.equal((peta.match(/<a class="node /g) ?? []).length, 1);
+  assert.equal((peta.match(/class="tmp node segera"/g) ?? []).length, 3);
+  assert.ok(peta.includes('class="peta-art"') && peta.includes("Pasar Ukur"));
+  assert.equal((peta.match(/<a class="tmp node (?!segera)/g) ?? []).length, 2);
   const daftar = await (await get("/app/peta?lihat=daftar", PREVIEW)).text();
-  assert.equal((daftar.match(/<li><div class="card">/g) ?? []).length, 6);
+  assert.equal((daftar.match(/<li><div class="card">/g) ?? []).length, 7);
   assert.ok(daftar.includes('aria-current="true">Daftar'));
 });
 
@@ -262,11 +262,11 @@ test("tka-yuk T2: hasil cek mandiri dihitung benar (skor, per keterampilan, atur
 test("tka-yuk T2: peta dan beranda menautkan ke misi nyata; Pulau Pecahan dan Rumah Bukti", async () => {
   const peta = await (await page("/app/peta")).text(); assert.ok(peta.includes('href="/app/misi/MATH-FRAC-01"'));
   const daftar = await (await page("/app/peta?lihat=daftar")).text(); assert.ok(daftar.includes("/app/misi/INDO-EVIDENCE-01"));
-  assert.ok((await (await page("/app")).text()).includes('href="/app/misi/MATH-FRAC-01"'));
+  assert.ok((await (await page("/app")).text()).includes('href="/app/misi/MATH-BIL-01"'));
   const kue = (v: number) => ({ cookie: `buku=${encodeURIComponent(encodeURIComponent(JSON.stringify([{ t: 1, k: "MATH-FRAC-01", j: "C", i: "x", v, m: "m" }])))}` });
   const b = await (await page("/app", kue(33))).text();
-  assert.ok(b.includes("1 dari 2") && b.includes("Perlu dipelajari lagi") && b.includes("/app/misi/INDO-EVIDENCE-01"), "beranda memakai catatan sungguhan");
-  assert.ok((await (await page("/app/peta", kue(100))).text()).includes('class="node selesai"'));
+  assert.ok(b.includes("1 dari 3") && b.includes("Perlu dipelajari lagi") && b.includes("/app/misi/MATH-BIL-01"), "beranda memakai catatan sungguhan");
+  assert.ok((await (await page("/app/peta", kue(100))).text()).includes('class="tmp node selesai"'));
 });
 
 test("tka-yuk T2: seed 180 butir lama berstatus DRAFT, semua punya kunci, pembahasan, dan elemen", () => {

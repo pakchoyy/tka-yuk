@@ -6,6 +6,7 @@ import { bacaSesi, csrfDari } from "../auth/sesi";
 import { bolehBaca, daftarAnak } from "../akun/repo";
 import { appPage } from "../app/layout";
 import { MISI } from "../app/konten";
+import { JUDUL, KODE } from "../kampung/data";
 import { esc } from "../util";
 import { PAKET, namaPaket } from "../tryout/inti";
 import { MAKS_ANGGOTA, MAKS_KELAS, buatKelas, gabung, hapusKelas, kelasAnak, kelasByKode, kelasGuru, kelasMilik, keluarKelas, laporan, rapikanKode } from "./repo";
@@ -49,7 +50,7 @@ ${k.length < MAKS_KELAS ? `<form method="post" action="/app/guru/kelas" class="c
     const k = await kelasMilik(s.db, c.req.param("id"), s.user.id); if (!k) return c.text("Tidak ditemukan", 404);
     const l = await laporan(s.db, k.id);
     const anak = l.anak.map((a) => {
-      const misi = l.misi.filter((m) => m.learner_id === a.id).map((m) => `<li>${esc(MISI.find((x) => x.kode === m.misi)?.judul ?? m.misi)}: ${m.langkah === "selesai" ? `selesai${m.skor_cek === null ? "" : `, skor latihan ${m.skor_cek}`}` : "sedang dikerjakan"}</li>`);
+      const misi = l.misi.filter((m) => m.learner_id === a.id).map((m) => `<li>${esc(MISI.find((x) => x.kode === m.misi)?.judul ?? (m.misi === KODE ? JUDUL : m.misi))}: ${m.langkah === "selesai" ? `selesai${m.skor_cek === null ? "" : `, skor latihan ${m.skor_cek}`}` : "sedang dikerjakan"}</li>`);
       const tryout = l.tryout.filter((t) => t.learner_id === a.id).slice(0, 6).map((t) => `<li>Tryout ${esc(PAKET.has(t.paket) ? namaPaket(t.paket) : t.paket)}: skor latihan ${t.skor}</li>`);
       return `<section class="card"><h2>${esc(a.nama_panggilan)}</h2>${misi.length || tryout.length ? `<ul>${misi.join("")}${tryout.join("")}</ul>` : `<p class="muted">Belum ada hasil.</p>`}<form method="post" action="/app/guru/kelas/${k.id}/keluarkan">${hidden("csrf", s.csrf)}${hidden("anak", a.id)}<button class="btn" type="submit" aria-label="Keluarkan ${esc(a.nama_panggilan)}">Keluarkan</button></form></section>`;
     }).join("");

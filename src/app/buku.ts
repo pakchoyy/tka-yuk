@@ -18,4 +18,17 @@ export function tambahCatatan(lama: Catatan[], c: Catatan): Catatan[] {
   if (t && t.k === c.k && t.j === c.j && t.i === c.i && t.v === c.v && t.m === c.m && c.t - t.t < 60_000) return lama;
   return [c, ...lama].slice(0, MAKS);
 }
-export const tulisBuku = (a: Catatan[]) => encodeURIComponent(JSON.stringify(a));
+// Browser membuang cookie di atas ~4 KB. Catatan lama dipangkas, tetapi hasil terakhir tiap misi selalu disimpan.
+export function tulisBuku(a: Catatan[]): string {
+  const sisa = [...a], penting = new Set<Catatan>(), ada = new Set<string>();
+  for (const e of sisa) if (e.j === "C" && !ada.has(e.k)) { ada.add(e.k); penting.add(e); }
+  const tulis = () => encodeURIComponent(JSON.stringify(sisa));
+  let teks = tulis();
+  // Panjang dihitung setelah penyandian kedua oleh setCookie.
+  while (encodeURIComponent(teks).length > 3800) {
+    let i = sisa.length - 1; while (i >= 0 && penting.has(sisa[i])) i--;
+    if (i < 0) break;
+    sisa.splice(i, 1); teks = tulis();
+  }
+  return teks;
+}

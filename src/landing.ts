@@ -33,7 +33,8 @@ const IKON = {
   ortu: ikon('<rect x="11" y="3" width="26" height="42" rx="6" fill="currentColor"/><rect x="14" y="8" width="20" height="31" rx="2" fill="#FFFDF5"/><path fill="#087570" d="M17 27h4v8h-4z"/><path fill="#FFC94D" d="M22 22h4v13h-4z"/><path fill="#C2552D" d="M27 15h4v20h-4z"/>'),
   guru: ikon('<rect x="3" y="6" width="42" height="27" rx="4" fill="#8A4B2A"/><rect x="6" y="9" width="36" height="21" rx="2" fill="#087570"/><path stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" d="m12 20 4 4 7-8M29 17h8M29 23h8"/><g fill="currentColor"><circle cx="12" cy="39" r="4"/><circle cx="24" cy="39" r="4"/><circle cx="36" cy="39" r="4"/><path d="M5 48a7 5 0 0 1 14 0zM17 48a7 5 0 0 1 14 0zM29 48a7 5 0 0 1 14 0z"/></g>'),
 };
-const buka = LOKASI.filter((l) => l.kode), nanti = LOKASI.filter((l) => !l.kode), pertama = buka[0];
+// Kampung Bilangan masih pratinjau dan Pasar Ukur belum bergambar di halaman depan.
+const buka = LOKASI.filter((l) => l.kode && l.id !== "kampung"), nanti = LOKASI.filter((l) => (!l.kode || l.id === "kampung") && l.id !== "pasar"), pertama = buka[0];
 const KERANGKA = "https://pusmendik.kemendikdasmen.go.id/tka/kerangka/sd/";
 const num = (p: { title: string }) => p.title.split(" · ").pop()!;
 const FAQ: Array<[string, string]> = [

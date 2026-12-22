@@ -2,6 +2,8 @@
 import { esc } from "../util";
 import { appPage, icon } from "./layout";
 import { LOKASI, STATUS_TEKS, statusLokasi, type Lokasi, type Progres, type Status } from "./data";
+import { PETA_CSS, petaMatematika } from "../kampung/layar";
+import { JUDUL, KODE } from "../kampung/data";
 import { MISI } from "./konten";
 import { AMBANG_ULANG } from "./misi";
 
@@ -24,23 +26,15 @@ ${lanjut ? `<section class="card"><h2>Coba tryout</h2><p>Kerjakan tryout 30 soal
 }
 
 export function peta(p: Progres, daftar: boolean): string {
-  const node = (l: Lokasi) => {
-    const s = statusLokasi(l, p), pos = `left:${l.x}%;top:${l.y}%`;
-    const isi = `${icon(ikon[s])}<span class="nl">${esc(l.nama)}</span><span class="sr">, ${esc(l.mapel)}, ${STATUS_TEKS[s].toLowerCase()}</span>`;
-    return l.kode ? `<a class="node ${s}" style="${pos}" href="/app/misi/${l.kode}">${isi}</a>` : `<span class="node segera" style="${pos}">${isi}</span>`;
-  };
   const kartu = (l: Lokasi) => { const s = statusLokasi(l, p); return `<li><div class="card"><h2>${esc(l.nama)}</h2><p>${chip(l.mapel)} <span class="muted">${esc(l.fokus)}</span></p><p>${pil(s)}</p>${l.kode ? `<a class="btn block" href="/app/misi/${l.kode}">${ajakan[s]} ${esc(l.nama)}</a>` : ""}</div></li>`; };
-  // Gambar hanya memuat lokasi Matematika; lokasi lain ditampilkan sebagai kartu di bawahnya.
-  const gambar = `<div class="peta"><img src="/img/peta-matematika.webp" width="640" height="799" alt="Peta petualangan Matematika: kampung dengan papan angka, jalan setapak menuju pulau pecahan, gunung geometri, dan danau data." fetchpriority="high">
-${LOKASI.filter((l) => l.x !== undefined).map(node).join("")}</div>
-<h2>Bahasa Indonesia</h2><ol class="lokasi">${LOKASI.filter((l) => l.x === undefined).map(kartu).join("")}</ol>`;
-  return appPage({ title: "Peta petualangan", active: "petualangan", body: `<h1>Peta petualangan</h1>
+  return appPage({ title: "Peta petualangan", active: "petualangan", body: `${daftar ? "" : PETA_CSS}<h1>${daftar ? "Peta petualangan" : "Peta Matematika"}</h1>${daftar ? "" : "<p>Pilih tempat, mulai belajar</p>"}
 <nav class="seg" aria-label="Tampilan peta"><a href="/app/peta"${daftar ? "" : ' aria-current="true"'}>Peta</a><a href="/app/peta?lihat=daftar"${daftar ? ' aria-current="true"' : ""}>Daftar</a></nav>
-${daftar ? `<ol class="lokasi">${LOKASI.map(kartu).join("")}</ol>` : gambar}` });
+${daftar ? `<ol class="lokasi">${LOKASI.map(kartu).join("")}</ol>` : `${petaMatematika(p)}<h2>Bahasa Indonesia</h2><ol class="lokasi">${LOKASI.filter((l) => l.mapel !== "Matematika").map(kartu).join("")}</ol>`}` });
 }
 
 export function latihan(p: Progres): string {
   return appPage({ title: "Latihan", active: "latihan", body: `<h1>Latihan</h1><p>Pilih topik, lalu langsung ke bagian yang kamu perlukan.</p>
+<section class="card"><h2>${JUDUL}</h2><p>${chip("Matematika")} ${pil(statusLokasi(LOKASI[0], p))}</p><p class="muted">Kampung Bilangan: perkalian sebagai kelompok</p><a class="btn pri block" href="/app/misi/${KODE}">Buka misi</a></section>
 ${MISI.map((m) => { const s = p.get(m.kode), u = `/app/misi/${m.kode}`; return `<section class="card"><h2>${esc(m.judul)}</h2><p>${chip(m.mapel)} ${pil(!s ? "belum" : s.selesai ? "selesai" : "berjalan")}</p><p class="muted">${esc(m.skills.join(", "))}</p>${s?.skor != null ? `<p>Skor latihan terakhir: <b>${s.skor}</b></p>` : ""}<a class="btn pri block" href="${u}/latihan/1">Kerjakan ${m.latihan.length} soal latihan</a><div class="row"><a class="btn" href="${u}/materi">Baca materi</a><a class="btn" href="${u}/cek">Kuis akhir</a></div></section>`; }).join("")}
 <a class="btn block" href="/app/buku">Catatan latihan</a>` });
 }

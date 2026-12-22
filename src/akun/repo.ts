@@ -1,5 +1,6 @@
 // Repositori akun TKA Yuk. Setiap fungsi baca/tulis profil anak memeriksa hak wali (tanpa RLS).
 import { idBaru } from "../auth/sesi";
+import { KODE } from "../kampung/data";
 import { MISI } from "../app/konten";
 
 export const MAKS_ANAK = 5, MAKS_CATATAN = 60, JEDA_HAPUS_PERMANEN = 30 * 86400_000;
@@ -40,7 +41,7 @@ export async function bersihkanProfilTerhapus(db: D1Database, now: number): Prom
 }
 
 export type Kiriman = { misi?: Array<{ misi: string; langkah: string; skor_cek?: number | null; t: number }>; catatan?: Array<{ k: string; j: string; i: string; v: number; m: string; t: number }> };
-const kodeMisi = new Set(MISI.map((m) => m.kode));
+const kodeMisi = new Set([...MISI.map((m) => m.kode), KODE]);
 const int = (x: unknown, lo: number, hi: number): x is number => typeof x === "number" && Number.isInteger(x) && x >= lo && x <= hi;
 export function periksaKiriman(k: unknown, now: number): { ok: true; v: Required<Kiriman> } | { ok: false; alasan: string } {
   if (!k || typeof k !== "object") return { ok: false, alasan: "bentuk" };

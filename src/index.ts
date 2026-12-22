@@ -9,6 +9,7 @@ import { pasangAkun } from "./akun/rute";
 import { pasangTryout, WAKTU_JS } from "./tryout/rute";
 import { pasangGuru } from "./guru/rute";
 import { tampilan } from "./slide/inti";
+import { pasangKampung } from "./kampung/rute";
 import { pasangAdmin } from "./admin/rute";
 import { pasangKomunitas } from "./komunitas/rute";
 import { privasi } from "./privasi";
@@ -121,6 +122,7 @@ const simpan = (c: Context, e: Parameters<typeof tambahCatatan>[1]) => {
   const lama = bacaBuku(getCookie(c, COOKIE_BUKU));
   setCookie(c, COOKIE_BUKU, tulisBuku(tambahCatatan(lama, e)), { path: "/", maxAge: 31536000, sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });
 };
+pasangKampung(app, { simpan, baca: (c) => bacaBuku(getCookie(c, COOKIE_BUKU)) });
 app.get("/app/misi/:kode", (c) => { const m = misiByKode(c.req.param("kode")); return m ? c.html(misiAwal(m)) : c.redirect("/app/peta", 302); });
 app.get("/app/misi/:kode/materi", (c) => { const m = misiByKode(c.req.param("kode")); return m ? c.html(misiMateri(m)) : c.redirect("/app/peta", 302); });
 app.get("/app/misi/:kode/contoh", (c) => { const m = misiByKode(c.req.param("kode")); return m ? c.html(misiContoh(m)) : c.redirect("/app/peta", 302); });
