@@ -90,7 +90,7 @@ test("tka-yuk: setiap layar tanpa data contoh, satu h1, landmark, tanpa skrip/fo
     assert.ok(h.includes('<a class="skip" href="#isi">') && h.includes('<main id="isi"'), path);
     assert.ok(h.includes('name="robots" content="noindex,nofollow"'), path);
     assert.ok(!/<script/i.test(h.replace('<script src="/js/menu.js" defer></script>', "").replace(path === "/app/peta" ? '<script src="/js/kampung.js" defer></script>' : "", "")), `hanya skrip menu: ${path}`);
-    assert.ok(!/https?:\/\/(?!www\.w3\.org)/i.test(h), `tanpa sumber luar: ${path}`);
+    assert.ok(!/https?:\/\/(?!www\.w3\.org)/i.test(h.replace(/href="https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+"/, "")), `tanpa sumber luar: ${path}`);
     assert.ok(!/gratis/i.test(h) && !/data:image/.test(h), path);
   }
 });
@@ -195,7 +195,7 @@ test("tka-yuk T2: alur misi tanpa JavaScript, satu h1, berlabel contoh; kunci ti
       const r = await page(p); assert.equal(r.status, 200, p);
       const h = await r.text();
       assert.equal((h.match(/<h1/g) ?? []).length, 1, p); assert.ok(!/<script/i.test(h.replace('<script src="/js/menu.js" defer></script>', "")), p); assert.ok(!h.includes("Contoh data") && !h.includes("DRAFT"), p);
-      assert.ok(!/fonts\.(googleapis|gstatic)|https?:\/\/(?!tka-yuk)/.test(h.replace(/<style>[\s\S]*?<\/style>/, "")), p);
+      assert.ok(!/fonts\.(googleapis|gstatic)|https?:\/\/(?!tka-yuk)/.test(h.replace(/<style>[\s\S]*?<\/style>/, "").replace(/href="https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+"/, "")), p);
     }
     for (const [i, b] of m.latihan.entries()) {
       const h = await (await page(`${base}/latihan/${i + 1}`)).text();
@@ -299,8 +299,8 @@ test("tka-yuk: menu berisi empat hal, tema dan Pro jujur di semua halaman", asyn
   const js = await (await get("/js/menu.js")).text(); new Function(js);
   for (const p of ["/", "/app", "/masuk", "/privasi"]) {
     const h = await (await get(p)).text(), m = h.slice(h.indexOf('<dialog id="menu"'), h.indexOf("</dialog>"));
-    assert.equal((m.match(/<li>/g) ?? []).length, 4, p);
-    for (const t of ["Mode gelap", "Diskusi &amp; Bantuan", "Instal aplikasi", "Akses Pro"]) assert.ok(m.includes(t), `${p} ${t}`);
+    assert.equal((m.match(/<li>/g) ?? []).length, 6, p);
+    for (const t of ["Beranda", "Mode gelap", "Diskusi &amp; Bantuan", "Grup WA dukungan", "Instal aplikasi", "Akses Pro"]) assert.ok(m.includes(t), `${p} ${t}`);
     const g = await (await app.request(PREVIEW + p, { headers: { cookie: "mode=gelap" } }, { SITE_URL: PROD })).text();
     assert.ok(g.includes('data-mode="gelap"') && g.includes('name="theme-color" content="#141F1D"'), p);
   }

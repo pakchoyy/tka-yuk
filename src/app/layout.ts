@@ -31,7 +31,7 @@ const NAV: Array<{ tab: Exclude<Tab, "">; href: string; label: string; ic: keyof
 ];
 
 export const APP_CSS = TOKENS_CSS + TEMA_CSS + `
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 ${FONT_STACK};-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;letter-spacing:-.02em;text-wrap:balance;line-height:1.12;font-weight:900}h1{font-size:clamp(26px,7vw,34px)}h2{font-size:20px}h3{font-size:17px}p{margin:0;text-wrap:pretty}a{color:inherit}
 mark{background:var(--sel);color:var(--on-fill);padding:0 .2em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
