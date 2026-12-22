@@ -224,7 +224,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Hamburger tanpa tulisan dan lebih kecil, area sentuh tetap 44 px. Footer tinggal merek, 3 tautan, dan satu baris hak cipta.
 - Uji lokal: 43 tes, tsc bersih, axe 0, 320 sampai 1280 terang dan gelap, unggah dua foto lewat halaman admin.
 
-## Prototipe Misi 1 Kampung Bilangan "Tiga Keranjang Apel" (pratinjau, belum di-deploy)
+## Prototipe Misi 1 Kampung Bilangan "Tiga Keranjang Apel" (sudah tayang di alamat uji)
 - Peta Matematika SVG dengan 5 lokasi (Pasar Ukur baru), zoom ke kampung, penjelasan, 3 latihan, hasil, kembali ke peta. Kode di `src/kampung/`.
 - Kunci di server. Progres memakai catatan cookie yang sama dengan misi lain; percobaan pertama (`m`) terpisah dari berhasil setelah mencoba lagi (`d`).
 - Sekalian diperbaiki: cookie catatan dipangkas agar tidak melewati batas peramban (~4 KB).
