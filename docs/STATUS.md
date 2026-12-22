@@ -232,10 +232,14 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Uji lokal: 45 tes, tsc bersih, alur penuh di 390, peta dan latihan di 320/360/430/1280, reduced motion, refresh. Belum diuji di HP sungguhan dan belum dengan akun Google.
 - Aset yang belum ada: ilustrasi peta final tanpa tulisan (potret 4:5, min 1200x1500) dan latar kampung (min 1200x400). SVG sementara dipakai.
 
-## Menu ringkas, diskusi gaya obrolan, efek tekan, catatan sumber (belum di-deploy)
+## Menu ringkas, diskusi gaya obrolan, efek tekan, catatan sumber (sudah tayang di alamat uji)
 - Menu jadi panel kecil di kanan atas: Beranda, Mode gelap, Diskusi & Bantuan, Grup WA dukungan, Instal aplikasi, Akses Pro.
 - Tautan grup WhatsApp diganti ke grup dukungan baru (menu dan footer).
 - Efek kotak saat ditekan dihapus (sorotan peramban dan latar kotak di header/menu); diganti redup sebentar.
 - Diskusi tampil seperti obrolan grup: semua anggota membaca pesan yang sama, terbaru di bawah, pesan sendiri di kanan.
 - Catatan di halaman depan menyebut acuan kerangka Pusmendik, tetap jelas bukan soal resmi.
 - Uji: 45 tes, tsc bersih; dua akun uji saling melihat pesan di ukuran HP.
+
+## Aturan baru dari pemilik (22 Des 2026)
+- Setiap perubahan yang lolos tes **langsung di-deploy ke alamat uji** `tka-yuk.pulsachoy.workers.dev`, tanpa menunggu persetujuan. Ini menggantikan aturan "jangan deploy tanpa perintah" untuk alamat uji.
+- Yang tetap perlu izin pemilik: domain resmi, pembayaran, AI, perubahan database yang menghapus data, dan apa pun yang menyentuh CBT Yuk.
