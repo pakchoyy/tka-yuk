@@ -178,3 +178,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 ## Soal disesuaikan dengan kerangka TKA SD (sudah tayang di alamat uji)
 - 7 soal Matematika diganti, 14 teks Bahasa Indonesia ditulis ulang, Geometri dan Pengukuran digabung. Kunci dan bentuk soal per nomor tidak berubah. Rincian di `docs/SOURCE_AUDIT.md` §7.
 - Uji: 41 tes lulus, tsc bersih, gambar baru dicek di lebar 390 px dan tidak melebar di 320 px (halaman uji lepas, bukan aplikasi penuh).
+
+## Halaman depan: dunia petualangan (belum di-deploy)
+- Gambar peta yang sudah ada menjadi bagian utama, selebar layar di HP. Label tempat bisa ditekan: yang terbuka ke misinya, yang belum ke keterangannya di bawah.
+- Ditambah daftar enam tempat; paket soal, pendamping, dan tanya jawab dibuat rata tanpa kotak bertumpuk dan bayangan berat.
+- Rute, masuk, dan data tidak berubah. Uji lokal: 320, 360, 390, 768, 1280 px tidak melebar, label tidak bertumpuk, axe 0 pelanggaran, 5 tautan utama benar, 41 tes lulus.
+- Gambar konsep dari pemilik tidak diterima di sesi ini dan pesannya terpotong; dipakai gambar peta di `public/img`.

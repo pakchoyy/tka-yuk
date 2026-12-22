@@ -5,7 +5,7 @@ export const LOKASI: Lokasi[] = [
   { id: "kampung", nama: "Kampung Bilangan", mapel: "Matematika", fokus: "Nilai tempat bilangan", x: 55, y: 85 },
   { id: "pulau", nama: "Pulau Pecahan", mapel: "Matematika", fokus: "Pecahan senilai", kode: "MATH-FRAC-01", x: 77, y: 51 },
   { id: "gunung", nama: "Gunung Geometri", mapel: "Matematika", fokus: "Geometri dan pengukuran", x: 31, y: 33 },
-  { id: "danau", nama: "Danau Data", mapel: "Matematika", fokus: "Data", x: 72, y: 19 },
+  { id: "danau", nama: "Danau Data", mapel: "Matematika", fokus: "Tabel dan diagram", x: 72, y: 19 },
   { id: "rumah", nama: "Rumah Bukti", mapel: "Bahasa Indonesia", fokus: "Bukti dalam teks", kode: "INDO-EVIDENCE-01" },
   { id: "menara", nama: "Menara Cerita", mapel: "Bahasa Indonesia", fokus: "Teks bacaan" },
 ];
