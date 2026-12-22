@@ -44,10 +44,19 @@ html.terkunci{overflow:hidden}
 export const MENU_JS = `(() => {
   const rel = document.querySelector(".rel"), titik = document.querySelector(".titik");
   if (rel && titik) {
-    const isi = [...rel.children], pasang = (n) => tb.forEach((t, i) => t.setAttribute("aria-current", String(i === n)));
-    const tb = isi.map((_, i) => { const t = document.createElement("button"); t.type = "button"; t.setAttribute("aria-label", "Gambar " + (i + 1) + " dari " + isi.length); t.addEventListener("click", () => rel.scrollTo({ left: i * rel.clientWidth, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth" })); titik.append(t); return t; });
+    const isi = [...rel.children], diam = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    const ke = (i) => rel.scrollTo({ left: ((i + isi.length) % isi.length) * rel.clientWidth, behavior: diam ? "auto" : "smooth" });
+    const kini = () => Math.round(rel.scrollLeft / rel.clientWidth);
+    // Berputar sendiri tiap 5 detik; berhenti selamanya begitu anak menggeser atau menekan tombol.
+    let putar = diam ? 0 : setInterval(() => { if (!document.hidden) ke(kini() + 1); }, 5000);
+    const manual = () => { clearInterval(putar); putar = 0; };
+    const pasang = (n) => tb.forEach((t, i) => t.setAttribute("aria-current", String(i === n)));
+    const tb = isi.map((_, i) => { const t = document.createElement("button"); t.type = "button"; t.setAttribute("aria-label", "Gambar " + (i + 1) + " dari " + isi.length); t.addEventListener("click", () => { manual(); ke(i); }); titik.append(t); return t; });
+    const panah = (arah, label, d) => { const b = document.createElement("button"); b.type = "button"; b.className = "geser " + arah; b.setAttribute("aria-label", label); b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; b.addEventListener("click", () => { manual(); ke(kini() + (arah === "kiri" ? -1 : 1)); }); titik.parentNode.append(b); };
+    panah("kiri", "Gambar sebelumnya", "M15 5l-7 7 7 7"); panah("kanan", "Gambar berikutnya", "M9 5l7 7-7 7");
+    ["pointerdown", "keydown", "wheel"].forEach((e) => rel.addEventListener(e, manual, { passive: true }));
     pasang(0); titik.hidden = false;
-    rel.addEventListener("scroll", () => pasang(Math.round(rel.scrollLeft / rel.clientWidth)), { passive: true });
+    rel.addEventListener("scroll", () => pasang(kini()), { passive: true });
   }
 })();
 (() => {

@@ -249,3 +249,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Paket tryout jadi baris bernomor dengan "30 soal · 75 menit". Kartu orang tua dan guru diringkas.
 - Menu tanpa tanda panah, jarak antar baris lebih rapat.
 - `tka-yuk.web.id` aktif di Cloudflare dan dipasang di `wrangler.toml` sebagai custom domain.
+
+## Slide otomatis, stabilo, kartu orang tua/guru, footer (tayang)
+- Slide halaman depan berputar tiap 5 detik, ada panah kiri/kanan; berhenti begitu digeser atau ditekan. Tidak berputar bila pengguna memilih kurangi gerakan.
+- Stabilo kuning pada "materinya" dan judul langkah "Cara belajarnya".
+- Kartu orang tua dan guru: teks diperjelas, tombol berwarna dengan panah.
+- Footer: "Bukan soal resmi TKA" dihapus (sudah ada di catatan atas), "pak.choyy" menuju TikTok.
