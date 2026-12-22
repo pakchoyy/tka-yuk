@@ -216,3 +216,31 @@ test("tka akun: profil dipakai, skrip sinkron hanya untuk wali, /app/sinkron mem
   const k = await x.r("POST", "/keluar", { cookie: ck, form: { csrf: x.csrf } });
   assert.ok((k.headers.getSetCookie?.() ?? []).some((c) => c.startsWith("anak=;")));
 });
+
+test("tka akun: login Google (state, PKCE, nonce, klaim diperiksa; sesi dibuat hanya bila sah)", async () => {
+  const { d1, raw } = fakeTkaDb();
+  const r = mk({ DB: d1, GOOGLE_CLIENT_ID: "cid", GOOGLE_CLIENT_SECRET: "rahasia-uji" });
+  const asli = globalThis.fetch;
+  const jalan = async (klaim: Record<string, unknown>, ubahState = false) => {
+    const a = await r("GET", "/auth/google");
+    const url = new URL(a.headers.get("location")!);
+    assert.equal(url.searchParams.get("redirect_uri"), `${HOST}/auth/google/callback`);
+    assert.equal(url.searchParams.get("code_challenge_method"), "S256");
+    assert.ok(!url.href.includes("rahasia-uji"));
+    const isi = { iss: "https://accounts.google.com", aud: "cid", exp: Math.floor(Date.now() / 1000) + 300, nonce: url.searchParams.get("nonce"), sub: "g1", email: "wali@example.invalid", email_verified: true, name: "Bu Sari", ...klaim };
+    globalThis.fetch = (async () => Response.json({ id_token: `x.${Buffer.from(JSON.stringify(isi)).toString("base64url")}.y` })) as typeof fetch;
+    try { return await r("GET", `/auth/google/callback?code=k&state=${ubahState ? "salah" : url.searchParams.get("state")}`, { cookie: `oauth=${cookieDari(a, "oauth")}` }); }
+    finally { globalThis.fetch = asli; }
+  };
+  const sesi = () => (raw.prepare("SELECT COUNT(*) n FROM sessions").get() as { n: number }).n;
+  assert.equal((await jalan({}, true)).status, 400, "state salah");
+  for (const k of [{ nonce: "lain" }, { aud: "lain" }, { iss: "https://evil.example" }, { exp: 1 }, { email_verified: false }]) assert.equal((await jalan(k)).status, 400, JSON.stringify(k));
+  assert.equal(sesi(), 0);
+  const ok = await jalan({});
+  assert.equal(ok.headers.get("location"), "/app/profil");
+  assert.ok(cookieDari(ok, "sesi"));
+  assert.equal(sesi(), 1);
+  assert.equal((await r("GET", "/auth/google/callback?code=k&state=x")).status, 400, "tanpa cookie oauth");
+  raw.prepare("UPDATE users SET status='ditangguhkan'").run();
+  assert.equal((await jalan({})).status, 403);
+});

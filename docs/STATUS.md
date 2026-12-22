@@ -104,3 +104,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Layar tamu, masuk, Google (belum aktif), profil kosong, profil penuh (5 anak, nama panjang), impor tamu: 6 lebar (320-1280) x terang/gelap, axe, target sentuh 44px.
 - Ditemukan: profil penuh dan impor melebar di HP karena nama panjang tanpa spasi; diperbaiki. Hasil akhir 72 kombinasi, 0 masalah.
 - Diuji dengan D1 lokal; D1 sungguhan belum (token Cloudflare belum punya akses akun).
+
+## Tahap 3 langkah 4: login Google (kode siap, belum aktif)
+- `src/auth/google.ts`: OIDC kode otorisasi + PKCE + state + nonce, tanpa pustaka; klaim token diperiksa (penerbit, audiens, kedaluwarsa, nonce, email terverifikasi).
+- Aktif hanya bila D1 terpasang dan secret `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET` diisi; tanpa itu `/auth/google` tetap 501.
+- Diuji dengan jawaban Google tiruan (36 tes lulus, tsc bersih). Belum dicoba dengan Google sungguhan.
+- Belum: batas laju per IP, kebijakan privasi (wajib sebelum dibuka untuk umum).

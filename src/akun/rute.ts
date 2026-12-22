@@ -4,12 +4,14 @@ import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { Env } from "../env";
 import { bacaSesi, buatSesi, cabutSemua, cabutSesi, csrfDari, idBaru, upsertPengguna, type Pengguna } from "../auth/sesi";
 import { bersihkanProfilTerhapus, buatAnak, bolehBaca, daftarAnak, hapusAnak, periksaKiriman, simpanKiriman } from "./repo";
-import { layarGoogleBelum, layarImpor, layarMasuk, layarProfil } from "./layar";
+import { mulaiGoogle, selesaiGoogle } from "../auth/google";
+import { layarGoogleGagal, layarGoogleBelum, layarImpor, layarMasuk, layarProfil } from "./layar";
 import { COOKIE_BUKU, bacaBuku } from "../app/buku";
 import { MASA_SESI } from "../auth/sesi";
 
 type C = Context<{ Bindings: Env }>;
 const COOKIE_SESI = "sesi";
+const COOKIE_OAUTH = "oauth";
 // Profil anak yang dipakai di perangkat ini: "<id>.<sejak>". Bisa dibaca skrip sinkron; hak tetap diperiksa di server.
 const COOKIE_ANAK = "anak";
 const pakaiAnak = (c: C, id: string) => setCookie(c, COOKIE_ANAK, `${id}.${Date.now()}`, { path: "/", secure: aman(c), sameSite: "Lax", maxAge: MASA_SESI / 1000 });
@@ -27,9 +29,37 @@ function asalSama(c: C): boolean { const o = c.req.header("origin"); return !o |
 const tanpaDb = (c: C) => c.text("Akun belum diaktifkan", 503);
 const ke = (c: C, url: string) => c.redirect(url, 302);
 
+async function masukkan(c: C, userId: string, now: number) {
+  const token = await buatSesi(c.env.DB!, userId, c.req.header("user-agent") ?? "", now);
+  setCookie(c, COOKIE_SESI, token, { path: "/", httpOnly: true, secure: aman(c), sameSite: "Lax", maxAge: MASA_SESI / 1000 });
+}
+
 export function pasangAkun(app: Hono<{ Bindings: Env }>) {
   app.get("/masuk", (c) => c.html(layarMasuk(!!c.env.DB, c.env.DEV_LOGIN === "1"), 200, { "X-Robots-Tag": "noindex" }));
-  app.get("/auth/google", (c) => c.html(layarGoogleBelum(), 501, { "X-Robots-Tag": "noindex" }));
+  const noindex = { "X-Robots-Tag": "noindex" };
+  const siapGoogle = (c: C) => !!(c.env.DB && c.env.GOOGLE_CLIENT_ID && c.env.GOOGLE_CLIENT_SECRET);
+  const redirectUri = (c: C) => `${new URL(c.req.url).origin}/auth/google/callback`;
+  app.get("/auth/google", async (c) => {
+    if (!siapGoogle(c)) return c.html(layarGoogleBelum(), 501, noindex);
+    const g = await mulaiGoogle(c.env.GOOGLE_CLIENT_ID!, redirectUri(c));
+    setCookie(c, COOKIE_OAUTH, g.simpan, { path: "/auth", httpOnly: true, secure: aman(c), sameSite: "Lax", maxAge: 600 });
+    return ke(c, g.url);
+  });
+  app.get("/auth/google/callback", async (c) => {
+    if (!siapGoogle(c)) return c.html(layarGoogleBelum(), 501, noindex);
+    const simpan = getCookie(c, COOKIE_OAUTH) ?? "";
+    deleteCookie(c, COOKIE_OAUTH, { path: "/auth" }); // sekali pakai
+    const now = Date.now(); let id: string;
+    try {
+      const i = await selesaiGoogle({ clientId: c.env.GOOGLE_CLIENT_ID!, clientSecret: c.env.GOOGLE_CLIENT_SECRET!, redirectUri: redirectUri(c), code: c.req.query("code") ?? "", state: c.req.query("state") ?? "", simpan, now });
+      id = await upsertPengguna(c.env.DB!, i, now);
+    } catch (e) {
+      const tidakAktif = e instanceof Error && e.message === "akun-tidak-aktif";
+      return c.html(layarGoogleGagal(tidakAktif), tidakAktif ? 403 : 400, noindex);
+    }
+    await masukkan(c, id, now);
+    return ke(c, "/app/profil");
+  });
   // Masuk uji coba: hanya bila DEV_LOGIN=1 (tidak pernah diatur di produksi); dipakai tes dan pengembangan lokal.
   app.post("/auth/dev", async (c) => {
     if (c.env.DEV_LOGIN !== "1" || !c.env.DB) return c.text("Tidak ditemukan", 404);
@@ -38,8 +68,7 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     const now = Date.now(); let id: string;
     try { id = await upsertPengguna(c.env.DB, { sub: `dev:${nama.toLowerCase()}`, email: "dev@example.invalid", nama }, now); }
     catch (e) { if (e instanceof Error && e.message === "akun-tidak-aktif") return c.text("Akun ini sedang tidak aktif. Hubungi admin.", 403); throw e; }
-    const token = await buatSesi(c.env.DB, id, c.req.header("user-agent") ?? "", now);
-    setCookie(c, COOKIE_SESI, token, { path: "/", httpOnly: true, secure: aman(c), sameSite: "Lax", maxAge: MASA_SESI / 1000 });
+    await masukkan(c, id, now);
     return ke(c, "/app/profil");
   });
   const keluar = (semua: boolean) => async (c: C) => {
