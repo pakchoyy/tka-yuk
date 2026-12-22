@@ -146,3 +146,10 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Belum: draf/tinjau sebelum terbit, regrade, ubah isi dua misi, pengaturan akses gratis.
 - Diuji: 43 tes lulus, tsc bersih, 30 kombinasi tampilan 0 masalah.
 - **Saat deploy:** migrasi `0002`, `0003`, `0004` (remote), lalu secret `ADMIN_EMAILS`.
+
+## Tahap 7: Pembayaran manual (MATI bawaan, belum di-deploy)
+- Panel `/app/admin/bayar`: nyala/mati, harga, lama aktif, cara bayar, paket terbuka (bawaan Matematika 1 dan Bahasa Indonesia 1; harga bawaan Rp25.000 / 180 hari, bisa diubah), aktifkan/cabut akses per email.
+- Yang dikunci hanya paket tryout; misi tetap terbuka. Tanpa penyedia pembayaran atau webhook.
+- Diuji: 44 tes lulus, tsc bersih, 48 kombinasi tampilan 0 masalah.
+- **Saat deploy:** migrasi `0002` sampai `0005`, secret `ADMIN_EMAILS`.
+- Sebelum menyalakan pembayaran: syarat pengembalian dana dan kebijakan privasi final; soal masih belum ditelaah guru.

@@ -7,6 +7,8 @@ import { appPage } from "../app/layout";
 import { esc } from "../util";
 import { PAKET, SEMUA, butirUntuk, namaPaket, type Butir } from "../tryout/inti";
 
+import { atur, beri, cabut, sampai, simpanAtur } from "../bayar/inti";
+
 type C = Context<{ Bindings: Env }>;
 const layar = (title: string, body: string) => appPage({ title, active: "profil", body });
 const gaya = 'style="min-height:48px;width:100%;border-radius:14px;border:2px solid var(--rule);padding:10px 14px;font:inherit;background:var(--surface);color:var(--fg)"';
@@ -66,9 +68,39 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
     const akun = email ? (await s.db.prepare("SELECT id, nama, email, status FROM users WHERE email = ? COLLATE NOCASE").bind(email).all()).results as Array<{ id: string; nama: string; email: string; status: string }> : [];
     return c.html(layar("Admin", `<h1>Admin</h1>
 <section class="card"><h2>Laporan soal</h2>${lap.length ? `<ul class="sw">${lap.map((l) => `<li><div><b>${esc(l.butir)}</b><br>${esc(l.isi)}</div><div class="row"><a class="btn" href="/app/admin/soal/${esc(l.butir)}">Perbaiki</a><form method="post" action="/app/admin/laporan/${l.id}">${hidden("csrf", s.csrf)}<button class="btn" type="submit">Selesai</button></form></div></li>`).join("")}</ul>` : "<p>Belum ada laporan.</p>"}</section>
+<p><a class="btn block" href="/app/admin/bayar">Pembayaran dan akses</a></p>
 <section class="card"><h2>Soal tryout</h2>${[...PAKET.keys()].map((k) => `<p><a class="btn block" href="/app/admin/paket/${k}">${esc(namaPaket(k))}</a></p>`).join("")}</section>
 <form method="get" action="/app/admin" class="card"><h2>Akun</h2><label for="em"><b>Email akun</b></label><input id="em" name="email" type="email" required value="${esc(email)}" ${gaya}><button class="btn block" type="submit">Cari</button>${email && !akun.length ? "<p>Tidak ditemukan.</p>" : ""}</form>
 ${akun.map((a) => `<form method="post" action="/app/admin/akun/${a.id}" class="card"><p><b>${esc(a.nama)}</b><br>${esc(a.email)}<br>Status: ${a.status}</p>${hidden("csrf", s.csrf)}${a.id === s.user.id ? "<p>Ini akunmu sendiri.</p>" : `<button class="btn block" type="submit" name="status" value="${a.status === "aktif" ? "ditangguhkan" : "aktif"}">${a.status === "aktif" ? "Tangguhkan akun" : "Aktifkan lagi"}</button>`}</form>`).join("")}`));
+  });
+  app.get("/app/admin/bayar", async (c) => {
+    const s = await siapa(c); if (!s?.admin) return bukanAdmin(c);
+    const a = await atur(s.db), email = c.req.query("email")?.trim() ?? "", p = c.req.query("p");
+    const u = email ? (await s.db.prepare("SELECT id, nama, email FROM users WHERE email = ? COLLATE NOCASE").bind(email).all()).results[0] as { id: string; nama: string; email: string } | undefined : undefined;
+    const habis = u ? await sampai(s.db, u.id) : 0;
+    const cek = (n: string, on: boolean, label: string) => `<label class="opt"><input type="checkbox" name="${n}"${on ? " checked" : ""}><span class="k" aria-hidden="true">✓</span><span>${label}</span></label>`;
+    const angka = (n: string, label: string, v: number) => `<label for="${n}"><b>${label}</b></label><input id="${n}" name="${n}" type="number" min="1" required value="${v}" ${gaya}>`;
+    return c.html(layar("Pembayaran", `<h1>Pembayaran dan akses</h1><p class="callout">Pembayaran sekarang <b>${a.aktif ? "MENYALA" : "MATI"}</b>.${p === "kurang" ? " Belum tersimpan: untuk menyalakan, isi cara bayar." : p === "ok" ? " Tersimpan." : ""}</p>
+<form method="post" action="/app/admin/bayar" class="card">${hidden("csrf", s.csrf)}${cek("aktif", a.aktif, "Nyalakan pembayaran")}${angka("harga", "Harga (rupiah)", a.harga)}${angka("hari", "Lama aktif (hari)", a.hari)}<label for="cara"><b>Cara bayar (tampil ke orang tua)</b></label><textarea id="cara" name="cara" rows="4" maxlength="600" ${gaya}>${esc(a.cara)}</textarea><fieldset class="opts"><legend>Paket yang terbuka tanpa bayar</legend>${[...PAKET.keys()].map((k) => cek(`b_${k}`, a.bebas.includes(k), esc(namaPaket(k)))).join("")}</fieldset><button class="btn pri block" type="submit">Simpan</button></form>
+<form method="get" action="/app/admin/bayar" class="card"><h2>Aktifkan akses orang tua</h2><label for="em"><b>Email akun</b></label><input id="em" name="email" type="email" required value="${esc(email)}" ${gaya}><button class="btn block" type="submit">Cari</button>${email && !u ? "<p>Tidak ditemukan. Orang tua harus sudah pernah masuk.</p>" : ""}</form>
+${u ? `<form method="post" action="/app/admin/akses/${u.id}" class="card"><p><b>${esc(u.nama)}</b><br>${esc(u.email)}<br>${habis > Date.now() ? `Aktif sampai ${new Date(habis).toISOString().slice(0, 10)}` : "Belum aktif"}</p>${hidden("csrf", s.csrf)}<button class="btn pri block" type="submit" name="aksi" value="beri">Sudah bayar: tambah ${a.hari} hari</button>${habis > Date.now() ? `<button class="btn block" type="submit" name="aksi" value="cabut">Cabut akses</button>` : ""}</form>` : ""}<a class="btn block" href="/app/admin">Kembali</a>`));
+  });
+  app.post("/app/admin/bayar", async (c) => {
+    const s = await tulis(c); if (!s?.admin) return bukanAdmin(c);
+    const bulat = (v: string, maks: number) => (/^\d{1,9}$/.test(v ?? "") && Number(v) >= 1 && Number(v) <= maks ? Number(v) : null);
+    const harga = bulat(s.f.harga, 10_000_000), hari = bulat(s.f.hari, 1000), cara = String(s.f.cara ?? "").replace(/\r/g, "").trim().slice(0, 600), aktif = s.f.aktif !== undefined;
+    if (harga === null || hari === null || (aktif && !cara)) return c.redirect("/app/admin/bayar?p=kurang", 302);
+    await simpanAtur(s.db, { aktif, harga, hari, cara, bebas: [...PAKET.keys()].filter((k) => s.f[`b_${k}`] !== undefined) });
+    await catat(s.db, s.user.id, "atur_bayar", `aktif=${aktif} harga=${harga} hari=${hari}`);
+    return c.redirect("/app/admin/bayar?p=ok", 302);
+  });
+  app.post("/app/admin/akses/:id", async (c) => {
+    const s = await tulis(c); if (!s?.admin) return bukanAdmin(c);
+    const u = (await s.db.prepare("SELECT id, email FROM users WHERE id = ?").bind(c.req.param("id")).all()).results[0] as { id: string; email: string } | undefined;
+    if (!u || (s.f.aksi !== "beri" && s.f.aksi !== "cabut")) return bukanAdmin(c);
+    if (s.f.aksi === "beri") await beri(s.db, u.id, (await atur(s.db)).hari, s.user.id, Date.now()); else await cabut(s.db, u.id);
+    await catat(s.db, s.user.id, `akses_${s.f.aksi}`, u.id);
+    return c.redirect(`/app/admin/bayar?email=${encodeURIComponent(u.email)}`, 302);
   });
   app.get("/app/admin/paket/:paket", async (c) => {
     const s = await siapa(c); const paket = c.req.param("paket"); if (!s?.admin || !PAKET.has(paket)) return bukanAdmin(c);

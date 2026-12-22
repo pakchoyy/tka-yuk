@@ -6,6 +6,7 @@ import { bacaSesi, csrfDari } from "../auth/sesi";
 import { bolehBaca } from "../akun/repo";
 import { appPage, icon } from "../app/layout";
 import { esc } from "../util";
+import { atur, bolehPaket, rupiah, sampai } from "../bayar/inti";
 import { DURASI, KELONGGARAN, PAKET, ambil, bacaJawab, benar, butirUntuk, kirim, mulai, namaPaket, nilai, riwayat, simpanJawab, terisi, type Butir, type Jawab, type Percobaan } from "./inti";
 
 type C = Context<{ Bindings: Env }>;
@@ -40,9 +41,9 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     if (!user || !token) return { gagal: info("Perlu masuk", "Tryout menyimpan waktu dan hasil di akun. Orang tua atau wali masuk dulu.", "/masuk", "Masuk") };
     const anak = (getCookie(c, "anak") ?? "").split(".")[0];
     if (!(await bolehBaca(c.env.DB, user.id, anak))) return { gagal: info("Pilih profil anak", "Buat atau pilih dulu profil anak yang akan mengerjakan.", "/app/profil", "Buka Profil") };
-    return { db: c.env.DB, anak, csrf: await csrfDari(token) };
+    return { db: c.env.DB, anak, uid: user.id, csrf: await csrfDari(token) };
   }
-  type Siap = { db: D1Database; anak: string; csrf: string };
+  type Siap = { db: D1Database; anak: string; uid: string; csrf: string };
   const sah = (c: C, csrf: string, f: Record<string, unknown>) => { const o = c.req.header("origin"); return (!o || o === new URL(c.req.url).origin) && f.csrf === csrf; };
   // Percobaan milik anak ini; bila waktunya habis, langsung dinilai.
   async function percobaan(s: Siap, id: string): Promise<Percobaan | undefined> {
@@ -57,9 +58,10 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     const r = await riwayat(s.db, s.anak), now = Date.now();
     const jumlah = new Map<string, number>();
     for (const k of PAKET.keys()) jumlah.set(k, (await butirUntuk(s.db, k, now)).length);
+    const a = await atur(s.db), akses = !a.aktif || (await sampai(s.db, s.uid)) > now;
     const kartu = [...PAKET.keys()].map((k) => {
       const jalan = r.find((p) => p.paket === k && p.selesai === null && p.tenggat > now);
-      return `<li><div><b>${esc(namaPaket(k))}</b><br><span class="muted small">${jumlah.get(k)} soal · ${DURASI / 60000} menit</span></div>${jalan ? `<a class="btn pri" href="/app/tryout/sesi/${jalan.id}/1">Lanjutkan</a>` : `<form method="post" action="/app/tryout/${k}/mulai"><input type="hidden" name="csrf" value="${s.csrf}"><button class="btn pri" type="submit" aria-label="Mulai ${esc(namaPaket(k))}">Mulai</button></form>`}</li>`;
+      return `<li><div><b>${esc(namaPaket(k))}</b><br><span class="muted small">${jumlah.get(k)} soal · ${DURASI / 60000} menit</span></div>${jalan ? `<a class="btn pri" href="/app/tryout/sesi/${jalan.id}/1">Lanjutkan</a>` : !akses && !a.bebas.includes(k) ? `<a class="btn" href="/app/paket" aria-label="Buka akses ${esc(namaPaket(k))}">${icon("kunci")} Buka</a>` : `<form method="post" action="/app/tryout/${k}/mulai"><input type="hidden" name="csrf" value="${s.csrf}"><button class="btn pri" type="submit" aria-label="Mulai ${esc(namaPaket(k))}">Mulai</button></form>`}</li>`;
     }).join("");
     const lalu = r.filter((p) => p.selesai !== null || p.tenggat <= now);
     return c.html(layar("Tryout", `<h1>Tryout</h1><p class="callout">Tryout <b>latihan</b>, bukan TKA resmi. Waktu mulai berjalan begitu kamu menekan Mulai.</p><section class="card"><ul class="sw">${kartu}</ul></section>${lalu.length ? `<section class="card"><h2>Riwayat</h2><ul class="sw">${lalu.map((p) => `<li><div><b>${esc(namaPaket(p.paket))}</b><br><span class="muted small">${tgl(p.mulai)}${p.skor === null ? "" : ` · skor latihan ${p.skor}`}</span></div><a class="btn" href="/app/tryout/sesi/${p.id}/hasil">Lihat</a></li>`).join("")}</ul></section>` : ""}`));
@@ -69,9 +71,17 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     const s = await siapa(c); if ("gagal" in s) return c.text("Ditolak", 403);
     const paket = c.req.param("paket");
     if (!sah(c, s.csrf, await c.req.parseBody()) || !PAKET.has(paket)) return c.text("Ditolak", 403);
+    if (!(await bolehPaket(s.db, s.uid, paket, Date.now()))) return c.redirect("/app/paket", 302);
     // Percobaan lama yang waktunya habis dinilai dulu supaya bisa mulai baru.
     for (const p of await riwayat(s.db, s.anak)) if (p.selesai === null && p.paket === paket) await percobaan(s, p.id);
     return c.redirect(`/app/tryout/sesi/${await mulai(s.db, s.anak, paket, Date.now())}/1`, 302);
+  });
+
+  app.get("/app/paket", async (c) => {
+    const s = await siapa(c); if ("gagal" in s) return c.html(s.gagal!);
+    const a = await atur(s.db), s2 = await sampai(s.db, s.uid);
+    if (!a.aktif) return c.redirect("/app/tryout", 302);
+    return c.html(layar("Akses lengkap", `<h1>Akses lengkap</h1><section class="card">${s2 > Date.now() ? `<p class="status ok">${icon("cek")} Aktif sampai ${tgl(s2)}</p>` : `<p>Semua paket tryout selama ${a.hari} hari: <b>${rupiah(a.harga)}</b>.</p><h2>Cara bayar</h2><p>${teks(a.cara)}</p><p class="small muted">Setelah membayar, akses diaktifkan oleh admin, tidak otomatis.</p>`}</section><a class="btn pri block" href="/app/tryout">Kembali ke tryout</a>`));
   });
 
   app.get("/app/tryout/sesi/:id/hasil", async (c) => {

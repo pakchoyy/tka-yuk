@@ -13,7 +13,8 @@ export function fakeTkaDb() {
     return { results: [], meta: { changes: Number(st.run(...(p as never[])).changes) } };
   };
   const stats = { queries: 0, writes: 0 };
-  const mk = (sql: string) => ({ sql, params: [] as unknown[], bind(...p: unknown[]) { this.params = p; return this; }, async all() { stats.queries++; const r = exec(sql, this.params); stats.writes += r.meta.changes; return r; } });
+  // Seperti D1: bind() menghasilkan pernyataan baru.
+  const mk = (sql: string, params: unknown[] = []): { sql: string; params: unknown[]; bind: (...p: unknown[]) => unknown; all: () => Promise<unknown> } => ({ sql, params, bind: (...p: unknown[]) => mk(sql, p), async all() { stats.queries++; const r = exec(sql, params); stats.writes += r.meta.changes; return r; } });
   const d1 = {
     prepare: (sql: string) => mk(sql),
     async batch(stmts: Array<{ sql: string; params: unknown[] }>) {
