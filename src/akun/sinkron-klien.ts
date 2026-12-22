@@ -1,4 +1,5 @@
-// Simpan progres di perangkat dulu, kirim ringkasan ke /app/progres belakangan (TAHAP3_RANCANGAN §2.6).
+// Skrip klien, dilayani Worker di /js/sinkron.js. Tanpa backtick atau ${ di dalamnya.
+export const SINKRON_JS = String.raw`// Simpan progres di perangkat dulu, kirim ringkasan ke /app/progres belakangan (TAHAP3_RANCANGAN §2.6).
 // Hanya dimuat bila wali sudah masuk dan memilih profil anak (cookie "anak"). Catatan tamu tidak pernah dikirim otomatis.
 (() => {
   const JEDA = 5 * 60000, SEHARI = 86400000, KUNCI = "tka-sinkron";
@@ -79,3 +80,4 @@
   addEventListener("online", jalan);
   jalan();
 })();
+`;
