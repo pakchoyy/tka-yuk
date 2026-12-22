@@ -8,11 +8,12 @@ import type { Env } from "./env";
 import { pasangAkun } from "./akun/rute";
 import { pasangTryout, WAKTU_JS } from "./tryout/rute";
 import { pasangGuru } from "./guru/rute";
+import { tampilan } from "./slide/inti";
 import { pasangAdmin } from "./admin/rute";
 import { pasangKomunitas } from "./komunitas/rute";
 import { privasi } from "./privasi";
 import { SINKRON_JS } from "./akun/sinkron-klien";
-import { landingPage } from "./landing";
+import { AJAKAN_MASUK, AJAKAN_TAMU, landingPage } from "./landing";
 import { ikon } from "./ikon";
 import tempat from "./img/tempat.webp";
 import dunia from "./img/dunia.webp"; // ikut Worker (aturan Data di wrangler.toml), turunan peta tanpa tulisan
@@ -44,7 +45,7 @@ app.use("*", async (c, next) => {
   const atribut = (tema !== "teal" ? ` data-tema="${tema}"` : "") + (gelap ? ' data-mode="gelap"' : "");
   if (atribut) html = html.replace('<html lang="id">', `<html lang="id"${atribut}>`);
   if (gelap) html = html.replace('name="theme-color" content="#FBF3E1"', 'name="theme-color" content="#141F1D"');
-  if (user) html = html.replace(AKUN_TAMU, () => akunMasuk(user.nama, esc));
+  if (user) html = html.replace(AKUN_TAMU, () => akunMasuk(user.nama, esc)).replace(AJAKAN_TAMU[0], AJAKAN_MASUK[0]).replace(AJAKAN_TAMU[1], AJAKAN_MASUK[1]);
   c.res = new Response(html, c.res);
 });
 app.get("/js/menu.js", (c) => c.body(MENU_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=300" }));
@@ -55,7 +56,8 @@ app.get("/", async (c) => {
   const host = new URL(c.req.url).host;
   // Keterangan Gratis/Pro mengikuti pengaturan admin; bila database tidak terbaca, bagian harga tidak ditampilkan.
   const akses = c.env.DB ? await atur(c.env.DB).catch(() => null) : null;
-  return c.html(landingPage(c.env.SITE_URL ?? SITE, akses), 200, { "Cache-Control": "private, no-cache", ...noindexIfPreview(host, c.env) });
+  const slide = c.env.DB ? await tampilan(c.env.DB).catch(() => undefined) : undefined;
+  return c.html(landingPage(c.env.SITE_URL ?? SITE, akses, slide), 200, { "Cache-Control": "private, no-cache", ...noindexIfPreview(host, c.env) });
 });
 
 // Aplikasi: selalu noindex, tidak disimpan di cache bersama.

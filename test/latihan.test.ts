@@ -18,7 +18,7 @@ test("tka-yuk: beranda memuat semua paket, angka dihitung dari data, Gratis/Pro 
   assert.ok(!/cbt-?\s?yuk/i.test(h), "semua dikerjakan di TKA Yuk");
   assert.ok(h.includes(`${PAKET[0].qs.length} soal untuk ${PAKET[0].minutes} menit`));
   // Pemilik meminta kata "gratis" di tombol; judul dan deskripsi untuk mesin pencari tetap tanpa kata itu.
-  assert.ok(h.includes("Coba petualangan gratis") && !/gratis/i.test(h.slice(0, h.indexOf("<style>"))));
+  assert.ok(h.includes("akunnya gratis") && h.includes("Mulai petualangan") && !/gratis/i.test(h.slice(0, h.indexOf("<style>"))));
   const a = { aktif: false, harga: 25000, hari: 180, bebas: ["matematika-1", "bahasa-indonesia-1"], cara: "" };
   assert.ok(landingPage(PROD, a).includes("belum dijual") && !landingPage(PROD, a).includes("<small>Pro</small>"));
   const jual = landingPage(PROD, { ...a, aktif: true });
@@ -36,7 +36,7 @@ test("tka-yuk: klaim TKA dibatasi (label acuan latihan), tanpa font pihak ketiga
   assert.ok(h.includes("acuan latihan"));
   assert.ok(!/fonts\.(googleapis|gstatic)/.test(h));
   assert.ok(h.includes("--pri:#087570") && !h.includes("#0F766E"));
-  assert.ok(h.includes('href="/app/peta"') && h.includes('href="/masuk"'));
+  assert.ok(h.includes('href="/masuk?ke=peta"') && h.includes('href="/masuk"'));
 });
 
 test("tka-yuk: pratinjau (workers.dev) noindex; robots, sitemap, ikon, tidak ada rute lama", async () => {

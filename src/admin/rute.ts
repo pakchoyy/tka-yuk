@@ -7,6 +7,7 @@ import { appPage } from "../app/layout";
 import { esc } from "../util";
 import { PAKET, SEMUA, butirUntuk, namaPaket, type Butir } from "../tryout/inti";
 
+import { pasangSlide } from "../slide/rute";
 import { atur, beri, cabut, sampai, simpanAtur } from "../bayar/inti";
 
 type C = Context<{ Bindings: Env }>;
@@ -59,6 +60,8 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
     return c.redirect("/app/lapor?ok=1", 302);
   });
 
+  pasangSlide(app, { siapa, tulis, layar, gaya, catat });
+
   // Selain admin: halaman admin dianggap tidak ada.
   const bukanAdmin = (c: C) => c.text("Tidak ditemukan", 404);
   app.get("/app/admin", async (c) => {
@@ -68,7 +71,7 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
     const akun = email ? (await s.db.prepare("SELECT id, nama, email, status FROM users WHERE email = ? COLLATE NOCASE").bind(email).all()).results as Array<{ id: string; nama: string; email: string; status: string }> : [];
     return c.html(layar("Admin", `<h1>Admin</h1>
 <section class="card"><h2>Laporan soal</h2>${lap.length ? `<ul class="sw">${lap.map((l) => `<li><div><b>${esc(l.butir)}</b><br>${esc(l.isi)}</div><div class="row"><a class="btn" href="/app/admin/soal/${esc(l.butir)}">Perbaiki</a><form method="post" action="/app/admin/laporan/${l.id}">${hidden("csrf", s.csrf)}<button class="btn" type="submit">Selesai</button></form></div></li>`).join("")}</ul>` : "<p>Belum ada laporan.</p>"}</section>
-<p><a class="btn block" href="/app/admin/bayar">Pembayaran dan akses</a></p><p><a class="btn block" href="/app/admin/diskusi">Moderasi diskusi</a></p>
+<p><a class="btn block" href="/app/admin/slide">Gambar halaman depan</a></p><p><a class="btn block" href="/app/admin/bayar">Pembayaran dan akses</a></p><p><a class="btn block" href="/app/admin/diskusi">Moderasi diskusi</a></p>
 <section class="card"><h2>Soal tryout</h2>${[...PAKET.keys()].map((k) => `<p><a class="btn block" href="/app/admin/paket/${k}">${esc(namaPaket(k))}</a></p>`).join("")}</section>
 <form method="get" action="/app/admin" class="card"><h2>Akun</h2><label for="em"><b>Email akun</b></label><input id="em" name="email" type="email" required value="${esc(email)}" ${gaya}><button class="btn block" type="submit">Cari</button>${email && !akun.length ? "<p>Tidak ditemukan.</p>" : ""}</form>
 ${akun.map((a) => `<form method="post" action="/app/admin/akun/${a.id}" class="card"><p><b>${esc(a.nama)}</b><br>${esc(a.email)}<br>Status: ${a.status}</p>${hidden("csrf", s.csrf)}${a.id === s.user.id ? "<p>Ini akunmu sendiri.</p>" : `<button class="btn block" type="submit" name="status" value="${a.status === "aktif" ? "ditangguhkan" : "aktif"}">${a.status === "aktif" ? "Tangguhkan akun" : "Aktifkan lagi"}</button>`}</form>`).join("")}`));

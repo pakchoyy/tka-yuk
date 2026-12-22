@@ -6,8 +6,9 @@ import { LOKASI } from "./app/data";
 import { TOKENS_CSS, FONT_STACK } from "./tokens";
 import { rupiah, type Atur } from "./bayar/inti";
 import { HEAD_IKON } from "./ikon";
+import type { Tampilan } from "./slide/inti";
 import { KEPALA_CSS, KONTROL, PANEL, merek } from "./kepala";
-import { esc, fmt, GROUP, CHANNEL, TIKTOK } from "./util";
+import { esc, fmt, GROUP, TIKTOK } from "./util";
 
 const menit = PAKET[0].minutes;
 const perPaket = PAKET[0].qs.length;
@@ -58,8 +59,13 @@ nav.menu{display:flex;align-items:center;gap:6px;margin-left:auto}header.top .ko
 .btn:active,.batu:active,.misi a:active{transform:scale(.97)}.btn:not(.pri):active,.batu:active{background:var(--sel)}.btn.pri:active{background:var(--pri-shd)}.pin:active{background:#F5B92E}
 .hero{display:grid;grid-template-columns:1fr minmax(0,520px);grid-template-areas:"teks dunia" "aksi dunia";grid-template-rows:auto auto;align-content:center;column-gap:48px;row-gap:26px;padding:20px 0 72px}
 .hero-t{grid-area:teks;align-self:end}.label{font-size:15px;font-weight:600;color:var(--pri);margin-bottom:8px}.hero h1{font-size:clamp(31px,3.4vw,44px);line-height:1.14;font-weight:800}.hero h1 span{display:block}.lead{font-size:17px;line-height:1.5;margin-top:12px;max-width:42ch}
-.aksi{grid-area:aksi}.cta{display:flex;gap:12px;flex-wrap:wrap}.note{margin-top:14px;font-size:15px;line-height:1.5;color:var(--mut)}
-.dunia{grid-area:dunia;position:relative;overflow:hidden;border-radius:32px;background:var(--mint)}.dunia img{display:block;width:100%;height:auto;aspect-ratio:640/616}
+.aksi{grid-area:aksi}.cta{display:grid;gap:12px;max-width:440px}
+.aj{display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 16px 10px 12px;border-radius:20px;text-decoration:none;transition:transform .1s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.aj:active{transform:scale(.98)}.aj i{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:#FFFDF6}.aj span{flex:1;min-width:0}.aj b{display:block;font-size:18px;line-height:1.25;font-weight:800}.aj small{display:block;font-size:15px;line-height:1.35;font-weight:500}.aj .ph{flex:none}
+.aj.satu{background:var(--kaki);color:#fff}.aj.dua{background:var(--acc);color:var(--on-acc)}.note{margin-top:14px;font-size:15px;line-height:1.5;color:var(--mut)}
+.dunia{grid-area:dunia;position:relative;overflow:hidden;border-radius:32px;background:var(--mint)}.dunia img{display:block;width:100%;height:auto;aspect-ratio:640/616;object-fit:cover}
+.rel{list-style:none;margin:0;padding:0;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}.rel::-webkit-scrollbar{display:none}.rel li{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.rel:focus-visible{outline:3px solid var(--acc);outline-offset:-5px}
+.cap{position:absolute;left:20px;bottom:66px;max-width:calc(100% - 40px);display:flex;align-items:center;gap:6px;min-height:48px;padding:6px 16px;border-radius:14px;background:var(--acc);color:var(--on-acc);font-size:17px;line-height:1.3;font-weight:800;text-decoration:none}
+.titik{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;border-radius:22px;background:rgba(8,20,18,.6)}.titik[hidden]{display:none}.titik button{display:grid;place-items:center;width:36px;height:44px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}.titik button::before{content:"";width:10px;height:10px;border-radius:5px;background:#fff;opacity:.65;transition:width .15s}.titik button[aria-current=true]::before{width:22px;opacity:1;background:#FFC94D}
 .ombak{display:none;position:absolute;left:0;width:100%;height:16px;fill:var(--bg)}
 .pin{position:absolute;left:75%;top:55.5%;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;min-height:50px;padding:5px 16px;border-radius:12px;background:var(--acc);color:var(--on-acc);box-shadow:0 0 0 3px var(--surface);text-decoration:none;text-align:center;white-space:nowrap;font-size:15px;font-weight:800;line-height:1.3;animation:ajak 1.6s ease-in-out 3}.pin small{font-size:13px;font-weight:600}
 @keyframes ajak{50%{transform:translate(-50%,-62%)}}
@@ -101,22 +107,29 @@ details{border-bottom:1px solid var(--rule)}
 summary{cursor:pointer;list-style:none;padding:16px 44px 16px 0;font-weight:700;position:relative;min-height:52px}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:900;color:var(--pri)}details[open] summary::after{content:"–"}
 details p{padding:0 0 18px;color:var(--fg)}
-footer{position:relative;background:var(--kaki);color:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}.bukit{display:block;width:100%;height:clamp(100px,14vw,170px)}footer .wrap{padding-top:40px;padding-bottom:30px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer{position:relative;background:var(--kaki);color:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}.bukit{display:block;width:100%;height:clamp(76px,9vw,120px)}footer .wrap{padding-top:18px;padding-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
 footer{--wm-tka:#fff;--wm-yuk:#FFDF94}footer .mark{box-shadow:0 0 0 2px #fff}
-footer p.d{font-size:14.5px;margin-top:10px;max-width:38ch;font-weight:500}footer h3{margin:4px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
 footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px;font-weight:600}@media(hover:hover) and (pointer:fine){footer a:hover{text-decoration:underline;text-decoration-thickness:2px}.misi a:hover{transform:translateY(-3px)}}
-footer .bot{grid-column:1/-1;border-top:1px solid currentColor;padding-top:14px;font-size:13.5px;font-weight:600}
-@media(max-width:860px){.hero{display:flex;flex-direction:column;gap:0;padding:8px 0 56px}.dunia{margin:14px -20px 0;border-radius:0;align-self:stretch}.ombak{display:block}.ombak.a{top:-1px}.ombak.b{bottom:-1px}.aksi{margin-top:14px}.misi,.pilih,.duo,.akses,.faq{grid-template-columns:1fr}.cara{grid-template-columns:1fr;gap:0}.cara li{padding:0 0 26px 72px;min-height:96px}.cara li:last-child{padding-bottom:0;min-height:0}.cara li:not(:last-child)::after{left:24px;right:auto;top:58px;bottom:6px;border:0;border-left:4px dotted rgba(255,255,255,.55)}.pita{padding:48px 0 52px}.faq{gap:8px}.faq-l{position:static}section{margin-bottom:56px}footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}nav.menu a.hide{display:none}}
+footer nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-left:auto}footer .bot{flex-basis:100%;margin-top:4px;font-size:14px}
+@media(max-width:860px){.hero{display:flex;flex-direction:column;gap:0;padding:8px 0 56px}.dunia{margin:14px -20px 0;border-radius:0;align-self:stretch}.ombak{display:block}.ombak.a{top:-1px}.ombak.b{bottom:-1px}.aksi{margin-top:14px}.misi,.pilih,.duo,.akses,.faq{grid-template-columns:1fr}.cara{grid-template-columns:1fr;gap:0}.cara li{padding:0 0 26px 72px;min-height:96px}.cara li:last-child{padding-bottom:0;min-height:0}.cara li:not(:last-child)::after{left:24px;right:auto;top:58px;bottom:6px;border:0;border-left:4px dotted rgba(255,255,255,.55)}.pita{padding:48px 0 52px}.faq{gap:8px}.faq-l{position:static}section{margin-bottom:56px}footer nav{margin-left:0;flex-basis:100%}#faq{margin-bottom:24px}nav.menu a.hide{display:none}}
 @media(min-width:600px) and (max-width:860px){.dunia{margin:18px 0 0;align-self:flex-start;width:min(100%,560px);border-radius:32px}.ombak{display:none}.misi,.duo{grid-template-columns:1fr 1fr}.misi .isi{grid-template-columns:1fr}.misi .ayo{grid-area:auto;justify-self:start;margin-top:8px}}
-@media(max-width:599px){header.top{padding:8px 0}.cta .btn{flex:1 1 100%}.wrap{padding:0 max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}.nanti ul{gap:10px}.nanti li{font-size:14px}.nanti svg{width:68px;height:68px}.dunia{margin-left:-18px;margin-right:-18px}}
+@media(max-width:599px){header.top{padding:8px 0}.cta{max-width:none}.wrap{padding:0 max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}.nanti ul{gap:10px}.nanti li{font-size:14px}.nanti svg{width:68px;height:68px}.dunia{margin-left:-18px;margin-right:-18px}}
 @media(max-width:350px){.hero h1{font-size:29px}.nanti svg{width:58px;height:58px}.misi .isi{padding:14px}.misi .ayo{padding:0 16px}.mapel{padding:14px}.grid{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.skip,nav.menu,.cta{display:none}.btn,.batu{box-shadow:none}}
 `;
 
-export function landingPage(siteUrl: string, akses: Atur | null = null): string {
+const PANAH = '<svg class="ph" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const IKON_AKSI = {
+  peta: '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#087570" d="M3 6.5 9 4v13.500L3 20zM15 6.5 21 4v13.500L15 20z"/><path fill="#5BB8AC" d="M9 4l6 2.500V20l-6-2.500z"/><path fill="#C2552D" d="M12 6.200a2.8 2.8 0 0 0-2.8 2.800c0 2 2.8 5 2.8 5s2.8-3 2.8-5A2.8 2.8 0 0 0 12 6.200z"/><circle cx="12" cy="9" r="1" fill="#fff"/></svg>',
+  tryout: '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2.5" fill="#C2552D"/><rect x="6" y="6.5" width="12" height="12.5" rx="1" fill="#FFF9EA"/><rect x="8.5" y="2.5" width="7" height="4" rx="1.5" fill="#1F3B36"/><path d="M8.5 13l2.5 2.5 4.5-5" fill="none" stroke="#087570" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+// Untuk yang sudah masuk, perantara di index.ts mengganti AJAKAN_TAMU dengan AJAKAN_MASUK.
+export const AJAKAN_TAMU = ['href="/masuk?ke=peta"', "Masuk dulu, akunnya gratis"] as const, AJAKAN_MASUK = ['href="/app/peta"', "Buka peta dan pilih misi"] as const;
+export function landingPage(siteUrl: string, akses: Atur | null = null, slide: Tampilan = { bawaan: true, slides: [] }): string {
   const jual = !!akses?.aktif, terbuka = (id: string) => !jual || akses!.bebas.includes(id);
   const nBuka = PAKET.filter((p) => terbuka(p.id)).length;
+  const gambar = slide.slides.length + (slide.bawaan ? 1 : 0);
   const canon = siteUrl.replace(/\/$/, "") + "/";
   const title = `Latihan Soal TKA SD Matematika & Bahasa Indonesia + Pembahasan · TKA Yuk`;
   const desc = `${PAKET.length} paket latihan TKA SD yang mengacu pada kisi-kisi: ${perPaket} soal, ${menit} menit (acuan latihan), soal bergambar, nilai dan pembahasan setiap nomor. Tanpa daftar.`;
@@ -133,7 +146,7 @@ export function landingPage(siteUrl: string, akses: Atur | null = null): string 
 <meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="TKA Yuk"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(canon)}">
 <meta property="og:image" content="${esc(canon)}img/dunia.webp"><meta name="twitter:card" content="summary">
 ${HEAD_IKON}
-<script type="application/ld+json">${ld}</script><link rel="preload" as="image" href="/img/dunia.webp" fetchpriority="high"><style>${CSS}</style></head><body>
+<script type="application/ld+json">${ld}</script><link rel="preload" as="image" href="${slide.bawaan ? "/img/dunia.webp" : `/img/slide/${esc(slide.slides[0].id)}`}" fetchpriority="high"><style>${CSS}</style></head><body>
 <a class="skip" href="#isi">Lewati ke isi</a>
 <div class="wrap"><header class="top">${merek("/", "TKA Yuk, beranda")}
 <nav class="menu" aria-label="Menu utama"><a class="hide" href="#misi">Misi</a><a class="hide" href="#paket">Tryout</a><a class="hide" href="#pendamping">Orang tua dan guru</a><a class="hide" href="#faq">Tanya jawab</a></nav>${KONTROL}</header>
@@ -141,11 +154,10 @@ ${HEAD_IKON}
 <section class="hero" style="margin-bottom:0"><div class="hero-t"><p class="label">Persiapan TKA SD · Kelas 6</p>
 <h1><span>Jelajahi materinya.</span> <span>Pahami cara menjawabnya.</span></h1>
 <p class="lead">Belajar Matematika dan Bahasa Indonesia lewat misi, latihan, dan pembahasan bertahap.</p></div>
-<div class="dunia"><img src="/img/dunia.webp" width="640" height="616" alt="Dunia petualangan TKA Yuk: kampung, pulau, gunung, dan danau yang dihubungkan jalan setapak" fetchpriority="high">
-<svg class="ombak a" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V6C340 18 290 2 210 8S70 18 0 7Z"/></svg><svg class="ombak b" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16H400V7C330 -2 280 14 200 8S60 0 0 10Z"/></svg>
-<a class="pin" href="/app/misi/${pertama.kode}">${esc(pertama.nama)}<small>Misi pertama</small></a></div>
-<div class="aksi"><div class="cta"><a class="btn pri" href="/app/peta">Coba petualangan gratis</a><a class="btn" href="#paket">Langsung coba tryout</a></div>
-<p class="note">Coba gratis tanpa daftar. Masuk untuk menyimpan progres.<br>Soal latihan, bukan soal resmi TKA.</p></div></section>
+<div class="dunia"><ul class="rel"${gambar > 1 ? ' tabindex="0" aria-label="Gambar halaman depan, geser untuk melihat lainnya"' : ""}>${slide.bawaan ? `<li><img src="/img/dunia.webp" width="640" height="616" alt="Dunia petualangan TKA Yuk: kampung, pulau, gunung, dan danau yang dihubungkan jalan setapak" fetchpriority="high"><a class="pin" href="/app/misi/${pertama.kode}">${esc(pertama.nama)}<small>Misi pertama</small></a></li>` : ""}${slide.slides.map((x, i) => `<li><img src="/img/slide/${esc(x.id)}" width="640" height="616" alt="${esc(x.alt)}"${i || slide.bawaan ? ' loading="lazy"' : ' fetchpriority="high"'}>${x.tujuan ? `<a class="cap" href="${esc(x.tujuan)}">${esc(x.judul)}${PANAH}</a>` : `<p class="cap">${esc(x.judul)}</p>`}</li>`).join("")}</ul>
+<svg class="ombak a" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V6C340 18 290 2 210 8S70 18 0 7Z"/></svg><svg class="ombak b" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16H400V7C330 -2 280 14 200 8S60 0 0 10Z"/></svg>${gambar > 1 ? '<div class="titik" hidden></div>' : ""}</div>
+<div class="aksi"><div class="cta"><a class="aj satu" ${AJAKAN_TAMU[0]}><i>${IKON_AKSI.peta}</i><span><b>Mulai petualangan</b><small>${AJAKAN_TAMU[1]}</small></span>${PANAH}</a><a class="aj dua" href="#paket"><i>${IKON_AKSI.tryout}</i><span><b>Langsung tryout</b><small>${nBuka} paket soal, tanpa daftar</small></span>${PANAH}</a></div>
+<p class="note">Soal latihan, bukan soal resmi TKA.</p></div></section>
 <section id="misi" class="pita" style="margin-bottom:0" aria-labelledby="ht"><div class="sh"><h2 id="ht">Coba satu misi</h2><p>Satu misi membahas satu materi, dari penjelasan sampai kuis akhir.</p></div>
 <ul class="misi">${buka.map((l) => `<li><a href="/app/misi/${l.kode}" style="--c:${l.id === "pulau" ? "var(--acc);--t:var(--on-acc)" : "var(--surface);--t:var(--fg)"}">${l.id === "pulau" ? potong("dunia", 640, 616, "330 158 304 171") : potong("dunia", 640, 616, "336 440 304 171")}<span class="isi"><h3>${esc(l.nama)}</h3><p>${esc(l.mapel)}: ${esc(l.fokus.toLowerCase())}</p><span class="ayo">Mulai</span></span></a></li>`).join("")}</ul>
 <div class="nanti"><h3>Tempat berikutnya, sedang disiapkan</h3><ul>${nanti.map((l) => `<li>${GAMBAR[l.id] === undefined ? MENARA : potong("tempat", 480, 160, `${GAMBAR[l.id]} 0 160 160`)}${esc(l.nama)}</li>`).join("")}</ul></div></section>
@@ -166,10 +178,9 @@ ${akses ? `<section id="akses" aria-labelledby="ha"><div class="sh"><h2 id="ha">
 <section id="faq" class="faq" aria-labelledby="hq"><div class="faq-l sh"><h2 id="hq">Tanya jawab</h2><p>Masih bingung? Tanya langsung di grup WhatsApp.</p><a class="btn" style="margin-top:14px" href="${GROUP}" target="_blank" rel="noopener">Gabung grup WhatsApp</a></div>
 <div>${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></section>
 </main></div>
-<svg class="bukit" viewBox="0 0 400 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path class="b1" fill="#BFE3C6" d="M-900 100V62Q-550 36-200 62Q-120 30-40 56T120 46 280 50 440 40 600 60 950 74 1300 60V100Z"/><path class="b2" fill="#8CCB9B" d="M-900 100V80Q-550 90-200 80Q-90 52 30 74T240 66 430 72 600 64 950 76 1300 70V100Z"/><g id="r"><path fill="#FFF3D0" d="M92 58h26v18H92z"/><path fill="#C2552D" d="M86 60 105 44l19 16z"/><path fill="#8A4B2A" d="M102 66h7v10h-7z"/></g><use href="#r" x="34" y="3"/><use href="#r" x="188" y="-1"/><path stroke="#8A4B2A" stroke-width="2" d="M176 72V38"/><path fill="#D7263D" d="M177 38h18v6h-18z"/><path fill="#fff" d="M177 44h18v6h-18z"/><g fill="#3E8E5A"><circle cx="64" cy="58" r="11"/><circle cx="246" cy="52" r="12"/><circle cx="330" cy="58" r="10"/><path d="M62 60h4v16h-4zM244 54h4v18h-4zM328 60h4v14h-4z"/></g><path style="fill:var(--kaki)" d="M-900 101V92H-200Q-60 78 80 90T330 86 600 90H1300V101Z"/></svg><footer><div class="wrap"><div>${merek("/", "TKA Yuk, beranda")}<p class="d">Latihan soal TKA SD dengan pembahasan. Dibuat untuk membantu siswa dan guru.</p></div>
-<div><h3>Belajar</h3><a href="/app/peta">Peta petualangan</a><a href="#paket">Tryout</a><a href="/privasi">Kebijakan privasi</a></div>
-<div><h3>Terhubung</h3><a href="${GROUP}" target="_blank" rel="noopener">Grup diskusi WhatsApp</a><a href="${CHANNEL}" target="_blank" rel="noopener">Saluran WhatsApp</a><a href="${TIKTOK}" target="_blank" rel="noopener">TikTok pak.choyy</a></div>
-<div class="bot">© TKA Yuk by pak.choyy. Soal latihan disusun mengacu pada kisi-kisi TKA SD, bukan soal resmi.</div></div></footer>
+<svg class="bukit" viewBox="0 0 400 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path class="b1" fill="#BFE3C6" d="M-900 100V62Q-550 36-200 62Q-120 30-40 56T120 46 280 50 440 40 600 60 950 74 1300 60V100Z"/><path class="b2" fill="#8CCB9B" d="M-900 100V80Q-550 90-200 80Q-90 52 30 74T240 66 430 72 600 64 950 76 1300 70V100Z"/><g id="r"><path fill="#FFF3D0" d="M92 58h26v18H92z"/><path fill="#C2552D" d="M86 60 105 44l19 16z"/><path fill="#8A4B2A" d="M102 66h7v10h-7z"/></g><use href="#r" x="34" y="3"/><use href="#r" x="188" y="-1"/><path stroke="#8A4B2A" stroke-width="2" d="M176 72V38"/><path fill="#D7263D" d="M177 38h18v6h-18z"/><path fill="#fff" d="M177 44h18v6h-18z"/><g fill="#3E8E5A"><circle cx="64" cy="58" r="11"/><circle cx="246" cy="52" r="12"/><circle cx="330" cy="58" r="10"/><path d="M62 60h4v16h-4zM244 54h4v18h-4zM328 60h4v14h-4z"/></g><path style="fill:var(--kaki)" d="M-900 101V92H-200Q-60 78 80 90T330 86 600 90H1300V101Z"/></svg><footer><div class="wrap">${merek("/", "TKA Yuk, beranda")}
+<nav aria-label="Tautan bawah"><a href="${GROUP}" target="_blank" rel="noopener">Grup WhatsApp</a><a href="${TIKTOK}" target="_blank" rel="noopener">TikTok</a><a href="/privasi">Privasi</a></nav>
+<p class="bot">© TKA Yuk by pak.choyy. Bukan soal resmi TKA.</p></div></footer>
 ${PANEL}</body></html>`;
 }
 
