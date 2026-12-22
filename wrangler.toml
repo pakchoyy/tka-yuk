@@ -13,8 +13,8 @@ fallthrough = true
 [assets]
 directory = "./public"
 
-# Aktifkan setelah domain tka-yuk.web.id ada di akun Cloudflare yang sama (Workers & Pages -> tka-yuk -> Settings -> Domains).
-# routes = [{ pattern = "tka-yuk.web.id", custom_domain = true }]
+# Domain resmi, tersambung sejak 22 Des 2026.
+routes = [{ pattern = "tka-yuk.web.id", custom_domain = true }]
 
 [vars]
 SITE_URL = "https://tka-yuk.web.id"

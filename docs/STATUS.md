@@ -243,3 +243,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 ## Aturan baru dari pemilik (22 Des 2026)
 - Setiap perubahan yang lolos tes **langsung di-deploy ke alamat uji** `tka-yuk.pulsachoy.workers.dev`, tanpa menunggu persetujuan. Ini menggantikan aturan "jangan deploy tanpa perintah" untuk alamat uji.
 - Yang tetap perlu izin pemilik: domain resmi, pembayaran, AI, perubahan database yang menghapus data, dan apa pun yang menyentuh CBT Yuk.
+
+## Halaman depan dirapikan, domain resmi tersambung (tayang)
+- "Coba satu misi" dihapus; gambaran misi pindah ke slide di gambar atas (Pulau Pecahan, Kampung Bilangan) bersama slide dari admin.
+- Paket tryout jadi baris bernomor dengan "30 soal · 75 menit". Kartu orang tua dan guru diringkas.
+- Menu tanpa tanda panah, jarak antar baris lebih rapat.
+- `tka-yuk.web.id` aktif di Cloudflare dan dipasang di `wrangler.toml` sebagai custom domain.
