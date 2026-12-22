@@ -13,6 +13,7 @@ import { pasangKomunitas } from "./komunitas/rute";
 import { privasi } from "./privasi";
 import { SINKRON_JS } from "./akun/sinkron-klien";
 import { landingPage } from "./landing";
+import { ikon } from "./ikon";
 import tempat from "./img/tempat.webp";
 import dunia from "./img/dunia.webp"; // ikut Worker (aturan Data di wrangler.toml), turunan peta tanpa tulisan
 import { atur } from "./bayar/inti";
@@ -136,7 +137,7 @@ app.get("/app/buku/hapus", (c) => { deleteCookie(c, COOKIE_BUKU, { path: "/" });
 pasangTryout(app);
 pasangAkun(app);
 
-app.get("/icon.svg", (c) => c.body(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#087570"/><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`, 200, { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" }));
+app.route("/", ikon);
 app.get("/js/waktu.js", (c) => c.body(WAKTU_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=300" }));
 app.get("/privasi", (c) => c.html(privasi(), 200, noindexIfPreview(new URL(c.req.url).host, c.env)));
 app.get("/js/sinkron.js", (c) => c.body(SINKRON_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=300" }));

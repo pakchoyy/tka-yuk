@@ -192,3 +192,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Gambar `src/img/tempat.webp` adalah potongan peta lama untuk tempat yang sedang disiapkan.
 - Rasa sentuh HP: tanpa kilatan abu-abu, tombol merespons saat ditekan, label tombol tidak terseleksi, jarak aman layar berponi.
 - Uji lokal: 320/360/390/430/768/1280 px tidak melebar, axe 0 pelanggaran, 7 tautan benar, tryout tamu sampai hasil, CLS 0, 41 tes lulus. Belum diuji di HP fisik.
+
+## Ikon final TKA Yuk (belum di-deploy, menunggu tinjauan)
+- Ikon buku tersenyum kiriman pemilik dipasang apa adanya di `src/icons`, disajikan di `/icons/*` lewat `src/ikon.ts`. `favicon.ico` dibungkus dari PNG 16/32/48 karena berkas aslinya tidak ikut terunggah.
+- Proyek belum punya manifest, jadi dibuat `/manifest.webmanifest` (id dan start_url `/app`, scope `/`, standalone, ikon any dan maskable terpisah). Tidak ada service worker, dan tidak ditambahkan.
+- Alamat lama `/icon.svg` dialihkan ke ikon baru. Logo di kepala halaman belum diganti.
+- Uji lokal: semua ikon 200 dengan jenis dan ukuran benar, manifest terbaca Chromium tanpa galat pemasangan, 41 tes lulus. Belum diuji: pemasangan di Android dan iPhone sungguhan.

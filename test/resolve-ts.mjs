@@ -6,8 +6,8 @@ export async function resolve(specifier, context, next) {
 }
 // Wrangler mengimpor JSON tanpa atribut; Node memintanya.
 export async function load(url, context, next) {
-  // Berkas WebP dibaca sebagai data, sama seperti aturan Data di wrangler.toml.
-  if (url.endsWith(".webp")) return { format: "module", shortCircuit: true, source: `import { readFileSync } from "node:fs"; export default new Uint8Array(readFileSync(new URL(${JSON.stringify(url)}))).buffer;` };
+  // Berkas gambar dibaca sebagai data, sama seperti aturan Data di wrangler.toml.
+  if (/\.(webp|png|ico)$/.test(url)) return { format: "module", shortCircuit: true, source: `import { readFileSync } from "node:fs"; export default new Uint8Array(readFileSync(new URL(${JSON.stringify(url)}))).buffer;` };
   if (url.endsWith(".json")) return next(url, { ...context, importAttributes: { type: "json" } });
   return next(url, context);
 }

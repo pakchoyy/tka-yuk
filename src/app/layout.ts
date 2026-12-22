@@ -1,5 +1,6 @@
 // Kerangka aplikasi Tahap 1: strip "Contoh data", bilah bawah (HP) atau rel samping (layar lebar), tanpa login, tanpa JavaScript.
 import { TOKENS_CSS, TEMA_CSS, FONT_STACK } from "../tokens";
+import { HEAD_IKON } from "../ikon";
 import { esc, MARK } from "../util";
 
 export type Tab = "petualangan" | "latihan" | "tryout" | "profil" | "";
@@ -114,7 +115,7 @@ export function appPage(o: PageOpts): string {
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(o.title)} · TKA Yuk</title><meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FBF3E1">
-<link rel="icon" href="/icon.svg" type="image/svg+xml"><style>${APP_CSS}</style></head><body${nav ? "" : ' class="nonav"'}>
+${HEAD_IKON}<style>${APP_CSS}</style></head><body${nav ? "" : ' class="nonav"'}>
 <a class="skip" href="#isi">Lewati ke isi</a>
 <header><div class="ah${o.wide ? " wide" : ""}"><a class="brand" href="/app" aria-label="TKA Yuk, beranda aplikasi">${MARK}<span>TKA <b>Yuk</b></span></a></div></header>
 <main id="isi" tabindex="-1"${o.wide ? ' class="wide"' : ""}>${o.body}</main>

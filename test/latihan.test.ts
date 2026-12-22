@@ -47,7 +47,17 @@ test("tka-yuk: pratinjau (workers.dev) noindex; robots, sitemap, ikon, tidak ada
   const sm = await (await get("/sitemap.xml")).text();
   assert.match(sm, /<loc>https:\/\/tka-yuk\.web\.id\/<\/loc>/);
   assert.ok(!sm.includes("/app"), "layar contoh data tidak masuk sitemap");
-  assert.equal((await get("/icon.svg")).status, 200);
+  assert.equal((await get("/icon.svg")).headers.get("location"), "/icons/favicon-32.png");
+  const m = await get("/manifest.webmanifest"); assert.match(m.headers.get("content-type")!, /manifest\+json/);
+  const { icons } = await m.json() as { icons: { src: string; sizes: string; purpose: string }[] };
+  assert.deepEqual(icons.map((i) => i.purpose), ["any", "any", "maskable", "maskable"]);
+  for (const i of [...icons, { src: "/icons/apple-touch-icon.png", sizes: "180x180" }, ...[16, 32, 48].map((n) => ({ src: `/icons/favicon-${n}.png`, sizes: `${n}x${n}` }))]) {
+    const g = await get(i.src); assert.equal(g.status, 200, i.src); assert.equal(g.headers.get("content-type"), "image/png");
+    const d = new DataView(await g.arrayBuffer()); assert.equal(`${d.getUint32(16)}x${d.getUint32(20)}`, i.sizes, i.src);
+  }
+  for (const p of ["/favicon.ico", "/icons/favicon.ico"]) assert.equal((await get(p)).headers.get("content-type"), "image/x-icon");
+  assert.notEqual((await get("/icons/tidak-ada.png")).status, 200);
+  for (const p of ["/", "/app", "/privasi"]) { const h = await (await get(p)).text(); assert.equal(h.split('rel="manifest"').length, 2, p); assert.ok(!h.includes("icon.svg"), p); }
   assert.equal((await get("/img/xxx.webp")).status, 404);
   assert.equal((await get("/tidak-ada")).status, 302);
 });

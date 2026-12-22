@@ -7,7 +7,7 @@ workers_dev = true
 # Gambar landing ada di public/img dan dilayani sebagai aset statis (bukan base64 di dalam kode).
 [[rules]]
 type = "Data"
-globs = ["**/*.webp"]
+globs = ["**/*.webp", "**/*.png", "**/*.ico"]
 fallthrough = true
 
 [assets]

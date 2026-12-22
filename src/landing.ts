@@ -5,6 +5,7 @@ import { MAPEL, PAKET } from "./latihan-paket";
 import { LOKASI } from "./app/data";
 import { TOKENS_CSS, FONT_STACK } from "./tokens";
 import { rupiah, type Atur } from "./bayar/inti";
+import { HEAD_IKON } from "./ikon";
 import { esc, fmt, MARK, GROUP, CHANNEL, TIKTOK } from "./util";
 
 const menit = PAKET[0].minutes;
@@ -127,7 +128,7 @@ export function landingPage(siteUrl: string, akses: Atur | null = null): string 
 <meta name="theme-color" content="#FBF3E1">
 <meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="TKA Yuk"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(canon)}">
 <meta property="og:image" content="${esc(canon)}img/dunia.webp"><meta name="twitter:card" content="summary">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
+${HEAD_IKON}
 <script type="application/ld+json">${ld}</script><link rel="preload" as="image" href="/img/dunia.webp" fetchpriority="high"><style>${CSS}</style></head><body>
 <a class="skip" href="#isi">Lewati ke isi</a>
 <div class="wrap"><header class="top"><a class="brand" href="/" aria-label="TKA Yuk, beranda">${MARK}<span>TKA <b>Yuk</b></span></a>

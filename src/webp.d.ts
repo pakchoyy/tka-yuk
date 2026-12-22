@@ -1,1 +1,3 @@
 declare module "*.webp" { const isi: ArrayBuffer; export default isi; }
+declare module "*.png" { const isi: ArrayBuffer; export default isi; }
+declare module "*.ico" { const isi: ArrayBuffer; export default isi; }
