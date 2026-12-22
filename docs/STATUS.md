@@ -217,7 +217,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - "TKA" teal tua, "Yuk" oranye bergoyang. Kontras "Yuk" di krem 3,86 (tulisan logo besar), di gelap 9,59.
 - Uji lokal: 42 tes, tsc bersih, header 320 sampai 1280 terang dan gelap tanpa tabrakan, axe 0.
 
-## Slide gambar, tombol ajakan, hamburger, dan footer ringkas (menunggu review, belum di-deploy)
+## Slide gambar, tombol ajakan, hamburger, dan footer ringkas (sudah tayang di alamat uji, migrasi 0007 diterapkan)
 - Slide halaman depan diatur di `/app/admin/slide` (maks 6): tambah, ubah, urutkan, sembunyikan, hapus, dan pilih tujuan dari daftar tetap. Foto dikecilkan di perangkat admin; server membatasi 900 KB dan membaca jenis dari isi berkas. Gambar disimpan di D1.
 - **Perlu migrasi `0007_slide.sql` saat deploy.** Tanpa tabel itu halaman depan tetap jalan dengan gambar bawaan.
 - "Mulai petualangan" ke `/masuk?ke=peta` (ada "Coba dulu tanpa masuk"); yang sudah masuk langsung ke peta. "Langsung tryout" tetap tanpa daftar.
