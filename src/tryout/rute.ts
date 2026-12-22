@@ -95,7 +95,7 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
 <section class="card"><h2>Per elemen</h2><ul class="sw">${h.elemen.map((e) => `<li><div>${esc(e.elemen)}</div><b>${e.benar} dari ${e.total}</b></li>`).join("")}</ul></section>
 <section class="card"><h2>${ulang.length ? "Disarankan diulang" : "Sudah bagus"}</h2><p>${ulang.length ? esc(ulang.map((e) => e.elemen).join(", ")) : "Semua elemen 60% ke atas."}</p><p class="small muted">Aturan sederhana: di bawah 60% disarankan diulang.</p></section>
 <section class="card"><h2>Pembahasan</h2>${butir.map((b) => { const jw = j[`n${b.nomor}`]; return `<details><summary>${b.nomor}. ${benar(b, jw) ? "Benar" : "Belum tepat"}</summary><div class="soal">${soalHtml(b)}<p><b>Jawabanmu:</b> ${esc(teksJawab(b, jw))}<br><b>Kunci:</b> ${esc(teksJawab(b, b.kunci))}</p>${b.tipe === "PGK_KATEGORI" ? "" : `<ol type="A">${b.pilihan.map((o) => `<li>${teks(o)}</li>`).join("")}</ol>`}<p>${teks(b.pembahasan)}</p><a class="btn" href="/app/lapor?butir=${b.id}">Laporkan soal ini</a></div></details>`; }).join("")}</section>
-<a class="btn pri block" href="/app/tryout">Kembali ke daftar tryout</a>`));
+<div class="row"><a class="btn" href="/app/sertifikat/${p.id}">Sertifikat</a><a class="btn" href="/app/cetak/${p.id}">Cetak PDF</a></div><a class="btn pri block" href="/app/tryout">Kembali ke daftar tryout</a>`));
   });
 
   app.get("/app/tryout/sesi/:id/selesai", async (c) => {

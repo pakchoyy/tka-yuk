@@ -9,6 +9,7 @@ import { pasangAkun } from "./akun/rute";
 import { pasangTryout, WAKTU_JS } from "./tryout/rute";
 import { pasangGuru } from "./guru/rute";
 import { pasangAdmin } from "./admin/rute";
+import { pasangKomunitas } from "./komunitas/rute";
 import { privasi } from "./privasi";
 import { bersihkanProfilTerhapus } from "./akun/repo";
 import { SINKRON_JS } from "./akun/sinkron-klien";
@@ -81,6 +82,7 @@ app.get("/app/pembahasan", (c) => {
 });
 app.get("/app/hasil", (c) => c.html(s05()));
 pasangGuru(app);
+pasangKomunitas(app);
 pasangAdmin(app);
 
 // ---- Tahap 2: alur belajar satu misi (tanpa JavaScript; kunci dipakai di server) ----

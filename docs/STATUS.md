@@ -153,3 +153,8 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Diuji: 44 tes lulus, tsc bersih, 48 kombinasi tampilan 0 masalah.
 - **Saat deploy:** migrasi `0002` sampai `0005`, secret `ADMIN_EMAILS`.
 - Sebelum menyalakan pembayaran: syarat pengembalian dana dan kebijakan privasi final; soal masih belum ditelaah guru.
+
+## Tahap 8: Diskusi, cetak PDF, sertifikat (belum di-deploy)
+- Diskusi khusus akun masuk (lapor, hapus milik sendiri, moderasi admin); lembar cetak soal + pembahasan (PDF lewat peramban); sertifikat latihan dengan QR dan halaman `/cek/:kode` minimal. Ketergantungan baru: `qrcode-generator`.
+- Diuji: 45 tes lulus, tsc bersih, tampilan diskusi dan sertifikat 12 kombinasi 0 masalah.
+- **Saat deploy:** migrasi `0002` sampai `0006`, secret `ADMIN_EMAILS`.

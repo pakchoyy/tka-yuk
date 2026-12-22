@@ -11,6 +11,8 @@ ${bagian("Data yang disimpan di server", [
   "Belajar: misi, jawaban benar atau belum, skor latihan, dan waktunya.",
   "Tryout: jawaban, skor latihan, dan waktu pengerjaan.",
   "Laporan soal yang dikirim, beserta akun pengirimnya.",
+  "Tulisan di ruang diskusi. Orang lain yang masuk melihat kata pertama nama akun penulis.",
+  "Sertifikat: siapa pun yang punya kode atau QR bisa melihat nama panggilan, paket, dan tanggal.",
   "Catatan peristiwa akun, misalnya hapus profil dan pemindahan catatan.",
 ])}
 ${bagian("Data di perangkat", [
