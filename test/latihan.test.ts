@@ -157,8 +157,8 @@ test("tka-yuk: diagram pita adalah SVG berkeluarga role=img, tanpa teks di dalam
 // ---------- token desain ----------
 function parseVars(css: string): { light: Record<string, string>; dark: Record<string, string> } {
   const vars = (b: string) => Object.fromEntries([...b.matchAll(/(--[a-z-]+):(#[0-9A-Fa-f]{6}|[^;}]+)/g)].map((m) => [m[1], m[2].trim()]));
-  const light = vars(css.slice(css.indexOf(":root{"), css.indexOf("@media")));
-  const dark = { ...light, ...vars(css.slice(css.indexOf("@media"))) };
+  const light = vars(css.slice(css.indexOf(":root{"), css.indexOf(":root[data-mode=gelap]")));
+  const dark = { ...light, ...vars(css.slice(css.indexOf(":root[data-mode=gelap]"))) };
   return { light, dark };
 }
 const lum = (hex: string) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -312,4 +312,16 @@ test("tka-yuk T2: seed 180 butir lama berstatus DRAFT, semua punya kunci, pembah
     assert.ok(["PG", "PGK_MCMA", "PGK_KATEGORI"].includes(x.tipe));
   }
   assert.ok(s.some((x) => x.tipe === "PGK_KATEGORI") && s.some((x) => x.tipe === "PGK_MCMA"));
+});
+
+test("tka-yuk: tampilan selalu terang kecuali pengguna memilih gelap", async () => {
+  const env = { SITE_URL: PROD };
+  assert.ok(!TOKENS_CSS.includes("prefers-color-scheme"), "tidak mengikuti mode gelap perangkat");
+  const r = await app.request(PREVIEW + "/mode/gelap?kembali=//evil.example", { redirect: "manual" }, env);
+  assert.equal(r.headers.get("location"), "/app/profil");
+  assert.match(r.headers.get("set-cookie") ?? "", /mode=gelap/);
+  const g = await (await app.request(PREVIEW + "/app/profil", { headers: { cookie: "mode=gelap; tema=ungu" } }, env)).text();
+  assert.ok(g.includes('<html lang="id" data-tema="ungu" data-mode="gelap">'));
+  assert.ok((await (await app.request(PREVIEW + "/app/profil", {}, env)).text()).includes('<html lang="id">'));
+  assert.equal((await app.request(PREVIEW + "/mode/x", {}, env)).status, 404);
 });

@@ -113,7 +113,7 @@ export function appPage(o: PageOpts): string {
   const tabs = NAV.map((n) => `<a href="${n.href}"${n.tab === o.active ? ' aria-current="page"' : ""}>${icon(n.ic)}<span>${n.label}</span></a>`).join("");
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(o.title)} · ${CONTOH_LABEL} · TKA Yuk</title><meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#FBF3E1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141F1D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBF3E1">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><style>${APP_CSS}</style></head><body${nav ? "" : ' class="nonav"'}>
 <a class="skip" href="#isi">Lewati ke isi</a>
 <header><div class="demo" role="note"><b>${CONTOH_LABEL}.</b> ${CONTOH_NOTE}</div>

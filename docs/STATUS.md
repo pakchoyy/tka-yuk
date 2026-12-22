@@ -114,3 +114,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 ## D1 `tka-yuk` dibuat
 - Region APAC, di-bind di `wrangler.toml` sebagai `DB`, migrasi `0001_akun` sudah dijalankan (remote). `cbt-yuk` tidak disentuh.
 - Belum di-deploy. Deploy berikutnya membuat fitur akun terlihat di pratinjau.
+
+## Tampilan: selalu terang, ada sakelar Gelap (belum di-deploy)
+- Tidak lagi mengikuti mode gelap perangkat. Pilihan Terang/Gelap di Profil, disimpan di cookie `mode` (perintah pemilik).
+- Alamat uji `tka-yuk.pulsachoy.workers.dev` sudah punya akun dan login Google, tetapi belum memuat perubahan tampilan ini.

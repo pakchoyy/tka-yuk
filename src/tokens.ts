@@ -10,7 +10,7 @@ export const TOKENS_CSS = `:root{
 --r1:14px;--r2:22px;--rp:999px;
 --sh:0 2px 0 var(--shd),0 8px 16px rgba(60,45,10,.16);
 --line:var(--rule);--soft:var(--pri-soft);--hl:var(--acc);color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#141F1D;--surface:#1E2B28;--ink:#F3EBD6;--fg:#F3EBD6;--mut:#B3C2BC;--rule:#2F413D;--shd:#0B1311;--pri:#34D3C1;--pri-ink:#04211E;--pri-soft:#17302D;--pri-shd:#168A7D;--acc:#FFC94D;--sel:#4A3D12;--sky:#2B4560;--pink:#5A3042;--mint:#1D4235;--on-fill:#F3EBD6;--ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--ok-bg:#1D4235;--bad-bg:#4A2522;--sh:0 2px 0 var(--shd),0 8px 16px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-mode=gelap]{--bg:#141F1D;--surface:#1E2B28;--ink:#F3EBD6;--fg:#F3EBD6;--mut:#B3C2BC;--rule:#2F413D;--shd:#0B1311;--pri:#34D3C1;--pri-ink:#04211E;--pri-soft:#17302D;--pri-shd:#168A7D;--acc:#FFC94D;--sel:#4A3D12;--sky:#2B4560;--pink:#5A3042;--mint:#1D4235;--on-fill:#F3EBD6;--ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--ok-bg:#1D4235;--bad-bg:#4A2522;--sh:0 2px 0 var(--shd),0 8px 16px rgba(0,0,0,.4);color-scheme:dark}
 `;
 
 // Tema warna utama yang bisa dipilih pengguna. Tiap tema hanya mengganti keluarga warna utama; kontrasnya dites di test/tka-yuk.test.ts.
@@ -28,7 +28,7 @@ export const TEMA: Record<string, { nama: string; swatch: string; light: Record<
 };
 const decl = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => `${k}:${v}`).join(";");
 export const TEMA_CSS = Object.entries(TEMA).filter(([k]) => k !== "teal").map(([k, t]) =>
-  `:root[data-tema="${k}"]{${decl(t.light)}}@media (prefers-color-scheme:dark){:root[data-tema="${k}"]{${decl(t.dark)}}}`).join("\n");
+  `:root[data-tema="${k}"]{${decl(t.light)}}:root[data-mode=gelap][data-tema="${k}"]{${decl(t.dark)}}`).join("\n");
 
 // Pasangan teks/latar yang dipakai, untuk pemeriksaan kontras otomatis (test/tka-yuk.test.ts).
 // "teks" butuh 4,5:1 (7:1 untuk teks utama); "garis" adalah batas komponen (WCAG 1.4.11) dan butuh 3:1.

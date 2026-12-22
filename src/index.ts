@@ -32,14 +32,16 @@ const gate: MiddlewareHandler<{ Bindings: Env }> = async (c, next) => {
   if (!isPreview(host, env) && env.APP_PREVIEW !== "1") return c.text("Tidak ditemukan", 404);
   await next();
   c.header("X-Robots-Tag", "noindex, nofollow");
-  if (!c.res.headers.has("Cache-Control")) c.header("Cache-Control", "private, max-age=60");
+  if (!c.res.headers.has("Cache-Control")) c.header("Cache-Control", "private, no-cache");
   // Tema warna pilihan pengguna (cookie): disisipkan sebagai atribut data-tema pada <html>, tanpa JavaScript.
   const tema = temaDipilih(c);
   // Skrip sinkron hanya untuk wali yang sudah memilih profil anak; tamu tetap tanpa JavaScript.
   const sinkron = !!env.DB && !!getCookie(c, "anak");
-  if ((tema !== "teal" || sinkron) && (c.res.headers.get("content-type") ?? "").includes("text/html")) {
+  const gelap = getCookie(c, "mode") === "gelap";
+  if ((tema !== "teal" || gelap || sinkron) && (c.res.headers.get("content-type") ?? "").includes("text/html")) {
     let html = await c.res.text();
-    if (tema !== "teal") html = html.replace('<html lang="id">', `<html lang="id" data-tema="${tema}">`);
+    const atribut = (tema !== "teal" ? ` data-tema="${tema}"` : "") + (gelap ? ' data-mode="gelap"' : "");
+    if (atribut) html = html.replace('<html lang="id">', `<html lang="id"${atribut}>`);
     if (sinkron) html = html.replace("</body>", '<script src="/js/sinkron.js" defer></script></body>');
     c.res = new Response(html, c.res);
   }
@@ -48,12 +50,19 @@ const temaDipilih = (c: { req: { raw: Request } }): string => {
   const v = getCookie(c as never, "tema");
   return v && Object.prototype.hasOwnProperty.call(TEMA, v) ? v : "teal";
 };
-app.get("/tema/:nama", (c) => {
-  const n = c.req.param("nama");
-  if (!Object.prototype.hasOwnProperty.call(TEMA, n)) return c.text("Tema tidak dikenal", 404);
-  setCookie(c, "tema", n, { path: "/", maxAge: 31536000, sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });
+// Pilihan tampilan disimpan di cookie, lalu kembali ke halaman asal (hanya jalur lokal).
+const pilih = (c: Context, nama: string, nilai: string) => {
+  setCookie(c, nama, nilai, { path: "/", maxAge: 31536000, sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });
   const k = c.req.query("kembali") ?? "/app/profil";
   return c.redirect(k.startsWith("/") && !k.startsWith("//") && !k.includes("\\") ? k : "/app/profil", 302);
+};
+app.get("/tema/:nama", (c) => {
+  const n = c.req.param("nama");
+  return Object.prototype.hasOwnProperty.call(TEMA, n) ? pilih(c, "tema", n) : c.text("Tema tidak dikenal", 404);
+});
+app.get("/mode/:nama", (c) => {
+  const n = c.req.param("nama");
+  return n === "terang" || n === "gelap" ? pilih(c, "mode", n) : c.text("Mode tidak dikenal", 404);
 });
 app.use("/app", gate);
 app.use("/app/*", gate);

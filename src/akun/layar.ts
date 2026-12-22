@@ -5,9 +5,10 @@ import { AVATAR, MAKS_ANAK, type Anak } from "./repo";
 import type { Pengguna } from "../auth/sesi";
 
 const kartuWarna = (tema: string) => `<section class="card"><h2>Warna aplikasi</h2><p class="muted">Pilih warna utama yang kamu suka. Pilihan tersimpan di perangkat ini.</p><ul class="warna">${Object.entries(TEMA).map(([k, v]) => `<li><a href="/tema/${k}?kembali=/app/profil" style="--c:${v.swatch}"${k === tema ? ' aria-current="true"' : ""}><i></i>${esc(v.nama)}${k === tema ? '<span class="sr"> (dipakai)</span>' : ""}</a></li>`).join("")}</ul></section>`;
+const kartuMode = (gelap: boolean) => `<section class="card"><h2>Tampilan</h2><ul class="warna">${([["terang", "Terang", "#FBF3E1"], ["gelap", "Gelap", "#141F1D"]] as const).map(([k, n, w]) => `<li><a href="/mode/${k}?kembali=/app/profil" style="--c:${w}"${(k === "gelap") === gelap ? ' aria-current="true"' : ""}><i></i>${n}${(k === "gelap") === gelap ? '<span class="sr"> (dipakai)</span>' : ""}</a></li>`).join("")}</ul></section>`;
 const pesanKartu = (t: string) => t ? `<p class="callout" role="status">${esc(t)}</p>` : "";
 
-export type StateProfil = { dbAktif: boolean; devLogin: boolean; pengguna: Pengguna | null; anak: Anak[]; csrf: string; dipakai?: string; tema: string; pesan?: string; adaCatatanTamu: number };
+export type StateProfil = { dbAktif: boolean; devLogin: boolean; pengguna: Pengguna | null; anak: Anak[]; csrf: string; dipakai?: string; tema: string; gelap?: boolean; pesan?: string; adaCatatanTamu: number };
 export function layarProfil(s: StateProfil): string {
   let akun: string;
   if (!s.dbAktif) akun = `<section class="card"><p class="status mut">${icon("kunci")} Akun belum aktif</p><p>Akun dan simpan progres belum diaktifkan di versi pratinjau ini. Kamu tetap bisa belajar; catatan latihan tersimpan di perangkat ini.</p></section>`;
@@ -20,7 +21,7 @@ ${penuh ? `<p class="callout">Sudah ${MAKS_ANAK} profil. Hapus satu profil untuk
 ${s.adaCatatanTamu && s.anak.length ? `<a class="btn block" href="/app/impor-tamu">Pindahkan ${s.adaCatatanTamu} catatan dari perangkat ini</a>` : ""}
 <div class="row"><form method="post" action="/keluar"><input type="hidden" name="csrf" value="${esc(s.csrf)}"><button class="btn" type="submit">Keluar</button></form><form method="post" action="/keluar/semua"><input type="hidden" name="csrf" value="${esc(s.csrf)}"><button class="btn" type="submit">Keluar dari semua perangkat</button></form></div></section>`;
   }
-  return appPage({ title: "Profil", active: "profil", body: `<h1>Profil</h1>${pesanKartu(s.pesan ?? "")}${akun}${kartuWarna(s.tema)}<a class="btn block" href="/app/buku">Buku Ulanganku</a>` });
+  return appPage({ title: "Profil", active: "profil", body: `<h1>Profil</h1>${pesanKartu(s.pesan ?? "")}${akun}${kartuMode(!!s.gelap)}${kartuWarna(s.tema)}<a class="btn block" href="/app/buku">Buku Ulanganku</a>` });
 }
 
 export function layarMasuk(dbAktif: boolean, devLogin: boolean): string {
