@@ -13,7 +13,7 @@
 
 **Files changed:**
 - Baru: `src/tokens.ts`, `src/util.ts`, `src/landing.ts` (dipindah dari `index.ts`), `src/app/{data,pita,layout,screens}.ts`, `public/img/tka-gambar.webp`, `public/_headers`, `docs/tahap-1/*`
-- Diubah: `src/index.ts` (rute saja), `wrangler.toml` (`[assets]`), `test/tka-yuk.test.ts`, `docs/IMPLEMENTATION_BACKLOG.md`, `docs/SOURCE_AUDIT.md`
+- Diubah: `src/index.ts` (rute saja), `wrangler.toml` (`[assets]`), `test/latihan.test.ts`, `docs/IMPLEMENTATION_BACKLOG.md`, `docs/SOURCE_AUDIT.md`
 - Dihapus: `src/shots.ts` (164 KB base64), dua tangkapan layar yang tidak dirujuk (`tka-kategori`, `tka-nilai`)
 
 **Checks actually run + results:**
@@ -83,10 +83,10 @@ Atas pilihan pemilik setelah melihat pratinjau 9 gaya dan ilustrasi peta buatann
 **Next stage prompt:**
 > Lanjut Tahap 3 saja (Akun dan progres: D1 `tka-yuk` + migrasi, Google OIDC, sesi, peran, profil anak, sinkron progres). Syarat: Workers Paid aktif dan kredensial Google tersedia. Berhenti untuk review. Keputusan saya: [penelaah pendidik: …] [Workers Paid: …] [koreksi Tahap 2: …]
 
-**Rancangan Tahap 3:** lihat `tka-yuk/docs/TAHAP3_RANCANGAN.md` (skema, alur login, anggaran tulis, syarat dari pemilik).
+**Rancangan Tahap 3:** lihat `docs/TAHAP3_RANCANGAN.md` (skema, alur login, anggaran tulis, syarat dari pemilik).
 
 ## Tahap 3 (sebagian): kerangka akun, belum aktif
-Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/tka-fake-d1.ts`, node:sqlite) dari berkas migrasi yang sama.
+Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.ts`, node:sqlite) dari berkas migrasi yang sama.
 - Ada: migrasi `db/migrations/0001_akun.sql` + `.down.sql` (dites naik dan turun); sesi (hanya hash SHA-256 token disimpan, cookie HttpOnly, perpanjang paling sekali per jam); repositori profil anak (maksimal 5 per wali, atomik, dites dengan 8 permintaan bersamaan); kiriman ringkasan `POST /app/progres` (idempoten, langkah hanya maju, skor terbaru, validasi ketat, sakelar `SYNC_ENABLED=0`); impor catatan tamu atas konfirmasi; keluar dan keluar dari semua perangkat; hapus profil (30 hari lalu dibersihkan permanen); CSRF + cek Origin di semua POST.
 - Belum ada: login Google (`/auth/google` menjawab 501 "belum diaktifkan"), D1 `tka-yuk` (belum dibuat dan belum di-bind di `wrangler.toml`), klien JavaScript penyimpanan lokal dan pengiriman ringkasan, kebijakan privasi. Tanpa binding DB, semua rute akun menjawab ramah (503 atau pesan "Akun belum aktif"), jadi pratinjau yang sekarang tayang tidak berubah perilakunya.
 - `/auth/dev` (masuk uji coba) hanya hidup bila `DEV_LOGIN=1`; tidak boleh pernah diatur di produksi.

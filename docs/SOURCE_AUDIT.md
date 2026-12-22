@@ -10,7 +10,7 @@ Dokumen 00 sampai 13, `PREVIEW_LAYAR.html`, `design-tokens.css`, `jelajah-tka-v3
 ✔ Sumbernya **ada di repo ini**: folder `tka-yuk/`, commit `ba83b5c`, PR #15 (21 Des 2026). Isinya yang sebenarnya:
 - Satu Worker (Hono + TypeScript), satu rute halaman `/`, ditambah `/img/*`, `/icon.svg`, `robots.txt`, `sitemap.xml`. Halaman depan statis berisi 6 paket, cara kerja, contoh pembahasan, FAQ.
 - **Tidak ada** backend, database, login, pembayaran, atau penyimpanan. Tombol paket membuka `cbt-yuk.web.id/latihan/<id>` (mesin ujian masih di CBT Yuk).
-- 6 paket (3 Matematika, 3 B. Indonesia) × 30 soal = 180 butir, dengan pembahasan. Disalin dari CBT Yuk sebagai berkas data TypeScript (`tka-yuk/src/latihan/*.ts`).
+- 6 paket (3 Matematika, 3 B. Indonesia) × 30 soal = 180 butir, dengan pembahasan. Disalin dari CBT Yuk sebagai berkas data TypeScript (`src/latihan/*.ts`).
 - 2 tes otomatis; semua tes repo: 106 lulus.
 Jadi pernyataan di `10_AUDIT_JELAJAH_V3.md` ("source aktif tidak disertakan") sudah tidak berlaku: **B01 selesai**, tetapi tidak ada backend untuk diaudit.
 

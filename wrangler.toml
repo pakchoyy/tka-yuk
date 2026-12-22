@@ -1,4 +1,4 @@
-# Worker terpisah untuk tka-yuk.web.id (latihan soal TKA SD). Deploy: cd tka-yuk && npx wrangler deploy
+# Worker TKA Yuk (tka-yuk.web.id). Deploy: npx wrangler deploy
 name = "tka-yuk"
 main = "src/index.ts"
 compatibility_date = "2025-01-01"

@@ -13,7 +13,7 @@ Pertahankan yang sehat, ganti hanya dengan alasan. Stack sekarang sehat: 106 tes
 | Berkas/gambar | Aset statis terpisah, dimuat malas; tanpa base64 di rute (PRD §9) | Landing sekarang masih menyisipkan WebP base64 dalam kode: dipindah di Tahap 1 |
 | Auth | Google OIDC lewat pustaka terpelihara (usulan `arctic`) + sesi **tersimpan di D1** (dapat dicabut) | PRD §9 melarang kripto buatan sendiri; sesi server memudahkan suspend dan keluar dari semua perangkat. **BLOCKED B03** untuk kredensial |
 | Pembayaran | Antarmuka `PaymentProvider` + adaptor; sandbox dulu | **BLOCKED B02**; tidak ada checkout langsung sebelum disetujui |
-| Tes | `node --test` seperti sekarang, folder `tka-yuk/test/`, skrip `npm run test:tka`, ditambahkan ke CI | Satu pipeline |
+| Tes | `node --test` seperti sekarang, folder `test/`, skrip `npm run test:tka`, ditambahkan ke CI | Satu pipeline |
 
 ## 3. Yang dipakai ulang dari CBT Yuk dan yang tidak
 Dipakai ulang (disalin sebagai kode, bukan dibagikan, sesuai pilihan B): data 180 butir sebagai **benih** konten, skoring `score.ts`, pola cookie/state OAuth, gaya uji aksesibilitas.
@@ -23,7 +23,7 @@ Tidak dipakai ulang: `tenant.ts` dan pembungkus D1 berbatas `school_id` (asumsi 
 Mengikuti `07_DATA_AKSES_DAN_API.md` apa adanya (users, user_roles, learner_profiles, guardian_links, classes, memberships, invites, content *_versions, attempts, responses, learning_events, skill_evidence, orders, payment_events, entitlements, admin_grants, threads, certificates, audit_logs). Dua penyesuaian:
 - Butir latihan lama dimigrasi lewat skrip impor menjadi `item_versions` berstatus **DRAFT_REVIEW_REQUIRED**, dengan `skill`, `id` stabil, dan `reviewer` kosong; tidak ada yang terbit otomatis (A04).
 - Otorisasi dilakukan di lapisan repositori (fungsi `canReadProfile(user, learner)` dsb.), diuji per matriks akses §7. Tidak ada RLS.
-Migrasi: `tka-yuk/db/migrations/NNNN_*.sql`, berurutan, masing-masing dengan catatan rollback.
+Migrasi: `db/migrations/NNNN_*.sql`, berurutan, masing-masing dengan catatan rollback.
 
 ## 5. Penilaian, waktu, sinkronisasi
 - Semua nilai dan penentuan benar/salah di server. Kunci tidak dikirim ke klien untuk butir tryout dan konten Pro. Untuk contoh gratis, kunci boleh dikirim **setelah** jawaban diperiksa (mode Latihan), bukan di payload awal.
