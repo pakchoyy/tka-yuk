@@ -43,12 +43,12 @@ export function pasangKomunitas(app: Hono<{ Bindings: Env }>) {
   const kartu = (s: { csrf: string; admin: boolean; user: { id: string } }, p: Post, tautan: boolean) => `<section class="card lembar"><p class="small muted">${esc(depan(p.nama))} · ${tgl(p.dibuat_pada)}</p><p>${esc(p.isi).replace(/\n/g, "<br>")}</p><div class="row">${tautan ? `<a class="btn" href="/app/diskusi/${p.id}">Balasan (${p.balasan})</a>` : ""}${p.user_id !== s.user.id ? `<form method="post" action="/app/diskusi/${p.id}/lapor">${hidden("csrf", s.csrf)}<button class="btn" type="submit">Laporkan</button></form>` : ""}${p.user_id === s.user.id || s.admin ? `<form method="post" action="/app/diskusi/${p.id}/hapus">${hidden("csrf", s.csrf)}<button class="btn" type="submit">Hapus</button></form>` : ""}</div></section>`;
   const formulir = (csrf: string, induk: string) => `<form method="post" action="/app/diskusi" class="card">${hidden("csrf", csrf)}${hidden("induk", induk)}<label for="pesan"><b>${induk ? "Tulis balasan" : "Tulis pertanyaan atau cerita"}</b></label><textarea id="pesan" name="pesan" rows="3" minlength="2" maxlength="1000" required ${gaya}></textarea><button class="btn pri block" type="submit">Kirim</button></form>`;
   app.get("/app/diskusi", async (c) => {
-    const s = await siapa(c); if (!s) return c.redirect("/masuk", 302);
+    const s = await siapa(c); if (!s) return c.redirect("/masuk?ke=diskusi", 302);
     const p = (await s.db.prepare(`${PILIH} AND p.induk IS NULL ORDER BY p.dibuat_pada DESC LIMIT 30`).all()).results as Post[];
     return c.html(layar("Diskusi", `<h1>Diskusi orang tua dan guru</h1><p class="callout">Jangan menulis data pribadi anak (nama lengkap, sekolah, alamat, nomor HP).</p>${formulir(s.csrf, "")}${p.length ? p.map((x) => kartu(s, x, true)).join("") : "<p>Belum ada tulisan.</p>"}<a class="btn block" href="/app/profil">Kembali ke Profil</a>`));
   });
   app.get("/app/diskusi/:id", async (c) => {
-    const s = await siapa(c); if (!s) return c.redirect("/masuk", 302);
+    const s = await siapa(c); if (!s) return c.redirect("/masuk?ke=diskusi", 302);
     const p = (await s.db.prepare(`${PILIH} AND p.id = ? AND p.induk IS NULL`).bind(c.req.param("id")).all()).results[0] as Post | undefined;
     if (!p) return tidakAda(c);
     const b = (await s.db.prepare(`${PILIH} AND p.induk = ? ORDER BY p.dibuat_pada LIMIT 100`).bind(p.id).all()).results as Post[];

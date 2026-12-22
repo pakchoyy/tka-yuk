@@ -198,3 +198,11 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Proyek belum punya manifest, jadi dibuat `/manifest.webmanifest` (id dan start_url `/app`, scope `/`, standalone, ikon any dan maskable terpisah). Tidak ada service worker, dan tidak ditambahkan.
 - Alamat lama `/icon.svg` dialihkan ke ikon baru. Logo di kepala dan kaki halaman memakai ikon yang sama.
 - Uji lokal: semua ikon 200 dengan jenis dan ukuran benar, manifest terbaca Chromium tanpa galat pemasangan, 41 tes lulus. Belum diuji: pemasangan di Android dan iPhone sungguhan.
+
+## Header, menu, dan mode gelap menyeluruh (menunggu review, belum di-deploy)
+- `src/kepala.ts`: kepala bersama untuk halaman depan dan aplikasi. Lettering SVG asli tanpa font, kapsul kuning dihapus, "Yuk" versi kalem atas masukan pemilik.
+- Kontrol: akun (ikon + "Masuk", atau inisial ke Profil) dan menu. Isi menu hanya Mode gelap, Diskusi & Bantuan, Instal aplikasi, Akses Pro.
+- Mode gelap berlaku juga di `/`, `/masuk`, `/privasi`; dibaca server dari cookie `mode`, jadi tanpa kilatan. Bawaan tetap terang. Halaman depan kini `private, no-cache` karena memuat status akun.
+- `/masuk?ke=` memakai daftar tetap (guru, diskusi, paket). `/app/paket` selalu punya penjelasan; cara bayar hanya tampil untuk pendamping yang sudah masuk, dan pembayaran tetap mati.
+- Instal: `navigator.install` lalu `beforeinstallprompt`, hanya dari ketukan; selain itu langkah manual. Manifest tidak diubah, tidak ada service worker.
+- Uji lokal: 42 tes, tsc bersih, axe 0 pada 8 halaman di 320/360/390/430/1280 terang dan gelap, menu (fokus, Escape, klik luar, gulir), kembali setelah masuk, tema bertahan. Skenario instal memakai peristiwa tiruan; belum dicoba di HP sungguhan. Login Google sungguhan belum diuji ulang.

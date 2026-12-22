@@ -5,12 +5,12 @@
 export const TOKENS_CSS = `:root{
 --bg:#FBF3E1;--surface:#FFFDF5;--ink:#1F3B36;--fg:#1F3B36;--mut:#566B65;--rule:#E4D6B4;--shd:#E4D6B4;
 --pri:#087570;--pri-ink:#FFFFFF;--pri-soft:#DCEFE9;--pri-shd:#05514D;
---acc:#FFC94D;--sel:#FFE9A8;--sky:#BFE0FF;--pink:#FFC9D9;--mint:#CFEFE0;--on-fill:#1F3B36;--on-acc:#1F3B36;
+--acc:#FFC94D;--sel:#FFE9A8;--sky:#BFE0FF;--pink:#FFC9D9;--mint:#CFEFE0;--on-fill:#1F3B36;--on-acc:#1F3B36;--wm-tka:#123F31;--wm-yuk:#AB5300;
 --ok:#15803D;--warn:#B45309;--bad:#B91C1C;--ok-bg:#D5F0E4;--bad-bg:#FFE0DC;
 --r1:14px;--r2:22px;--rp:999px;
 --sh:0 2px 0 var(--shd),0 8px 16px rgba(60,45,10,.16);
 --line:var(--rule);--soft:var(--pri-soft);--hl:var(--acc);color-scheme:light}
-:root[data-mode=gelap]{--bg:#141F1D;--surface:#1E2B28;--ink:#F3EBD6;--fg:#F3EBD6;--mut:#B3C2BC;--rule:#2F413D;--shd:#0B1311;--pri:#34D3C1;--pri-ink:#04211E;--pri-soft:#17302D;--pri-shd:#168A7D;--acc:#FFC94D;--sel:#4A3D12;--sky:#2B4560;--pink:#5A3042;--mint:#1D4235;--on-fill:#F3EBD6;--ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--ok-bg:#1D4235;--bad-bg:#4A2522;--sh:0 2px 0 var(--shd),0 8px 16px rgba(0,0,0,.4);color-scheme:dark}
+:root[data-mode=gelap]{--bg:#141F1D;--surface:#1E2B28;--ink:#F3EBD6;--fg:#F3EBD6;--wm-tka:#F3EBD6;--wm-yuk:#FFBE4A;--mut:#B3C2BC;--rule:#2F413D;--shd:#0B1311;--pri:#34D3C1;--pri-ink:#04211E;--pri-soft:#17302D;--pri-shd:#168A7D;--acc:#FFC94D;--sel:#4A3D12;--sky:#2B4560;--pink:#5A3042;--mint:#1D4235;--on-fill:#F3EBD6;--ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--ok-bg:#1D4235;--bad-bg:#4A2522;--sh:0 2px 0 var(--shd),0 8px 16px rgba(0,0,0,.4);color-scheme:dark}
 `;
 
 // Tema warna utama yang bisa dipilih pengguna. Tiap tema hanya mengganti keluarga warna utama; kontrasnya dites di test/tka-yuk.test.ts.

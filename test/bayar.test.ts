@@ -27,6 +27,7 @@ test("bayar: mati secara bawaan; dinyalakan admin; paket terkunci sampai akses d
   assert.match(await mulai("matematika-1"), /sesi/);
   assert.equal(await mulai("matematika-3"), "/app/paket");
   assert.ok((await (await r("/app/paket", wali.ck)).text()).includes("Rp25.000"));
+  const anon = await (await r("/app/paket")).text(); assert.ok(anon.includes("Minta bantuan orang tua") && !anon.includes("Transfer ke rekening"), "cara bayar hanya untuk pendamping yang masuk");
   const id = (raw.prepare("SELECT id FROM users WHERE nama='Wali'").get() as { id: string }).id;
   assert.equal((await r(`/app/admin/akses/${id}`, wali.ck, { csrf: wali.csrf, aksi: "beri" })).status, 404, "tidak bisa memberi diri sendiri");
   await r(`/app/admin/akses/${id}`, bos.ck, { csrf: bos.csrf, aksi: "beri" });

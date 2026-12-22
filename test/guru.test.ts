@@ -16,6 +16,12 @@ test("guru: kelas, gabung dengan persetujuan wali, laporan tanpa data wali, akse
     return { ck, csrf };
   };
   assert.equal((await r("/app/guru")).headers.get("location"), "/masuk?ke=guru");
+  for (const [k, u] of [["diskusi", "/app/diskusi"], ["paket", "/app/paket"], ["https://jahat.example", "/app/profil"], ["constructor", "/app/profil"]]) {
+    const x = await r(`/masuk?ke=${k}`), ck = x.headers.getSetCookie().find((c) => c.startsWith("ke="))!.split(";")[0];
+    const y = await app.request(HOST + "/auth/dev", { method: "POST", headers: { cookie: ck, origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: "nama=Uji" }, env);
+    assert.equal(y.headers.get("location"), u, k);
+  }
+  assert.equal((await r("/app/diskusi")).headers.get("location"), "/masuk?ke=diskusi");
   const ke = kuki(await r("/masuk?ke=guru"), "ke");
   const dev = await r("/auth/dev", ke, { nama: "Pak Guru" });
   assert.equal(dev.headers.get("location"), "/app/guru", "guru kembali ke halaman kelas");

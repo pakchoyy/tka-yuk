@@ -1,7 +1,8 @@
 // Kerangka aplikasi Tahap 1: strip "Contoh data", bilah bawah (HP) atau rel samping (layar lebar), tanpa login, tanpa JavaScript.
 import { TOKENS_CSS, TEMA_CSS, FONT_STACK } from "../tokens";
 import { HEAD_IKON } from "../ikon";
-import { esc, MARK } from "../util";
+import { esc } from "../util";
+import { KEPALA_CSS, KONTROL, PANEL, merek } from "../kepala";
 
 export type Tab = "petualangan" | "latihan" | "tryout" | "profil" | "";
 
@@ -39,7 +40,7 @@ mark{background:var(--sel);color:var(--on-fill);padding:0 .2em;border-radius:8px
 a:focus-visible,summary:focus-visible,button:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--pri);outline-offset:3px}
 
 .ah{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;max-width:760px;margin:0 auto}.ah.wide{max-width:1040px}
-.brand{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:19px;text-decoration:none;min-height:44px;letter-spacing:-.02em}.brand b{background:var(--acc);color:var(--on-acc);padding:0 8px;border-radius:var(--rp)}.mark{width:32px;height:32px}
+${KEPALA_CSS}
 main{display:block;padding:6px 16px calc(100px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;outline:none}
 main.wide{max-width:1040px}main>*+*{margin-top:18px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--surface);border-top:1px solid var(--rule);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
@@ -117,8 +118,8 @@ export function appPage(o: PageOpts): string {
 <meta name="theme-color" content="#FBF3E1">
 ${HEAD_IKON}<style>${APP_CSS}</style></head><body${nav ? "" : ' class="nonav"'}>
 <a class="skip" href="#isi">Lewati ke isi</a>
-<header><div class="ah${o.wide ? " wide" : ""}"><a class="brand" href="/app" aria-label="TKA Yuk, beranda aplikasi">${MARK}<span>TKA <b>Yuk</b></span></a></div></header>
+<header><div class="ah${o.wide ? " wide" : ""}">${merek("/app", "TKA Yuk, beranda aplikasi")}${KONTROL}</div></header>
 <main id="isi" tabindex="-1"${o.wide ? ' class="wide"' : ""}>${o.body}</main>
 ${nav ? `<nav class="tabs" aria-label="Menu utama">${tabs}</nav>` : ""}
-</body></html>`;
+${PANEL}</body></html>`;
 }

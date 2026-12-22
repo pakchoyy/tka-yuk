@@ -30,7 +30,10 @@ function asalSama(c: C): boolean { const o = c.req.header("origin"); return !o |
 const tanpaDb = (c: C) => c.text("Akun belum diaktifkan", 503);
 const ke = (c: C, url: string) => c.redirect(url, 302);
 
-const setelahMasuk = (c: C) => { const g = getCookie(c, "ke") === "guru"; deleteCookie(c, "ke", { path: "/" }); return g ? "/app/guru" : "/app/profil"; };
+// Tujuan setelah masuk: daftar tetap, jadi tidak bisa dipakai mengalihkan ke situs lain.
+const TUJUAN: Record<string, string> = { guru: "/app/guru", diskusi: "/app/diskusi", paket: "/app/paket" };
+const tujuan = (k: string | undefined) => (k && Object.hasOwn(TUJUAN, k) ? TUJUAN[k] : "/app/profil");
+const setelahMasuk = (c: C) => { const t = tujuan(getCookie(c, "ke")); deleteCookie(c, "ke", { path: "/" }); return t; };
 async function masukkan(c: C, userId: string, now: number) {
   const token = await buatSesi(c.env.DB!, userId, c.req.header("user-agent") ?? "", now);
   setCookie(c, COOKIE_SESI, token, { path: "/", httpOnly: true, secure: aman(c), sameSite: "Lax", maxAge: MASA_SESI / 1000 });
@@ -44,11 +47,10 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     await next();
   });
   app.get("/masuk", async (c) => {
-    // Guru yang masuk dari tombol "guru" dikembalikan ke halaman kelas, bukan ke profil anak.
-    const guru = c.req.query("ke") === "guru";
-    if (c.env.DB && (await muat(c)).user) return ke(c, guru ? "/app/guru" : "/app/profil");
-    if (guru) setCookie(c, "ke", "guru", { path: "/", maxAge: 900, sameSite: "Lax", httpOnly: true, secure: new URL(c.req.url).protocol === "https:" }); else deleteCookie(c, "ke", { path: "/" });
-    return c.html(layarMasuk(!!c.env.DB, c.env.DEV_LOGIN === "1"), 200, { "X-Robots-Tag": "noindex" });
+    const k = c.req.query("ke") ?? "", ada = Object.hasOwn(TUJUAN, k);
+    if (c.env.DB && (await muat(c)).user) return ke(c, tujuan(k));
+    if (ada) setCookie(c, "ke", k, { path: "/", maxAge: 900, sameSite: "Lax", httpOnly: true, secure: new URL(c.req.url).protocol === "https:" }); else deleteCookie(c, "ke", { path: "/" });
+    return c.html(layarMasuk(!!c.env.DB, c.env.DEV_LOGIN === "1", k), 200, { "X-Robots-Tag": "noindex" });
   });
   const noindex = { "X-Robots-Tag": "noindex" };
   const siapGoogle = (c: C) => !!(c.env.DB && c.env.GOOGLE_CLIENT_ID && c.env.GOOGLE_CLIENT_SECRET);

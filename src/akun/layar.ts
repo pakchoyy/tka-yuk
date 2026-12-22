@@ -26,9 +26,10 @@ ${s.adaCatatanTamu && s.anak.length ? `<a class="btn block" href="/app/impor-tam
   return appPage({ title: "Profil", active: "profil", body: `<h1>Profil</h1>${pesanKartu(s.pesan ?? "")}${akun}<a class="btn block" href="/app/buku">Catatan latihan</a>${kartuMode(!!s.gelap)}${kartuWarna(s.tema)}<p class="small muted"><a href="/privasi">Kebijakan privasi</a></p>` });
 }
 
-export function layarMasuk(dbAktif: boolean, devLogin: boolean): string {
+const ALASAN: Record<string, string> = { diskusi: "Diskusi dan bantuan khusus untuk orang tua dan guru. Masuk dulu untuk membukanya.", paket: "Akses Pro diurus orang tua atau guru. Masuk dulu untuk melihatnya." };
+export function layarMasuk(dbAktif: boolean, devLogin: boolean, dari = ""): string {
   return appPage({ title: "Masuk", active: "profil", body: `<h1>Masuk</h1>
-${dbAktif ? "" : `<p class="callout">Akun belum diaktifkan di versi pratinjau ini.</p>`}
+${Object.hasOwn(ALASAN, dari) ? `<p class="callout">${ALASAN[dari]}</p>` : ""}${dbAktif ? "" : `<p class="callout">Akun belum diaktifkan di versi pratinjau ini.</p>`}
 <section class="card"><p>Untuk orang tua dan guru, pakai akun Google. Anak tidak perlu punya akun.</p><a class="btn pri block" href="/auth/google">Masuk dengan Google</a><p class="small muted">Kami hanya menyimpan nama dan email Anda, serta nama panggilan anak. <a href="/privasi">Kebijakan privasi</a></p></section>
 ${devLogin && dbAktif ? `<section class="card"><h2>Masuk uji coba</h2><p class="small muted">Hanya untuk pengembangan lokal.</p><form method="post" action="/auth/dev"><label for="dn"><b>Nama</b></label><input id="dn" name="nama" required maxlength="40" style="min-height:48px;width:100%;border-radius:14px;border:2px solid var(--rule);padding:0 14px;font:inherit;background:var(--surface);color:var(--fg)"><button class="btn pri block" type="submit">Masuk uji coba</button></form></section>` : ""}` });
 }

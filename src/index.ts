@@ -17,7 +17,8 @@ import { ikon } from "./ikon";
 import tempat from "./img/tempat.webp";
 import dunia from "./img/dunia.webp"; // ikut Worker (aturan Data di wrangler.toml), turunan peta tanpa tulisan
 import { atur } from "./bayar/inti";
-import { SITE } from "./util";
+import { SITE, esc } from "./util";
+import { AKUN_TAMU, MENU_JS, akunMasuk } from "./kepala";
 import { bacaSesi } from "./auth/sesi";
 import { bolehBaca, bersihkanProfilTerhapus, daftarAnak, progresAnak } from "./akun/repo";
 import { beranda, latihan, peta } from "./app/screens";
@@ -32,13 +33,29 @@ const canonicalHost = (e: Env) => new URL(e.SITE_URL ?? SITE).host;
 const isPreview = (host: string, e: Env) => host !== canonicalHost(e);
 const noindexIfPreview = (host: string, e: Env): Record<string, string> => (isPreview(host, e) ? { "X-Robots-Tag": "noindex" } : {});
 
+// Semua halaman: tema pilihan (cookie) dan inisial akun disisipkan di server, jadi tidak ada kilatan tema.
+app.use("*", async (c, next) => {
+  await next();
+  if (!(c.res.headers.get("content-type") ?? "").includes("text/html")) return;
+  const tema = temaDipilih(c), gelap = getCookie(c, "mode") === "gelap", token = getCookie(c, "sesi"), db = c.env?.DB;
+  const user = db && token ? await bacaSesi(db, token, Date.now()).catch(() => null) : null;
+  if (tema === "teal" && !gelap && !user) return;
+  let html = await c.res.text();
+  const atribut = (tema !== "teal" ? ` data-tema="${tema}"` : "") + (gelap ? ' data-mode="gelap"' : "");
+  if (atribut) html = html.replace('<html lang="id">', `<html lang="id"${atribut}>`);
+  if (gelap) html = html.replace('name="theme-color" content="#FBF3E1"', 'name="theme-color" content="#141F1D"');
+  if (user) html = html.replace(AKUN_TAMU, () => akunMasuk(user.nama, esc));
+  c.res = new Response(html, c.res);
+});
+app.get("/js/menu.js", (c) => c.body(MENU_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=300" }));
+
 app.get("/img/tempat.webp", (c) => c.body(tempat, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/img/dunia.webp", (c) => c.body(dunia, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/", async (c) => {
   const host = new URL(c.req.url).host;
   // Keterangan Gratis/Pro mengikuti pengaturan admin; bila database tidak terbaca, bagian harga tidak ditampilkan.
   const akses = c.env.DB ? await atur(c.env.DB).catch(() => null) : null;
-  return c.html(landingPage(c.env.SITE_URL ?? SITE, akses), 200, { "Cache-Control": "public, max-age=300", ...noindexIfPreview(host, c.env) });
+  return c.html(landingPage(c.env.SITE_URL ?? SITE, akses), 200, { "Cache-Control": "private, no-cache", ...noindexIfPreview(host, c.env) });
 });
 
 // Aplikasi: selalu noindex, tidak disimpan di cache bersama.
@@ -47,16 +64,11 @@ const gate: MiddlewareHandler<{ Bindings: Env }> = async (c, next) => {
   await next();
   c.header("X-Robots-Tag", "noindex, nofollow");
   if (!c.res.headers.has("Cache-Control")) c.header("Cache-Control", "private, no-cache");
-  // Tema warna pilihan pengguna (cookie): disisipkan sebagai atribut data-tema pada <html>, tanpa JavaScript.
-  const tema = temaDipilih(c);
   // Skrip sinkron hanya untuk wali yang sudah memilih profil anak; tamu tetap tanpa JavaScript.
   const sinkron = !!env.DB && !!getCookie(c, "anak");
-  const gelap = getCookie(c, "mode") === "gelap";
-  if ((tema !== "teal" || gelap || sinkron) && (c.res.headers.get("content-type") ?? "").includes("text/html")) {
+  if (sinkron && (c.res.headers.get("content-type") ?? "").includes("text/html")) {
     let html = await c.res.text();
-    const atribut = (tema !== "teal" ? ` data-tema="${tema}"` : "") + (gelap ? ' data-mode="gelap"' : "");
-    if (atribut) html = html.replace('<html lang="id">', `<html lang="id"${atribut}>`);
-    if (sinkron) html = html.replace("</body>", '<script src="/js/sinkron.js" defer></script></body>');
+    html = html.replace("</body>", '<script src="/js/sinkron.js" defer></script></body>');
     c.res = new Response(html, c.res);
   }
 };

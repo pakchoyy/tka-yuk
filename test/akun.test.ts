@@ -206,7 +206,7 @@ test("tka akun: profil dipakai, skrip sinkron hanya untuk wali, /app/sinkron mem
   const id = anak.split(".")[0];
   const ck = `${x.cookie}; anak=${anak}`;
   assert.ok((await (await x.r("GET", "/app/peta", { cookie: ck })).text()).includes("/js/sinkron.js"));
-  assert.ok(!(await (await x.r("GET", "/app/peta")).text()).includes("<script"), "tamu tanpa JavaScript");
+  assert.ok(!(await (await x.r("GET", "/app/peta")).text()).replace('<script src="/js/menu.js" defer></script>', "").includes("<script"), "tamu hanya memuat skrip menu");
   const s = await x.r("GET", "/app/sinkron", { cookie: ck });
   assert.equal(s.headers.get("cache-control"), "no-store");
   assert.deepEqual(await s.json(), { aktif: true, anak: id, csrf: x.csrf });

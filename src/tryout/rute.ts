@@ -89,11 +89,15 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     return c.redirect(`/app/tryout/sesi/${await mulai(s.db, s.anak, paket, Date.now())}/1`, 302);
   });
 
+  // Penjelasan Pro. Anak dan tamu diarahkan ke pendamping; tidak ada pembayaran di halaman ini.
   app.get("/app/paket", async (c) => {
-    const s = await siapa(c); if ("gagal" in s) return c.html(s.gagal!);
-    const a = await atur(s.db), s2 = await sampai(s.db, s.uid);
-    if (!a.aktif) return c.redirect("/app/tryout", 302);
-    return c.html(layar("Akses lengkap", `<h1>Akses lengkap</h1><section class="card">${s2 > Date.now() ? `<p class="status ok">${icon("cek")} Aktif sampai ${tgl(s2)}</p>` : `<p>Semua paket tryout selama ${a.hari} hari: <b>${rupiah(a.harga)}</b>.</p><h2>Cara bayar</h2><p>${teks(a.cara)}</p><p class="small muted">Setelah membayar, akses diaktifkan oleh admin, tidak otomatis.</p>`}</section><a class="btn pri block" href="/app/tryout">Kembali ke tryout</a>`));
+    const db = c.env.DB, a = db ? await atur(db) : null, user = db ? await bacaSesi(db, getCookie(c, "sesi"), Date.now()) : null;
+    const tampil = (isi: string) => c.html(layar("Akses Pro", `<h1>Akses Pro</h1><section class="card">${isi}</section><a class="btn block" href="/app/tryout">Ke daftar tryout</a>`));
+    if (!db || !a?.aktif) return tampil(`<p class="status mut">${icon("info")} Belum dijual</p><p>Pro adalah akses berbayar. Saat ini belum dijual, jadi semua misi yang sudah terbuka dan semua paket tryout bisa dipakai tanpa membayar.</p>`);
+    const isi = `<p>Pro membuka semua paket tryout selama ${a.hari} hari: <b>${rupiah(a.harga)}</b>.</p>`;
+    if (!user) return tampil(`${isi}<h2>Minta bantuan orang tua atau guru</h2><p>Akses Pro diurus orang tua atau guru lewat akunnya. Anak tidak perlu membayar apa pun di sini.</p><a class="btn pri block" href="/masuk?ke=paket">Masuk sebagai orang tua atau guru</a>`);
+    const s2 = await sampai(db, user.id);
+    return tampil(s2 > Date.now() ? `<p class="status ok">${icon("cek")} Aktif sampai ${tgl(s2)}</p>` : `${isi}<p class="callout">Bagian ini untuk orang tua atau guru.</p><h2>Cara bayar</h2><p>${teks(a.cara)}</p><p class="small muted">Setelah membayar, akses diaktifkan oleh admin, tidak otomatis.</p>`);
   });
 
   app.get("/app/tryout/sesi/:id/hasil", async (c) => {
