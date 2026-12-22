@@ -211,3 +211,8 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 ## Logo dan ikon warna teal (menunggu review, belum di-deploy)
 - Semua berkas `src/icons/` dibuat ulang dari gambar teal kiriman pemilik (hanya potong dan ubah ukuran). Favicon 16/32/48 dipotong lebih rapat. Versi ikon naik ke `?v=2`. Manifest (id, scope, start_url) tetap.
 - Uji lokal: semua ikon terbuka, manifest tanpa galat, 42 tes, tsc bersih. Belum dicoba dipasang di HP sungguhan.
+
+## Tulisan merek "TKA Yuk" baru (menunggu review, belum di-deploy)
+- Pilihan pemilik: huruf A (Baloo 2, SIL OFL 1.1), variasi A2 yang dikembangkan. Dipasang sebagai garis luar SVG di `src/kepala.ts`, tanpa memuat font.
+- "TKA" teal tua, "Yuk" oranye bergoyang. Kontras "Yuk" di krem 3,86 (tulisan logo besar), di gelap 9,59.
+- Uji lokal: 42 tes, tsc bersih, header 320 sampai 1280 terang dan gelap tanpa tabrakan, axe 0.
