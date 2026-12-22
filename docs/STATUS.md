@@ -163,7 +163,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Migrasi `0002`–`0006` diterapkan ke D1 `tka-yuk`, secret `ADMIN_EMAILS` dipasang, Tahap 3–8 tayang di `tka-yuk.pulsachoy.workers.dev`. Domain resmi belum disambungkan, pembayaran MATI.
 - Dicek dari luar: halaman publik 200, halaman akun meminta masuk, `/app/admin` 404 tanpa masuk, `/auth/google` mengarah ke Google. Fitur setelah masuk belum dicoba di situs sungguhan.
 
-## Lepas dari CBT Yuk + perapian UI/UX (belum di-deploy)
+## Lepas dari CBT Yuk + perapian UI/UX (sudah tayang di alamat uji; tryout tamu dicoba langsung di sana)
 - Tidak ada lagi tautan atau penyebutan CBT Yuk di halaman. Tombol paket membuka `/app/tryout/<paket>` di situs ini; tryout bisa tanpa daftar (cookie perangkat, tanpa tulisan D1), hasil tersimpan bila wali masuk.
 - Layar rancangan berdata contoh dihapus. Beranda, Peta, Latihan memakai progres akun atau catatan perangkat. `/app` kini terbuka juga di domain utama (tetap noindex); `LATIHAN_BASE` dan `APP_PREVIEW` dihapus.
 - Soal tryout: sisa waktu selalu terlihat, menu bawah disembunyikan, daftar nomor dilipat, tombol simpan dan keluar. Klaim halaman depan disesuaikan dengan fitur yang ada.
