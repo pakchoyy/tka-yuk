@@ -174,3 +174,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Istilah diganti: cek mandiri = kuis akhir, Buku Ulanganku = Catatan latihan, elemen/keterampilan = materi/bagian, butir = soal, dibantu = memakai petunjuk, wali = orang tua.
 - `/masuk?ke=guru` membawa guru ke halaman kelas setelah masuk. Pengguna yang sudah masuk tidak melihat halaman masuk lagi.
 - Diperiksa: depan, masuk, latihan, misi, guru, profil di 320/390/768/1280 px, terang dan gelap, axe: 0 masalah. Belum diuji ke orang tua atau guru sungguhan.
+
+## Soal disesuaikan dengan kerangka TKA SD (belum di-deploy)
+- 7 soal Matematika diganti, 14 teks Bahasa Indonesia ditulis ulang, Geometri dan Pengukuran digabung. Kunci dan bentuk soal per nomor tidak berubah. Rincian di `docs/SOURCE_AUDIT.md` §7.
+- Uji: 41 tes lulus, tsc bersih, gambar baru dicek di lebar 390 px dan tidak melebar di 320 px (halaman uji lepas, bukan aplikasi penuh).

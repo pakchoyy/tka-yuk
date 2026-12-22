@@ -122,44 +122,45 @@ export const P: Paket = {
   minutes: 75,
   stims: {
     payung: `<p class="lt-tt">Teks 1 · Payung Kuning</p>
-<p>(1) Hujan turun deras ketika bel pulang berbunyi. Sinta berdiri di teras kelas sambil memeluk tasnya. Ia lupa membawa payung. Di sampingnya, Laras, murid baru yang pendiam, membuka payung kuningnya.</p>
-<p>(2) Selama dua minggu, Sinta jarang mengajak Laras bicara. Menurutnya, Laras sombong karena selalu duduk sendirian saat istirahat. "Mau pulang bersama? Rumah kita searah," kata Laras pelan. Sinta ragu, tetapi akhirnya mengangguk.</p>
-<p>(3) Di bawah payung yang sempit, keduanya berjalan berdempetan. Laras bercerita bahwa ia baru pindah dari Kupang dan masih malu karena belum punya teman. Sinta tertegun. Ternyata Laras bukan sombong, melainkan pemalu. Pipi Sinta terasa panas karena ia sudah berprasangka buruk.</p>
-<p>(4) Keesokan harinya, Sinta menarik kursinya ke samping meja Laras. "Mulai sekarang, kita makan bekal bersama, ya," ajaknya. Laras tersenyum lebar. Laras yang ringan tangan sering membantu Sinta memahami soal pecahan, sedangkan Sinta mengajari Laras menari. Sejak hari itu, mereka bagai aur dengan tebing.</p>`,
+<p>(1) Bel pulang berbunyi. Hujan turun deras sekali. Air menggenang di halaman sekolah. Sinta berdiri di teras kelas. Ia lupa membawa payung. Laras berdiri di sampingnya. Laras adalah murid baru yang pendiam. Ia membuka payung kuningnya.</p>
+<p>(2) Selama ini, Sinta jarang mengajak Laras bicara. Menurutnya, Laras sombong. Laras selalu duduk sendirian saat istirahat. "Mau pulang bersama?" tanya Laras pelan. "Rumah kita searah." Sinta ragu sejenak. Akhirnya, ia mengangguk.</p>
+<p>(3) Payung itu sempit. Keduanya berjalan berdempetan. Laras bercerita tentang dirinya. Ia baru pindah dari Kupang. Ia masih malu dan belum punya teman. Sinta tertegun mendengarnya. Ternyata Laras bukan sombong, melainkan pemalu. Pipi Sinta terasa panas. Ia sudah berprasangka buruk kepada Laras.</p>
+<p>(4) Keesokan harinya, Sinta menarik kursinya. Ia duduk di samping Laras. "Kita makan bekal bersama, ya," ajaknya. Laras tersenyum lebar. Sejak hari itu, mereka selalu bersama. Laras yang ringan tangan sering membantu Sinta. Ia menjelaskan soal pecahan dengan sabar. Sebaliknya, Sinta mengajari Laras menari. Mereka bagai aur dengan tebing.</p>`,
     kincir: `<p class="lt-tt">Teks 2 · Membuat Kincir Angin Kertas</p>
+<p>Kamu ingin membuat mainan sendiri? Cobalah membuat kincir angin kertas. Kincir ini mudah dibuat.</p>
 <p><b>Bahan dan alat:</b> selembar kertas origami persegi (15 cm × 15 cm), sebatang sedotan, sebuah paku payung, gunting, penggaris, dan pensil.</p>
 <p><b>Langkah-langkah:</b></p>
-<p>1. Dengan penggaris dan pensil, tariklah dua garis diagonal dari sudut ke sudut sehingga terbentuk tanda silang.</p>
-<p>2. Guntinglah setiap garis dari sudut ke arah tengah, tetapi berhentilah kira-kira 2 cm sebelum titik tengah.</p>
-<p>3. Lipatlah satu ujung dari setiap bagian secara selang-seling ke titik tengah. Jangan menekan lipatannya.</p>
-<p>4. Tusukkan paku payung tepat di titik tengah sehingga keempat ujung tertahan.</p>
-<p>5. Tancapkan paku payung itu pada ujung atas sedotan. Sisakan sedikit celah agar kincir dapat berputar.</p>
-<p><b>Catatan:</b> Berhati-hatilah saat memakai gunting dan paku payung. Mintalah bantuan orang dewasa. Kincir siap ditiup atau dibawa berlari melawan arah angin.</p>`,
+<p>1. Siapkan penggaris dan pensil. Tariklah garis diagonal dari sudut ke sudut. Buatlah dua garis sehingga terbentuk tanda silang.</p>
+<p>2. Guntinglah setiap garis dari sudut. Arahkan gunting ke titik tengah. Berhentilah kira-kira 2 cm sebelum titik tengah.</p>
+<p>3. Lipatlah satu ujung dari setiap bagian. Lipat secara selang-seling ke titik tengah. Jangan menekan lipatannya.</p>
+<p>4. Tusukkan paku payung tepat di titik tengah. Pastikan keempat ujung tertahan.</p>
+<p>5. Tancapkan paku payung pada ujung atas sedotan. Sisakan sedikit celah. Celah itu membuat kincir dapat berputar.</p>
+<p><b>Catatan:</b> Berhati-hatilah memakai gunting dan paku payung. Mintalah bantuan orang dewasa. Sekarang kincirmu siap dimainkan. Tiuplah kincir itu perlahan. Kamu juga dapat membawanya berlari. Berlarilah melawan arah angin. Kincir akan berputar dengan cepat. Ajaklah temanmu bermain bersama di halaman.</p>`,
     darmo: `<p class="lt-tt">Teks 3 · Pak Darmo, Penemu Pompa Bambu</p>
-<p>(1) Darmo Sutejo lahir di Desa Watugede, sebuah desa di lereng bukit, pada tahun 1948. Sejak kecil ia gemar membongkar mainan untuk melihat isinya. Ia hanya bersekolah sampai kelas enam karena harus membantu orang tuanya di ladang.</p>
-<p>(2) Setiap musim kemarau, warga Watugede kesulitan air. Sungai mengalir di bawah bukit, sedangkan sawah berada di atas. Kaum perempuan dan anak-anak harus memikul ember naik-turun bukit setiap pagi.</p>
-<p>(3) Pada tahun 1979, Darmo mulai membuat pompa dari bahan di sekitarnya. Ia memakai roda kayu besar yang diputar oleh arus sungai. Pada pinggir roda itu diikatkan tabung-tabung bambu. Ketika roda berputar, tabung menyendok air dari sungai lalu menumpahkannya ke talang di atas. Dari talang, air mengalir ke bak penampungan di tepi sawah.</p>
-<p>(4) Percobaannya tidak langsung berhasil. Roda pertamanya patah diterjang banjir. Beberapa warga menertawakannya dan menyebut usahanya seperti membuang garam ke laut. Darmo tidak patah arang. Ia memperkuat poros rodanya dengan kayu jati dan mencobanya lagi.</p>
-<p>(5) Tiga tahun kemudian, pompa bambu itu mampu mengairi sepuluh hektare sawah. Warga tidak perlu lagi memikul air. Pada tahun 1990, Darmo menerima penghargaan dari pemerintah daerah. Kini, ia mengajari pemuda dari desa-desa lain membuat pompa serupa tanpa memungut bayaran.</p>`,
+<p>(1) Darmo Sutejo lahir di Desa Watugede pada tahun 1948. Sejak kecil ia gemar membongkar mainan. Ia ingin melihat isinya. Darmo bersekolah sampai kelas enam. Setelah itu, ia membantu orang tuanya di ladang.</p>
+<p>(2) Setiap kemarau, warga Watugede kesulitan air. Sungai mengalir di bawah bukit. Sawah berada di atas bukit. Warga harus memikul ember setiap pagi. Mereka berjalan naik-turun bukit.</p>
+<p>(3) Pada tahun 1979, Darmo mulai membuat pompa. Bahannya kayu dan bambu di sekitarnya. Ia membuat roda kayu besar. Arus sungai memutar roda itu. Di pinggir roda ada tabung-tabung bambu. Tabung itu menyendok air dari sungai. Air lalu tumpah ke talang di atas. Dari talang, air mengalir ke sawah.</p>
+<p>(4) Percobaannya tidak langsung berhasil. Roda pertamanya patah diterjang banjir. Beberapa warga menertawakannya. "Usahamu seperti membuang garam ke laut," kata mereka. Darmo tidak patah arang. Ia memperkuat rodanya dengan kayu jati. Lalu, ia mencobanya lagi.</p>
+<p>(5) Tiga tahun setelah tahun 1979, pompa itu berhasil. Pompa bambu itu mengairi sepuluh hektare sawah. Warga tidak perlu lagi memikul air. Pada tahun 1990, Darmo menerima penghargaan dari pemerintah daerah. Kini, ia mengajari pemuda dari desa lain. Ia tidak memungut bayaran.</p>`,
     surat: `<p class="lt-tt">Teks 4 · Surat untuk Bima</p>
 <p style="text-align:right">Palu, 10 Oktober 2026</p>
 <p>Bima yang baik,</p>
-<p>(1) Apa kabar? Semoga kamu dan keluarga di Makassar sehat-sehat saja. Kabarku di Palu baik. Minggu lalu aku mewakili sekolah dalam lomba membaca puisi tingkat kecamatan. Awalnya aku gugup karena harus tampil di depan ratusan orang. Bu Rina, guruku, menyarankan aku berlatih di depan cermin setiap hari. Hasilnya, aku meraih juara kedua!</p>
-<p>(2) Bima, pada liburan semester nanti, tepatnya tanggal 22 Desember, sekolahku mengadakan pentas seni. Aku akan membacakan puisi lagi. Kalau kamu jadi berlibur ke rumah Nenek di Palu, datanglah menonton. Acaranya dimulai pukul 08.00 di aula sekolah.</p>
-<p>(3) Oh ya, bagaimana kabar ikan cupangmu? Apakah sudah bertelur? Balas suratku, ya.</p>
+<p>(1) Apa kabar? Semoga kamu di Makassar sehat-sehat saja. Kabarku di Palu baik. Minggu lalu aku ikut lomba membaca puisi. Aku mewakili sekolah di tingkat kecamatan. Awalnya aku gugup sekali. Aku harus tampil di depan ratusan orang. Bu Rina, guruku, memberi saran. Aku berlatih di depan cermin setiap hari. Hasilnya, aku meraih juara kedua! Orang tuaku sangat bangga.</p>
+<p>(2) Bima, aku punya kabar lain. Sekolahku akan mengadakan pentas seni. Acaranya pada tanggal 22 Desember. Saat itu sudah libur semester. Aku akan membacakan puisi lagi. Teman-temanku akan menari dan bernyanyi. Apakah kamu jadi berlibur ke rumah Nenek di Palu? Kalau jadi, datanglah menonton. Acaranya dimulai pukul 08.00. Tempatnya di aula sekolah.</p>
+<p>(3) Bagaimana kabar ikan cupangmu? Apakah ikan itu sudah bertelur? Aku juga ingin memelihara ikan. Ibu sudah mengizinkan aku kemarin. Ceritakan cara merawatnya kepadaku, ya. Balas suratku segera. Aku selalu menunggu kabar darimu.</p>
 <p>Salam hangat,<br>Sahabatmu, Dimas</p>`,
     taman: `<p class="lt-tt">Teks 5 · Taman Sekar Arum</p>
-<p>(1) Taman Sekar Arum terletak di tengah Kota Banyuasri. Gerbang utamanya berada di sisi selatan, menghadap ke Jalan Melati.</p>
-<p>(2) Begitu melewati gerbang, pengunjung disambut jalan setapak berlapis batu yang lurus ke utara. Tepat di tengah taman terdapat kolam bundar dengan air mancur. Bunga teratai merah muda mengapung di antara ikan-ikan koi yang berenang lincah.</p>
-<p>(3) Di sebelah barat kolam terdapat taman bermain dengan ayunan, perosotan, dan jungkat-jungkit. Lantainya dilapisi karet lembut agar anak-anak tidak terluka saat terjatuh. Di sebelah timur kolam berdiri sebuah gazebo kayu beratap ijuk, tempat pengunjung beristirahat.</p>
-<p>(4) Bagian utara taman dipenuhi pohon trembesi yang rindang. Di bawahnya berdiri perpustakaan mini berbentuk rumah panggung. Udara di sana sejuk dan tenang, cocok untuk membaca buku.</p>
-<p>(5) Setiap Minggu pagi, taman ini ramai oleh warga yang berolahraga. Pengelola taman meminta pengunjung membuang sampah pada tempatnya dan tidak memetik bunga.</p>`,
+<p>(1) Taman Sekar Arum berada di tengah Kota Banyuasri. Gerbang utamanya berada di sisi selatan. Gerbang itu menghadap ke Jalan Melati.</p>
+<p>(2) Dari gerbang, ada jalan setapak berbatu. Jalan itu lurus ke utara. Tepat di tengah taman terdapat kolam bundar. Air mancur menghiasi kolam itu. Bunga teratai merah muda mengapung di air. Ikan-ikan koi berenang dengan lincah.</p>
+<p>(3) Di sebelah barat kolam terdapat taman bermain. Ada ayunan, perosotan, dan jungkat-jungkit. Lantainya dilapisi karet lembut. Anak-anak aman saat terjatuh. Di sebelah timur kolam berdiri sebuah gazebo. Gazebo itu terbuat dari kayu. Atapnya terbuat dari ijuk. Pengunjung dapat beristirahat di sana.</p>
+<p>(4) Bagian utara taman sangat rindang. Banyak pohon trembesi tumbuh di sana. Di bawahnya berdiri perpustakaan mini. Bentuknya seperti rumah panggung. Udaranya sejuk dan tenang. Tempat ini cocok untuk membaca buku.</p>
+<p>(5) Taman ini ramai setiap Minggu pagi. Warga datang untuk berolahraga. Ada yang berlari dan bersepeda. Pengelola taman membuat dua aturan. Buanglah sampah pada tempatnya. Jangan memetik bunga di taman.</p>`,
   },
   qs: [
     // ---- Teks 1 · Payung Kuning ----
     { t: "pg", tag: "A.4 Informasi tersurat · PG", stim: "payung", q: "Mengapa Sinta mengira Laras sombong?",
       opts: ["Laras selalu duduk sendirian saat istirahat.", "Laras tidak mau meminjamkan payungnya.", "Laras berasal dari Kupang.", "Laras tidak pernah menjawab sapaan Sinta."], ans: 0,
-      why: "Paragraf (2): \"Menurutnya, Laras sombong karena selalu duduk sendirian saat istirahat.\" Laras justru menawarkan payungnya (B salah). Asal Kupang bukan alasan Sinta (C), dan teks tidak menyebut Laras menolak sapaan (D).\n**Trik:** pertanyaan \"mengapa\" dijawab oleh kalimat yang memuat kata \"karena\"." },
+      why: "Paragraf (2): \"Menurutnya, Laras sombong. Laras selalu duduk sendirian saat istirahat.\" Laras justru menawarkan payungnya (B salah). Asal Kupang bukan alasan Sinta (C), dan teks tidak menyebut Laras menolak sapaan (D).\n**Trik:** alasan sering ditulis tepat setelah dugaan tokoh, walaupun tanpa kata \"karena\"." },
     { t: "pg", tag: "B.1 Ide pokok · PG", stim: "payung", q: "Ide pokok paragraf (3) adalah ….",
       opts: ["Sinta dan Laras berjalan berdempetan di bawah payung.", "Sinta menyadari bahwa Laras bukan sombong, melainkan pemalu.", "Laras pindah dari Kupang ke sekolah Sinta.", "Payung Laras terlalu sempit untuk berdua."], ans: 1,
       why: "Seluruh kalimat paragraf (3) mengarah pada kesadaran Sinta: Laras bercerita, Sinta tertegun, lalu tahu Laras pemalu. A, C, dan D hanya rincian pendukung.\n**Trik:** ide pokok adalah hal yang dibahas oleh semua kalimat, bukan satu rincian kecil." },
@@ -168,7 +169,7 @@ export const P: Paket = {
       why: "Laras pemalu (paragraf 3), ringan tangan membantu Sinta memahami pecahan (suka menolong), dan menawarkan payung kepada Sinta yang selama ini menjauhinya (baik hati). \"Sombong\" hanyalah prasangka Sinta yang terbukti salah. Laras tidak menyimpan dendam; ia tersenyum lebar saat diajak.\n**Trik:** watak harus dibuktikan oleh tindakan atau ucapan tokoh, bukan oleh dugaan tokoh lain." },
     { t: "pg", tag: "B.3 Makna ungkapan · PG", stim: "payung", q: "Makna ungkapan **ringan tangan** pada paragraf (4) adalah ….",
       opts: ["tangannya kurus dan kecil", "suka memukul orang lain", "suka membantu orang lain", "cepat lelah ketika bekerja"], ans: 2,
-      why: "Kalimatnya: Laras yang ringan tangan sering membantu Sinta memahami soal pecahan. Jadi ringan tangan berarti suka membantu. A memaknai kata per kata; B adalah makna lain yang tidak cocok dengan konteks membantu.\n**Trik:** ungkapan dimaknai dari konteks kalimatnya, bukan dari arti kata satu per satu." },
+      why: "Kalimatnya: Laras yang ringan tangan sering membantu Sinta. Jadi ringan tangan berarti suka membantu. A memaknai kata per kata; B adalah makna lain yang tidak cocok dengan konteks membantu.\n**Trik:** ungkapan dimaknai dari konteks kalimatnya, bukan dari arti kata satu per satu." },
     { t: "pg", tag: "B.3 Makna ungkapan · PG", stim: "payung", q: "Ungkapan **bagai aur dengan tebing** menggambarkan hubungan Sinta dan Laras yang ….",
       opts: ["sering bertengkar", "berwajah sangat mirip", "saling bersaing dalam pelajaran", "saling membantu satu sama lain"], ans: 3,
       why: "Kalimat sebelumnya menjelaskan Laras membantu Sinta belajar pecahan dan Sinta mengajari Laras menari. Aur (bambu) menahan tanah tebing, tebing menjadi tempat aur tumbuh: saling membantu. \"Berwajah mirip\" adalah makna bagai pinang dibelah dua.\n**Trik:** cari kalimat penjelas tepat sebelum ungkapan; biasanya maknanya ada di sana." },
@@ -180,7 +181,7 @@ export const P: Paket = {
       why: "Konflik cerita adalah prasangka Sinta yang ternyata keliru setelah ia mengenal Laras. A, B, dan D hanya diambil dari benda atau kejadian kecil di cerita.\n**Trik:** amanat berasal dari masalah utama cerita dan berlaku bagi banyak orang." },
     { t: "kat", tag: "C.3 Respons emosional · Kategori", stim: "payung", labels: KS, q: "Tentukan Sesuai atau Tidak Sesuai setiap respons pembaca terhadap Teks 1!",
       stmts: ["Pembaca ikut merasa malu bersama Sinta pada paragraf (3) karena ia sudah berprasangka buruk.", "Pembaca merasa marah pada Laras di paragraf (2) karena Laras menolak membantu Sinta.", "Pembaca ikut senang pada paragraf (4) karena Sinta dan Laras menjadi sahabat.", "Pembaca merasa kasihan pada Laras karena ia belum punya teman di sekolah barunya."], ans: [0, 1, 0, 0],
-      why: "\"Pipi Sinta terasa panas karena ia sudah berprasangka buruk\" menunjukkan rasa malu: sesuai. Di paragraf (2) Laras justru menawarkan payung, jadi marah tidak beralasan: tidak sesuai. Paragraf (4) berakhir bahagia: sesuai. Laras bercerita ia malu karena belum punya teman, sehingga wajar pembaca merasa kasihan: sesuai.\n**Trik:** respons emosional dianggap sesuai jika ada kejadian di teks yang menjadi alasannya." },
+      why: "\"Pipi Sinta terasa panas. Ia sudah berprasangka buruk\" menunjukkan rasa malu: sesuai. Di paragraf (2) Laras justru menawarkan payung, jadi marah tidak beralasan: tidak sesuai. Paragraf (4) berakhir bahagia: sesuai. Laras bercerita ia malu karena belum punya teman, sehingga wajar pembaca merasa kasihan: sesuai.\n**Trik:** respons emosional dianggap sesuai jika ada kejadian di teks yang menjadi alasannya." },
     { t: "pg", tag: "C.1 Relevansi · PG", stim: "payung", q: "Peristiwa dalam kehidupan sehari-hari yang paling relevan dengan Teks 1 adalah ….",
       opts: ["Dodi meminjam payung temannya lalu lupa mengembalikannya.", "Rani mengira tetangga barunya galak, ternyata setelah berkenalan tetangga itu ramah.", "Budi membeli payung kuning baru di toko.", "Tia pindah sekolah karena orang tuanya bekerja di kota lain."], ans: 1,
       why: "Inti Teks 1: dugaan buruk tentang seseorang ternyata salah setelah saling mengenal. Pilihan B memiliki inti yang sama. Pilihan lain hanya mirip bendanya (payung) atau kejadiannya (pindah).\n**Trik:** cari peristiwa yang sama nilai atau masalahnya, bukan yang sama bendanya." },
@@ -197,7 +198,7 @@ export const P: Paket = {
       why: "Daftar bahan dan alat: kertas origami, sedotan, paku payung, gunting, penggaris, pensil. Lem dan benang tidak disebut; kincir ini ditahan oleh paku payung, bukan lem.\n**Trik:** centang hanya yang tertulis di teks, walaupun pilihan lain masuk akal untuk prakarya." },
     { t: "pg", tag: "A.1 Kosakata · PG", stim: "kincir", q: "Kata **diagonal** pada langkah 1 berarti garis yang ….",
       opts: ["menghubungkan dua sudut yang berhadapan", "sejajar dengan sisi bawah kertas", "melengkung seperti busur", "dibuat di tepi kertas"], ans: 0,
-      why: "Teks menjelaskan: garis diagonal ditarik \"dari sudut ke sudut sehingga terbentuk tanda silang\". Garis yang menyilang di tengah persegi adalah garis yang menghubungkan sudut-sudut berhadapan.\n**Trik:** arti istilah sering dijelaskan oleh keterangan di kalimat yang sama." },
+      why: "Teks menjelaskan: garis diagonal ditarik \"dari sudut ke sudut\" dan dua garis itu membentuk \"tanda silang\". Garis yang menyilang di tengah persegi adalah garis yang menghubungkan sudut-sudut berhadapan.\n**Trik:** arti istilah sering dijelaskan oleh keterangan di kalimat itu atau kalimat sesudahnya." },
     { t: "kat", tag: "C.2 Kesesuaian informasi · Kategori", stim: "kincir", labels: KS, q: "Tentukan Sesuai atau Tidak Sesuai setiap pernyataan dengan isi Teks 2!",
       stmts: ["Kertas yang dipakai berbentuk persegi panjang.", "Lipatan kincir tidak boleh ditekan.", "Paku payung ditancapkan sampai rapat agar kincir tidak bergerak.", "Anak-anak sebaiknya dibantu orang dewasa saat memakai gunting dan paku payung."], ans: [1, 0, 1, 0],
       why: "Kertasnya persegi 15 cm × 15 cm, bukan persegi panjang: tidak sesuai. Langkah 3: \"Jangan menekan lipatannya\": sesuai. Langkah 5 meminta menyisakan celah agar kincir dapat berputar: tidak sesuai. Catatan meminta bantuan orang dewasa: sesuai.\n**Trik:** periksa ukuran, bentuk, dan kata larangan; satu kata yang berbeda membuat pernyataan tidak sesuai." },
@@ -208,10 +209,10 @@ export const P: Paket = {
       why: "Ciri pompa Pak Darmo: roda besar yang diputar arus sungai, tabung bambu di pinggir roda, dan talang yang menampung air di atas. Semua ciri itu ada pada Gambar C. A digerakkan angin, B digerakkan tangan, D adalah sumur timba.\n**Trik:** cocokkan ciri satu per satu (penggerak, bagian, tempat); satu ciri tidak cocok berarti coret." },
     { t: "kat", tag: "A.3 Bagan · Kategori", stim: "darmo", fig: FIG_WAKTU, labels: KS, q: "Perhatikan garis waktu pada Gambar 4! Tentukan Sesuai atau Tidak Sesuai setiap bagian dengan Teks 3!",
       stmts: ["Tahun 1948: lahir di Watugede", "Tahun 1979: mulai membuat pompa bambu", "Tahun 1985: pompa mengairi sepuluh hektare sawah", "Tahun 1990: menerima penghargaan"], ans: [0, 0, 1, 0],
-      why: "1948 (paragraf 1), 1979 (paragraf 3), dan 1990 (paragraf 5) tertulis langsung: sesuai. Pompa mengairi sepuluh hektare \"tiga tahun kemudian\" setelah 1979, yaitu 1979 + 3 = 1982, bukan 1985: tidak sesuai.\n**Trik:** kalau teks memakai \"… tahun kemudian\", hitung dulu tahunnya sebelum mencocokkan." },
+      why: "1948 (paragraf 1), 1979 (paragraf 3), dan 1990 (paragraf 5) tertulis langsung: sesuai. Pompa mengairi sepuluh hektare \"tiga tahun setelah tahun 1979\", yaitu 1979 + 3 = 1982, bukan 1985: tidak sesuai.\n**Trik:** kalau teks memakai \"… tahun setelah\", hitung dulu tahunnya sebelum mencocokkan." },
     { t: "pg", tag: "A.4 Informasi tersurat · PG", stim: "darmo", q: "Mengapa warga Watugede kesulitan air pada musim kemarau?",
       opts: ["Sungai di desa itu kering sepanjang tahun.", "Air sungai kotor sehingga tidak dapat dipakai.", "Roda kayu Pak Darmo patah diterjang banjir.", "Sungai berada di bawah bukit, sedangkan sawah berada di atas."], ans: 3,
-      why: "Paragraf (2): \"Sungai mengalir di bawah bukit, sedangkan sawah berada di atas.\" Akibatnya warga harus memikul air naik-turun bukit. Teks tidak menyebut sungai kering atau kotor; roda patah terjadi kemudian dan bukan penyebab awal.\n**Trik:** jawaban harus tertulis di teks, bukan dugaan yang terdengar masuk akal." },
+      why: "Paragraf (2): \"Sungai mengalir di bawah bukit. Sawah berada di atas bukit.\" Akibatnya warga harus memikul air naik-turun bukit. Teks tidak menyebut sungai kering atau kotor; roda patah terjadi kemudian dan bukan penyebab awal.\n**Trik:** jawaban harus tertulis di teks, bukan dugaan yang terdengar masuk akal." },
     { t: "pg", tag: "B.3 Makna ungkapan · PG", stim: "darmo", q: "Warga menyebut usaha Darmo seperti **membuang garam ke laut**. Artinya, warga menganggap usaha itu ….",
       opts: ["sangat mahal", "sia-sia", "berbahaya", "mudah dikerjakan"], ans: 1,
       why: "Garam yang dibuang ke laut tidak menambah apa-apa karena laut sudah asin: pekerjaan yang sia-sia. Konteksnya cocok: warga menertawakan Darmo setelah rodanya patah.\n**Trik:** bayangkan kejadiannya, lalu tanyakan \"apa hasilnya?\"; hasil itulah makna ungkapannya." },
@@ -240,7 +241,7 @@ export const P: Paket = {
       why: "Paragraf (2): tanggal 22 Desember, pukul 08.00, di aula sekolah, dan Dimas akan membacakan puisi. \"Lapangan sekolah\" berbeda dengan aula sekolah. \"Kecamatan\" hanya muncul pada lomba di paragraf (1), bukan tempat pentas seni.\n**Trik:** catatan harus sama persis dengan teks; tempat yang mirip (lapangan dan aula) tetap berbeda." },
     { t: "pg", tag: "B.2 Perubahan karakter · PG", stim: "surat", q: "Perubahan perasaan Dimas dalam lomba membaca puisi yang diceritakan pada paragraf (1) adalah ….",
       opts: ["dari senang menjadi kecewa", "dari gugup menjadi gembira karena berhasil", "dari marah menjadi tenang", "dari bangga menjadi takut"], ans: 1,
-      why: "Awalnya Dimas \"gugup karena harus tampil di depan ratusan orang\". Setelah berlatih, ia meraih juara kedua dan menulisnya dengan tanda seru, yang menunjukkan rasa gembira.\n**Trik:** cari kata perasaan di awal (gugup) dan petunjuk perasaan di akhir (hasil dan tanda seru)." },
+      why: "Awalnya Dimas \"gugup sekali\" karena harus tampil di depan ratusan orang. Setelah berlatih, ia meraih juara kedua dan menulisnya dengan tanda seru, yang menunjukkan rasa gembira.\n**Trik:** cari kata perasaan di awal (gugup) dan petunjuk perasaan di akhir (hasil dan tanda seru)." },
 
     // ---- Teks 5 · Taman Sekar Arum ----
     { t: "kat", tag: "C.2 Kesesuaian denah · Kategori", stim: "taman", fig: FIG_DENAH, labels: KS, q: "Lani menggambar denah Taman Sekar Arum (Gambar 5). Tentukan Sesuai atau Tidak Sesuai letak setiap bagian pada denah dengan Teks 5!",
@@ -248,7 +249,7 @@ export const P: Paket = {
       why: "U di denah menunjuk ke atas. Kolam di tengah taman: sesuai. Taman bermain di sebelah barat (kiri) kolam: sesuai. Perpustakaan mini seharusnya di bagian utara (atas) di bawah pohon trembesi, tetapi Lani menggambarnya di tenggara dekat gerbang: tidak sesuai. Gerbang di sisi selatan (bawah) menghadap Jalan Melati: sesuai.\n**Trik:** lihat dulu arah utara pada denah, lalu cocokkan kata arah di teks (utara, selatan, barat, timur) satu per satu." },
     { t: "pg", tag: "A.4 Informasi tersurat · PG", stim: "taman", q: "Pengunjung yang ingin beristirahat di gazebo harus berjalan dari kolam ke arah ….",
       opts: ["timur", "barat", "utara", "selatan"], ans: 0,
-      why: "Paragraf (3): \"Di sebelah timur kolam berdiri sebuah gazebo kayu beratap ijuk.\" Barat adalah letak taman bermain, utara letak pohon trembesi dan perpustakaan, selatan letak gerbang.\n**Trik:** pindai kata kunci \"gazebo\", lalu baca kata arah di kalimat itu." },
+      why: "Paragraf (3): \"Di sebelah timur kolam berdiri sebuah gazebo.\" Barat adalah letak taman bermain, utara letak pohon trembesi dan perpustakaan, selatan letak gerbang.\n**Trik:** pindai kata kunci \"gazebo\", lalu baca kata arah di kalimat itu." },
     { t: "kat", tag: "A.2 Identifikasi objek · Kategori", stim: "taman", labels: KS, q: "Tentukan Sesuai atau Tidak Sesuai setiap ciri berikut dengan gambaran **perpustakaan mini** dalam Teks 5!",
       stmts: ["berbentuk rumah panggung", "terletak di bawah pohon trembesi", "beratap ijuk", "suasananya sejuk dan tenang"], ans: [0, 0, 1, 0],
       why: "Paragraf (4): perpustakaan mini berbentuk rumah panggung, berada di bawah pohon trembesi, udaranya sejuk dan tenang: sesuai. \"Beratap ijuk\" adalah ciri gazebo di paragraf (3), bukan perpustakaan: tidak sesuai.\n**Trik:** hati-hati dengan ciri milik benda lain dalam teks yang sama; pastikan ciri itu melekat pada objek yang ditanya." },

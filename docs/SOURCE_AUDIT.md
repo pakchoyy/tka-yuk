@@ -68,3 +68,10 @@ Matriks Matematika: Bilangan (pecahan senilai; perbandingan dan urutan; pecahan,
 Bahasa Indonesia: 10 subkompetensi resmi semuanya ada di setiap paket (berdasarkan label butir). Karakteristik teks resmi: 150–200 kata kecuali puisi, 3–7 kata per kalimat. Dari 14 teks bukan puisi, hanya 2 di rentang itu (1 "Tangan Bersih", 3 "Payung Kuning"); 3 sedikit di atas 200, 9 di bawah 150. Rata-rata kalimat umumnya 8 kata ke atas. Hitungan otomatis, termasuk judul dan nomor paragraf.
 
 Bentuk soal per 30: kita 18 PG, 6 MCMA, 6 kategori. Contoh resmi: Matematika 18, 3, 9; Bahasa Indonesia 16, 6, 8.
+
+### Tindak lanjut §7 (soal disesuaikan, status tetap DRAFT)
+- Materi di luar kerangka sudah diganti: matematika-1-29, 1-30 (membaca tabel), 2-27, 2-28 (diagram batang), 3-11 (sifat segiempat), 3-14 (tampak depan bangun kubus), 3-29 (operasi hitung).
+- Elemen Geometri dan Pengukuran digabung sesuai kerangka.
+- 14 teks non-puisi Bahasa Indonesia ditulis ulang: 150–200 kata, rata-rata 4,7–5,8 kata per kalimat. Beberapa kalimat masih di atas 7 kata. Teks 3 paket 2 dihitung bersama tulisan pada poster.
+- Belum disesuaikan: cerita fiksi masih memakai sudut pandang orang ketiga, sedangkan kerangka meminta orang pertama.
+- Perlu pendapat guru: matematika-2-18, 2-19 (skala peta), 3-12, 3-13 (letak pada denah).

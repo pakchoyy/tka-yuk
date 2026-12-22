@@ -76,16 +76,22 @@ const figBangun = `<figure class="lt-fig"><figcaption>Empat bentuk papan nama di
 <polygon points="275,80 335,80 320,25 290,25" fill="#F472B6" stroke="currentColor"/>
 ${T(45, 110, "P")}${T(125, 110, "Q")}${T(230, 110, "R")}${T(305, 110, "S")}</svg></figure>`;
 
-const figCermin = (() => {
-  const ox = 30, oy = 170, u = 30;
-  let g = "";
-  for (let i = 0; i <= 8; i++) g += `<line x1="${ox + i * u}" x2="${ox + i * u}" y1="${oy}" y2="${oy - 5 * u}" stroke="currentColor" stroke-opacity=".2"/>` + T(ox + i * u, oy + 15, String(i), "middle", 11);
-  for (let j = 0; j <= 5; j++) g += `<line x1="${ox}" x2="${ox + 8 * u}" y1="${oy - j * u}" y2="${oy - j * u}" stroke="currentColor" stroke-opacity=".2"/>` + T(ox - 8, oy - j * u + 4, String(j), "end", 11);
-  g += `<line x1="${ox + 4 * u}" x2="${ox + 4 * u}" y1="${oy + 2}" y2="${oy - 5 * u - 4}" stroke="#F472B6" stroke-width="2.5" stroke-dasharray="6 4"/>` + T(ox + 4 * u + 8, oy - 5 * u + 8, "garis g", "start", 11);
-  g += `<circle cx="${ox + 2 * u}" cy="${oy - 3 * u}" r="6" fill="#2563EB"/>` + T(ox + 2 * u - 10, oy - 3 * u - 8, "A", "middle");
-  return `<figure class="lt-fig"><figcaption>Titik A dan garis cermin g</figcaption><svg viewBox="0 0 290 195" role="img" aria-label="Bidang berpetak. Titik A di (2, 3). Garis cermin g tegak melalui angka 4 pada sumbu mendatar.">${g}</svg></figure>`;
+// Bangun dari 7 kubus satuan (depan 3, belakang 3, satu di atas belakang kiri) dan empat pilihan tampak depan.
+const figKubus = (() => {
+  const u = 30, d = 12; let g = "";
+  const kubus = (x: number, y: number, z: number) => {
+    const px = 100 + x * u + y * d, py = 100 - z * u - y * d;
+    g += `<polygon points="${px},${py} ${px + d},${py - d} ${px + u + d},${py - d} ${px + u},${py}" fill="#DBEAFE" stroke="currentColor"/><polygon points="${px + u},${py} ${px + u + d},${py - d} ${px + u + d},${py + u - d} ${px + u},${py + u}" fill="#60A5FA" stroke="currentColor"/><rect x="${px}" y="${py}" width="${u}" height="${u}" fill="#93C5FD" stroke="currentColor"/>`;
+  };
+  for (const y of [1, 0]) for (const z of [0, 1]) for (let x = 0; x < 3; x++) if (z === 0 || (y === 1 && x === 0)) kubus(x, y, z);
+  g += T(145, 150, "↑ depan", "middle", 12);
+  ([["A", [1, 1, 1]], ["B", [1, 1, 2]], ["C", [2, 2, 1]], ["D", [2, 1, 1]]] as Array<[string, number[]]>).forEach(([n, h], i) => {
+    const x0 = 12 + i * 82;
+    h.forEach((t, k) => { for (let z = 0; z < t; z++) g += `<rect x="${x0 + k * 20}" y="${200 - z * 20}" width="20" height="20" fill="#FDE68A" stroke="currentColor"/>`; });
+    g += T(x0 + 30, 240, n);
+  });
+  return `<figure class="lt-fig"><figcaption>Bangun dari kubus satuan dan empat gambar tampak depan</figcaption><svg viewBox="0 0 330 250" role="img" aria-label="Bangun tiga kolom kubus, dua baris ke belakang. Di atas kubus belakang paling kiri ada satu kubus lagi. Pilihan A: tinggi kolom 1, 1, 1. B: 1, 1, 2. C: 2, 2, 1. D: 2, 1, 1.">${g}</svg></figure>`;
 })();
-
 const figSegitiga = `<figure class="lt-fig"><figcaption>Bendera segitiga hiasan festival</figcaption><svg viewBox="0 0 260 205" role="img" aria-label="Segitiga ABC. Sudut A 50 derajat, sudut B 70 derajat, sudut C belum diketahui.">
 <polygon points="40,180 220,180 165.5,30.4" fill="#93C5FD" fill-opacity=".5" stroke="currentColor" stroke-width="1.5"/>
 ${T(30, 195, "A")}${T(230, 195, "B")}${T(166, 22, "C")}${T(72, 172, "50°")}${T(192, 172, "70°")}${T(163, 58, "?")}</svg></figure>`;
@@ -105,19 +111,6 @@ const figTrapesium = `<figure class="lt-fig"><figcaption>Lapangan festival berbe
 <polygon points="30,150 270,150 230,50 70,50" fill="#10B981" fill-opacity=".3" stroke="currentColor" stroke-width="1.5"/>
 <line x1="70" y1="50" x2="70" y2="150" stroke="currentColor" stroke-dasharray="5 4"/><polyline points="70,140 80,140 80,150" fill="none" stroke="currentColor"/>
 ${T(150, 170, "12 m")}${T(150, 42, "8 m")}${T(76, 104, "5 m", "start")}</svg></figure>`;
-
-const figPola = (() => {
-  let g = "";
-  const bases = [20, 62, 120, 196];
-  for (let n = 1; n <= 4; n++) {
-    for (let r = 0; r < n; r++) for (let k = 0; k <= r; k++) {
-      const cx = bases[n - 1] + (n - 1 - r) * 7 + k * 14 + 7, cy = 40 + (4 - n) * 13 + r * 13 + 22;
-      g += `<circle cx="${cx}" cy="${cy}" r="6" fill="#F59E0B" stroke="currentColor" stroke-width=".8"/>`;
-    }
-    g += T(bases[n - 1] + n * 7, 130, `Pola ${n}`, "middle", 11);
-  }
-  return `<figure class="lt-fig"><figcaption>Tumpukan kaleng di rak dapur</figcaption><svg viewBox="0 0 270 140" role="img" aria-label="Pola tumpukan kaleng berbentuk segitiga: pola 1 berisi 1 kaleng, pola 2 berisi 3, pola 3 berisi 6, pola 4 berisi 10.">${g}</svg></figure>`;
-})();
 
 const figPikto = (() => {
   const data: Array<[string, number]> = [["Senin", 3], ["Selasa", 2.5], ["Rabu", 4], ["Kamis", 1.5]];
@@ -175,49 +168,49 @@ export const P: Paket = {
     { t: "mcma", tag: "Bilangan · Level 1", q: "Dari seluruh tiket wisata yang terjual, 0,6 bagian adalah tiket anak.\nPilih **semua** bentuk yang senilai dengan 0,6!",
       opts: ["3/5", "60%", "6/10", "6%", "2/3"], ans: [0, 1, 2],
       why: "0,6 = 6/10 = 3/5 = 60%.\n6% = 0,06 (salah). 2/3 ≈ 0,67 (salah).\n**Trik:** persen = desimal × 100; 0,6 → 60%, bukan 6%." },
-    { t: "pg", tag: "Geometri · Level 1", fig: figBangun, q: "Bentuk papan nama yang **tidak** memiliki simetri lipat adalah ….",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 1", fig: figBangun, q: "Papan nama yang mempunyai dua pasang sisi sejajar, tetapi sudut-sudutnya **tidak** siku-siku adalah ….",
       opts: ["P", "Q", "R", "S"], ans: 2,
-      why: "P (persegi) punya 4 sumbu simetri. Q (layang-layang) punya 1 sumbu tegak. S (trapesium sama kaki) punya 1 sumbu tegak.\nR (jajargenjang) jika dilipat dengan cara apa pun tidak pernah tepat berimpit, jadi tidak punya simetri lipat.\n**Trik:** bayangkan melipat gambar: kalau dua bagiannya tidak bisa tepat menutup, berarti bukan sumbu simetri." },
-    { t: "pg", tag: "Geometri · Level 1", stim: "peta", q: "Letak kandang harimau (H) pada denah adalah ….",
+      why: "R (jajargenjang) punya dua pasang sisi sejajar dan sudutnya tidak siku-siku.\nP (persegi) sudutnya siku-siku. Q (layang-layang) tidak punya sisi sejajar. S (trapesium) hanya punya satu pasang sisi sejajar.\n**Trik:** periksa ciri satu per satu, lalu coret bangun yang tidak cocok." },
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 1", stim: "peta", q: "Letak kandang harimau (H) pada denah adalah ….",
       opts: ["(2, 5)", "(5, 2)", "(2, 4)", "(5, 5)"], ans: 0,
       why: "H berada 2 petak ke kanan dan 5 petak ke atas dari titik 0, jadi (2, 5).\n(5, 2) tertukar urutannya.\n**Trik:** urutan koordinat: mendatar dulu (ke kanan), baru tegak (ke atas)." },
-    { t: "mcma", tag: "Geometri · Level 2", stim: "peta", q: "Pilih **semua** pernyataan yang benar berdasarkan denah!",
+    { t: "mcma", tag: "Geometri dan Pengukuran · Level 2", stim: "peta", q: "Pilih **semua** pernyataan yang benar berdasarkan denah!",
       opts: ["Kantin berada di (4, 4).", "Dari pintu masuk ke kandang gajah: 5 satuan ke kanan dan 1 satuan ke atas.", "Kandang harimau dan kandang panda berada pada garis mendatar yang sama.", "Jika 1 satuan = 50 m, jarak mendatar dari pintu masuk ke kandang panda 300 m."], ans: [0, 1, 3],
       why: "K ada di (4, 4) (benar).\nPintu (1, 1) ke gajah (6, 2): 6 − 1 = 5 ke kanan, 2 − 1 = 1 ke atas (benar).\nHarimau di ketinggian 5, panda di 6, jadi tidak sejajar mendatar (salah).\nPintu (1) ke panda (7): 6 satuan × 50 m = 300 m (benar).\n**Trik:** kurangkan koordinatnya untuk tahu berapa langkah ke kanan dan ke atas." },
-    { t: "pg", tag: "Geometri · Level 2", fig: figCermin, q: "Titik A dicerminkan terhadap garis g. Letak bayangan titik A adalah ….",
-      opts: ["(2, 5)", "(4, 3)", "(3, 6)", "(6, 3)"], ans: 3,
-      why: "A di (2, 3). Jaraknya ke garis g (di angka 4) adalah 2 satuan ke kiri.\nBayangan berjarak sama di sisi kanan: 4 + 2 = 6. Tingginya tetap 3. Jadi (6, 3).\n**Trik:** pada pencerminan, jarak benda ke cermin = jarak bayangan ke cermin; yang sejajar cermin tidak berubah." },
-    { t: "kat", tag: "Geometri · Level 3", fig: figSegitiga, labels: KAT, q: "Perhatikan bendera segitiga ABC.\nTentukan Benar atau Salah setiap pernyataan!",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 2", fig: figKubus, q: "Petugas festival menyusun kotak berbentuk kubus seperti gambar. Bentuk susunan itu jika dilihat dari **depan** adalah ….",
+      opts: ["gambar A", "gambar B", "gambar C", "gambar D"], ans: 3,
+      why: "Dari depan, kolom kiri tampak setinggi 2 kubus karena ada kubus di atas bagian belakang. Kolom tengah dan kanan tampak setinggi 1 kubus. Jadi gambar D.\nGambar B terbalik kiri dan kanan. Gambar A melupakan kubus yang di atas.\n**Trik:** untuk tampak depan, tulis tinggi terbesar setiap kolom dari kiri ke kanan." },
+    { t: "kat", tag: "Geometri dan Pengukuran · Level 3", fig: figSegitiga, labels: KAT, q: "Perhatikan bendera segitiga ABC.\nTentukan Benar atau Salah setiap pernyataan!",
       stmts: ["Besar sudut C adalah 60°.", "Segitiga ABC adalah segitiga lancip.", "Segitiga ABC adalah segitiga sama kaki."], ans: [0, 0, 1],
       why: "Jumlah sudut segitiga 180°: C = 180° − 50° − 70° = 60° (benar).\nKetiga sudut (50°, 70°, 60°) kurang dari 90°, jadi lancip (benar).\nSegitiga sama kaki punya dua sudut sama besar; di sini ketiganya berbeda (salah).\n**Trik:** cari sudut ketiga dulu, baru nilai jenis segitiganya." },
-    { t: "pg", tag: "Geometri · Level 2", fig: figSegiempat, q: "Papan penunjuk jalan di tempat wisata berbentuk segi empat ABCD. Nilai x adalah ….",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 2", fig: figSegiempat, q: "Papan penunjuk jalan di tempat wisata berbentuk segi empat ABCD. Nilai x adalah ….",
       opts: ["70°", "80°", "90°", "100°"], ans: 1,
       why: "Jumlah sudut segi empat 360°.\nx = 360° − (80° + 95° + 105°) = 360° − 280° = 80°.\n**Trik:** segitiga 180°, segi empat 360°; jumlahkan sudut yang diketahui lalu kurangkan." },
-    { t: "pg", tag: "Geometri · Level 1", q: "Rambu \"Dilarang Memberi Makan Satwa\" berbentuk bangun datar dengan 6 sisi sama panjang dan 6 sudut sama besar. Bangun itu adalah ….",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 1", q: "Rambu \"Dilarang Memberi Makan Satwa\" berbentuk bangun datar dengan 6 sisi sama panjang dan 6 sudut sama besar. Bangun itu adalah ….",
       opts: ["segi lima beraturan", "belah ketupat", "segi enam beraturan", "segi delapan beraturan"], ans: 2,
       why: "Banyak sisi menentukan nama segi banyak: 6 sisi = segi enam. Sisi dan sudutnya sama semua, jadi beraturan.\nBelah ketupat hanya punya 4 sisi.\n**Trik:** hitung sisinya; \"segi n\" berarti n sisi." },
-    { t: "mcma", tag: "Pengukuran · Level 2", fig: figBalok, q: "Wadah air di dapur berbentuk balok berukuran 40 cm × 25 cm × 30 cm. Wadah itu berisi air setinggi 18 cm.\nPilih **semua** pernyataan yang benar!",
+    { t: "mcma", tag: "Geometri dan Pengukuran · Level 2", fig: figBalok, q: "Wadah air di dapur berbentuk balok berukuran 40 cm × 25 cm × 30 cm. Wadah itu berisi air setinggi 18 cm.\nPilih **semua** pernyataan yang benar!",
       opts: ["Air di dalam wadah 18 liter.", "Wadah penuh berisi 30 liter.", "Agar penuh, perlu ditambah 10 liter air lagi.", "Volume wadah penuh 3.000 cm³.", "Air mengisi 3/5 bagian wadah."], ans: [0, 1, 4],
       why: "Volume air = 40 × 25 × 18 = 18.000 cm³ = 18 liter (A benar).\nVolume penuh = 40 × 25 × 30 = 30.000 cm³ = 30 liter (B benar, D salah).\nKurang 30 − 18 = 12 liter, bukan 10 (C salah).\n18/30 = 3/5 (E benar).\n**Trik:** 1.000 cm³ = 1 liter. Untuk air, pakai tinggi air, bukan tinggi wadah." },
-    { t: "pg", tag: "Pengukuran · Level 1", q: "Ibu membeli 2,5 kg tepung dan 750 g gula. Berat belanjaan Ibu seluruhnya … g.",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 1", q: "Ibu membeli 2,5 kg tepung dan 750 g gula. Berat belanjaan Ibu seluruhnya … g.",
       opts: ["1.000", "2.575", "32.500", "3.250"], ans: 3,
       why: "2,5 kg = 2.500 g. 2.500 + 750 = 3.250 g.\n2.575 terjadi jika 2,5 kg dianggap 2.500 lalu 75 g (salah baca).\n**Trik:** samakan satuan dulu; kg → g dikali 1.000." },
-    { t: "pg", tag: "Pengukuran · Level 2", stim: "jadwal", q: "Lama perjalanan bus dari Museum Batik sampai Pantai Indah adalah ….",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 2", stim: "jadwal", q: "Lama perjalanan bus dari Museum Batik sampai Pantai Indah adalah ….",
       opts: ["1 jam 25 menit", "1 jam 45 menit", "2 jam 25 menit", "1 jam 15 menit"], ans: 0,
       why: "Berangkat dari museum 08.20, tiba di pantai 09.45.\n08.20 → 09.20 = 1 jam; 09.20 → 09.45 = 25 menit. Total 1 jam 25 menit.\n1 jam 45 menit muncul jika memakai jam tiba di museum (08.05) — padahal bus masih berhenti.\n**Trik:** lama perjalanan = jam tiba di tujuan − jam berangkat dari tempat asal." },
-    { t: "pg", tag: "Pengukuran · Level 2", stim: "jadwal", q: "Jarak Terminal Kota ke Museum Batik 40 km. Kecepatan rata-rata bus pada perjalanan itu adalah … km/jam.",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 2", stim: "jadwal", q: "Jarak Terminal Kota ke Museum Batik 40 km. Kecepatan rata-rata bus pada perjalanan itu adalah … km/jam.",
       opts: ["40", "45", "48", "50"], ans: 2,
       why: "07.15 → 08.05 = 50 menit = 50/60 jam = 5/6 jam.\nKecepatan = 40 : 5/6 = 40 × 6/5 = 48 km/jam.\nAtau: 10 menit menempuh 8 km, jadi 60 menit menempuh 48 km.\n**Trik:** cari jarak per 10 menit, lalu kalikan 6." },
-    { t: "kat", tag: "Pengukuran · Level 3", stim: "jadwal", labels: KAT, q: "Tentukan Benar atau Salah setiap pernyataan berdasarkan jadwal!",
+    { t: "kat", tag: "Geometri dan Pengukuran · Level 3", stim: "jadwal", labels: KAT, q: "Tentukan Benar atau Salah setiap pernyataan berdasarkan jadwal!",
       stmts: ["Seluruh perjalanan dari Terminal Kota sampai Kebun Teh berlangsung 3 jam 55 menit.", "Bus berhenti di Museum Batik selama 15 menit.", "Perjalanan Pantai Indah ke Kebun Teh lebih lama daripada perjalanan Terminal Kota ke Museum Batik.", "Jika bus berangkat dari terminal 20 menit lebih lambat dan semua lama perjalanan serta berhenti tetap, bus tiba di Pantai Indah pukul 09.55."], ans: [0, 0, 0, 1],
       why: "07.15 → 11.10 = 3 jam 55 menit (benar).\n08.05 → 08.20 = 15 menit (benar).\nPantai → Kebun Teh: 10.05 → 11.10 = 65 menit; Terminal → Museum: 50 menit (benar).\nSemua jadwal mundur 20 menit: 09.45 + 20 menit = 10.05, bukan 09.55 (salah).\n**Trik:** jika semua bergeser sama, cukup tambahkan pergeseran itu ke jam yang ditanya." },
-    { t: "pg", tag: "Pengukuran · Level 2", q: "Jam dinding di aula festival menunjukkan pukul 05.00 tepat. Sudut terkecil yang dibentuk jarum jam dan jarum menit adalah ….",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 2", q: "Jam dinding di aula festival menunjukkan pukul 05.00 tepat. Sudut terkecil yang dibentuk jarum jam dan jarum menit adalah ….",
       opts: ["90°", "120°", "135°", "150°"], ans: 3,
       why: "Jarum menit di angka 12, jarum jam di angka 5: terpisah 5 angka.\nSetiap angka 30°, jadi 5 × 30° = 150°.\n**Trik:** 360° : 12 angka = 30° per angka." },
-    { t: "kat", tag: "Pengukuran · Level 3", fig: figTrapesium, labels: KAT, q: "Lapangan festival berbentuk trapesium seperti gambar.\nTentukan Benar atau Salah setiap pernyataan!",
+    { t: "kat", tag: "Geometri dan Pengukuran · Level 3", fig: figTrapesium, labels: KAT, q: "Lapangan festival berbentuk trapesium seperti gambar.\nTentukan Benar atau Salah setiap pernyataan!",
       stmts: ["Luas lapangan 50 m².", "Jika tingginya menjadi 10 m (sisi sejajar tetap), luasnya menjadi 100 m².", "Jika kedua sisi sejajar masing-masing ditambah 2 m, luasnya bertambah 20 m²."], ans: [0, 0, 1],
       why: "L = ½ × (12 + 8) × 5 = ½ × 20 × 5 = 50 m² (benar).\nTinggi dua kali lipat → luas dua kali lipat: ½ × 20 × 10 = 100 m² (benar).\nSisi baru 14 m dan 10 m: ½ × 24 × 5 = 60 m², bertambah 10 m², bukan 20 m² (salah).\n**Trik:** hitung luas baru dulu, baru cari selisihnya." },
-    { t: "pg", tag: "Pengukuran · Level 1", q: "Tinggi seekor jerapah dewasa di kebun binatang paling tepat ditaksir sekitar ….",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 1", q: "Tinggi seekor jerapah dewasa di kebun binatang paling tepat ditaksir sekitar ….",
       opts: ["50 cm", "5 m", "50 m", "500 m"], ans: 1,
       why: "Pintu rumah tingginya sekitar 2 m; jerapah dewasa kira-kira dua setengah kali tinggi pintu, yaitu sekitar 5 m.\n50 cm setinggi lutut orang dewasa; 50 m setinggi gedung 15 lantai.\n**Trik:** taksir dengan benda acuan yang kamu kenal, misalnya pintu ± 2 m." },
     { t: "pg", tag: "Data · Level 1", stim: "zoo", q: "Kandang yang paling banyak dikunjungi pengunjung **dewasa** adalah kandang ….",
@@ -229,9 +222,9 @@ export const P: Paket = {
     { t: "kat", tag: "Data · Level 3", stim: "zoo", labels: KAT, q: "Tentukan Benar atau Salah setiap kesimpulan berdasarkan diagram!",
       stmts: ["Secara keseluruhan, pengunjung anak lebih banyak daripada pengunjung dewasa.", "Jumlah pengunjung kandang panda dua kali jumlah pengunjung kandang jerapah.", "Jika pengunjung anak di kandang harimau bertambah 15 orang, kandang harimau menjadi satu-satunya kandang dengan pengunjung terbanyak."], ans: [0, 1, 1],
       why: "Anak 190, dewasa 165: anak lebih banyak (benar).\nPanda 100, jerapah 70; 2 × 70 = 140 (salah).\nHarimau menjadi 35 + 15 + 50 = 100, sama dengan gajah (100) dan panda (100), jadi bukan satu-satunya (salah).\n**Trik:** \"satu-satunya terbanyak\" berarti tidak boleh ada yang menyamai." },
-    { t: "pg", tag: "Bilangan · Level 2", fig: figPola, q: "Kaleng susu disusun di rak dapur membentuk pola seperti gambar. Banyak kaleng pada pola ke-6 adalah ….",
-      opts: ["15", "21", "28", "36"], ans: 1,
-      why: "Banyak kaleng: 1, 3, 6, 10, … Selisihnya bertambah: +2, +3, +4, lalu +5, +6.\nPola 5 = 10 + 5 = 15; pola 6 = 15 + 6 = 21.\nAtau: pola ke-6 = 1 + 2 + 3 + 4 + 5 + 6 = 21.\n**Trik:** setiap pola menambah satu baris berisi kaleng sebanyak nomor polanya." },
+    { t: "pg", tag: "Bilangan · Level 2", q: "Panitia festival mempunyai 4 dus susu dan 9 kaleng susu lepas. Setiap dus berisi 24 kaleng. Semua kaleng disusun pada 5 rak sama banyak. Banyak kaleng pada setiap rak adalah ….",
+      opts: ["19", "21", "24", "33"], ans: 1,
+      why: "Jumlah kaleng = 4 × 24 + 9 = 96 + 9 = 105. Setiap rak berisi 105 : 5 = 21 kaleng.\n19 salah karena 9 kaleng lepas tidak dihitung (96 : 5 = 19, sisa 1).\n**Trik:** hitung jumlah semua benda dulu, baru dibagi rata." },
     { t: "pg", tag: "Data · Level 2", fig: figPikto, q: "Banyak pisang yang diberikan kepada satwa dari Senin sampai Kamis seluruhnya adalah … kg.",
       opts: ["110", "100", "11", "120"], ans: 0,
       why: "Lambang: 3 + 2 1/2 + 4 + 1 1/2 = 11 lambang. 11 × 10 kg = 110 kg.\n100 kg jika setengah lambang tidak dihitung; 120 kg jika setengah lambang dihitung penuh; 11 lupa dikali 10.\n**Trik:** baca keterangan nilai satu lambang; setengah lambang = setengah nilainya." },

@@ -88,17 +88,16 @@ const pikto = (() => {
     fig("Penjualan buku tulis koperasi sekolah", "0 0 340 200", "Piktogram: Senin 4 ikon, Selasa 2 setengah ikon, Rabu 5 ikon, Kamis 3 setengah ikon, Jumat 3 ikon; 1 ikon = 10 buku", g);
 })();
 
-// Diagram garis.
-const garis = (() => {
+// Diagram batang tinggi jagung.
+const jagung = (() => {
   const V = [4, 6, 9, 14, 17, 20], L = 40, R = 325, Tp = 14, B = 185, max = 24;
   const x = (i: number) => L + 20 + i * ((R - L - 30) / 5), y = (v: number) => B - (v / max) * (B - Tp);
   let g = "";
   for (let v = 0; v <= max; v += 4) g += `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".15"/>` + T(L - 6, y(v) + 4, String(v), "end", 11);
-  g += `<polyline points="${V.map((v, i) => `${x(i)},${y(v)}`).join(" ")}" fill="none" stroke="#10B981" stroke-width="2.5"/>`;
-  V.forEach((v, i) => (g += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#10B981"/>` + T(x(i), y(v) - 8, String(v), "middle", 11) + T(x(i), B + 16, `Hari ${i + 1}`, "middle", 11)));
+  V.forEach((v, i) => (g += `<rect x="${x(i) - 14}" y="${y(v)}" width="28" height="${B - y(v)}" rx="3" fill="#10B981"/>` + T(x(i), y(v) - 5, String(v), "middle", 11) + T(x(i), B + 16, `Hari ${i + 1}`, "middle", 11)));
   g += T(L - 30, 10, "cm", "start", 11);
-  return `<p>Siswa kelas 6 mengukur tinggi tanaman jagung di kebun sekolah setiap hari. Hasilnya disajikan pada diagram garis berikut.</p>` +
-    fig("Tinggi tanaman jagung (cm)", "0 0 340 210", "Diagram garis tinggi jagung: hari 1 4 cm, hari 2 6 cm, hari 3 9 cm, hari 4 14 cm, hari 5 17 cm, hari 6 20 cm", g);
+  return `<p>Siswa kelas 6 mengukur tinggi tanaman jagung di kebun sekolah setiap hari. Hasilnya disajikan pada diagram batang berikut.</p>` +
+    fig("Tinggi tanaman jagung (cm)", "0 0 340 210", "Diagram batang tinggi jagung: hari 1 4 cm, hari 2 6 cm, hari 3 9 cm, hari 4 14 cm, hari 5 17 cm, hari 6 20 cm", g);
 })();
 
 // Tabel frekuensi.
@@ -120,7 +119,7 @@ export const P: Paket = {
     grid: `<p>Gambar berikut menunjukkan sebuah bangun datar pada kertas berpetak. Setiap petak berukuran 1 cm × 1 cm.</p>` + grid,
     kubus: `<p>Bangun berikut disusun dari kubus satuan dengan panjang rusuk 1 cm. Bangun tebalnya 2 kubus dan tersusun penuh (tidak ada rongga).</p>` + kubus,
     peta: `<p>Peta berikut menunjukkan letak rumah Budi, pasar, dan kebun.</p>` + peta,
-    pikto, garis, tabel,
+    pikto, jagung, tabel,
   },
   qs: [
     // ===== Bilangan =====
@@ -161,43 +160,43 @@ export const P: Paket = {
       why: "Kerjakan perkalian dulu: 375 × 4 = 1.500. Lalu dari kiri: 1.250 + 1.500 = 2.750; 2.750 − 600 = 2.150.\nJawaban 5.900 muncul jika 1.250 + 375 dijumlahkan dulu, lalu dikali 4.\n**Trik:** kali dan bagi lebih dulu daripada tambah dan kurang." },
 
     // ===== Geometri & Pengukuran =====
-    { t: "pg", tag: "Geometri · Level 1", stim: "grid", q: "Luas bangun pada gambar adalah … cm².",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 1", stim: "grid", q: "Luas bangun pada gambar adalah … cm².",
       opts: ["14", "16", "18", "20"], ans: 1,
       why: "Pecah menjadi dua persegi panjang: bagian atas 3 × 2 = 6 petak dan bagian bawah 5 × 2 = 10 petak. Luas = 6 + 10 = 16 cm².\nAtau hitung petak berwarna satu per satu: 16 petak.\nJawaban 20 adalah luas persegi panjang 5 × 4 tanpa memperhatikan bagian yang kosong.\n**Trik:** bangun gabungan → pecah menjadi persegi panjang, lalu jumlahkan luasnya." },
-    { t: "kat", tag: "Geometri · Level 3", stim: "grid", labels: ["Benar", "Salah"], q: "Tentukan Benar atau Salah setiap pernyataan tentang bangun pada gambar!",
+    { t: "kat", tag: "Geometri dan Pengukuran · Level 3", stim: "grid", labels: ["Benar", "Salah"], q: "Tentukan Benar atau Salah setiap pernyataan tentang bangun pada gambar!",
       stmts: ["Keliling bangun adalah 18 cm.", "Bangun dapat dibagi menjadi persegi panjang 3 cm × 2 cm dan 5 cm × 2 cm.", "Keliling bangun sama dengan keliling persegi panjang 5 cm × 4 cm.", "Luas bangun sama dengan luas persegi panjang 5 cm × 4 cm."], ans: [0, 0, 0, 1],
       why: "Sisi-sisi luar: 3 + 2 + 2 + 2 + 5 + 4 = 18 cm (benar).\nBagian atas 3 × 2 dan bagian bawah 5 × 2 (benar).\nKeliling 5 × 4 = 2 × (5 + 4) = 18 cm, sama (benar): sisi tangga \"2 + 2\" sama panjangnya dengan sisi yang hilang.\nLuas 5 × 4 = 20 cm², sedangkan bangun 16 cm² (salah).\n**Trik:** memotong pojok berbentuk persegi panjang mengurangi luas, tetapi kelilingnya tetap." },
-    { t: "pg", tag: "Geometri · Level 2", fig: nets, q: "Rangkaian persegi yang merupakan jaring-jaring kubus adalah ….",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 2", fig: nets, q: "Rangkaian persegi yang merupakan jaring-jaring kubus adalah ….",
       opts: ["A", "B", "C", "D"], ans: 3,
       why: "A: persegi panjang 2 × 3; ketika dilipat, beberapa sisi bertumpuk dan ada sisi yang terbuka. B: lima persegi berjajar, ujungnya bertumpuk ketika dilipat. C: dua persegi di atas berdampingan, keduanya menutup sisi yang sama.\nD: empat persegi berjajar menjadi sisi samping, satu di atas menjadi tutup, satu di bawah menjadi alas → kubus.\n**Trik:** jaring-jaring kubus tidak pernah memuat 5 persegi sebaris atau blok persegi 2 × 2." },
-    { t: "pg", tag: "Pengukuran · Level 2", stim: "kubus", q: "Volume bangun tersebut adalah … cm³.",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 2", stim: "kubus", q: "Volume bangun tersebut adalah … cm³.",
       opts: ["9", "10", "12", "14"], ans: 2,
       why: "Hitung per kolom dari depan: tinggi 3, 2, dan 1 kubus → 3 + 2 + 1 = 6 kubus. Tebal bangun 2 kubus, jadi 6 × 2 = 12 kubus.\nSetiap kubus 1 cm³, sehingga volume 12 cm³.\n**Trik:** jangan lupa kubus di belakang yang tertutup; hitung per lapisan atau per kolom." },
-    { t: "mcma", tag: "Geometri · Level 2", stim: "kubus", q: "Pilih **semua** pernyataan yang benar tentang bangun tersebut!",
+    { t: "mcma", tag: "Geometri dan Pengukuran · Level 2", stim: "kubus", q: "Pilih **semua** pernyataan yang benar tentang bangun tersebut!",
       opts: ["Lapisan paling bawah terdiri atas 6 kubus.", "Agar menjadi balok penuh 3 × 2 × 3, diperlukan 6 kubus lagi.", "Lapisan paling atas terdiri atas 2 kubus.", "Lapisan tengah terdiri atas 6 kubus.", "Tampak depan bangun berbentuk persegi panjang."], ans: [0, 1, 2],
       why: "Lapisan bawah 3 × 2 = 6 (benar). Lapisan tengah 2 × 2 = 4, bukan 6 (salah). Lapisan atas 1 × 2 = 2 (benar).\nBalok 3 × 2 × 3 = 18 kubus, ada 12, kurang 18 − 12 = 6 (benar).\nTampak depan berbentuk tangga, bukan persegi panjang (salah).\n**Trik:** hitung per lapisan dari bawah, lalu tulis angkanya agar mudah dipakai untuk semua pilihan." },
-    { t: "pg", tag: "Pengukuran · Level 1", fig: ruler, q: "Dimas membeli sebuah pensil di koperasi sekolah, lalu mengukurnya seperti gambar. Panjang pensil tersebut adalah ….",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 1", fig: ruler, q: "Dimas membeli sebuah pensil di koperasi sekolah, lalu mengukurnya seperti gambar. Panjang pensil tersebut adalah ….",
       opts: ["7 cm", "7,5 cm", "9,5 cm", "11,5 cm"], ans: 1,
       why: "Pangkal pensil tidak di angka 0, tetapi di angka 2. Ujungnya di 9,5.\nPanjang = 9,5 − 2 = 7,5 cm. Jawaban 9,5 cm muncul jika langsung membaca angka di ujung.\n**Trik:** panjang = angka ujung − angka pangkal." },
-    { t: "pg", tag: "Pengukuran · Level 2", stim: "peta", q: "Jarak sebenarnya dari rumah Budi ke pasar adalah ….",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 2", stim: "peta", q: "Jarak sebenarnya dari rumah Budi ke pasar adalah ….",
       opts: ["3 km", "30 km", "300 m", "0,3 km"], ans: 0,
       why: "Skala 1 : 50.000 berarti 1 cm di peta = 50.000 cm sebenarnya.\n6 × 50.000 = 300.000 cm. 300.000 cm = 3.000 m = 3 km.\n**Trik:** 100.000 cm = 1 km, jadi cukup bagi dengan 100.000 (coret lima nol)." },
-    { t: "kat", tag: "Pengukuran · Level 3", stim: "peta", labels: ["Benar", "Salah"], q: "Tentukan Benar atau Salah setiap pernyataan berdasarkan peta!",
+    { t: "kat", tag: "Geometri dan Pengukuran · Level 3", stim: "peta", labels: ["Benar", "Salah"], q: "Tentukan Benar atau Salah setiap pernyataan berdasarkan peta!",
       stmts: ["Jarak sebenarnya dari rumah ke kebun melalui pasar adalah 5 km.", "Jarak sebenarnya dari pasar ke kebun adalah 20 km.", "Jika Budi bersepeda dari rumah ke pasar dengan kecepatan 10 km/jam, ia memerlukan waktu 18 menit."], ans: [0, 1, 0],
       why: "Pasar–kebun: 4 × 50.000 = 200.000 cm = 2 km, bukan 20 km (pernyataan 2 salah).\nRumah–pasar–kebun: 3 + 2 = 5 km (benar).\nWaktu = jarak : kecepatan = 3 : 10 jam = 3/10 × 60 menit = 18 menit (benar).\n**Trik:** ubah ke km lebih dulu, lalu jam ke menit dengan dikali 60." },
-    { t: "pg", tag: "Pengukuran · Level 2", q: "Pada latihan olahraga, Andi berlari sejauh 3 km dalam waktu 20 menit. Kecepatan rata-rata Andi adalah … km/jam.",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 2", q: "Pada latihan olahraga, Andi berlari sejauh 3 km dalam waktu 20 menit. Kecepatan rata-rata Andi adalah … km/jam.",
       opts: ["6", "12", "15", "9"], ans: 3,
       why: "20 menit = 1/3 jam. Kecepatan = 3 : 1/3 = 9 km/jam.\nCara lain: 60 menit adalah 3 kali 20 menit, jadi dalam 1 jam Andi menempuh 3 × 3 = 9 km.\n**Trik:** cari berapa kali waktu tersebut muat dalam 60 menit." },
-    { t: "pg", tag: "Pengukuran · Level 1", q: "Koperasi sekolah membeli 2,5 kg tepung, 750 g gula, dan 15 ons garam. Berat seluruh belanjaan adalah … gram.",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 1", q: "Koperasi sekolah membeli 2,5 kg tepung, 750 g gula, dan 15 ons garam. Berat seluruh belanjaan adalah … gram.",
       opts: ["4.750", "3.400", "3.265", "4.250"], ans: 0,
       why: "2,5 kg = 2.500 g. 15 ons = 15 × 100 g = 1.500 g.\nJumlah = 2.500 + 750 + 1.500 = 4.750 g.\nJawaban 3.265 muncul jika 15 ons dianggap 15 g (2.500 + 750 + 15).\n**Trik:** samakan satuannya dulu (1 kg = 1.000 g, 1 ons = 100 g)." },
-    { t: "pg", tag: "Geometri · Level 1", fig: segitiga, q: "Bendera segitiga di lapangan olahraga memiliki dua sudut 65° dan 50°. Besar sudut yang bertanda tanya adalah ….",
+    { t: "pg", tag: "Geometri dan Pengukuran · Level 1", fig: segitiga, q: "Bendera segitiga di lapangan olahraga memiliki dua sudut 65° dan 50°. Besar sudut yang bertanda tanya adalah ….",
       opts: ["55°", "75°", "115°", "65°"], ans: 3,
       why: "Jumlah sudut segitiga 180°. Sudut ? = 180° − 65° − 50° = 65°.\nJawaban 115° adalah 65° + 50° (belum dikurangkan dari 180°).\n**Trik:** jumlah ketiga sudut segitiga selalu 180°." },
-    { t: "mcma", tag: "Pengukuran · Level 2", q: "Kebun sayur Pak Rudi berbentuk persegi panjang berukuran 12 m × 8 m. Sekeliling kebun akan dipagari dengan biaya Rp25.000 per meter.\nPilih **semua** pernyataan yang benar!",
+    { t: "mcma", tag: "Geometri dan Pengukuran · Level 2", q: "Kebun sayur Pak Rudi berbentuk persegi panjang berukuran 12 m × 8 m. Sekeliling kebun akan dipagari dengan biaya Rp25.000 per meter.\nPilih **semua** pernyataan yang benar!",
       opts: ["Keliling kebun 40 m.", "Luas kebun 96 m².", "Biaya pemagaran seluruhnya Rp1.000.000.", "Biaya pemagaran seluruhnya Rp2.400.000.", "Jika setengah kebun ditanami sawi, luas tanaman sawi 46 m²."], ans: [0, 1, 2],
       why: "Keliling = 2 × (12 + 8) = 40 m (benar). Luas = 12 × 8 = 96 m² (benar).\nBiaya = 40 × Rp25.000 = Rp1.000.000 (benar). Rp2.400.000 = 96 × Rp25.000, salah karena memakai luas (salah).\nSetengah luas = 96 : 2 = 48 m², bukan 46 (salah).\n**Trik:** pagar/bingkai → keliling; menanami/mengecat permukaan → luas." },
-    { t: "kat", tag: "Pengukuran · Level 3", labels: ["Benar", "Salah"],
+    { t: "kat", tag: "Geometri dan Pengukuran · Level 3", labels: ["Benar", "Salah"],
       q: "Pertandingan sepak bola mini antarkelas dimulai pukul 15.20. Pertandingan terdiri atas 2 babak, masing-masing 25 menit, dengan istirahat 10 menit di antara kedua babak.\nTentukan Benar atau Salah setiap pernyataan!",
       stmts: ["Babak kedua dimulai pukul 15.55.", "Pertandingan selesai pukul 16.20.", "Jika istirahat diperpanjang menjadi 15 menit, pertandingan selesai pukul 16.30."], ans: [0, 0, 1],
       why: "Babak 1: 15.20 + 25 menit = 15.45. Istirahat sampai 15.55, jadi babak kedua mulai 15.55 (benar).\n15.55 + 25 menit = 16.20 (benar).\nIstirahat 15 menit berarti 5 menit lebih lama: selesai 16.25, bukan 16.30 (salah).\n**Trik:** total waktu = 25 + 10 + 25 = 60 menit; perubahan 5 menit hanya menggeser 5 menit." },
@@ -209,10 +208,10 @@ export const P: Paket = {
     { t: "mcma", tag: "Data · Level 2", stim: "pikto", q: "Pilih **semua** pernyataan yang benar berdasarkan piktogram!",
       opts: ["Jumlah buku tulis yang terjual selama lima hari 180 buku.", "Penjualan hari Rabu dua kali penjualan hari Selasa.", "Penjualan paling sedikit terjadi pada hari Jumat.", "Jika harga sebuah buku tulis Rp3.000, uang hasil penjualan hari Kamis Rp105.000.", "Penjualan Senin dan Selasa lebih banyak daripada penjualan Rabu dan Jumat."], ans: [0, 1, 3],
       why: "Data: Senin 40, Selasa 25, Rabu 50, Kamis 35, Jumat 30.\nJumlah 40 + 25 + 50 + 35 + 30 = 180 (benar). 50 = 2 × 25 (benar). Paling sedikit Selasa (25), bukan Jumat (salah).\nKamis 35 × Rp3.000 = Rp105.000 (benar). Senin + Selasa = 65, Rabu + Jumat = 80 (salah).\n**Trik:** ubah ikon menjadi angka untuk setiap hari, tulis di kertas buram, baru cek pilihan." },
-    { t: "pg", tag: "Data · Level 2", stim: "garis", q: "Pertambahan tinggi tanaman jagung yang paling besar terjadi pada ….",
+    { t: "pg", tag: "Data · Level 2", stim: "jagung", q: "Pertambahan tinggi tanaman jagung yang paling besar terjadi pada ….",
       opts: ["Hari 3 ke Hari 4", "Hari 1 ke Hari 2", "Hari 2 ke Hari 3", "Hari 5 ke Hari 6"], ans: 0,
-      why: "Pertambahan: Hari 1→2: 6 − 4 = 2; 2→3: 9 − 6 = 3; 3→4: 14 − 9 = 5; 4→5: 17 − 14 = 3; 5→6: 20 − 17 = 3.\nPaling besar 5 cm, dari Hari 3 ke Hari 4.\n**Trik:** pada diagram garis, ruas garis yang paling curam menunjukkan kenaikan terbesar." },
-    { t: "kat", tag: "Data · Level 3", stim: "garis", labels: ["Benar", "Salah"], q: "Tentukan Benar atau Salah setiap pernyataan berdasarkan diagram garis!",
+      why: "Pertambahan: Hari 1→2: 6 − 4 = 2; 2→3: 9 − 6 = 3; 3→4: 14 − 9 = 5; 4→5: 17 − 14 = 3; 5→6: 20 − 17 = 3.\nPaling besar 5 cm, dari Hari 3 ke Hari 4.\n**Trik:** kurangkan tinggi dua batang yang berurutan, lalu cari selisih terbesar." },
+    { t: "kat", tag: "Data · Level 3", stim: "jagung", labels: ["Benar", "Salah"], q: "Tentukan Benar atau Salah setiap pernyataan berdasarkan diagram batang!",
       stmts: ["Dari Hari 1 sampai Hari 6, tinggi tanaman bertambah 16 cm.", "Setiap hari tinggi tanaman bertambah sama banyak.", "Tinggi tanaman pada Hari 6 lima kali tinggi pada Hari 1."], ans: [0, 1, 0],
       why: "20 − 4 = 16 cm (benar).\nPertambahannya 2, 3, 5, 3, 3 cm, tidak sama (salah).\n4 × 5 = 20, jadi Hari 6 lima kali Hari 1 (benar).\n**Trik:** \"setiap\" dan \"sama\" adalah kata mutlak; cukup satu contoh yang berbeda untuk membuatnya salah." },
     { t: "pg", tag: "Data · Level 1", stim: "tabel", q: "Banyak siswa yang lompatannya **lebih dari** 3,0 m adalah … siswa.",

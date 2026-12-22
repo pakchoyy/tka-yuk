@@ -59,33 +59,37 @@ const POSTER = `<figure class="lt-fig"><figcaption>Teks 3 · Pengumuman di majal
 <text x="18" y="332">kepada Bu Ratna (wali kelas 6A).</text>
 </g>
 <text x="322" y="346" text-anchor="end" font-size="11" fill="currentColor">Panitia Pekan Literasi</text>
-</svg></figure>`;
+</svg></figure>
+<p><b>Catatan panitia:</b> Halo, teman-teman! Pekan Literasi segera tiba. Pengumuman di atas memuat informasi lengkapnya. Bacalah setiap bagian dengan teliti. Kalian boleh datang bersama teman sekelas. Bawalah uang secukupnya untuk bazar. Siapkan juga buku untuk ditukar. Pilihlah buku yang masih bagus. Tulislah namamu saat mendaftar lomba. Datanglah tepat waktu, ya. Jagalah kebersihan selama acara. Buanglah sampah pada tempatnya. Tanyakan kepada panitia jika bingung. Kami menunggu kalian di Pekan Literasi. Sampai jumpa di acara nanti! Salam literasi!</p>`;
 
 export const P: Paket = {
   id: "bahasa-indonesia-2", title: "TKA SD · Bahasa Indonesia · Paket 2", sub: "Cerita rakyat, teks eksplanasi, pengumuman, dialog & puisi", minutes: 75,
   stims: {
     dongeng: `<p class="lt-tt">Teks 1 · Asal Mula Pancuran Rangkong</p>
-<p>(1) Dahulu kala, di hutan Bukit Sialang hidup seekor burung rangkong bernama Ronggo. Paruhnya besar, melengkung, dan berwarna jingga menyala. Setiap pagi ia bertengger di dahan tertinggi pohon ara sambil memamerkan paruhnya. "Tidak ada paruh sekuat dan seindah milikku," katanya.</p>
-<p>(2) Suatu tahun, kemarau panjang datang. Sungai-sungai mengering. Satu-satunya mata air yang tersisa berada di balik batu besar di puncak bukit, tetapi celahnya tertutup tanah longsor. Semut, tupai, dan kancil bergantian menggali, tetapi tanahnya sangat keras.</p>
-<p>(3) "Ronggo, paruhmu kuat. Maukah kau membantu kami?" pinta Tupai. Ronggo membuang muka. "Paruhku terlalu indah untuk mengorek tanah kotor," jawabnya, lalu terbang menjauh.</p>
-<p>(4) Hari berganti. Tenggorokan Ronggo makin kering. Buah ara pun ikut layu sehingga ia tidak punya makanan. Dengan lemas, ia hinggap di dekat batu besar. Dilihatnya para hewan kecil masih menggali walaupun tubuh mereka gemetar kelelahan. Hati Ronggo terasa perih.</p>
-<p>(5) Tanpa berkata apa-apa, Ronggo mematuk tanah keras itu berulang kali. Tak lama kemudian, air jernih memancar dari celah batu. Semua hewan bersorak gembira. "Ternyata paruhku paling berharga ketika dipakai untuk menolong," bisik Ronggo malu-malu.</p>
-<p>(6) Sejak itu, menurut cerita orang tua di kaki bukit, rangkong selalu terbang paling dulu mencari pohon berbuah, lalu memanggil hewan lain dengan suaranya yang keras. Mata air itu kini dikenal dengan nama Pancuran Rangkong.</p>`,
+<p>(1) Dahulu hiduplah seekor burung rangkong. Namanya Ronggo. Paruhnya besar dan berwarna jingga. Setiap pagi ia bertengger di dahan tertinggi pohon ara. Ia suka memamerkan paruhnya. "Tidak ada paruh seindah milikku," katanya.</p>
+<p>(2) Suatu tahun, kemarau panjang datang. Sungai-sungai mengering. Hanya ada satu mata air yang tersisa. Letaknya di dekat batu besar di puncak bukit. Sayang, celahnya tertutup tanah longsor. Semut, tupai, dan kancil bergantian menggali. Namun, tanahnya sangat keras.</p>
+<p>(3) "Ronggo, maukah kau membantu kami?" pinta Tupai. Ronggo membuang muka. "Paruhku terlalu indah untuk mengorek tanah," jawabnya. Ia lalu terbang menjauh.</p>
+<p>(4) Hari berganti. Tenggorokan Ronggo makin kering. Buah ara pun layu. Ia tidak punya makanan lagi. Dengan lemas, ia hinggap di dekat batu besar. Para hewan kecil masih menggali. Tubuh mereka gemetar kelelahan. Hati Ronggo terasa perih.</p>
+<p>(5) Tanpa berkata apa-apa, Ronggo mendekat. Ia mematuk tanah keras itu berulang kali. Tak lama kemudian, air jernih memancar. Semua hewan bersorak gembira. "Ternyata paruhku paling berharga ketika dipakai untuk menolong," bisik Ronggo malu-malu.</p>
+<p>(6) Sejak itu, Ronggo suka menolong. Ia terbang paling dulu mencari pohon berbuah. Lalu, ia memanggil hewan lain. Mata air itu pun diberi nama. Orang menyebutnya Pancuran Rangkong.</p>`,
     hujan: `<p class="lt-tt">Teks 2 · Mengapa Hujan Turun?</p>
-<p>(1) Air di bumi tidak pernah habis karena terus berputar dalam suatu peristiwa yang disebut siklus air.</p>
-<p>(2) Siklus air dimulai ketika panas matahari memanaskan air di laut, sungai, dan danau. Air itu berubah menjadi uap dan naik ke udara. Peristiwa ini disebut evaporasi atau penguapan. Tumbuhan juga melepaskan uap air melalui daunnya. Peristiwa ini disebut transpirasi.</p>
-<p>(3) Semakin tinggi, udara semakin dingin. Uap air pun mendingin dan berubah menjadi titik-titik air yang sangat kecil. Titik-titik air itu berkumpul membentuk awan. Peristiwa ini disebut kondensasi atau pengembunan.</p>
-<p>(4) Lama-kelamaan, titik air di dalam awan makin banyak dan berat. Angin mendorong awan itu ke daerah lain, misalnya ke atas pegunungan. Ketika sudah terlalu berat, titik-titik air jatuh ke bumi sebagai hujan. Peristiwa ini disebut presipitasi.</p>
-<p>(5) Sebagian air hujan meresap ke dalam tanah menjadi air tanah. Sebagian lagi mengalir di permukaan tanah menuju sungai, lalu kembali ke laut. Air itu kelak menguap lagi, dan siklus pun berulang.</p>
-<p>(6) Banyaknya air hujan yang turun di suatu tempat disebut curah hujan dan diukur dalam milimeter (mm). Di Indonesia, curah hujan biasanya tinggi pada bulan November sampai Maret dan rendah pada bulan Juni sampai September. Contohnya, catatan di sebuah kota menunjukkan curah hujan bulan Januari 320 mm, Maret 260 mm, Mei 140 mm, Juli 40 mm, September 60 mm, dan November 280 mm.</p>`,
+<p>(1) Air di bumi selalu berputar. Perputaran ini disebut siklus air.</p>
+<p>(2) Matahari memanaskan laut, sungai, dan danau. Air berubah menjadi uap. Uap itu naik ke udara. Peristiwa ini disebut evaporasi atau penguapan. Tumbuhan juga melepaskan uap air melalui daunnya. Peristiwa ini disebut transpirasi.</p>
+<p>(3) Semakin tinggi, udara semakin dingin. Uap air pun ikut mendingin. Uap berubah menjadi titik-titik air kecil. Titik-titik air itu berkumpul membentuk awan. Peristiwa ini disebut kondensasi atau pengembunan.</p>
+<p>(4) Titik air di dalam awan makin banyak dan berat. Angin mendorong awan ke daerah lain. Akhirnya, titik-titik air jatuh ke bumi sebagai hujan. Peristiwa ini disebut presipitasi.</p>
+<p>(5) Sebagian air hujan meresap ke dalam tanah. Sebagian lagi mengalir ke sungai. Air sungai lalu kembali ke laut. Siklus pun berulang.</p>
+<p>(6) Banyaknya air hujan disebut curah hujan. Satuannya milimeter (mm). Di Indonesia, curah hujan tinggi pada November sampai Maret. Curah hujan rendah pada Juni sampai September. Berikut catatan sebuah kota. Curah hujan Januari 320 mm. Curah hujan Maret 260 mm. Curah hujan Mei 140 mm. Curah hujan Juli 40 mm. Curah hujan September 60 mm. Curah hujan November 280 mm.</p>`,
     poster: POSTER,
     dialog: `<p class="lt-tt">Teks 4 · Percakapan di Depan Mading</p>
-<p><b>Nadia:</b> Bim, kamu sudah baca pengumuman Pekan Literasi? Kita kan kelas 6, jadi boleh ikut lomba membaca puisi.</p>
-<p><b>Bima:</b> Sudah. Sebenarnya aku ingin ikut, tapi aku gugup kalau harus tampil di depan banyak orang.</p>
-<p><b>Nadia:</b> Jangan berkecil hati. Waktu pelajaran Bahasa Indonesia, kamu membaca puisi dengan bagus sekali. Bagaimana kalau kita latihan bersama setiap pulang sekolah? Aku bisa jadi penontonmu.</p>
-<p><b>Bima:</b> Wah, ide bagus! Oh ya, aku juga mau ikut tukar buku. Aku punya banyak buku yang sudah lusuh dan sobek.</p>
-<p><b>Nadia:</b> Eh, yang boleh ditukar hanya buku yang layak baca. Pilih yang masih bagus saja, ya. Jangan lupa juga, daftar lombanya ke Bu Ratna sebelum hari Jumat, 15 Januari.</p>
-<p><b>Bima:</b> Baik, besok pagi aku langsung mendaftar. Sekarang aku malah tidak sabar ingin tampil! Terima kasih, Nad. Kamu memang teman yang ringan tangan.</p>`,
+<p><b>Nadia:</b> Bim, sudah baca pengumuman Pekan Literasi? Kita kan kelas 6. Kita boleh ikut lomba membaca puisi.</p>
+<p><b>Bima:</b> Sudah, Nad. Sebenarnya aku ingin ikut. Namun, aku gugup kalau harus tampil. Penontonnya pasti banyak sekali.</p>
+<p><b>Nadia:</b> Jangan berkecil hati. Kamu pernah membaca puisi di kelas. Bacaanmu bagus sekali waktu itu. Bagaimana kalau kita latihan bersama? Kita berlatih setiap pulang sekolah. Aku bisa jadi penontonmu.</p>
+<p><b>Bima:</b> Wah, ide bagus! Oh ya, aku mau ikut tukar buku. Bukuku banyak yang lusuh dan sobek.</p>
+<p><b>Nadia:</b> Eh, jangan yang sobek, Bim. Yang boleh ditukar hanya buku layak baca. Pilih yang masih bagus saja, ya.</p>
+<p><b>Bima:</b> Oh, begitu aturannya. Nanti aku pilih di rumah.</p>
+<p><b>Nadia:</b> Jangan lupa mendaftar lomba juga. Daftarlah ke Bu Ratna. Daftar sebelum hari Jumat, 15 Januari.</p>
+<p><b>Bima:</b> Baik, besok pagi aku mendaftar. Sekarang aku malah tidak sabar ingin tampil! Terima kasih, Nad. Kamu memang teman yang ringan tangan.</p>
+<p><b>Nadia:</b> Sama-sama, Bim. Ayo kita mulai latihan hari ini! Aku tunggu di perpustakaan, ya.</p>`,
     puisi: `<p class="lt-tt">Teks 5 · Pohon Tua di Halaman Sekolah</p>
 <p>Di sudut halaman sekolahku<br>berdiri pohon tua yang setia<br>daunnya melambai menyapa pagi<br>akarnya memeluk bumi dengan erat</p>
 <p>Saat terik membakar lapangan<br>ia membentangkan payung hijaunya<br>kami berteduh di bawah naungnya<br>tertawa, bercerita, melepas lelah</p>
@@ -136,7 +140,7 @@ export const P: Paket = {
       why: "Seluruh paragraf (3) menjelaskan uap air yang mendingin, menjadi titik air, lalu berkumpul membentuk awan, yang disebut kondensasi. B bertentangan dengan teks (udara makin dingin); C dan D isi paragraf lain.\n**Trik:** ide pokok mencakup seluruh isi paragraf, bukan satu detail kecil." },
     { t: "pg", tag: "A.4 Informasi tersurat · PG", stim: "hujan", q: "Menurut Teks 2, apa yang terjadi pada titik-titik air di awan sehingga hujan turun?",
       opts: ["Titik air menguap kembali karena panas matahari.", "Titik air berubah menjadi uap yang ringan.", "Titik air makin banyak dan berat sehingga jatuh ke bumi.", "Titik air meresap ke dalam awan yang lain."], ans: 2,
-      why: "Paragraf (4): \"titik air di dalam awan makin banyak dan berat … Ketika sudah terlalu berat, titik-titik air jatuh ke bumi sebagai hujan.\"\n**Trik:** pertanyaan \"sehingga\" dijawab dengan kalimat sebab yang tertulis langsung di teks." },
+      why: "Paragraf (4): \"Titik air di dalam awan makin banyak dan berat … Akhirnya, titik-titik air jatuh ke bumi sebagai hujan.\"\n**Trik:** pertanyaan sebab-akibat dijawab dengan kalimat sebab yang tertulis langsung di teks." },
     { t: "pg", tag: "C.2 Kesesuaian teks-diagram · PG", stim: "hujan", fig: bars("Gambar 3 · Curah hujan sebuah kota (mm)", "mm", [["Jan", 320], ["Mar", 260], ["Mei", 220], ["Jul", 40], ["Sep", 60], ["Nov", 280]], 350, 50),
       q: "Seorang siswa membuat diagram (Gambar 3) dari paragraf (6) Teks 2. Bagian diagram yang **tidak sesuai** dengan teks adalah batang bulan ….",
       opts: ["Januari", "Juli", "November", "Mei"], ans: 3,
