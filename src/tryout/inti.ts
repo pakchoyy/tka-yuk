@@ -3,10 +3,17 @@ import seed from "../../seed/butir-lama.json";
 import { idBaru } from "../auth/sesi";
 
 export const DURASI = 75 * 60_000, KELONGGARAN = 5_000;
-export type Butir = { paket: string; mapel: string; nomor: number; tipe: string; elemen: string; stimulus: string | null; gambar: string | null; pertanyaan: string; pilihan: string[]; label: string[] | null; kunci: number | number[]; pembahasan: string };
+export type Butir = { id: string; tersembunyi?: boolean; paket: string; mapel: string; nomor: number; tipe: string; elemen: string; stimulus: string | null; gambar: string | null; pertanyaan: string; pilihan: string[]; label: string[] | null; kunci: number | number[]; pembahasan: string };
 export const PAKET = new Map<string, Butir[]>();
 for (const b of seed.butir as Butir[]) PAKET.set(b.paket, [...(PAKET.get(b.paket) ?? []), b]);
 for (const a of PAKET.values()) a.sort((x, y) => x.nomor - y.nomor);
+export const SEMUA = new Map([...PAKET.values()].flat().map((b) => [b.id, b]));
+// Soal paket dengan perbaikan admin yang sudah ada pada waktu "sampai" (percobaan lama memakai versi waktu dimulai).
+export async function butirUntuk(db: D1Database, paket: string, sampai: number): Promise<Butir[]> {
+  const v = (await db.prepare("SELECT butir, data FROM item_versions WHERE dibuat_pada <= ? ORDER BY dibuat_pada").bind(sampai).all()).results as Array<{ butir: string; data: string }>;
+  const ubah = new Map(v.map((x) => [x.butir, JSON.parse(x.data) as Partial<Butir>]));
+  return PAKET.get(paket)!.map((b) => ({ ...b, ...ubah.get(b.id) })).filter((b) => !b.tersembunyi);
+}
 export const namaPaket = (p: string) => `${PAKET.get(p)![0].mapel} ${p.split("-").pop()}`;
 
 export type Jawab = number | number[]; // PG: indeks; MCMA: indeks terpilih; kategori: label per pernyataan (-1 = belum)
@@ -50,6 +57,6 @@ export const simpanJawab = async (db: D1Database, id: string, nomor: number, j: 
 };
 // Sekali jalan: kiriman kedua tidak mengubah hasil.
 export async function kirim(db: D1Database, p: Percobaan, now: number): Promise<void> {
-  const h = nilai(PAKET.get(p.paket)!, JSON.parse(p.jawaban));
+  const h = nilai(await butirUntuk(db, p.paket, p.mulai), JSON.parse(p.jawaban));
   await db.prepare("UPDATE attempts SET selesai = ?, benar = ?, skor = ? WHERE id = ? AND selesai IS NULL").bind(Math.min(now, p.tenggat), h.benar, h.skor, p.id).all();
 }

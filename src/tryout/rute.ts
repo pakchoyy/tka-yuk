@@ -6,7 +6,7 @@ import { bacaSesi, csrfDari } from "../auth/sesi";
 import { bolehBaca } from "../akun/repo";
 import { appPage, icon } from "../app/layout";
 import { esc } from "../util";
-import { DURASI, KELONGGARAN, PAKET, ambil, bacaJawab, benar, kirim, mulai, namaPaket, nilai, riwayat, simpanJawab, terisi, type Butir, type Jawab, type Percobaan } from "./inti";
+import { DURASI, KELONGGARAN, PAKET, ambil, bacaJawab, benar, butirUntuk, kirim, mulai, namaPaket, nilai, riwayat, simpanJawab, terisi, type Butir, type Jawab, type Percobaan } from "./inti";
 
 type C = Context<{ Bindings: Env }>;
 export const WAKTU_JS = 'const e=document.getElementById("sisa");if(e){const t=Date.now()+Number(e.dataset.ms);const f=()=>{const s=Math.max(0,Math.round((t-Date.now())/1000));e.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(!s){clearInterval(i);const k=document.getElementById("habis");if(k)k.hidden=false}};const i=setInterval(f,1000);f()}';
@@ -55,9 +55,11 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
   app.get("/app/tryout", async (c) => {
     const s = await siapa(c); if ("gagal" in s) return c.html(s.gagal!);
     const r = await riwayat(s.db, s.anak), now = Date.now();
+    const jumlah = new Map<string, number>();
+    for (const k of PAKET.keys()) jumlah.set(k, (await butirUntuk(s.db, k, now)).length);
     const kartu = [...PAKET.keys()].map((k) => {
       const jalan = r.find((p) => p.paket === k && p.selesai === null && p.tenggat > now);
-      return `<li><div><b>${esc(namaPaket(k))}</b><br><span class="muted small">${PAKET.get(k)!.length} soal · ${DURASI / 60000} menit</span></div>${jalan ? `<a class="btn pri" href="/app/tryout/sesi/${jalan.id}/1">Lanjutkan</a>` : `<form method="post" action="/app/tryout/${k}/mulai"><input type="hidden" name="csrf" value="${s.csrf}"><button class="btn pri" type="submit" aria-label="Mulai ${esc(namaPaket(k))}">Mulai</button></form>`}</li>`;
+      return `<li><div><b>${esc(namaPaket(k))}</b><br><span class="muted small">${jumlah.get(k)} soal · ${DURASI / 60000} menit</span></div>${jalan ? `<a class="btn pri" href="/app/tryout/sesi/${jalan.id}/1">Lanjutkan</a>` : `<form method="post" action="/app/tryout/${k}/mulai"><input type="hidden" name="csrf" value="${s.csrf}"><button class="btn pri" type="submit" aria-label="Mulai ${esc(namaPaket(k))}">Mulai</button></form>`}</li>`;
     }).join("");
     const lalu = r.filter((p) => p.selesai !== null || p.tenggat <= now);
     return c.html(layar("Tryout", `<h1>Tryout</h1><p class="callout">Tryout <b>latihan</b>, bukan TKA resmi. Waktu mulai berjalan begitu kamu menekan Mulai.</p><section class="card"><ul class="sw">${kartu}</ul></section>${lalu.length ? `<section class="card"><h2>Riwayat</h2><ul class="sw">${lalu.map((p) => `<li><div><b>${esc(namaPaket(p.paket))}</b><br><span class="muted small">${tgl(p.mulai)}${p.skor === null ? "" : ` · skor latihan ${p.skor}`}</span></div><a class="btn" href="/app/tryout/sesi/${p.id}/hasil">Lihat</a></li>`).join("")}</ul></section>` : ""}`));
@@ -76,13 +78,13 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     const s = await siapa(c); if ("gagal" in s) return c.html(s.gagal!);
     const p = await percobaan(s, c.req.param("id")); if (!p) return c.text("Tidak ditemukan", 404);
     if (p.selesai === null) return c.redirect(`/app/tryout/sesi/${p.id}/selesai`, 302);
-    const butir = PAKET.get(p.paket)!, j = JSON.parse(p.jawaban) as Record<string, Jawab>, h = nilai(butir, j);
+    const butir = await butirUntuk(s.db, p.paket, p.mulai), j = JSON.parse(p.jawaban) as Record<string, Jawab>, h = nilai(butir, j);
     const ulang = h.elemen.filter((e) => e.benar / e.total < 0.6);
     return c.html(layar("Hasil tryout", `<h1>Hasil ${esc(namaPaket(p.paket))}</h1>
 <section class="card"><h2>Skor latihan</h2><div class="skor"><b>${p.skor}</b><span>dari 100</span></div><p class="small muted">${p.benar} dari ${butir.length} soal benar. Ini skor latihan, bukan skor TKA resmi.</p></section>
 <section class="card"><h2>Per elemen</h2><ul class="sw">${h.elemen.map((e) => `<li><div>${esc(e.elemen)}</div><b>${e.benar} dari ${e.total}</b></li>`).join("")}</ul></section>
 <section class="card"><h2>${ulang.length ? "Disarankan diulang" : "Sudah bagus"}</h2><p>${ulang.length ? esc(ulang.map((e) => e.elemen).join(", ")) : "Semua elemen 60% ke atas."}</p><p class="small muted">Aturan sederhana: di bawah 60% disarankan diulang.</p></section>
-<section class="card"><h2>Pembahasan</h2>${butir.map((b) => { const jw = j[`n${b.nomor}`]; return `<details><summary>${b.nomor}. ${benar(b, jw) ? "Benar" : "Belum tepat"}</summary><div class="soal">${soalHtml(b)}<p><b>Jawabanmu:</b> ${esc(teksJawab(b, jw))}<br><b>Kunci:</b> ${esc(teksJawab(b, b.kunci))}</p>${b.tipe === "PGK_KATEGORI" ? "" : `<ol type="A">${b.pilihan.map((o) => `<li>${teks(o)}</li>`).join("")}</ol>`}<p>${teks(b.pembahasan)}</p></div></details>`; }).join("")}</section>
+<section class="card"><h2>Pembahasan</h2>${butir.map((b) => { const jw = j[`n${b.nomor}`]; return `<details><summary>${b.nomor}. ${benar(b, jw) ? "Benar" : "Belum tepat"}</summary><div class="soal">${soalHtml(b)}<p><b>Jawabanmu:</b> ${esc(teksJawab(b, jw))}<br><b>Kunci:</b> ${esc(teksJawab(b, b.kunci))}</p>${b.tipe === "PGK_KATEGORI" ? "" : `<ol type="A">${b.pilihan.map((o) => `<li>${teks(o)}</li>`).join("")}</ol>`}<p>${teks(b.pembahasan)}</p><a class="btn" href="/app/lapor?butir=${b.id}">Laporkan soal ini</a></div></details>`; }).join("")}</section>
 <a class="btn pri block" href="/app/tryout">Kembali ke daftar tryout</a>`));
   });
 
@@ -90,7 +92,7 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     const s = await siapa(c); if ("gagal" in s) return c.html(s.gagal!);
     const p = await percobaan(s, c.req.param("id")); if (!p) return c.text("Tidak ditemukan", 404);
     if (p.selesai !== null) return c.redirect(`/app/tryout/sesi/${p.id}/hasil`, 302);
-    const j = JSON.parse(p.jawaban) as Record<string, Jawab>, butir = PAKET.get(p.paket)!;
+    const j = JSON.parse(p.jawaban) as Record<string, Jawab>, butir = await butirUntuk(s.db, p.paket, p.mulai);
     const kosong = butir.filter((b) => !terisi(b, j[`n${b.nomor}`])).length;
     return c.html(layar("Kirim tryout", `<h1>Kirim jawaban?</h1><section class="card"><p>${kosong ? `Masih ada <b>${kosong} soal</b> belum lengkap.` : "Semua soal sudah diisi."} Setelah dikirim, jawaban tidak bisa diubah.</p><form method="post" action="/app/tryout/sesi/${p.id}/kirim"><input type="hidden" name="csrf" value="${s.csrf}"><button class="btn pri block" type="submit">Ya, kirim</button></form><a class="btn block" href="/app/tryout/sesi/${p.id}/1">Periksa lagi</a></section>`));
   });
@@ -106,18 +108,19 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     const s = await siapa(c); if ("gagal" in s) return c.html(s.gagal!);
     const p = await percobaan(s, c.req.param("id")); if (!p) return c.text("Tidak ditemukan", 404);
     if (p.selesai !== null) return c.redirect(`/app/tryout/sesi/${p.id}/hasil`, 302);
-    const butir = PAKET.get(p.paket)!, b = butir.find((x) => String(x.nomor) === c.req.param("n")); if (!b) return c.redirect(`/app/tryout/sesi/${p.id}/1`, 302);
+    const butir = await butirUntuk(s.db, p.paket, p.mulai), i = butir.findIndex((x) => String(x.nomor) === c.req.param("n")), b = butir[i];
+    if (!b) return butir[0] ? c.redirect(`/app/tryout/sesi/${p.id}/${butir[0].nomor}`, 302) : c.redirect("/app/tryout", 302);
     const j = JSON.parse(p.jawaban) as Record<string, Jawab>, sisa = Math.max(0, p.tenggat - Date.now());
     const tombol = (ke: string, label: string, kelas = "btn") => `<button class="${kelas}" type="submit" name="ke" value="${ke}">${label}</button>`;
-    return c.html(layar(`Soal ${b.nomor}`, `<h1>Soal ${b.nomor} dari ${butir.length}</h1><p class="callout">${esc(namaPaket(p.paket))} · sisa waktu <b id="sisa" data-ms="${sisa}">${Math.ceil(sisa / 60000)} menit</b></p><p class="callout" id="habis" role="alert" hidden>Waktu habis. <a href="/app/tryout/sesi/${p.id}/hasil">Lihat hasil</a></p>
-<form method="post" action="/app/tryout/sesi/${p.id}/${b.nomor}" class="card soal"><input type="hidden" name="csrf" value="${s.csrf}">${soalHtml(b)}${isian(b, j[`n${b.nomor}`])}<div class="row">${b.nomor > 1 ? tombol(String(b.nomor - 1), "Sebelumnya") : ""}${b.nomor < butir.length ? tombol(String(b.nomor + 1), "Simpan dan lanjut", "btn pri") : tombol("selesai", "Simpan dan selesai", "btn pri")}</div>
-<h2>Semua soal</h2><p class="small muted">Menekan nomor juga menyimpan jawaban. Yang berwarna sudah diisi.</p><ul class="nomor">${butir.map((x) => `<li><button class="btn${terisi(x, j[`n${x.nomor}`]) ? " pri" : ""}" type="submit" name="ke" value="${x.nomor}" aria-label="Soal ${x.nomor}${terisi(x, j[`n${x.nomor}`]) ? ", sudah diisi" : ""}">${x.nomor}</button></li>`).join("")}</ul>${tombol("selesai", "Selesai", "btn block")}</form><script src="/js/waktu.js" defer></script>`));
+    return c.html(layar(`Soal ${b.nomor}`, `<h1>Soal ${i + 1} dari ${butir.length}</h1><p class="callout">${esc(namaPaket(p.paket))} · sisa waktu <b id="sisa" data-ms="${sisa}">${Math.ceil(sisa / 60000)} menit</b></p><p class="callout" id="habis" role="alert" hidden>Waktu habis. <a href="/app/tryout/sesi/${p.id}/hasil">Lihat hasil</a></p>
+<form method="post" action="/app/tryout/sesi/${p.id}/${b.nomor}" class="card soal"><input type="hidden" name="csrf" value="${s.csrf}">${soalHtml(b)}${isian(b, j[`n${b.nomor}`])}<div class="row">${i > 0 ? tombol(String(butir[i - 1].nomor), "Sebelumnya") : ""}${i < butir.length - 1 ? tombol(String(butir[i + 1].nomor), "Simpan dan lanjut", "btn pri") : tombol("selesai", "Simpan dan selesai", "btn pri")}</div>
+<h2>Semua soal</h2><p class="small muted">Menekan nomor juga menyimpan jawaban. Yang berwarna sudah diisi.</p><ul class="nomor">${butir.map((x, urut) => `<li><button class="btn${terisi(x, j[`n${x.nomor}`]) ? " pri" : ""}" type="submit" name="ke" value="${x.nomor}" aria-label="Soal ${urut + 1}${terisi(x, j[`n${x.nomor}`]) ? ", sudah diisi" : ""}">${urut + 1}</button></li>`).join("")}</ul>${tombol("selesai", "Selesai", "btn block")}</form><a class="btn block" href="/app/lapor?butir=${b.id}">Laporkan soal ini</a><script src="/js/waktu.js" defer></script>`));
   });
   app.post("/app/tryout/sesi/:id/:n", async (c) => {
     const s = await siapa(c); if ("gagal" in s) return c.text("Ditolak", 403);
     const f = await c.req.parseBody(); if (!sah(c, s.csrf, f)) return c.text("Ditolak", 403);
     const p = await percobaan(s, c.req.param("id")); if (!p) return c.text("Tidak ditemukan", 404);
-    const b = PAKET.get(p.paket)!.find((x) => String(x.nomor) === c.req.param("n"));
+    const b = (await butirUntuk(s.db, p.paket, p.mulai)).find((x) => String(x.nomor) === c.req.param("n"));
     if (p.selesai !== null || !b) return c.redirect(`/app/tryout/sesi/${p.id}/hasil`, 302);
     const jw = bacaJawab(b, f); if (jw !== null) await simpanJawab(s.db, p.id, b.nomor, jw, Date.now());
     const ke = String(f.ke ?? "");

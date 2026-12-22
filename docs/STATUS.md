@@ -139,3 +139,10 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Belum dibuat dari backlog: tugas untuk kelas, kode anak buatan guru, token penautan sekali pakai.
 - Diuji: 41 tes lulus, tsc bersih, 30 kombinasi tampilan (320/768/1280, terang/gelap, axe) 0 masalah.
 - **Saat deploy:** jalankan juga `0003_guru.sql`.
+
+## Tahap 6: Admin (menunggu review, belum di-deploy)
+- Lapor soal dari halaman soal/pembahasan tryout; panel `/app/admin`: laporan, ubah/sembunyikan 180 soal tryout (versi baru, percobaan lama tidak berubah), tangguhkan akun, catatan audit.
+- Admin ditentukan secret `ADMIN_EMAILS` (alamatnya tidak disimpan di repo).
+- Belum: draf/tinjau sebelum terbit, regrade, ubah isi dua misi, pengaturan akses gratis.
+- Diuji: 43 tes lulus, tsc bersih, 30 kombinasi tampilan 0 masalah.
+- **Saat deploy:** migrasi `0002`, `0003`, `0004` (remote), lalu secret `ADMIN_EMAILS`.

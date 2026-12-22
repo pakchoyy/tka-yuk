@@ -4,6 +4,7 @@ import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { Env } from "../env";
 import { bacaSesi, buatSesi, cabutSemua, cabutSesi, csrfDari, idBaru, upsertPengguna, type Pengguna } from "../auth/sesi";
 import { bersihkanProfilTerhapus, buatAnak, bolehBaca, daftarAnak, hapusAnak, periksaKiriman, simpanKiriman } from "./repo";
+import { adalahAdmin } from "../admin/rute";
 import { mulaiGoogle, selesaiGoogle } from "../auth/google";
 import { layarGoogleGagal, layarGoogleBelum, layarImpor, layarMasuk, layarProfil } from "./layar";
 import { COOKIE_BUKU, bacaBuku } from "../app/buku";
@@ -93,7 +94,7 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     const tema = temaCookie(c), gelap = getCookie(c, "mode") === "gelap"; const tamu = bacaBuku(getCookie(c, COOKIE_BUKU)).length;
     if (!c.env.DB) return c.html(layarProfil({ dbAktif: false, devLogin: false, pengguna: null, anak: [], csrf: "", tema, gelap, adaCatatanTamu: tamu }));
     const m = await muat(c);
-    return c.html(layarProfil({ dbAktif: true, devLogin: c.env.DEV_LOGIN === "1", pengguna: m.user, anak: m.user ? await daftarAnak(m.db, m.user.id) : [], csrf: m.csrf, dipakai: anakDipakai(c), tema, gelap, adaCatatanTamu: tamu, pesan: c.req.query("p") === "penuh" ? "Sudah 5 profil. Hapus satu untuk menambah." : c.req.query("p") === "nama" ? "Nama panggilan belum sesuai (1 sampai 30 huruf)." : c.req.query("p") === "impor" ? "Catatan berhasil dipindahkan." : undefined }));
+    return c.html(layarProfil({ dbAktif: true, devLogin: c.env.DEV_LOGIN === "1", pengguna: m.user, anak: m.user ? await daftarAnak(m.db, m.user.id) : [], csrf: m.csrf, dipakai: anakDipakai(c), admin: !!m.user && adalahAdmin(c.env, m.user.email), tema, gelap, adaCatatanTamu: tamu, pesan: c.req.query("p") === "penuh" ? "Sudah 5 profil. Hapus satu untuk menambah." : c.req.query("p") === "nama" ? "Nama panggilan belum sesuai (1 sampai 30 huruf)." : c.req.query("p") === "impor" ? "Catatan berhasil dipindahkan." : undefined }));
   });
   app.post("/app/anak", async (c) => {
     if (!c.env.DB) return tanpaDb(c);

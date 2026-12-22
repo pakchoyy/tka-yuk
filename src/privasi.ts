@@ -10,6 +10,7 @@ ${bagian("Data yang disimpan di server", [
   "Anak: nama panggilan saja, tanpa tanggal lahir, foto, atau sekolah.",
   "Belajar: misi, jawaban benar atau belum, skor latihan, dan waktunya.",
   "Tryout: jawaban, skor latihan, dan waktu pengerjaan.",
+  "Laporan soal yang dikirim, beserta akun pengirimnya.",
   "Catatan peristiwa akun, misalnya hapus profil dan pemindahan catatan.",
 ])}
 ${bagian("Data di perangkat", [

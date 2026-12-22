@@ -8,6 +8,7 @@ import type { Env } from "./env";
 import { pasangAkun } from "./akun/rute";
 import { pasangTryout, WAKTU_JS } from "./tryout/rute";
 import { pasangGuru } from "./guru/rute";
+import { pasangAdmin } from "./admin/rute";
 import { privasi } from "./privasi";
 import { bersihkanProfilTerhapus } from "./akun/repo";
 import { SINKRON_JS } from "./akun/sinkron-klien";
@@ -80,6 +81,7 @@ app.get("/app/pembahasan", (c) => {
 });
 app.get("/app/hasil", (c) => c.html(s05()));
 pasangGuru(app);
+pasangAdmin(app);
 
 // ---- Tahap 2: alur belajar satu misi (tanpa JavaScript; kunci dipakai di server) ----
 const int = (v: string | undefined, min: number, max: number): number | null => { if (v === undefined || !/^\d{1,3}$/.test(v)) return null; const n = Number(v); return n >= min && n <= max ? n : null; };
