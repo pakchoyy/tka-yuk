@@ -169,7 +169,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Soal tryout: sisa waktu selalu terlihat, menu bawah disembunyikan, daftar nomor dilipat, tombol simpan dan keluar. Klaim halaman depan disesuaikan dengan fitur yang ada.
 - Diperiksa: 320/390/768/1280 px, terang dan gelap, axe.
 
-## Halaman depan diringkas + bahasa orang tua dan guru (belum di-deploy)
+## Halaman depan diringkas + bahasa orang tua dan guru (tayang di alamat uji)
 - Dihapus dari halaman depan: kotak angka, "Cara kerja", daftar keunggulan, 2 pertanyaan. Ditambah kartu "Untuk orang tua" dan "Untuk guru" berisi 3 langkah.
 - Istilah diganti: cek mandiri = kuis akhir, Buku Ulanganku = Catatan latihan, elemen/keterampilan = materi/bagian, butir = soal, dibantu = memakai petunjuk, wali = orang tua.
 - `/masuk?ke=guru` membawa guru ke halaman kelas setelah masuk. Pengguna yang sudah masuk tidak melihat halaman masuk lagi.
