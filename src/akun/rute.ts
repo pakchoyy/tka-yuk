@@ -35,6 +35,12 @@ async function masukkan(c: C, userId: string, now: number) {
 }
 
 export function pasangAkun(app: Hono<{ Bindings: Env }>) {
+  // Pembatas percobaan login per alamat IP (binding BATAS_MASUK di wrangler.toml).
+  app.use("/auth/*", async (c, next) => {
+    const b = c.env?.BATAS_MASUK;
+    if (b && !(await b.limit({ key: c.req.header("cf-connecting-ip") ?? "lokal" })).success) return c.text("Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.", 429);
+    await next();
+  });
   app.get("/masuk", (c) => c.html(layarMasuk(!!c.env.DB, c.env.DEV_LOGIN === "1"), 200, { "X-Robots-Tag": "noindex" }));
   const noindex = { "X-Robots-Tag": "noindex" };
   const siapGoogle = (c: C) => !!(c.env.DB && c.env.GOOGLE_CLIENT_ID && c.env.GOOGLE_CLIENT_SECRET);

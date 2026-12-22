@@ -118,3 +118,8 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 ## Tampilan: selalu terang, ada sakelar Gelap (belum di-deploy)
 - Tidak lagi mengikuti mode gelap perangkat. Pilihan Terang/Gelap di Profil, disimpan di cookie `mode` (perintah pemilik).
 - Alamat uji `tka-yuk.pulsachoy.workers.dev` sudah punya akun dan login Google, tetapi belum memuat perubahan tampilan ini.
+
+## Tahap 3: penutup (menunggu review, belum di-deploy)
+- Pembatas login 10 per menit per IP (binding `BATAS_MASUK`), halaman `/privasi` berstatus DRAF, cron harian penghapus permanen profil terhapus.
+- Tampilan terang sudah di-deploy ke alamat uji.
+- Belum: kontak di kebijakan privasi, hapus akun wali, tes progres dengan profil anak sungguhan (database: 1 wali, 0 anak saat terakhir dicek).

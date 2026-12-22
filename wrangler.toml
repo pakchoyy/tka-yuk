@@ -19,3 +19,14 @@ SITE_URL = "https://tka-yuk.web.id"
 binding = "DB"
 database_name = "tka-yuk"
 database_id = "6e43b556-3a8d-4862-8e51-8ec3c54f90ac"
+
+# Pembatas login: 10 percobaan per menit per IP.
+[[unsafe.bindings]]
+name = "BATAS_MASUK"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Hapus permanen profil terhapus (lihat src/index.ts), tiap hari 02.00 WIB.
+[triggers]
+crons = ["0 19 * * *"]

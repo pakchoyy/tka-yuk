@@ -6,6 +6,8 @@ import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { TEMA } from "./tokens";
 import type { Env } from "./env";
 import { pasangAkun } from "./akun/rute";
+import { privasi } from "./privasi";
+import { bersihkanProfilTerhapus } from "./akun/repo";
 import { SINKRON_JS } from "./akun/sinkron-klien";
 import { landingPage } from "./landing";
 import { SITE, CBT } from "./util";
@@ -114,10 +116,15 @@ app.get("/app/tryout", (c) => c.html(belumDibuka("tryout")));
 pasangAkun(app);
 
 app.get("/icon.svg", (c) => c.body(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#087570"/><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`, 200, { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" }));
+app.get("/privasi", (c) => c.html(privasi(), 200, noindexIfPreview(new URL(c.req.url).host, c.env)));
 app.get("/js/sinkron.js", (c) => c.body(SINKRON_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=300" }));
 app.get("/robots.txt", (c) => c.text(`User-agent: *\nAllow: /\nDisallow: /app\n\nSitemap: ${(c.env.SITE_URL ?? SITE).replace(/\/$/, "")}/sitemap.xml\n`));
 app.get("/sitemap.xml", (c) => c.body(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${(c.env.SITE_URL ?? SITE).replace(/\/$/, "")}/</loc></url></urlset>`, 200, { "Content-Type": "application/xml; charset=utf-8" }));
 // Gambar dilayani oleh Static Assets sebelum sampai ke sini; yang tidak ada di public/img jadi 404 sungguhan.
 app.notFound((c) => (new URL(c.req.url).pathname.startsWith("/img/") ? c.text("Tidak ditemukan", 404) : c.redirect("/", 302)));
 
-export default app;
+export default {
+  fetch: app.fetch,
+  // Cron harian: hapus permanen profil anak yang sudah ditandai dihapus lebih dari 30 hari.
+  async scheduled(_e: unknown, env: Env) { if (env.DB) await bersihkanProfilTerhapus(env.DB, Date.now()); },
+};
