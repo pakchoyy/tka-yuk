@@ -13,6 +13,8 @@ import { pasangKomunitas } from "./komunitas/rute";
 import { privasi } from "./privasi";
 import { SINKRON_JS } from "./akun/sinkron-klien";
 import { landingPage } from "./landing";
+import dunia from "./img/dunia.webp"; // ikut Worker (aturan Data di wrangler.toml), turunan peta tanpa tulisan
+import { atur } from "./bayar/inti";
 import { SITE } from "./util";
 import { bacaSesi } from "./auth/sesi";
 import { bolehBaca, bersihkanProfilTerhapus, daftarAnak, progresAnak } from "./akun/repo";
@@ -28,9 +30,12 @@ const canonicalHost = (e: Env) => new URL(e.SITE_URL ?? SITE).host;
 const isPreview = (host: string, e: Env) => host !== canonicalHost(e);
 const noindexIfPreview = (host: string, e: Env): Record<string, string> => (isPreview(host, e) ? { "X-Robots-Tag": "noindex" } : {});
 
-app.get("/", (c) => {
+app.get("/img/dunia.webp", (c) => c.body(dunia, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
+app.get("/", async (c) => {
   const host = new URL(c.req.url).host;
-  return c.html(landingPage(c.env.SITE_URL ?? SITE), 200, { "Cache-Control": "public, max-age=300", ...noindexIfPreview(host, c.env) });
+  // Keterangan Gratis/Pro mengikuti pengaturan admin; bila database tidak terbaca, bagian harga tidak ditampilkan.
+  const akses = c.env.DB ? await atur(c.env.DB).catch(() => null) : null;
+  return c.html(landingPage(c.env.SITE_URL ?? SITE, akses), 200, { "Cache-Control": "public, max-age=300", ...noindexIfPreview(host, c.env) });
 });
 
 // Aplikasi: selalu noindex, tidak disimpan di cache bersama.

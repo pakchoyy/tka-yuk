@@ -5,6 +5,11 @@ compatibility_date = "2025-01-01"
 workers_dev = true
 
 # Gambar landing ada di public/img dan dilayani sebagai aset statis (bukan base64 di dalam kode).
+[[rules]]
+type = "Data"
+globs = ["**/*.webp"]
+fallthrough = true
+
 [assets]
 directory = "./public"
 

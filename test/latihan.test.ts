@@ -1,3 +1,4 @@
+import { landingPage } from "../src/landing.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
@@ -10,13 +11,19 @@ const PROD = "https://tka-yuk.web.id", PREVIEW = "https://tka-yuk.abc.workers.de
 const get = (path: string, host = PROD, env: Record<string, string> = {}) => app.request(host + path, {}, { SITE_URL: PROD, ...env });
 
 // ---------- landing ----------
-test("tka-yuk: beranda memuat semua paket, angka dihitung dari data, tanpa kata gratis", async () => {
+test("tka-yuk: beranda memuat semua paket, angka dihitung dari data, Gratis/Pro mengikuti pengaturan admin", async () => {
   const r = await get("/"); assert.equal(r.status, 200);
   const h = await r.text();
   for (const p of PAKET) assert.ok(h.includes(`href="/app/tryout/${p.id}"`), p.id);
   assert.ok(!/cbt-?\s?yuk/i.test(h), "semua dikerjakan di TKA Yuk");
   assert.ok(h.includes(`${PAKET[0].qs.length} soal untuk ${PAKET[0].minutes} menit`));
-  assert.ok(!/gratis/i.test(h));
+  // Pemilik meminta kata "gratis" di tombol; judul dan deskripsi untuk mesin pencari tetap tanpa kata itu.
+  assert.ok(h.includes("Coba petualangan gratis") && !/gratis/i.test(h.slice(0, h.indexOf("<style>"))));
+  const a = { aktif: false, harga: 25000, hari: 180, bebas: ["matematika-1", "bahasa-indonesia-1"], cara: "" };
+  assert.ok(landingPage(PROD, a).includes("belum dijual") && !landingPage(PROD, a).includes("<small>Pro</small>"));
+  const jual = landingPage(PROD, { ...a, aktif: true });
+  assert.ok(jual.includes("Rp25.000") && jual.includes("dan 2 paket tryout") && jual.split("<small>Pro</small>").length === 5 && !jual.includes("tryout gratis<"));
+  const g = await get("/img/dunia.webp"); assert.equal(g.headers.get("content-type"), "image/webp"); assert.ok((await g.arrayBuffer()).byteLength > 50000);
   assert.ok(h.includes('<link rel="canonical" href="https://tka-yuk.web.id/">'));
   assert.equal(r.headers.get("x-robots-tag"), null);
   assert.ok((h.match(/<h1/g) ?? []).length === 1 && h.includes('id="isi"'));
@@ -29,7 +36,7 @@ test("tka-yuk: klaim TKA dibatasi (label acuan latihan), tanpa font pihak ketiga
   assert.ok(h.includes("acuan latihan"));
   assert.ok(!/fonts\.(googleapis|gstatic)/.test(h));
   assert.ok(h.includes("--pri:#087570") && !h.includes("#0F766E"));
-  assert.ok(h.includes('href="/app"') && h.includes('href="/masuk"'));
+  assert.ok(h.includes('href="/app/peta"') && h.includes('href="/masuk"'));
 });
 
 test("tka-yuk: pratinjau (workers.dev) noindex; robots, sitemap, ikon, tidak ada rute lama", async () => {
