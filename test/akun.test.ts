@@ -198,3 +198,21 @@ test("tka akun: profil terhapus dibersihkan permanen setelah 30 hari bersama pro
   assert.equal(await bersihkanProfilTerhapus(x.d1, t + 31 * 86400_000), 1);
   for (const tb of ["learner_profiles", "mission_progress", "notebook_entries", "guardian_links"]) assert.equal((x.raw.prepare(`SELECT COUNT(*) n FROM ${tb}`).get() as { n: number }).n, 0, tb);
 });
+
+test("tka akun: profil dipakai, skrip sinkron hanya untuk wali, /app/sinkron memeriksa hak", async () => {
+  const x = await masuk();
+  const res = await tambah(x, "Dika");
+  const anak = cookieDari(res, "anak")!;
+  const id = anak.split(".")[0];
+  const ck = `${x.cookie}; anak=${anak}`;
+  assert.ok((await (await x.r("GET", "/app/peta", { cookie: ck })).text()).includes("/js/sinkron.js"));
+  assert.ok(!(await (await x.r("GET", "/app/peta")).text()).includes("<script"), "tamu tanpa JavaScript");
+  const s = await x.r("GET", "/app/sinkron", { cookie: ck });
+  assert.equal(s.headers.get("cache-control"), "no-store");
+  assert.deepEqual(await s.json(), { aktif: true, anak: id, csrf: x.csrf });
+  assert.deepEqual(await (await x.r("GET", "/app/sinkron", { cookie: `${x.cookie}; anak=lain.1` })).json(), { aktif: false });
+  assert.deepEqual(await (await x.r("GET", "/app/sinkron", { cookie: `anak=${anak}` })).json(), { aktif: false });
+  assert.equal((await x.r("POST", "/app/anak/bukan-milikku/pakai", { cookie: ck, form: { csrf: x.csrf } })).status, 404);
+  const k = await x.r("POST", "/keluar", { cookie: ck, form: { csrf: x.csrf } });
+  assert.ok((k.headers.getSetCookie?.() ?? []).some((c) => c.startsWith("anak=;")));
+});

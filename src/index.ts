@@ -31,11 +31,15 @@ const gate: MiddlewareHandler<{ Bindings: Env }> = async (c, next) => {
   if (!isPreview(host, env) && env.APP_PREVIEW !== "1") return c.text("Tidak ditemukan", 404);
   await next();
   c.header("X-Robots-Tag", "noindex, nofollow");
-  c.header("Cache-Control", "private, max-age=60");
+  if (!c.res.headers.has("Cache-Control")) c.header("Cache-Control", "private, max-age=60");
   // Tema warna pilihan pengguna (cookie): disisipkan sebagai atribut data-tema pada <html>, tanpa JavaScript.
   const tema = temaDipilih(c);
-  if (tema !== "teal" && (c.res.headers.get("content-type") ?? "").includes("text/html")) {
-    const html = (await c.res.text()).replace('<html lang="id">', `<html lang="id" data-tema="${tema}">`);
+  // Skrip sinkron hanya untuk wali yang sudah memilih profil anak; tamu tetap tanpa JavaScript.
+  const sinkron = !!env.DB && !!getCookie(c, "anak");
+  if ((tema !== "teal" || sinkron) && (c.res.headers.get("content-type") ?? "").includes("text/html")) {
+    let html = await c.res.text();
+    if (tema !== "teal") html = html.replace('<html lang="id">', `<html lang="id" data-tema="${tema}">`);
+    if (sinkron) html = html.replace("</body>", '<script src="/js/sinkron.js" defer></script></body>');
     c.res = new Response(html, c.res);
   }
 };

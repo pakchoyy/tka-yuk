@@ -10,6 +10,10 @@ import { MASA_SESI } from "../auth/sesi";
 
 type C = Context<{ Bindings: Env }>;
 const COOKIE_SESI = "sesi";
+// Profil anak yang dipakai di perangkat ini: "<id>.<sejak>". Bisa dibaca skrip sinkron; hak tetap diperiksa di server.
+const COOKIE_ANAK = "anak";
+const pakaiAnak = (c: C, id: string) => setCookie(c, COOKIE_ANAK, `${id}.${Date.now()}`, { path: "/", secure: aman(c), sameSite: "Lax", maxAge: MASA_SESI / 1000 });
+const anakDipakai = (c: C) => (getCookie(c, COOKIE_ANAK) ?? "").split(".")[0];
 const aman = (c: C) => new URL(c.req.url).protocol === "https:";
 export const temaCookie = (c: C) => getCookie(c, "tema") ?? "teal";
 
@@ -44,6 +48,7 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     if (!asalSama(c) || !m.user || !m.token || f.csrf !== m.csrf) return c.text("Ditolak", 403);
     if (semua) await cabutSemua(m.db, m.user.id); else await cabutSesi(m.db, m.token);
     deleteCookie(c, COOKIE_SESI, { path: "/" });
+    deleteCookie(c, COOKIE_ANAK, { path: "/" });
     return ke(c, "/app/profil");
   };
   app.post("/keluar", keluar(false));
@@ -53,20 +58,41 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     const tema = temaCookie(c); const tamu = bacaBuku(getCookie(c, COOKIE_BUKU)).length;
     if (!c.env.DB) return c.html(layarProfil({ dbAktif: false, devLogin: false, pengguna: null, anak: [], csrf: "", tema, adaCatatanTamu: tamu }));
     const m = await muat(c);
-    return c.html(layarProfil({ dbAktif: true, devLogin: c.env.DEV_LOGIN === "1", pengguna: m.user, anak: m.user ? await daftarAnak(m.db, m.user.id) : [], csrf: m.csrf, tema, adaCatatanTamu: tamu, pesan: c.req.query("p") === "penuh" ? "Sudah 5 profil. Hapus satu untuk menambah." : c.req.query("p") === "nama" ? "Nama panggilan belum sesuai (1 sampai 30 huruf)." : c.req.query("p") === "impor" ? "Catatan berhasil dipindahkan." : undefined }));
+    return c.html(layarProfil({ dbAktif: true, devLogin: c.env.DEV_LOGIN === "1", pengguna: m.user, anak: m.user ? await daftarAnak(m.db, m.user.id) : [], csrf: m.csrf, dipakai: anakDipakai(c), tema, adaCatatanTamu: tamu, pesan: c.req.query("p") === "penuh" ? "Sudah 5 profil. Hapus satu untuk menambah." : c.req.query("p") === "nama" ? "Nama panggilan belum sesuai (1 sampai 30 huruf)." : c.req.query("p") === "impor" ? "Catatan berhasil dipindahkan." : undefined }));
   });
   app.post("/app/anak", async (c) => {
     if (!c.env.DB) return tanpaDb(c);
     const m = await muat(c); const f = await c.req.parseBody();
     if (!asalSama(c) || !m.user || f.csrf !== m.csrf) return c.text("Ditolak", 403);
     const r = await buatAnak(m.db, m.user.id, String(f.nama ?? ""), String(f.avatar ?? "a1"), Date.now());
+    if (r.ok && !(await bolehBaca(m.db, m.user.id, anakDipakai(c)))) pakaiAnak(c, r.id);
     return ke(c, r.ok ? "/app/profil" : `/app/profil?p=${r.alasan}`);
   });
   app.post("/app/anak/:id/hapus", async (c) => {
     if (!c.env.DB) return tanpaDb(c);
     const m = await muat(c); const f = await c.req.parseBody();
     if (!asalSama(c) || !m.user || f.csrf !== m.csrf) return c.text("Ditolak", 403);
-    return (await hapusAnak(m.db, m.user.id, c.req.param("id"), Date.now())) ? ke(c, "/app/profil") : c.text("Tidak ditemukan", 404);
+    const id = c.req.param("id") ?? "";
+    if (!(await hapusAnak(m.db, m.user.id, id, Date.now()))) return c.text("Tidak ditemukan", 404);
+    if (anakDipakai(c) === id) deleteCookie(c, COOKIE_ANAK, { path: "/" });
+    return ke(c, "/app/profil");
+  });
+  app.post("/app/anak/:id/pakai", async (c) => {
+    if (!c.env.DB) return tanpaDb(c);
+    const m = await muat(c); const f = await c.req.parseBody();
+    if (!asalSama(c) || !m.user || f.csrf !== m.csrf) return c.text("Ditolak", 403);
+    const id = c.req.param("id") ?? "";
+    if (!(await bolehBaca(m.db, m.user.id, id))) return c.text("Tidak ditemukan", 404);
+    pakaiAnak(c, id);
+    return ke(c, "/app/profil");
+  });
+  // Data yang dibutuhkan skrip sinkron sebelum mengirim.
+  app.get("/app/sinkron", async (c) => {
+    c.header("Cache-Control", "no-store");
+    if (!c.env.DB || c.env.SYNC_ENABLED === "0") return c.json({ aktif: false });
+    const m = await muat(c); const anak = anakDipakai(c);
+    if (!m.user || !(await bolehBaca(m.db, m.user.id, anak))) return c.json({ aktif: false });
+    return c.json({ aktif: true, anak, csrf: m.csrf });
   });
   // Kiriman ringkasan progres dari klien (model lokal dulu). 202 + ditunda bila sakelar darurat mati.
   app.post("/app/progres", async (c) => {

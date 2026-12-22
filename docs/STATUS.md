@@ -92,3 +92,10 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - `/auth/dev` (masuk uji coba) hanya hidup bila `DEV_LOGIN=1`; tidak boleh pernah diatur di produksi.
 - Temuan: token Cloudflare yang tersedia di sesi ini ditolak API D1 (`Authentication error 10000` pada `wrangler d1 list`): izin **D1 Edit** belum ada pada token itu.
 - Tes: 138 lulus (11 tes akun baru). Belum di-deploy.
+
+## Tahap 3 langkah 2: simpan lokal dan kirim ringkasan
+- `public/js/sinkron.js`: antrean di IndexedDB (cadangan localStorage), kirim ke `/app/progres` saat misi selesai atau paling cepat 5 menit sekali; gagal karena kuota/sakelar darurat ditunda sehari.
+- Hanya dimuat bila wali masuk dan memilih profil anak; hanya catatan sejak profil dipilih yang dikirim (catatan tamu tetap lewat impor dengan konfirmasi).
+- Baru: tombol "Pakai" di Profil, `POST /app/anak/:id/pakai`, `GET /app/sinkron`.
+- Diuji: `npm test` 35 lulus, tsc bersih, uji Chromium + D1 lokal lebar 320 (2 catatan dan skor masuk database, tanpa lebar berlebih).
+- Belum: audit tampilan penuh layar akun; D1 sungguhan (jaringan sesi memblokir api.cloudflare.com).
