@@ -129,3 +129,13 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Waktu dan nilai di server; jawaban tersimpan tiap pindah soal; kirim sekali jalan; lewat waktu dinilai otomatis; hasil per elemen + pembahasan. Perlu wali masuk + profil anak.
 - Diuji: `npm test` 40 lulus, tsc bersih, D1 lokal + Chromium: 180 soal di lebar 320 tanpa melebar, axe pada sebagian layar tanpa pelanggaran. Audit penuh semua lebar dan mode gelap belum.
 - **Saat deploy:** jalankan dulu `wrangler d1 execute tka-yuk --remote --file db/migrations/0002_tryout.sql`.
+
+## Label DRAFT dan "Contoh data" (keputusan pemilik)
+- Dihilangkan dari layar sungguhan (misi, buku, akun, tryout, guru). Konten tetap belum ditelaah pendidik; keterangan "latihan, bukan TKA resmi" dipertahankan. Layar rancangan berdata karangan tetap berlabel.
+
+## Tahap 5: Guru (menunggu review, belum di-deploy)
+- Kelas + kode 8 huruf; wali memasukkan kode dan menyetujui; guru melihat nama panggilan, progres misi, skor tryout saja. Wali bisa keluar, guru bisa mengeluarkan/hapus kelas.
+- Siapa pun yang masuk bisa membuat kelas (tanpa verifikasi guru).
+- Belum dibuat dari backlog: tugas untuk kelas, kode anak buatan guru, token penautan sekali pakai.
+- Diuji: 41 tes lulus, tsc bersih, 30 kombinasi tampilan (320/768/1280, terang/gelap, axe) 0 masalah.
+- **Saat deploy:** jalankan juga `0003_guru.sql`.

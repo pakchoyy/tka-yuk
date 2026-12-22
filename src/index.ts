@@ -7,12 +7,13 @@ import { TEMA } from "./tokens";
 import type { Env } from "./env";
 import { pasangAkun } from "./akun/rute";
 import { pasangTryout, WAKTU_JS } from "./tryout/rute";
+import { pasangGuru } from "./guru/rute";
 import { privasi } from "./privasi";
 import { bersihkanProfilTerhapus } from "./akun/repo";
 import { SINKRON_JS } from "./akun/sinkron-klien";
 import { landingPage } from "./landing";
 import { SITE, CBT } from "./util";
-import { indeks, s01, s02, s03, s04, s05, s06 } from "./app/screens";
+import { indeks, s01, s02, s03, s04, s05 } from "./app/screens";
 import { misiByKode } from "./app/konten";
 import { bukuUlanganku, hitungCek, misiAwal, misiCek, misiContoh, misiHasil, misiLatihan, misiMateri, misiPeriksa } from "./app/misi";
 import { COOKIE_BUKU, bacaBuku, tambahCatatan, tulisBuku } from "./app/buku";
@@ -78,7 +79,7 @@ app.get("/app/pembahasan", (c) => {
   return c.html(s04(v !== undefined && /^\d$/.test(v) ? Number(v) : null));
 });
 app.get("/app/hasil", (c) => c.html(s05()));
-app.get("/app/guru", (c) => c.html(s06()));
+pasangGuru(app);
 
 // ---- Tahap 2: alur belajar satu misi (tanpa JavaScript; kunci dipakai di server) ----
 const int = (v: string | undefined, min: number, max: number): number | null => { if (v === undefined || !/^\d{1,3}$/.test(v)) return null; const n = Number(v); return n >= min && n <= max ? n : null; };

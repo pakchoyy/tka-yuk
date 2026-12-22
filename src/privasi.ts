@@ -19,6 +19,7 @@ ${bagian("Data di perangkat", [
 ])}
 ${bagian("Penggunaan dan pihak lain", [
   "Data dipakai hanya untuk masuk dan menyimpan progres belajar. Tidak dijual dan tidak dipakai untuk iklan.",
+  "Guru hanya melihat nama panggilan, progres misi, dan skor tryout anak yang walinya memasukkan kode kelas dan menyetujui. Wali bisa keluar dari kelas kapan saja.",
   "Server dan database memakai Cloudflare. Masuk akun memakai Google.",
 ])}
 ${bagian("Menghapus data", [
