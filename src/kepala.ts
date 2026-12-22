@@ -107,7 +107,8 @@ export const MENU_JS = `(() => {
   };
   tombol.addEventListener("click", async () => {
     if (sudah) return;
-    cara.textContent = "";
+    // Browser bisa diam tanpa jendela pemasangan; setelah 2,5 detik tampilkan langkah manual.
+    pesan("Menunggu jendela pemasangan dari browser."); const tunggu = setTimeout(manual, 2500);
     try {
       if (navigator.install) { await navigator.install(); return terpasang(); }
       if (ajakan) {
@@ -117,6 +118,7 @@ export const MENU_JS = `(() => {
         return;
       }
     } catch (e) { if (e && e.name === "AbortError") return pesan("Belum dipasang. Bisa dicoba lagi kapan saja."); }
+    finally { clearTimeout(tunggu); }
     manual();
   });
 })();`;
