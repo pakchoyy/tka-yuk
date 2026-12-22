@@ -179,7 +179,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - 7 soal Matematika diganti, 14 teks Bahasa Indonesia ditulis ulang, Geometri dan Pengukuran digabung. Kunci dan bentuk soal per nomor tidak berubah. Rincian di `docs/SOURCE_AUDIT.md` §7.
 - Uji: 41 tes lulus, tsc bersih, gambar baru dicek di lebar 390 px dan tidak melebar di 320 px (halaman uji lepas, bukan aplikasi penuh).
 
-## Halaman depan: revisi petualangan sesuai naskah pemilik (belum di-deploy, menunggu tinjauan)
+## Halaman depan: revisi petualangan sesuai naskah pemilik (sudah tayang di alamat uji)
 - Urutan: pembuka dengan dunia petualangan, satu misi, cara belajar, tryout, orang tua dan guru, Gratis dan Pro, acuan materi, tanya jawab.
 - Gambar `src/img/dunia.webp` (640x616) turunan `public/img/peta-matematika.webp`: bekas tulisan buram dan papan pecahan dihapus. Ikut Worker lewat aturan Data dan disajikan di `/img/dunia.webp`, karena unggah aset baru dari sesi ini ditolak.
 - Label misi pertama memakai Pulau Pecahan, bukan Kampung Bilangan, karena misi Kampung Bilangan belum ada.
