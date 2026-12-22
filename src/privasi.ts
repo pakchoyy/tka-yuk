@@ -27,6 +27,6 @@ ${bagian("Penggunaan dan pihak lain", [
 ])}
 ${bagian("Menghapus data", [
   "Wali bisa menghapus profil anak di halaman Profil. Data profil dan progresnya dihapus permanen setelah 30 hari.",
-  "Penghapusan akun wali belum tersedia di aplikasi. Kontak permintaan hapus: belum diisi.",
+  "Penghapusan akun wali belum tersedia di aplikasi. Untuk minta hapus akun atau data, hubungi WhatsApp 0815701005745.",
 ])}
 <a class="btn block" href="/app/profil">Kembali ke Profil</a>` });
