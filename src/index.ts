@@ -13,6 +13,7 @@ import { pasangKomunitas } from "./komunitas/rute";
 import { privasi } from "./privasi";
 import { SINKRON_JS } from "./akun/sinkron-klien";
 import { landingPage } from "./landing";
+import tempat from "./img/tempat.webp";
 import dunia from "./img/dunia.webp"; // ikut Worker (aturan Data di wrangler.toml), turunan peta tanpa tulisan
 import { atur } from "./bayar/inti";
 import { SITE } from "./util";
@@ -30,6 +31,7 @@ const canonicalHost = (e: Env) => new URL(e.SITE_URL ?? SITE).host;
 const isPreview = (host: string, e: Env) => host !== canonicalHost(e);
 const noindexIfPreview = (host: string, e: Env): Record<string, string> => (isPreview(host, e) ? { "X-Robots-Tag": "noindex" } : {});
 
+app.get("/img/tempat.webp", (c) => c.body(tempat, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/img/dunia.webp", (c) => c.body(dunia, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/", async (c) => {
   const host = new URL(c.req.url).host;

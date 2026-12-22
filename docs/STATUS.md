@@ -186,3 +186,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Keterangan Gratis/Pro mengikuti pengaturan admin (pembayaran tetap mati).
 - Kata "gratis" dipakai di isi halaman atas permintaan pemilik; judul dan deskripsi mesin pencari tetap tanpa kata itu.
 - Uji lokal: 320/360/390/430/768/1280 px tidak melebar, axe 0 pelanggaran, 7 tautan benar, tryout tamu sampai hasil, misi tamu terbuka, CLS 0, 41 tes lulus. Belum diuji: login Google sungguhan dan HP fisik.
+
+## Halaman depan: bagian bawah dibuat lebih hidup (belum di-deploy, menunggu tinjauan)
+- Masukan pemilik: tampilan jadi polos. Misi kini kartu bergambar, cara belajar jalur bernomor di latar teal, tryout dan orang tua/guru berblok warna dengan ikon, kaki halaman berpemandangan kampung.
+- Gambar `src/img/tempat.webp` adalah potongan peta lama untuk tempat yang sedang disiapkan.
+- Rasa sentuh HP: tanpa kilatan abu-abu, tombol merespons saat ditekan, label tombol tidak terseleksi, jarak aman layar berponi.
+- Uji lokal: 320/360/390/430/768/1280 px tidak melebar, axe 0 pelanggaran, 7 tautan benar, tryout tamu sampai hasil, CLS 0, 41 tes lulus. Belum diuji di HP fisik.

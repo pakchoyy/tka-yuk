@@ -18,8 +18,18 @@ const sample = (() => {
   return PAKET[0].qs.find((q) => q.t === "pg")!;
 })();
 
-// Rumah Bukti belum ada di gambar dunia, jadi digambar sederhana.
-const RUMAH = '<svg viewBox="0 0 64 64"><path d="M0 44Q32 36 64 44V64H0Z" fill="#5FA777"/><path d="M16 30H48V50H16Z" fill="#FFE9A8"/><path d="M10 32L32 14 54 32Z" fill="#C2552D"/><path d="M28 38H36V50H28Z" fill="#8A4B2A"/><circle cx="46" cy="44" r="7" fill="#DCEFE9" stroke="#1F3B36" stroke-width="2.5"/><path d="M51 49L57 55" stroke="#1F3B36" stroke-width="3.5" stroke-linecap="round"/></svg>';
+// Potongan gambar dunia: satu berkas dipakai ulang lewat viewBox.
+const potong = (berkas: string, w: number, h: number, kotak: string) => `<svg viewBox="${kotak}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="/img/${berkas}.webp" width="${w}" height="${h}"/></svg>`;
+const GAMBAR: Record<string, number> = { kampung: 0, gunung: 160, danau: 320 };
+// Menara Cerita belum ada di gambar dunia, jadi digambar sederhana.
+const MENARA = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#BFE0FF" d="M0 0h64v64H0z"/><path fill="#5FA777" d="M0 50Q32 42 64 50V64H0z"/><path fill="#FFE9A8" d="M23 26h18l3 28H20z"/><path fill="#C2552D" d="M19 27 32 9l13 18z"/><path fill="#8A4B2A" d="M29 43h6v11h-6zM29 31h6v6h-6z"/></svg>';
+const ikon = (isi: string) => `<svg viewBox="0 0 48 48" aria-hidden="true">${isi}</svg>`;
+const IKON = {
+  mtk: ikon('<rect width="48" height="48" rx="14" fill="#FFFDF5"/><path stroke="#087570" stroke-width="4" stroke-linecap="round" d="M10 16h11M15.5 10.5v11M28 16h11M11 29l9 9M20 29l-9 9M28 31h11M28 37h11"/>'),
+  indo: ikon('<rect width="48" height="48" rx="14" fill="#FFFDF5"/><path fill="#FFC94D" d="M24 15v23C19 34 14 33 8 34V12c6-1 12 0 16 3Z"/><path fill="#087570" d="M24 15v23c5-4 10-5 16-4V12c-6-1-12 0-16 3Z"/>'),
+  ortu: ikon('<rect x="11" y="3" width="26" height="42" rx="6" fill="#1F3B36"/><rect x="14" y="8" width="20" height="31" rx="2" fill="#FFFDF5"/><path fill="#087570" d="M17 27h4v8h-4z"/><path fill="#FFC94D" d="M22 22h4v13h-4z"/><path fill="#C2552D" d="M27 15h4v20h-4z"/>'),
+  guru: ikon('<rect x="3" y="6" width="42" height="27" rx="4" fill="#8A4B2A"/><rect x="6" y="9" width="36" height="21" rx="2" fill="#087570"/><path stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" d="m12 20 4 4 7-8M29 17h8M29 23h8"/><g fill="#1F3B36"><circle cx="12" cy="39" r="4"/><circle cx="24" cy="39" r="4"/><circle cx="36" cy="39" r="4"/><path d="M5 48a7 5 0 0 1 14 0zM17 48a7 5 0 0 1 14 0zM29 48a7 5 0 0 1 14 0z"/></g>'),
+};
 const buka = LOKASI.filter((l) => l.kode), nanti = LOKASI.filter((l) => !l.kode), pertama = buka[0];
 const KERANGKA = "https://pusmendik.kemendikdasmen.go.id/tka/kerangka/sd/";
 const num = (p: { title: string }) => p.title.split(" · ").pop()!;
@@ -31,8 +41,8 @@ const FAQ: Array<[string, string]> = [
 ];
 
 const CSS = TOKENS_CSS + `
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ${FONT_STACK};-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+a,summary{touch-action:manipulation}.btn,.batu,.pin,.misi a,summary{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}body{overflow-x:clip;margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ${FONT_STACK};-webkit-font-smoothing:antialiased}
 h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;margin:0;font-weight:900}p{margin:0;text-wrap:pretty}a{color:inherit}
 .skip{position:absolute;left:12px;top:-70px;background:var(--acc);color:var(--on-acc);padding:10px 16px;border-radius:var(--rp);font-weight:800;z-index:50;box-shadow:var(--sh)}.skip:focus{top:12px}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-offset:3px;border-radius:10px}
@@ -43,7 +53,7 @@ nav.menu{display:flex;align-items:center;gap:6px}nav.menu a{display:inline-flex;
 @media(hover:hover) and (pointer:fine){nav.menu a:not(.btn):hover{color:var(--pri)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;background:var(--surface);color:var(--fg);box-shadow:inset 0 0 0 2px var(--rule);transition:transform .1s,box-shadow .1s}
 .btn.pri{background:var(--pri);color:var(--pri-ink);box-shadow:none}
-.btn:active{transform:translateY(2px)}
+.btn:active,.batu:active,.misi a:active{transform:scale(.97)}.btn:not(.pri):active,.batu:active{background:var(--sel)}.btn.pri:active{background:var(--pri-shd)}.pin:active{background:#F5B92E}
 .hero{display:grid;grid-template-columns:1fr minmax(0,520px);grid-template-areas:"teks dunia" "aksi dunia";grid-template-rows:auto auto;align-content:center;column-gap:48px;row-gap:26px;padding:20px 0 72px}
 .hero-t{grid-area:teks;align-self:end}.label{font-size:15px;font-weight:600;color:var(--pri);margin-bottom:8px}.hero h1{font-size:clamp(31px,3.4vw,44px);line-height:1.14;font-weight:800}.hero h1 span{display:block}.lead{font-size:17px;line-height:1.5;margin-top:12px;max-width:42ch}
 .aksi{grid-area:aksi}.cta{display:flex;gap:12px;flex-wrap:wrap}.note{margin-top:14px;font-size:15px;line-height:1.5;color:var(--mut)}
@@ -51,21 +61,27 @@ nav.menu{display:flex;align-items:center;gap:6px}nav.menu a{display:inline-flex;
 .ombak{display:none;position:absolute;left:0;width:100%;height:16px;fill:var(--bg)}
 .pin{position:absolute;left:75%;top:55.5%;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;min-height:50px;padding:5px 16px;border-radius:12px;background:var(--acc);color:var(--on-acc);box-shadow:0 0 0 3px var(--surface);text-decoration:none;text-align:center;white-space:nowrap;font-size:15px;font-weight:800;line-height:1.3;animation:ajak 1.6s ease-in-out 3}.pin small{font-size:13px;font-weight:600}
 @keyframes ajak{50%{transform:translate(-50%,-62%)}}
-.tempat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
-.tempat li{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
-.tempat h3{font-size:18px;line-height:1.3;font-weight:800}.tempat p{font-size:15px;line-height:1.4;color:var(--mut)}.kecil{margin-top:16px;font-size:15px;color:var(--mut)}
-.foto{width:72px;height:72px;border-radius:18px;overflow:hidden;background:var(--sky)}.foto.pulau{background:url(/img/dunia.webp) no-repeat;background-size:219px auto;background-position:-133px -46px}.foto svg{display:block;width:100%;height:100%}
-.tempat .btn{min-height:48px;padding:0 18px}
-.cara{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.cara li{counter-increment:n;padding-left:44px;position:relative}.cara li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-weight:800;font-size:15px}.cara h3{font-size:18px;line-height:30px;font-weight:800}.cara p{font-size:16px;line-height:1.5}
-.contoh{margin-top:26px}.contoh .q{max-width:640px;margin:4px 0 22px}
-.akses{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}.akses h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.pita{position:relative;isolation:isolate;padding:60px 0 64px}.pita::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath fill='%23FBF3E1' d='M0 0H400V6C340 18 290 2 210 8S70 18 0 7Z'/%3E%3C/svg%3E") top/100% 18px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath fill='%23FBF3E1' d='M0 16H400V7C330 -2 280 14 200 8S60 0 0 10Z'/%3E%3C/svg%3E") bottom/100% 18px no-repeat,var(--pita)}
+#misi::before{background-size:100% 18px,0 0}#cara::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath fill='%23CDEBD3' d='M0 0H400V6C340 18 290 2 210 8S70 18 0 7Z'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath fill='%23FBF3E1' d='M0 16H400V7C330 -2 280 14 200 8S60 0 0 10Z'/%3E%3C/svg%3E")}
+.misi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.misi a{display:block;height:100%;border-radius:24px;overflow:hidden;background:var(--c);color:var(--on-fill);text-decoration:none;transition:transform .12s ease-out}.misi a>svg{display:block;width:100%;aspect-ratio:16/9}
+.misi .isi{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:16px 18px 18px}.misi h3{font-size:22px;line-height:1.2;font-weight:800}.misi p{font-size:16px;line-height:1.4}
+.misi .ayo{grid-column:2;grid-row:1/3;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:14px;background:var(--pri);color:var(--pri-ink);font-weight:800}
+.nanti{margin-top:30px}.nanti h3{font-size:17px;font-weight:700}.nanti ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.nanti li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:15px;line-height:1.3;font-weight:600}.nanti svg{width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 4px var(--surface)}
+#cara{color:#fff}#cara a:focus-visible,#cara summary:focus-visible{outline-color:var(--acc)}
+.cara{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.cara li{counter-increment:n;position:relative;padding-top:66px}
+.cara li::before{content:counter(n);position:absolute;z-index:1;left:0;top:0;width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-weight:900;font-size:22px}
+.cara li:not(:last-child)::after{content:"";position:absolute;left:62px;right:-14px;top:24px;border-top:4px dotted rgba(255,255,255,.55)}
+.cara h3{font-size:20px;line-height:1.3;font-weight:800}.cara p{font-size:16px;line-height:1.5}
+#cara details{border:0;background:var(--pri-shd);border-radius:18px;padding:0 18px}#cara summary{padding-right:36px}#cara summary::after{color:var(--acc);right:0}#cara .q{color:var(--fg)}
+.contoh{margin-top:32px}.contoh .q{margin:4px 0 18px}
+.akses{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden}.akses>div{padding:22px;background:var(--sel);color:var(--on-fill)}.akses>div+div{background:var(--surface)}.akses h3{font-size:22px;font-weight:800;margin-bottom:6px}
 .brand span,nav.menu a{white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 section{margin-bottom:64px}.sh{max-width:60ch;margin-bottom:22px}.sh h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;font-weight:800}.sh p{margin-top:8px}
-.pilih{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px}.mapel h3{font-size:20px;font-weight:800;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.batu{display:flex;flex-direction:column;line-height:1.3;align-items:center;justify-content:center;min-height:64px;border-radius:14px;background:var(--c);color:var(--on-fill);font-size:17px;font-weight:800;text-decoration:none;white-space:nowrap;transition:transform .1s}.batu small{font-size:14px;font-weight:600}
-.batu:active{transform:translateY(2px)}
+.pilih{display:grid;grid-template-columns:1fr 1fr;gap:20px}.mapel{background:var(--c);color:var(--on-fill);border-radius:24px;padding:18px}.mapel h3{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;margin-bottom:16px}.mapel h3 svg{width:48px;height:48px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.batu{display:flex;flex-direction:column;line-height:1.3;align-items:center;justify-content:center;min-height:64px;border-radius:16px;background:var(--surface);color:var(--on-fill);font-size:17px;font-weight:800;text-decoration:none;white-space:nowrap;transition:transform .1s}.batu small{font-size:14px;font-weight:600}
 .demo{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
 .q{background:var(--surface);border-radius:var(--r2);padding:22px}
 .q p.t{font-size:17px;font-weight:600}.opts{list-style:none;padding:0;margin:14px 0;display:grid;gap:4px}
@@ -74,21 +90,21 @@ section{margin-bottom:64px}.sh{max-width:60ch;margin-bottom:22px}.sh h2{font-siz
 .opts li.ok{background:var(--ok-bg);color:var(--on-fill);box-shadow:inset 0 0 0 2px var(--ok)}.opts li.ok i{background:var(--ok);color:#fff}
 .opts li .k{margin-left:auto;font-size:13px;font-weight:900;color:var(--surface);background:var(--on-fill);padding:2px 10px;border-radius:var(--rp);white-space:nowrap}
 .why{background:var(--sel);color:var(--on-fill);padding:14px 16px;border-radius:var(--r1);font-size:16px;font-weight:500}.why b:first-child{display:block;margin-bottom:2px;font-weight:900}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:56px}.duo>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.duo h2{font-size:24px;font-weight:800}.duo ol{margin:0 0 6px;padding-left:22px;display:grid;gap:6px}.duo ol::marker{color:var(--pri)}.duo .btn{margin-top:auto}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}.duo>div{padding:22px;border-radius:24px;background:#D3E9FB;color:var(--on-fill);display:flex;flex-direction:column;align-items:flex-start;gap:12px}.duo>div+div{background:#FFDDE6}.duo svg{width:72px;height:72px}.duo h2{font-size:24px;font-weight:800}.duo ol{margin:0 0 6px;padding-left:22px;display:grid;gap:6px}.duo ol::marker{color:var(--pri)}.duo .btn{margin-top:auto}
 .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}.faq-l{position:sticky;top:24px}
 details{border-bottom:1px solid var(--rule)}
 summary{cursor:pointer;list-style:none;padding:16px 44px 16px 0;font-weight:700;position:relative;min-height:52px}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:900;color:var(--pri)}details[open] summary::after{content:"–"}
 details p{padding:0 0 18px;color:var(--fg)}
-footer{background:var(--pri);color:var(--pri-ink);margin-top:24px}footer .wrap{padding-top:40px;padding-bottom:30px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer{position:relative;background:var(--pri);color:var(--pri-ink);padding-bottom:env(safe-area-inset-bottom,0px)}.bukit{display:block;width:100%;height:clamp(100px,14vw,170px)}footer .wrap{padding-top:40px;padding-bottom:30px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
 footer .brand b{background:var(--acc)}footer .mark rect{fill:var(--pri-ink)}footer .mark path{stroke:var(--pri)}
 footer p.d{font-size:14.5px;margin-top:10px;max-width:38ch;font-weight:500}footer h3{margin:4px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
-footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px;font-weight:600}footer a:hover{text-decoration:underline;text-decoration-thickness:2px}
+footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px;font-weight:600}@media(hover:hover) and (pointer:fine){footer a:hover{text-decoration:underline;text-decoration-thickness:2px}.misi a:hover{transform:translateY(-3px)}}
 footer .bot{grid-column:1/-1;border-top:1px solid currentColor;padding-top:14px;font-size:13.5px;font-weight:600}
-@media(max-width:860px){.hero{display:flex;flex-direction:column;gap:0;padding:8px 0 56px}.dunia{margin:14px -20px 0;border-radius:0;align-self:stretch}.ombak{display:block}.ombak.a{top:-1px}.ombak.b{bottom:-1px}.aksi{margin-top:14px}.tempat,.pilih,.duo,.akses,.faq{grid-template-columns:1fr}.cara{grid-template-columns:1fr;gap:18px}.duo{gap:40px}.faq{gap:8px}.faq-l{position:static}section{margin-bottom:56px}footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}nav.menu a.hide{display:none}}
-@media(min-width:600px) and (max-width:860px){.dunia{margin:18px 0 0;align-self:flex-start;width:min(100%,560px);border-radius:32px}.ombak{display:none}.cara{grid-template-columns:1fr 1fr}}
-@media(max-width:599px){header.top{padding:6px 0}.brand{font-size:20px;gap:8px}.cta .btn{flex:1 1 100%}.wrap{padding:0 18px}.dunia{margin-left:-18px;margin-right:-18px}}
-@media(max-width:350px){.hero h1{font-size:29px}.tempat li{grid-template-columns:56px 1fr auto;gap:10px}.foto{zoom:.777}}
+@media(max-width:860px){.hero{display:flex;flex-direction:column;gap:0;padding:8px 0 56px}.dunia{margin:14px -20px 0;border-radius:0;align-self:stretch}.ombak{display:block}.ombak.a{top:-1px}.ombak.b{bottom:-1px}.aksi{margin-top:14px}.misi,.pilih,.duo,.akses,.faq{grid-template-columns:1fr}.cara{grid-template-columns:1fr;gap:0}.cara li{padding:0 0 26px 72px;min-height:96px}.cara li:last-child{padding-bottom:0;min-height:0}.cara li:not(:last-child)::after{left:24px;right:auto;top:58px;bottom:6px;border:0;border-left:4px dotted rgba(255,255,255,.55)}.pita{padding:48px 0 52px}.faq{gap:8px}.faq-l{position:static}section{margin-bottom:56px}footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}nav.menu a.hide{display:none}}
+@media(min-width:600px) and (max-width:860px){.dunia{margin:18px 0 0;align-self:flex-start;width:min(100%,560px);border-radius:32px}.ombak{display:none}.misi,.duo{grid-template-columns:1fr 1fr}.misi .isi{grid-template-columns:1fr}.misi .ayo{grid-area:auto;justify-self:start;margin-top:8px}}
+@media(max-width:599px){header.top{padding:6px 0}.brand{font-size:20px;gap:8px}.cta .btn{flex:1 1 100%}.wrap{padding:0 max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}.nanti ul{gap:10px}.nanti li{font-size:14px}.nanti svg{width:68px;height:68px}.dunia{margin-left:-18px;margin-right:-18px}}
+@media(max-width:350px){.hero h1{font-size:29px}.nanti svg{width:58px;height:58px}.misi .isi{padding:14px}.misi .ayo{padding:0 16px}.mapel{padding:14px}.grid{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.skip,nav.menu,.cta{display:none}.btn,.batu{box-shadow:none}}
 `;
@@ -125,27 +141,27 @@ export function landingPage(siteUrl: string, akses: Atur | null = null): string 
 <a class="pin" href="/app/misi/${pertama.kode}">${esc(pertama.nama)}<small>Misi pertama</small></a></div>
 <div class="aksi"><div class="cta"><a class="btn pri" href="/app/peta">Coba petualangan gratis</a><a class="btn" href="#paket">Langsung coba tryout</a></div>
 <p class="note">Coba gratis tanpa daftar. Masuk untuk menyimpan progres.<br>Soal latihan, bukan soal resmi TKA.</p></div></section>
-<section id="misi" aria-labelledby="ht"><div class="sh"><h2 id="ht">Coba satu misi</h2><p>Satu misi membahas satu materi, dari penjelasan sampai kuis akhir.</p></div>
-<ul class="tempat">${buka.map((l) => `<li>${l.id === "pulau" ? '<span class="foto pulau" aria-hidden="true"></span>' : `<span class="foto" aria-hidden="true">${RUMAH}</span>`}<div><h3>${esc(l.nama)}</h3><p>${esc(l.mapel)}: ${esc(l.fokus.toLowerCase())}</p></div><a class="btn pri" href="/app/misi/${l.kode}">Mulai<span class="sr"> ${esc(l.nama)}</span></a></li>`).join("")}</ul>
-<p class="kecil">Sedang disiapkan: ${nanti.map((l) => esc(l.nama)).join(", ")}.</p></section>
-<section id="cara" aria-labelledby="hc"><div class="sh"><h2 id="hc">Cara belajarnya</h2></div>
+<section id="misi" class="pita" style="--pita:#CDEBD3;margin-bottom:0" aria-labelledby="ht"><div class="sh"><h2 id="ht">Coba satu misi</h2><p>Satu misi membahas satu materi, dari penjelasan sampai kuis akhir.</p></div>
+<ul class="misi">${buka.map((l) => `<li><a href="/app/misi/${l.kode}" style="--c:${l.id === "pulau" ? "var(--acc)" : "var(--surface)"}">${l.id === "pulau" ? potong("dunia", 640, 616, "330 158 304 171") : potong("dunia", 640, 616, "336 440 304 171")}<span class="isi"><h3>${esc(l.nama)}</h3><p>${esc(l.mapel)}: ${esc(l.fokus.toLowerCase())}</p><span class="ayo">Mulai</span></span></a></li>`).join("")}</ul>
+<div class="nanti"><h3>Tempat berikutnya, sedang disiapkan</h3><ul>${nanti.map((l) => `<li>${GAMBAR[l.id] === undefined ? MENARA : potong("tempat", 480, 160, `${GAMBAR[l.id]} 0 160 160`)}${esc(l.nama)}</li>`).join("")}</ul></div></section>
+<section id="cara" class="pita" style="--pita:var(--pri)" aria-labelledby="hc"><div class="sh"><h2 id="hc">Cara belajarnya</h2></div>
 <ol class="cara"><li><h3>Pelajari</h3><p>Baca materi singkat dan lihat contoh yang sudah dikerjakan.</p></li><li><h3>Coba</h3><p>Kerjakan soal latihan. Kalau macet, buka petunjuk sedikit demi sedikit.</p></li><li><h3>Pahami</h3><p>Baca pembahasannya untuk tahu mengapa jawabannya benar atau salah.</p></li><li><h3>Lanjutkan</h3><p>Kerjakan kuis akhir, lalu pilih misi lain atau tryout.</p></li></ol>
 <details class="contoh"><summary>Lihat contoh pembahasan</summary><div class="q"><p class="t">${fmt(sample.q)}</p>
 <ul class="opts">${s.opts.map((o, i) => `<li${i === s.ans ? ' class="ok"' : ""}><i>${L[i]}</i><span>${esc(o)}</span>${i === s.ans ? '<span class="k">Kunci</span>' : ""}</li>`).join("")}</ul>
 <div class="why"><b>Pembahasan</b>${fmt(sample.why)}</div></div></details></section>
 <section id="paket" aria-labelledby="hp"><div class="sh"><h2 id="hp">${jual ? "Pilih tryout" : "Pilih tryout gratis"}</h2><p>Setiap paket berisi ${perPaket} soal untuk ${menit} menit. Kalau baru mulai, pilih Paket 1.</p></div>
-<div class="pilih">${MAPEL.map((m, mi) => `<div class="mapel" style="--c:${mi === 0 ? "var(--acc)" : "#A9DDD3"}"><h3>${esc(m.name)}</h3>
+<div class="pilih">${MAPEL.map((m, mi) => `<div class="mapel" style="--c:${mi === 0 ? "var(--acc)" : "#A9DDD3"}"><h3>${mi === 0 ? IKON.mtk : IKON.indo}${esc(m.name)}</h3>
 <div class="grid">${m.pakets.map((p) => `<a class="batu" href="/app/tryout/${esc(p.id)}"><span><span class="sr">${esc(m.name)} </span>${esc(num(p))}</span>${jual ? `<small>${terbuka(p.id) ? "Gratis" : "Pro"}</small>` : ""}</a>`).join("")}</div></div>`).join("")}</div>
 </section>
-<section id="pendamping" class="duo"><div><h2>Untuk orang tua</h2><p>Simpan hasil anak dan lihat bagian yang perlu dipelajari lagi.</p><ol><li>Masuk dengan akun Google</li><li>Tulis nama panggilan anak</li><li>Anak mulai mengerjakan</li></ol><a class="btn" href="/masuk">Masuk sebagai orang tua</a></div>
-<div><h2>Untuk guru</h2><p>Lihat nilai latihan semua siswa di satu halaman.</p><ol><li>Masuk, lalu buat kelas</li><li>Bagikan kode kelas ke orang tua</li><li>Nilai muncul setelah orang tua setuju</li></ol><a class="btn" href="/masuk?ke=guru">Masuk sebagai guru</a></div></section>
+<section id="pendamping" class="duo"><div>${IKON.ortu}<h2>Untuk orang tua</h2><p>Simpan hasil anak dan lihat bagian yang perlu dipelajari lagi.</p><ol><li>Masuk dengan akun Google</li><li>Tulis nama panggilan anak</li><li>Anak mulai mengerjakan</li></ol><a class="btn" href="/masuk">Masuk sebagai orang tua</a></div>
+<div>${IKON.guru}<h2>Untuk guru</h2><p>Lihat nilai latihan semua siswa di satu halaman.</p><ol><li>Masuk, lalu buat kelas</li><li>Bagikan kode kelas ke orang tua</li><li>Nilai muncul setelah orang tua setuju</li></ol><a class="btn" href="/masuk?ke=guru">Masuk sebagai guru</a></div></section>
 ${akses ? `<section id="akses" aria-labelledby="ha"><div class="sh"><h2 id="ha">Gratis dan Pro</h2></div><div class="akses"><div><h3>Gratis</h3><p>${jual ? `Semua misi yang sudah terbuka dan ${nBuka} paket tryout.` : `Saat ini semua misi yang sudah terbuka dan ${nBuka} paket tryout bisa dipakai gratis.`} Anak boleh mulai dari misi mana saja.</p></div>
 <div><h3>Pro</h3><p>${jual ? `Membuka semua paket tryout selama ${akses.hari} hari dengan ${rupiah(akses.harga)}. Diurus orang tua lewat akunnya.` : "Pro adalah akses berbayar. Saat ini belum dijual, jadi tidak ada yang perlu dibayar."}</p>${jual ? '<p style="margin-top:12px"><a class="btn" href="/app/paket">Lihat cara mengaktifkan</a></p>' : ""}</div></div></section>` : ""}
 <section id="acuan" aria-labelledby="hk"><div class="sh" style="margin:0"><h2 id="hk">Acuan materi</h2><p>Soal dibuat sendiri dengan mengacu pada kerangka TKA SD dari Pusmendik. Matematika mencakup bilangan, geometri dan pengukuran, serta data. Bahasa Indonesia berisi teks informasi dan teks sastra.</p><p><a href="${KERANGKA}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;color:var(--pri);font-weight:700">Baca kerangka TKA SD di situs Pusmendik</a></p></div></section>
 <section id="faq" class="faq" aria-labelledby="hq"><div class="faq-l sh"><h2 id="hq">Tanya jawab</h2><p>Masih bingung? Tanya langsung di grup WhatsApp.</p><a class="btn" style="margin-top:14px" href="${GROUP}" target="_blank" rel="noopener">Gabung grup WhatsApp</a></div>
 <div>${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></section>
 </main></div>
-<footer><div class="wrap"><div><a class="brand" href="/">${MARK}<span>TKA <b>Yuk</b></span></a><p class="d">Latihan soal TKA SD dengan pembahasan. Dibuat untuk membantu siswa dan guru.</p></div>
+<svg class="bukit" viewBox="0 0 400 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path fill="#BFE3C6" d="M-900 100V62Q-550 36-200 62Q-120 30-40 56T120 46 280 50 440 40 600 60 950 74 1300 60V100Z"/><path fill="#8CCB9B" d="M-900 100V80Q-550 90-200 80Q-90 52 30 74T240 66 430 72 600 64 950 76 1300 70V100Z"/><g id="r"><path fill="#FFF3D0" d="M92 58h26v18H92z"/><path fill="#C2552D" d="M86 60 105 44l19 16z"/><path fill="#8A4B2A" d="M102 66h7v10h-7z"/></g><use href="#r" x="34" y="3"/><use href="#r" x="188" y="-1"/><path stroke="#8A4B2A" stroke-width="2" d="M176 72V38"/><path fill="#D7263D" d="M177 38h18v6h-18z"/><path fill="#fff" d="M177 44h18v6h-18z"/><g fill="#3E8E5A"><circle cx="64" cy="58" r="11"/><circle cx="246" cy="52" r="12"/><circle cx="330" cy="58" r="10"/><path d="M62 60h4v16h-4zM244 54h4v18h-4zM328 60h4v14h-4z"/></g><path fill="#087570" d="M-900 101V92H-200Q-60 78 80 90T330 86 600 90H1300V101Z"/></svg><footer><div class="wrap"><div><a class="brand" href="/">${MARK}<span>TKA <b>Yuk</b></span></a><p class="d">Latihan soal TKA SD dengan pembahasan. Dibuat untuk membantu siswa dan guru.</p></div>
 <div><h3>Belajar</h3><a href="/app/peta">Peta petualangan</a><a href="#paket">Tryout</a><a href="/privasi">Kebijakan privasi</a></div>
 <div><h3>Terhubung</h3><a href="${GROUP}" target="_blank" rel="noopener">Grup diskusi WhatsApp</a><a href="${CHANNEL}" target="_blank" rel="noopener">Saluran WhatsApp</a><a href="${TIKTOK}" target="_blank" rel="noopener">TikTok pak.choyy</a></div>
 <div class="bot">© TKA Yuk by pak.choyy. Soal latihan disusun mengacu pada kisi-kisi TKA SD, bukan soal resmi.</div></div></footer>
