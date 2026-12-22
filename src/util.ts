@@ -2,7 +2,6 @@ export const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
 // Teks soal memakai **tebal** dan \n; diubah menjadi HTML aman.
 export const fmt = (s: string) => esc(s).replace(/\*\*([^*]+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
 export const SITE = "https://tka-yuk.web.id";
-export const CBT = "https://cbt-yuk.web.id";
 export const GROUP = "https://chat.whatsapp.com/IncXzLhpxfa5gjB3JOVORF";
 export const CHANNEL = "https://whatsapp.com/channel/0029VbEGfOh1XquXeYnHCw2V";
 export const TIKTOK = "https://www.tiktok.com/@pak.choyy";

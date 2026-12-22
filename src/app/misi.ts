@@ -11,7 +11,7 @@ const base = (m: Misi) => `/app/misi/${m.kode}`;
 const stimHtml = (m: Misi, b: { stim?: string }) => (b.stim ? `<blockquote class="stim"><p>${esc(m.stims[b.stim] ?? "")}</p></blockquote>` : "");
 const LANGKAH = ["Materi", "Contoh", "Latihan", "Cek mandiri", "Hasil"] as const;
 const langkah = (aktif: number) => `<ol class="langkah" aria-label="Langkah misi">${LANGKAH.map((n, i) => `<li${i === aktif ? ' aria-current="step"' : ""}><span>${i + 1}</span> ${n}</li>`).join("")}</ol>`;
-const kepala = (m: Misi) => `<p class="kode">${esc(m.judul)} · ${esc(m.kode)} · ${esc(m.tag)}</p>`;
+const kepala = (m: Misi) => `<p class="kode">${esc(m.mapel)} · ${esc(m.tag)}</p>`;
 const draft = `<p class="small muted">Soal latihan, bukan soal TKA resmi.</p>`;
 const chip = (m: Misi) => `<span class="chip ${m.mapel === "Matematika" ? "mtk" : "bi"}">${esc(m.mapel)}</span>`;
 
@@ -87,7 +87,7 @@ export function misiHasil(m: Misi, h: HasilCek): string {
 <section class="card"><h2>Skor latihan</h2><div class="skor"><b>${h.skor}</b><span>dari 100</span></div>
 <p class="small muted">${h.benar} dari ${h.total} butir benar. Ini skor latihan, bukan skor TKA resmi.</p></section>
 <section class="card"><h2>Per keterampilan</h2>${h.skills.map((s) => `<div class="mrow"><span>${esc(s.skill)}</span><b>${s.ok} dari ${s.total} benar</b><div class="meter" role="img" aria-label="${s.persen} persen"><i style="--v:${s.persen}%"></i></div></div>`).join("")}</section>
-<section class="card ${h.ulang.length ? "soft" : ""}"><h2>${h.ulang.length ? "Disarankan diulang" : "Sudah bagus"}</h2>${h.ulang.length ? `<ul>${h.ulang.map((s) => `<li>${esc(s)}</li>`).join("")}</ul><p class="small muted">Aturan: keterampilan di bawah ${AMBANG_ULANG}% disarankan diulang. Ini aturan sederhana, bukan AI.</p><a class="btn block" href="${base(m)}/materi">Ulangi materi</a>` : `<p>Semua keterampilan di atas ${AMBANG_ULANG}%. Lanjutkan ke misi berikutnya saat sudah dibuka.</p>`}</section>
+<section class="card ${h.ulang.length ? "soft" : ""}"><h2>${h.ulang.length ? "Disarankan diulang" : "Sudah bagus"}</h2>${h.ulang.length ? `<ul>${h.ulang.map((s) => `<li>${esc(s)}</li>`).join("")}</ul><p class="small muted">Aturan: keterampilan di bawah ${AMBANG_ULANG}% disarankan diulang.</p><a class="btn block" href="${base(m)}/materi">Ulangi materi</a>` : `<p>Semua keterampilan di atas ${AMBANG_ULANG}%. Lanjutkan ke misi berikutnya saat sudah dibuka.</p>`}</section>
 <section class="card"><h2>Pembahasan cek mandiri</h2>${h.butir.map((x, i) => `<div><p><b>${i + 1}.</b> ${esc(x.b.q)}</p><p>${x.ok ? `<span class="status ok">${icon("cek")} Benar</span>` : `<span class="status bad">${icon("salah")} Belum tepat</span>`} Kunci ${L[x.b.ans]}. ${esc(x.b.opts[x.b.ans])}</p><p class="small muted">${esc(x.b.why)}${!x.ok && x.b.salah[x.pilih] ? ` ${esc(x.b.salah[x.pilih])}` : ""}</p></div>`).join("")}</section>
 <section class="card"><h2>Tips</h2><ul>${m.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>
 <div class="row"><a class="btn pri" href="/app/buku">Buku Ulanganku</a><a class="btn" href="${base(m)}/cek">Ulangi cek</a><a class="btn" href="/app/peta">Kembali ke peta</a></div>${draft}` });
@@ -104,6 +104,6 @@ export function bukuUlanganku(a: Catatan[]): string {
   };
   const mandiri = a.filter((c) => c.m === "m").length;
   return appPage({ title: "Buku Ulanganku", active: "profil", body: `<h1>Buku Ulanganku</h1>
-<p class="callout">Catatan ini hanya tersimpan di perangkat ini (cookie), tanpa akun, dan hilang bila data situs dihapus.</p>
+<p class="callout">30 catatan terakhir dari perangkat ini. Catatan hilang bila data peramban dihapus.</p>
 ${a.length ? `<section class="card"><p>${a.length} catatan terakhir, ${mandiri} dikerjakan mandiri dan ${a.length - mandiri} dibantu.</p><ul class="sw">${a.map(baris).join("")}</ul><a class="btn block" href="/app/buku/hapus">Hapus semua catatan</a></section>` : `<section class="card"><p>Belum ada catatan. Kerjakan latihan atau cek mandiri, lalu catatannya muncul di sini.</p><a class="btn pri block" href="/app/peta">Buka peta petualangan</a></section>`}` });
 }

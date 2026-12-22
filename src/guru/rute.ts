@@ -1,4 +1,4 @@
-// Rute guru dan penautan anak ke kelas. Tanpa database, /app/guru tetap menampilkan rancangan berdata contoh.
+// Rute guru dan penautan anak ke kelas.
 import type { Context, Hono } from "hono";
 import { getCookie } from "hono/cookie";
 import type { Env } from "../env";
@@ -6,7 +6,6 @@ import { bacaSesi, csrfDari } from "../auth/sesi";
 import { bolehBaca, daftarAnak } from "../akun/repo";
 import { appPage } from "../app/layout";
 import { MISI } from "../app/konten";
-import { s06 } from "../app/screens";
 import { esc } from "../util";
 import { PAKET, namaPaket } from "../tryout/inti";
 import { MAKS_ANGGOTA, MAKS_KELAS, buatKelas, gabung, hapusKelas, kelasAnak, kelasByKode, kelasGuru, kelasMilik, keluarKelas, laporan, rapikanKode } from "./repo";
@@ -31,7 +30,7 @@ export function pasangGuru(app: Hono<{ Bindings: Env }>) {
   const tolak = (c: C) => c.text("Ditolak", 403);
 
   app.get("/app/guru", async (c) => {
-    if (!c.env.DB) return c.html(s06());
+    if (!c.env.DB) return c.redirect("/app/profil", 302);
     const s = await siapa(c); if (!s) return c.redirect("/masuk", 302);
     const k = await kelasGuru(s.db, s.user.id);
     return c.html(layar("Kelas guru", `<h1>Kelas saya</h1>

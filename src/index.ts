@@ -1,5 +1,5 @@
 // tka-yuk.web.id: Worker terpisah dari CBT Yuk (cbt-yuk.web.id).
-// Halaman depan (landing) + layar rancangan Tahap 1 di /app/* (data sintetis, hanya untuk alamat pratinjau).
+// Halaman depan (landing) + aplikasi belajar di /app/* (noindex).
 // Gambar ada di public/img (Workers Static Assets), bukan di dalam kode.
 import { Hono, type Context, type MiddlewareHandler } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
@@ -11,11 +11,13 @@ import { pasangGuru } from "./guru/rute";
 import { pasangAdmin } from "./admin/rute";
 import { pasangKomunitas } from "./komunitas/rute";
 import { privasi } from "./privasi";
-import { bersihkanProfilTerhapus } from "./akun/repo";
 import { SINKRON_JS } from "./akun/sinkron-klien";
 import { landingPage } from "./landing";
-import { SITE, CBT } from "./util";
-import { indeks, s01, s02, s03, s04, s05 } from "./app/screens";
+import { SITE } from "./util";
+import { bacaSesi } from "./auth/sesi";
+import { bolehBaca, bersihkanProfilTerhapus, daftarAnak, progresAnak } from "./akun/repo";
+import { beranda, latihan, peta } from "./app/screens";
+import type { Progres } from "./app/data";
 import { misiByKode } from "./app/konten";
 import { bukuUlanganku, hitungCek, misiAwal, misiCek, misiContoh, misiHasil, misiLatihan, misiMateri, misiPeriksa } from "./app/misi";
 import { COOKIE_BUKU, bacaBuku, tambahCatatan, tulisBuku } from "./app/buku";
@@ -28,14 +30,12 @@ const noindexIfPreview = (host: string, e: Env): Record<string, string> => (isPr
 
 app.get("/", (c) => {
   const host = new URL(c.req.url).host;
-  return c.html(landingPage(c.env.SITE_URL ?? SITE, c.env.LATIHAN_BASE ?? CBT, isPreview(host, c.env) || c.env.APP_PREVIEW === "1"), 200, { "Cache-Control": "public, max-age=300", ...noindexIfPreview(host, c.env) });
+  return c.html(landingPage(c.env.SITE_URL ?? SITE), 200, { "Cache-Control": "public, max-age=300", ...noindexIfPreview(host, c.env) });
 });
 
-// Layar rancangan berisi data buatan: hanya tampil di alamat pratinjau (atau bila APP_PREVIEW=1), selalu noindex.
+// Aplikasi: selalu noindex, tidak disimpan di cache bersama.
 const gate: MiddlewareHandler<{ Bindings: Env }> = async (c, next) => {
-  const host = new URL(c.req.url).host;
   const env = c.env ?? {};
-  if (!isPreview(host, env) && env.APP_PREVIEW !== "1") return c.text("Tidak ditemukan", 404);
   await next();
   c.header("X-Robots-Tag", "noindex, nofollow");
   if (!c.res.headers.has("Cache-Control")) c.header("Cache-Control", "private, no-cache");
@@ -72,15 +72,23 @@ app.get("/mode/:nama", (c) => {
 });
 app.use("/app", gate);
 app.use("/app/*", gate);
-app.get("/app", (c) => c.html(s01()));
-app.get("/app/indeks", (c) => c.html(indeks()));
-app.get("/app/peta", (c) => c.html(s02(c.req.query("lihat") === "daftar")));
-app.get("/app/latihan", (c) => c.html(s03()));
-app.get("/app/pembahasan", (c) => {
-  const v = c.req.query("pilih");
-  return c.html(s04(v !== undefined && /^\d$/.test(v) ? Number(v) : null));
-});
-app.get("/app/hasil", (c) => c.html(s05()));
+// Progres misi: dari akun anak yang dipakai (bila ada), ditambah catatan perangkat yang belum sempat terkirim.
+async function progres(c: Context<{ Bindings: Env }>): Promise<{ p: Progres; nama?: string }> {
+  const p: Progres = new Map(); let nama: string | undefined, sejak = 0;
+  const db = c.env?.DB, user = db && await bacaSesi(db, getCookie(c, "sesi"), Date.now());
+  const [id, t] = (getCookie(c, "anak") ?? "").split(".");
+  if (db && user && id && await bolehBaca(db, user.id, id)) {
+    nama = (await daftarAnak(db, user.id)).find((a) => a.id === id)?.nama_panggilan; sejak = Number(t) || 0;
+    for (const m of await progresAnak(db, id)) p.set(m.misi, { selesai: m.langkah === "selesai", skor: m.skor_cek });
+  }
+  for (const e of bacaBuku(getCookie(c, COOKIE_BUKU)).filter((x) => x.t >= sejak).reverse()) {
+    const l = p.get(e.k); p.set(e.k, e.j === "C" ? { selesai: true, skor: e.v } : l ?? { selesai: false, skor: null });
+  }
+  return { p, nama };
+}
+app.get("/app", async (c) => { const { p, nama } = await progres(c); return c.html(beranda(p, nama)); });
+app.get("/app/peta", async (c) => c.html(peta((await progres(c)).p, c.req.query("lihat") === "daftar")));
+app.get("/app/latihan", async (c) => c.html(latihan((await progres(c)).p)));
 pasangGuru(app);
 pasangKomunitas(app);
 pasangAdmin(app);

@@ -1,7 +1,6 @@
 // Kerangka aplikasi Tahap 1: strip "Contoh data", bilah bawah (HP) atau rel samping (layar lebar), tanpa login, tanpa JavaScript.
 import { TOKENS_CSS, TEMA_CSS, FONT_STACK } from "../tokens";
 import { esc, MARK } from "../util";
-import { CONTOH_LABEL, CONTOH_NOTE } from "./data";
 
 export type Tab = "petualangan" | "latihan" | "tryout" | "profil" | "";
 
@@ -37,7 +36,7 @@ mark{background:var(--sel);color:var(--on-fill);padding:0 .2em;border-radius:8px
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-70px;background:var(--acc);color:var(--on-acc);padding:10px 16px;border-radius:var(--rp);font-weight:800;z-index:60;box-shadow:var(--sh)}.skip:focus{top:8px}
 a:focus-visible,summary:focus-visible,button:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--pri);outline-offset:3px}
-.demo{background:var(--ink);color:var(--bg);padding:8px 16px;font-size:13.5px;line-height:1.4;text-align:center}.demo b{background:var(--acc);color:var(--on-acc);padding:1px 10px;border-radius:var(--rp);font-weight:900;margin-right:4px}
+
 .ah{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;max-width:760px;margin:0 auto}.ah.wide{max-width:1040px}
 .brand{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:19px;text-decoration:none;min-height:44px;letter-spacing:-.02em}.brand b{background:var(--acc);color:var(--on-acc);padding:0 8px;border-radius:var(--rp)}.mark{width:32px;height:32px}
 main{display:block;padding:6px 16px calc(100px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;outline:none}
@@ -63,7 +62,7 @@ main .card>*+*{margin-top:14px}
 .peta img{display:block;width:100%;height:auto;aspect-ratio:640/799}
 .node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:var(--rp);background:var(--surface);color:var(--fg);box-shadow:var(--sh);text-decoration:none;font-weight:900;font-size:14.5px;white-space:nowrap}
 .node svg{width:18px;height:18px;flex:0 0 18px}.node.segera{color:var(--mut)}
-.node.berjalan{background:var(--acc);color:var(--on-acc)}.node.belum{background:var(--surface)}
+.node.berjalan{background:var(--acc);color:var(--on-acc)}.node.belum{background:var(--surface)}.node.selesai{background:var(--pri);color:var(--pri-ink)}
 a.node:active{transform:translate(-50%,calc(-50% + 3px))}
 .node .nl{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:0;font-size:13.5px;font-weight:700}.legend li{display:flex;align-items:center;gap:6px}.legend svg{width:18px;height:18px}
@@ -86,7 +85,7 @@ svg.pita{display:block;width:100%;max-width:360px;height:auto}svg.pita .f{fill:v
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.trio>div{border-radius:var(--r1);padding:10px 12px;color:var(--on-fill)}.trio>div:nth-child(1){background:var(--ok-bg)}.trio>div:nth-child(2){background:var(--bad-bg)}.trio>div:nth-child(3){background:var(--rule)}.trio b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;font-weight:900}.trio span{font-size:13.5px;font-weight:700}
 .tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--rule)}.tbl th{font-size:13.5px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
 .only-desk{display:none}.sw{display:grid;gap:12px;list-style:none;margin:0;padding:0}.sw li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 16px;border-radius:var(--r1);background:var(--surface);box-shadow:var(--sh)}.sw li b.n{font-size:26px;font-variant-numeric:tabular-nums;font-weight:900}
-main{overflow-wrap:anywhere}
+main{overflow-wrap:anywhere}main>.peta,main>.lokasi{margin-top:16px}.chip,p>.status{vertical-align:middle}
 .sw li>div:first-child,.opt>span:last-child{min-width:0;overflow-wrap:anywhere}.sw li{grid-template-columns:minmax(0,1fr) auto}
 .kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.kpi>div{border-radius:var(--r2);padding:14px 16px;background:var(--surface);box-shadow:var(--sh)}.kpi>div:first-child{background:var(--acc);color:var(--on-acc)}.kpi>div:first-child span{color:var(--on-acc);opacity:.8}.kpi b{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums;font-weight:900}.kpi span{font-size:13.5px;color:var(--mut);font-weight:700}
 .idx{list-style:none;margin:0;padding:0;display:grid;gap:14px}.idx a{display:block;text-decoration:none}.idx .card{display:block;transition:transform .1s,box-shadow .1s;padding:14px 18px}.idx a:active .card{transform:translateY(3px);box-shadow:0 0 0 var(--shd)}.idx b{display:block;font-size:17px}
@@ -107,18 +106,17 @@ main ul{margin:0;padding-left:22px}main .sw{padding-left:0}
 @media print{.tabs,.skip,.ah .btn{display:none}body:not(.nonav){padding-left:0}body:not(.nonav) .ah .brand{position:static}.card,.btn{box-shadow:none}}
 `;
 
-export type PageOpts = { title: string; active: Tab; body: string; wide?: boolean; nav?: boolean; contoh?: boolean };
+export type PageOpts = { title: string; active: Tab; body: string; wide?: boolean; nav?: boolean };
 
 export function appPage(o: PageOpts): string {
   const nav = o.nav !== false;
   const tabs = NAV.map((n) => `<a href="${n.href}"${n.tab === o.active ? ' aria-current="page"' : ""}>${icon(n.ic)}<span>${n.label}</span></a>`).join("");
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(o.title)}${o.contoh ? ` · ${CONTOH_LABEL}` : ""} · TKA Yuk</title><meta name="robots" content="noindex,nofollow">
+<title>${esc(o.title)} · TKA Yuk</title><meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FBF3E1">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><style>${APP_CSS}</style></head><body${nav ? "" : ' class="nonav"'}>
 <a class="skip" href="#isi">Lewati ke isi</a>
-<header>${o.contoh ? `<div class="demo" role="note"><b>${CONTOH_LABEL}.</b> ${CONTOH_NOTE}</div>` : ""}
-<div class="ah${o.wide ? " wide" : ""}"><a class="brand" href="/app" aria-label="TKA Yuk, beranda aplikasi">${MARK}<span>TKA <b>Yuk</b></span></a>${o.contoh ? '<a class="btn" href="/app/indeks">Semua layar</a>' : ""}</div></header>
+<header><div class="ah${o.wide ? " wide" : ""}"><a class="brand" href="/app" aria-label="TKA Yuk, beranda aplikasi">${MARK}<span>TKA <b>Yuk</b></span></a></div></header>
 <main id="isi" tabindex="-1"${o.wide ? ' class="wide"' : ""}>${o.body}</main>
 ${nav ? `<nav class="tabs" aria-label="Menu utama">${tabs}</nav>` : ""}
 </body></html>`;

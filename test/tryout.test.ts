@@ -30,7 +30,7 @@ test("tryout: waktu dari server, simpan, kirim sekali, habis waktu dinilai, anak
     const anak = kuki(await r("/app/anak", sesi, { csrf, nama: "A" }), "anak");
     return { ck: `${sesi}; ${anak}`, csrf };
   };
-  assert.ok((await (await r("/app/tryout")).text()).includes("Perlu masuk"));
+  assert.ok((await (await r("/app/tryout")).text()).includes("tanpa daftar"));
   const a = await wali("A"), b = await wali("B");
   const mulai = async () => (await r("/app/tryout/matematika-1/mulai", a.ck, { csrf: a.csrf })).headers.get("location")!;
   const url = await mulai(), id = url.split("/")[4];
@@ -53,4 +53,32 @@ test("tryout: waktu dari server, simpan, kirim sekali, habis waktu dinilai, anak
   raw.prepare("UPDATE attempts SET tenggat = 1 WHERE id = ?").run(id2);
   await r(url2, a.ck, { csrf: a.csrf, pilih: String(soal.kunci), ke: "2" });
   assert.deepEqual({ ...(raw.prepare("SELECT benar, jawaban FROM attempts WHERE id = ?").get(id2) as object) }, { benar: 0, jawaban: "{}" });
+});
+
+test("tryout tamu: tanpa daftar, tersimpan di cookie, tanpa tulisan database, kunci tidak bocor", async () => {
+  const { d1, stats } = fakeTkaDb();
+  const env = { DB: d1, SITE_URL: "https://tka-yuk.web.id" };
+  let ck = "";
+  const r = async (path: string, form?: Record<string, string>, origin = HOST) => {
+    const x = await app.request(HOST + path, { method: form ? "POST" : "GET", headers: { cookie: ck, ...(form ? { origin, "content-type": "application/x-www-form-urlencoded" } : {}) }, body: form && new URLSearchParams(form).toString(), redirect: "manual" }, env);
+    const n = x.headers.getSetCookie().find((c) => c.startsWith("tamu-")); if (n) ck = n.split(";")[0];
+    return x;
+  };
+  const soal = PAKET.get("matematika-1")!, f = { csrf: "tamu" };
+  assert.ok((await (await r("/app/tryout/matematika-1")).text()).includes("Mulai sekarang"));
+  assert.equal(ck, "", "membuka halaman belum memulai waktu");
+  assert.equal((await r("/app/tryout/matematika-1/mulai", f, "https://evil.example")).status, 403);
+  const u = (await r("/app/tryout/matematika-1/mulai", f)).headers.get("location")!, sesi = u.slice(0, -2), awal = ck;
+  await r("/app/tryout/matematika-1/mulai", f); assert.equal(ck, awal, "Mulai lagi tidak menambah waktu");
+  assert.ok(!(await (await r(u)).text()).includes(soal[0].pembahasan.slice(0, 30)));
+  assert.equal((await r(u, { ...f, pilih: String(soal[0].kunci), ke: "2" })).headers.get("location"), `${sesi}/2`);
+  assert.equal((await r(`${sesi}/hasil`)).headers.get("location"), `${sesi}/selesai`);
+  await r(`${sesi}/kirim`, f);
+  const h = await (await r(`${sesi}/hasil`)).text();
+  assert.ok(h.includes("1 dari 30 soal benar") && h.includes("Kunci:") && !h.includes("/app/sertifikat/"));
+  const akhir = ck; await r(u, { ...f, pilih: "0", ke: "2" }); assert.equal(ck, akhir, "setelah dikirim tidak berubah");
+  assert.equal(stats.writes, 0);
+  ck = `tamu-matematika-1=${encodeURIComponent(JSON.stringify({ m: 1, j: { n1: soal[0].kunci } }))}`;
+  assert.ok((await (await r(`${sesi}/hasil`)).text()).includes("1 dari 30 soal benar"), "waktu habis langsung dinilai");
+  ck = "tamu-matematika-1=rusak"; assert.equal((await r(u)).status, 404); assert.equal((await r("/app/tryout")).status, 200);
 });

@@ -2,8 +2,9 @@
 // Klaim tentang TKA resmi dibatasi pada hal yang terverifikasi di sumber Pusmendik (lihat docs/SOURCE_AUDIT.md);
 // durasi dan jumlah soal per paket diberi label "acuan latihan".
 import { MAPEL, PAKET } from "./latihan-paket";
+import { LOKASI } from "./app/data";
 import { TOKENS_CSS, FONT_STACK } from "./tokens";
-import { esc, fmt, MARK, CBT, GROUP, CHANNEL, TIKTOK } from "./util";
+import { esc, fmt, MARK, GROUP, CHANNEL, TIKTOK } from "./util";
 
 const nSoal = PAKET.reduce((a, p) => a + p.qs.length, 0);
 const menit = PAKET[0].minutes;
@@ -32,11 +33,11 @@ const svg = (d: string) => `<svg viewBox="0 0 24 24" width="22" height="22" aria
 
 const FAQ: Array<[string, string]> = [
   ["Apakah ini soal TKA yang asli?", `Bukan. Soal dibuat sendiri dengan mengacu pada kisi-kisi TKA SD: elemen materi, level kognitif, dan bentuk soalnya. Isinya latihan, bukan soal resmi.`],
-  ["Perlu daftar atau login?", `Tidak. Pilih paket dan langsung kerjakan. Jawabanmu tersimpan di perangkat yang kamu pakai, jadi kalau halaman tertutup tidak sengaja, kamu bisa lanjut.`],
+  ["Perlu daftar atau login?", `Tidak wajib. Pilih paket dan langsung kerjakan; jawabanmu tersimpan di perangkat yang kamu pakai. Orang tua bisa masuk dengan akun Google kalau ingin menyimpan hasil anak, mencetaknya, dan mendapat sertifikat latihan.`],
   ["Berapa lama satu paket?", `${perPaket} soal dalam ${menit} menit. Jumlah soal mengikuti kerangka TKA SD; durasinya hanya acuan latihan, bukan ketentuan resmi. Timer berjalan di layar, dan soal yang belum selesai dinilai kosong saat waktu habis.`],
   ["Bentuk soalnya apa saja?", `Pilihan ganda, pilihan ganda kompleks (jawaban benar lebih dari satu), dan soal kategori seperti Benar/Salah atau Sesuai/Tidak Sesuai. Di latihan ini, soal kompleks dan kategori dinilai benar hanya bila semua pilihannya tepat. Itu aturan skor latihan, bukan aturan skor resmi TKA.`],
-  ["Bisa dikerjakan di HP?", `Bisa. Tampilannya dibuat untuk layar HP dulu, lengkap dengan gambar, tabel, dan rumus. Di komputer, latihan berjalan dalam layar penuh seperti ujian berbasis komputer.`],
-  ["Saya guru. Bisa membuat ujian sendiri?", `Bisa lewat CBT Yuk (cbt-yuk.web.id): unggah soal dari Word, bagikan kartu login ke siswa, dan lihat nilainya otomatis.`],
+  ["Bisa dikerjakan di HP?", `Bisa. Tampilannya dibuat untuk layar HP dulu, lengkap dengan gambar, tabel, dan rumus. Bisa juga dibuka di tablet dan komputer.`],
+  ["Saya guru. Bisa memantau siswa?", `Bisa. Masuk, buat kelas, lalu bagikan kode kelas ke orang tua. Setelah orang tua setuju, Anda bisa melihat progres misi dan skor latihan anak.`],
 ];
 
 const CSS = TOKENS_CSS + `
@@ -55,11 +56,13 @@ nav.menu{display:flex;align-items:center;gap:6px}nav.menu a{display:inline-flex;
 .btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--shd)}.btn.pri:active{box-shadow:0 1px 0 var(--pri-shd)}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:36px 0 64px}
 .tag{display:inline-block;background:var(--sel);color:var(--on-fill);font-weight:800;font-size:14px;padding:5px 16px;border-radius:var(--rp);margin-bottom:22px}
-.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.04}.hero h1 em{font-style:normal;background:var(--sel);color:var(--on-fill);padding:0 .14em;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.2}.hero h1 em{font-style:normal;background:var(--sel);color:var(--on-fill);padding:0 .14em;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lead{font-size:clamp(17px,2.2vw,20px);margin:20px 0 30px;max-width:52ch;font-weight:500}
 .cta{display:flex;gap:16px;flex-wrap:wrap}.note{margin-top:18px;font-size:14px;color:var(--mut);font-weight:600}
 .shot{justify-self:center;width:min(100%,290px);border-radius:30px;box-shadow:0 2px 0 var(--shd),0 18px 34px rgba(60,45,10,.28);background:var(--surface);overflow:hidden}
-.shot img{display:block;width:100%;height:auto}
+.shot img{display:block;width:100%;height:auto}.shot{position:relative}.shot span{position:absolute;transform:translate(-50%,-50%);padding:5px 12px;border-radius:var(--rp);background:var(--surface);color:var(--fg);font-size:13px;font-weight:900;white-space:nowrap;box-shadow:var(--sh)}
+.brand span,nav.menu a{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:84px}
 .stats div{padding:18px 20px;border-radius:var(--r2);box-shadow:var(--sh);color:var(--on-fill)}
 .stats div:nth-child(1){background:var(--sel)}.stats div:nth-child(2){background:var(--sky)}.stats div:nth-child(3){background:var(--pink)}.stats div:nth-child(4){background:var(--mint)}
@@ -101,18 +104,18 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 footer .bot{grid-column:1/-1;border-top:1px solid currentColor;padding-top:14px;font-size:13.5px;font-weight:600}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding-top:12px}.shot{width:min(100%,260px)}.stats{grid-template-columns:1fr 1fr;gap:12px}
 .steps,.feats{grid-template-columns:1fr}.demo,.faq{grid-template-columns:1fr}.faq-l{position:static}footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}nav.menu a.hide{display:none}}
-@media(max-width:520px){.cta .btn{flex:1 1 100%}.grid{gap:10px}.card{padding:14px 12px}.card b{font-size:19px}.card small{font-size:13px;line-height:1.35}.card .go{min-height:48px;margin-top:8px}}
+@media(max-width:520px){header.top{gap:6px}.brand{font-size:19px;gap:8px}nav.menu a:not(.btn){padding:0 8px}nav.menu .btn span{display:none}.cta .btn{flex:1 1 100%}.grid{gap:10px}.card{padding:14px 12px}.card b{font-size:19px}.card small{font-size:13px;line-height:1.35}.card .go{min-height:48px;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.skip,nav.menu,.cta{display:none}.card,.btn,.shot,.q{box-shadow:none}}
 `;
 
-export function landingPage(siteUrl: string, latihan: string, preview: boolean): string {
+export function landingPage(siteUrl: string): string {
   const canon = siteUrl.replace(/\/$/, "") + "/";
   const title = `Latihan Soal TKA SD Matematika & Bahasa Indonesia + Pembahasan · TKA Yuk`;
   const desc = `${PAKET.length} paket latihan TKA SD yang mengacu pada kisi-kisi: ${perPaket} soal, ${menit} menit (acuan latihan), soal bergambar, nilai dan pembahasan setiap nomor. Tanpa daftar.`;
   const ld = JSON.stringify([
     { "@context": "https://schema.org", "@type": "WebSite", name: "TKA Yuk", url: canon, inLanguage: "id", description: desc },
-    { "@context": "https://schema.org", "@type": "ItemList", name: "Paket latihan TKA SD", itemListElement: PAKET.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.title.replace(/ · /g, " "), url: `${latihan}/latihan/${p.id}` })) },
+    { "@context": "https://schema.org", "@type": "ItemList", name: "Paket latihan TKA SD", itemListElement: PAKET.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.title.replace(/ · /g, " "), url: `${canon}app/tryout/${p.id}` })) },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ]).replace(/</g, "\\u003c");
   const L = "ABCD";
@@ -121,44 +124,44 @@ export function landingPage(siteUrl: string, latihan: string, preview: boolean):
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(canon)}">
 <meta name="theme-color" content="#FBF3E1">
 <meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="TKA Yuk"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(canon)}">
-<meta property="og:image" content="${esc(canon)}img/tka-gambar.webp"><meta name="twitter:card" content="summary">
+<meta property="og:image" content="${esc(canon)}img/peta-matematika.webp"><meta name="twitter:card" content="summary">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <script type="application/ld+json">${ld}</script><style>${CSS}</style></head><body>
 <a class="skip" href="#isi">Lewati ke isi</a>
 <div class="wrap"><header class="top"><a class="brand" href="/" aria-label="TKA Yuk, beranda">${MARK}<span>TKA <b>Yuk</b></span></a>
-<nav class="menu" aria-label="Menu utama"><a class="hide" href="#paket">Paket</a><a class="hide" href="#cara">Cara kerja</a><a class="hide" href="#faq">Tanya jawab</a><a class="btn pri" style="min-height:44px;padding:0 16px;font-size:15px" href="#paket">Mulai latihan</a></nav></header>
+<nav class="menu" aria-label="Menu utama"><a class="hide" href="#paket">Paket</a><a class="hide" href="#cara">Cara kerja</a><a class="hide" href="#faq">Tanya jawab</a><a href="/masuk">Masuk</a><a class="btn pri" style="min-height:44px;padding:0 16px;font-size:15px" href="#paket">Mulai<span> latihan</span></a></nav></header>
 <main id="isi" tabindex="-1" style="outline:none">
 <section class="hero" style="margin:0"><div><span class="tag">Latihan TKA SD kelas 6</span>
 <h1>Latihan soal TKA SD, <em>lengkap dengan pembahasan</em> di setiap nomor</h1>
 <p class="lead">Matematika dan Bahasa Indonesia, ${perPaket} soal dalam ${menit} menit per paket, mengacu pada kisi-kisi TKA SD. Kerjakan seperti ujian sungguhan, lalu pelajari kenapa jawabanmu benar atau salah.</p>
-<div class="cta"><a class="btn pri" href="#paket">Pilih paket latihan</a><a class="btn" href="#contoh">Lihat contoh pembahasan</a></div>
-<p class="note">Tanpa daftar dan tanpa login. Soal latihan, bukan soal resmi TKA.</p></div>
-<div class="shot"><img src="/img/tka-gambar.webp" width="585" height="1170" alt="Tampilan soal latihan di HP: pilihan ganda dengan gambar bangun datar pada kertas berpetak" fetchpriority="high"></div></section>
+<div class="cta"><a class="btn pri" href="#paket">Pilih paket latihan</a><a class="btn" href="/app">Belajar lewat petualangan</a></div>
+<p class="note">Bisa langsung dikerjakan tanpa daftar. Soal latihan, bukan soal resmi TKA.</p></div>
+<div class="shot"><img src="/img/peta-matematika.webp" width="640" height="799" alt="Peta petualangan Matematika di TKA Yuk: kampung, jembatan, pulau, dan gunung" fetchpriority="high">${LOKASI.filter((l) => l.x !== undefined).map((l) => `<span aria-hidden="true" style="left:${l.x}%;top:${l.y}%">${esc(l.nama)}</span>`).join("")}</div></section>
 <div class="stats" role="list" aria-label="Isi latihan"><div role="listitem"><b>${PAKET.length}</b><span>paket latihan</span></div><div role="listitem"><b>${nSoal}</b><span>soal dengan pembahasan</span></div><div role="listitem"><b>${menit}</b><span>menit per paket (acuan latihan)</span></div><div role="listitem"><b>${bentuk}</b><span>bentuk soal: PG, PG kompleks, kategori</span></div></div>
-<section id="paket" aria-labelledby="hp"><div class="sh"><h2 id="hp">Pilih paket latihan</h2><p>Satu paket sama dengan satu kali simulasi, dibuka di cbt-yuk.web.id tanpa daftar. Mulai dari Paket 1, atau langsung loncat ke yang kamu mau.</p></div>
+<section id="paket" aria-labelledby="hp"><div class="sh"><h2 id="hp">Pilih paket latihan</h2><p>Satu paket sama dengan satu kali tryout, langsung dikerjakan tanpa daftar. Mulai dari Paket 1, atau langsung loncat ke yang kamu mau.</p></div>
 ${MAPEL.map((m, mi) => `<div class="mapel" style="--c:${mi === 0 ? "var(--sky)" : "var(--pink)"}"><h3><span class="dot" aria-hidden="true"></span>${esc(m.name)}</h3><p>${esc(m.sub)}</p>
-<div class="grid">${m.pakets.map((p) => `<a class="card" data-m="${mi === 0 ? "mtk" : "bi"}" href="${esc(latihan)}/latihan/${esc(p.id)}" aria-label="Mulai ${esc(m.name)} ${esc(num(p))}"><b>${esc(num(p))}</b><small>${p.qs.length} soal<br>${p.minutes} menit</small><span class="go" aria-hidden="true">Mulai</span></a>`).join("")}</div></div>`).join("")}
+<div class="grid">${m.pakets.map((p) => `<a class="card" data-m="${mi === 0 ? "mtk" : "bi"}" href="/app/tryout/${esc(p.id)}"><b><span class="sr">${esc(m.name)} </span>${esc(num(p))}</b><small> ${p.qs.length} soal <br>${p.minutes} menit</small><span class="go" aria-hidden="true">Mulai</span></a>`).join("")}</div></div>`).join("")}
 </section>
 <section id="cara" class="how" aria-labelledby="hc"><div class="sh"><h2 id="hc">Cara kerjanya</h2><p>Tiga langkah, tanpa perlu akun.</p></div>
-<ol class="steps"><li><b>Pilih paket</b><span>Matematika atau Bahasa Indonesia, mulai dari paket mana saja.</span></li><li><b>Kerjakan ${menit} menit</b><span>Layar penuh dengan timer, daftar nomor, dan tombol ragu-ragu seperti ujian berbasis komputer.</span></li><li><b>Lihat nilai dan pembahasan</b><span>Nilai per elemen materi muncul, lalu tiap soal punya kunci, langkah pengerjaan, dan satu trik.</span></li></ol></section>
+<ol class="steps"><li><b>Pilih paket</b><span>Matematika atau Bahasa Indonesia, mulai dari paket mana saja.</span></li><li><b>Kerjakan ${menit} menit</b><span>Sisa waktu selalu terlihat. Jawaban tersimpan setiap pindah soal.</span></li><li><b>Lihat nilai dan pembahasan</b><span>Nilai per elemen materi muncul, lalu tiap soal punya kunci, langkah pengerjaan, dan satu trik.</span></li></ol></section>
 <section id="contoh" aria-labelledby="hx"><div class="demo"><div class="sh" style="margin:0"><h2 id="hx">Salah itu wajar. Yang penting tahu sebabnya.</h2><p>Setiap soal dibahas langkah demi langkah, ditutup satu trik singkat yang bisa dipakai di soal serupa. Ini salah satu contohnya, dari ${esc(PAKET[0].title.replace(/ · /g, " "))}.</p></div>
 <div class="q"><p class="lab">${esc(sample.tag)}</p><p class="t">${fmt(sample.q)}</p>
 <ul class="opts">${s.opts.map((o, i) => `<li${i === s.ans ? ' class="ok"' : ""}><i>${L[i]}</i><span>${esc(o)}</span>${i === s.ans ? '<span class="k">Kunci</span>' : ""}</li>`).join("")}</ul>
 <div class="why"><b>Pembahasan</b>${fmt(sample.why)}</div></div></div></section>
-<section aria-labelledby="hf"><div class="sh"><h2 id="hf">Dibuat supaya terasa seperti ujian</h2></div><ul class="feats">
+<section aria-labelledby="hf"><div class="sh"><h2 id="hf">Latihan yang membantu kamu paham</h2></div><ul class="feats">
 <li><span class="ic">${svg(ICON.img)}</span><b>Soal bergambar</b><span>Diagram, bangun datar, peta, tabel, dan poster, bukan hanya soal teks.</span></li>
 <li><span class="ic">${svg(ICON.forms)}</span><b>Tiga bentuk soal TKA</b><span>Pilihan ganda, pilihan ganda kompleks, dan soal kategori Benar/Salah atau Sesuai/Tidak Sesuai.</span></li>
 <li><span class="ic">${svg(ICON.why)}</span><b>Pembahasan setiap nomor</b><span>Kunci, langkah pengerjaan, alasan pilihan lain salah, dan satu trik.</span></li>
 <li><span class="ic">${svg(ICON.chart)}</span><b>Nilai per elemen</b><span>Tahu bagian mana yang sudah kuat dan mana yang perlu diulang.</span></li>
-<li><span class="ic">${svg(ICON.phone)}</span><b>Nyaman di HP</b><span>Dirancang untuk layar kecil. Jawaban tersimpan di perangkat bila halaman tertutup.</span></li>
-<li><span class="ic">${svg(ICON.user)}</span><b>Tanpa daftar</b><span>Buka, pilih paket, kerjakan. Tidak ada data pribadi yang diminta.</span></li></ul></section>
-<section aria-label="Untuk guru"><div class="guru"><p><b>Bapak/Ibu guru?</b><span>Buat ujian sendiri untuk kelas Anda: unggah soal dari Word, bagikan kartu login, nilai keluar otomatis.</span></p><a class="btn" href="${CBT}" rel="noopener">Kenali CBT Yuk</a></div></section>
+<li><span class="ic">${svg(ICON.phone)}</span><b>Nyaman di HP</b><span>Dirancang untuk layar kecil. Halaman tertutup? Lanjutkan dari soal terakhir selama waktunya masih ada.</span></li>
+<li><span class="ic">${svg(ICON.user)}</span><b>Bisa tanpa daftar</b><span>Buka, pilih paket, kerjakan. Akun orang tua hanya untuk menyimpan hasil.</span></li></ul></section>
+<section aria-label="Untuk guru"><div class="guru"><p><b>Bapak/Ibu guru?</b><span>Buat kelas, bagikan kodenya ke orang tua, lalu pantau progres misi dan skor latihan siswa.</span></p><a class="btn" href="/app/guru">Buat kelas</a></div></section>
 <section id="faq" class="faq" aria-labelledby="hq"><div class="faq-l sh"><h2 id="hq">Pertanyaan yang sering ditanyakan</h2><p>Belum ketemu jawabannya? Tanya di grup diskusi.</p><a class="btn" style="margin-top:14px" href="${GROUP}" target="_blank" rel="noopener">Gabung grup WhatsApp</a></div>
 <div>${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></section>
 </main></div>
-<footer><div class="wrap"><div><a class="brand" href="/">${MARK}<span>TKA <b>Yuk</b></span></a><p class="d">Latihan soal TKA SD dengan pembahasan. Dibuat untuk membantu siswa dan guru, bagian dari keluarga CBT Yuk.</p></div>
-<div><h3>Latihan</h3><a href="#paket">Semua paket</a><a href="#cara">Cara kerja</a><a href="#faq">Tanya jawab</a>${preview ? `<a href="/app">Pratinjau rancangan (contoh data)</a>` : ""}</div>
-<div><h3>Terhubung</h3><a href="${GROUP}" target="_blank" rel="noopener">Grup diskusi WhatsApp</a><a href="${CHANNEL}" target="_blank" rel="noopener">Saluran WhatsApp</a><a href="${TIKTOK}" target="_blank" rel="noopener">TikTok pak.choyy</a><a href="${CBT}" rel="noopener">CBT Yuk untuk guru</a></div>
+<footer><div class="wrap"><div><a class="brand" href="/">${MARK}<span>TKA <b>Yuk</b></span></a><p class="d">Latihan soal TKA SD dengan pembahasan. Dibuat untuk membantu siswa dan guru.</p></div>
+<div><h3>Latihan</h3><a href="#paket">Semua paket</a><a href="#cara">Cara kerja</a><a href="#faq">Tanya jawab</a><a href="/app">Petualangan belajar</a><a href="/privasi">Kebijakan privasi</a></div>
+<div><h3>Terhubung</h3><a href="${GROUP}" target="_blank" rel="noopener">Grup diskusi WhatsApp</a><a href="${CHANNEL}" target="_blank" rel="noopener">Saluran WhatsApp</a><a href="${TIKTOK}" target="_blank" rel="noopener">TikTok pak.choyy</a></div>
 <div class="bot">© TKA Yuk by pak.choyy. Soal latihan disusun mengacu pada kisi-kisi TKA SD, bukan soal resmi. Durasi paket adalah acuan latihan.</div></div></footer>
 </body></html>`;
 }
