@@ -6,12 +6,13 @@ import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { TEMA } from "./tokens";
 import type { Env } from "./env";
 import { pasangAkun } from "./akun/rute";
+import { pasangTryout, WAKTU_JS } from "./tryout/rute";
 import { privasi } from "./privasi";
 import { bersihkanProfilTerhapus } from "./akun/repo";
 import { SINKRON_JS } from "./akun/sinkron-klien";
 import { landingPage } from "./landing";
 import { SITE, CBT } from "./util";
-import { belumDibuka, indeks, s01, s02, s03, s04, s05, s06 } from "./app/screens";
+import { indeks, s01, s02, s03, s04, s05, s06 } from "./app/screens";
 import { misiByKode } from "./app/konten";
 import { bukuUlanganku, hitungCek, misiAwal, misiCek, misiContoh, misiHasil, misiLatihan, misiMateri, misiPeriksa } from "./app/misi";
 import { COOKIE_BUKU, bacaBuku, tambahCatatan, tulisBuku } from "./app/buku";
@@ -112,10 +113,11 @@ app.get("/app/misi/:kode/hasil", (c) => {
 });
 app.get("/app/buku", (c) => c.html(bukuUlanganku(bacaBuku(getCookie(c, COOKIE_BUKU)))));
 app.get("/app/buku/hapus", (c) => { deleteCookie(c, COOKIE_BUKU, { path: "/" }); return c.redirect("/app/buku", 302); });
-app.get("/app/tryout", (c) => c.html(belumDibuka("tryout")));
+pasangTryout(app);
 pasangAkun(app);
 
 app.get("/icon.svg", (c) => c.body(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#087570"/><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`, 200, { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" }));
+app.get("/js/waktu.js", (c) => c.body(WAKTU_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=300" }));
 app.get("/privasi", (c) => c.html(privasi(), 200, noindexIfPreview(new URL(c.req.url).host, c.env)));
 app.get("/js/sinkron.js", (c) => c.body(SINKRON_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=300" }));
 app.get("/robots.txt", (c) => c.text(`User-agent: *\nAllow: /\nDisallow: /app\n\nSitemap: ${(c.env.SITE_URL ?? SITE).replace(/\/$/, "")}/sitemap.xml\n`));

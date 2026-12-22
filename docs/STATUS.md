@@ -123,3 +123,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Pembatas login 10 per menit per IP (binding `BATAS_MASUK`), halaman `/privasi` berstatus DRAF, cron harian penghapus permanen profil terhapus.
 - Tampilan terang sudah di-deploy ke alamat uji.
 - Belum: kontak di kebijakan privasi, hapus akun wali, tes progres dengan profil anak sungguhan (database: 1 wali, 0 anak saat terakhir dicek).
+
+## Tahap 4: Tryout (menunggu review, belum di-deploy)
+- 6 paket x 30 soal (dari `seed/butir-lama.json`, semua DRAFT), 75 menit (usulan, disetujui pemilik; bukan blueprint resmi, B05 belum terverifikasi).
+- Waktu dan nilai di server; jawaban tersimpan tiap pindah soal; kirim sekali jalan; lewat waktu dinilai otomatis; hasil per elemen + pembahasan. Perlu wali masuk + profil anak.
+- Diuji: `npm test` 40 lulus, tsc bersih, D1 lokal + Chromium: 180 soal di lebar 320 tanpa melebar, axe pada sebagian layar tanpa pelanggaran. Audit penuh semua lebar dan mode gelap belum.
+- **Saat deploy:** jalankan dulu `wrangler d1 execute tka-yuk --remote --file db/migrations/0002_tryout.sql`.
