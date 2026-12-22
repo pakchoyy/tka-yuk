@@ -13,3 +13,9 @@ directory = "./public"
 
 [vars]
 SITE_URL = "https://tka-yuk.web.id"
+
+# Database akun TKA Yuk (terpisah dari cbt-yuk).
+[[d1_databases]]
+binding = "DB"
+database_name = "tka-yuk"
+database_id = "6e43b556-3a8d-4862-8e51-8ec3c54f90ac"

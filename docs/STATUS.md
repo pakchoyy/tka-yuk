@@ -110,3 +110,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Aktif hanya bila D1 terpasang dan secret `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET` diisi; tanpa itu `/auth/google` tetap 501.
 - Diuji dengan jawaban Google tiruan (36 tes lulus, tsc bersih). Belum dicoba dengan Google sungguhan.
 - Belum: batas laju per IP, kebijakan privasi (wajib sebelum dibuka untuk umum).
+
+## D1 `tka-yuk` dibuat
+- Region APAC, di-bind di `wrangler.toml` sebagai `DB`, migrasi `0001_akun` sudah dijalankan (remote). `cbt-yuk` tidak disentuh.
+- Belum di-deploy. Deploy berikutnya membuat fitur akun terlihat di pratinjau.
