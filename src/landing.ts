@@ -98,7 +98,7 @@ summary{cursor:pointer;list-style:none;padding:16px 44px 16px 0;font-weight:700;
 summary::after{content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:900;color:var(--pri)}details[open] summary::after{content:"–"}
 details p{padding:0 0 18px;color:var(--fg)}
 footer{position:relative;background:var(--pri);color:var(--pri-ink);padding-bottom:env(safe-area-inset-bottom,0px)}.bukit{display:block;width:100%;height:clamp(100px,14vw,170px)}footer .wrap{padding-top:40px;padding-bottom:30px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
-footer .brand b{background:var(--acc)}footer .mark rect{fill:var(--pri-ink)}footer .mark path{stroke:var(--pri)}
+footer .brand b{background:var(--acc)}footer .mark{box-shadow:0 0 0 2px var(--pri-ink)}
 footer p.d{font-size:14.5px;margin-top:10px;max-width:38ch;font-weight:500}footer h3{margin:4px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
 footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px;font-weight:600}@media(hover:hover) and (pointer:fine){footer a:hover{text-decoration:underline;text-decoration-thickness:2px}.misi a:hover{transform:translateY(-3px)}}
 footer .bot{grid-column:1/-1;border-top:1px solid currentColor;padding-top:14px;font-size:13.5px;font-weight:600}
