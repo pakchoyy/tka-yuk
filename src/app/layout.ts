@@ -4,9 +4,12 @@ import { HEAD_IKON } from "../ikon";
 import { esc } from "../util";
 import { KEPALA_CSS, KONTROL, PANEL, merek } from "../kepala";
 
-export type Tab = "petualangan" | "latihan" | "tryout" | "profil" | "";
+export type Tab = "dasbor" | "petualangan" | "latihan" | "tryout" | "profil" | "";
 
 export const ICON = {
+  panah: "M9 5l7 7-7 7",
+  obrol: "M4 5h16v11H9l-5 4z",
+  dasbor: "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z",
   peta: "M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 7zM9 4v13M15 7v12.5",
   latihan: "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6",
   tryout: "M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 1.5h6",
@@ -24,7 +27,8 @@ export const icon = (k: keyof typeof ICON) =>
   `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
 
 const NAV: Array<{ tab: Exclude<Tab, "">; href: string; label: string; ic: keyof typeof ICON }> = [
-  { tab: "petualangan", href: "/app", label: "Petualangan", ic: "peta" },
+  { tab: "dasbor", href: "/app", label: "Dasbor", ic: "dasbor" },
+  { tab: "petualangan", href: "/app/peta", label: "Petualangan", ic: "peta" },
   { tab: "latihan", href: "/app/latihan", label: "Latihan", ic: "latihan" },
   { tab: "tryout", href: "/app/tryout", label: "Tryout", ic: "tryout" },
   { tab: "profil", href: "/app/profil", label: "Profil", ic: "profil" },
@@ -43,8 +47,8 @@ a:focus-visible,summary:focus-visible,button:focus-visible,.opt:has(input:focus-
 ${KEPALA_CSS}
 main{display:block;padding:6px 16px calc(100px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;outline:none}
 main.wide{max-width:1040px}main>*+*{margin-top:18px}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--surface);border-top:1px solid var(--rule);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 2px;font-size:12.5px;font-weight:800;color:var(--mut);text-decoration:none;border-radius:var(--r1);position:relative}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--surface);border-top:1px solid var(--rule);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 0;font-size:12px;font-weight:800;color:var(--mut);text-decoration:none;border-radius:var(--r1);position:relative}
 .tabs a[aria-current=page]{color:var(--pri)}.tabs a[aria-current=page]::after{content:"";position:absolute;bottom:2px;width:30px;height:4px;border-radius:4px;background:var(--pri)}
 .card{background:var(--surface);border-radius:var(--r2);padding:18px;box-shadow:var(--sh)}.card.soft{background:var(--mint);color:var(--on-fill)}.card.soft .muted,.card.soft .kode{color:var(--on-fill);opacity:.8}
 main .card>*+*{margin-top:14px}
@@ -95,7 +99,7 @@ main{overflow-wrap:anywhere}main>.peta,main>.lokasi{margin-top:16px}.chip,p>.sta
 .stim{margin:0 0 14px;padding:14px 16px;border-radius:var(--r1);background:var(--pri-soft);color:var(--fg);font-weight:500}.stim p{margin:0}
 hr{border:0;border-top:1px solid var(--rule);margin:18px 0}
 main ul{margin:0;padding-left:22px}main .sw{padding-left:0}
-.warna{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:0}.warna a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 8px;border-radius:var(--rp);background:var(--surface);box-shadow:var(--sh);text-decoration:none;font-weight:800}.warna i{display:block;width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 3px var(--surface),0 0 0 2px var(--c)}.warna a[aria-current=true]{box-shadow:inset 0 0 0 3px var(--pri),var(--sh)}
+.warna{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;list-style:none;margin:0;padding:0}.warna a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 8px;border-radius:var(--rp);background:var(--surface);box-shadow:var(--sh);text-decoration:none;font-weight:800}.warna i{display:block;width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 3px var(--surface),0 0 0 2px var(--c)}.warna a[aria-current=true]{box-shadow:inset 0 0 0 3px var(--pri),var(--sh)}
 @media(min-width:900px){
  .ah{padding:16px 32px}main{padding:10px 32px 48px}body:not(.nonav){padding-left:232px}
  body:not(.nonav) .ah .brand{position:fixed;left:20px;top:48px;z-index:31}

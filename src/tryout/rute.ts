@@ -32,7 +32,10 @@ const data=new FormData(f);data.set("ke",ke);f.querySelectorAll("button").forEac
 try{const res=await fetch(f.action,{method:"POST",body:data,credentials:"same-origin"});const h=await res.text(),baru=new DOMParser().parseFromString(h,"text/html");
 if(!res.ok||!baru.getElementById("uj")){location.href=res.url||f.action;return}
 d.querySelector("main").innerHTML=baru.querySelector("main").innerHTML;d.title=baru.title;history.replaceState(null,"",res.url);scrollTo(0,0);jam();pasang()}catch(err){location.reload()}})}
-d.addEventListener("fullscreenchange",()=>{const lp=d.querySelector(".uaksi .lp");if(lp&&bisaFs)lp.hidden=!!fs()});
+d.addEventListener("fullscreenchange",()=>{const lp=d.querySelector(".uaksi .lp");if(lp&&bisaFs)lp.hidden=!!fs();const aj=d.getElementById("ajak");if(aj&&fs())aj.hidden=true});
+const awal=d.querySelector("[data-ujian]");
+if(awal&&window.fetch&&window.DOMParser){const buka=async(url,opt)=>{if(bisaFs&&!fs())masukFs();try{const res=await fetch(url,opt),h=await res.text(),baru=new DOMParser().parseFromString(h,"text/html");if(!res.ok||!baru.getElementById("uj")){location.href=res.url||url;return}B.className=baru.body.className;B.innerHTML=baru.body.innerHTML;d.title=baru.title;history.replaceState(null,"",res.url);scrollTo(0,0);jam();pasang()}catch(e){location.href=url}};
+if(awal.tagName==="FORM")awal.addEventListener("submit",e=>{e.preventDefault();const b=awal.querySelector("button");if(b)b.disabled=true;buka(awal.action,{method:"POST",body:new FormData(awal),credentials:"same-origin"})});else awal.addEventListener("click",e=>{e.preventDefault();buka(awal.href,{credentials:"same-origin"})})}
 jam();pasang()})();`;
 const teks = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
 const tgl = (t: number) => new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(t));
@@ -114,7 +117,7 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     const ub = (ik: string, judul: string, isi: string) => `<li>${svg(ik)}<div><b>${judul}</b><span>${isi}</span></div></li>`;
     return c.html(layar(namaPaket(paket), `${TCSS}${s.tamu ? BALIK : ""}<section class="tmapel ${mtk ? "mtk" : "bi"}"><div class="tkep">${mtk ? IK_MTK : IK_BI}<div><h1 style="margin:0;font-size:24px">Tryout ${esc(namaPaket(paket))}</h1><p>${n} soal · ${DURASI / 60000} menit</p></div></div>
 <ul class="atur">${ub("M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5", "Layar penuh", "Seperti ujian, supaya fokus.")}${ub("M5 13l4 4L19 7", "Tersimpan otomatis", "Setiap kali pindah soal.")}${ub("M12 8v5M12 16h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z", "Tandai ragu-ragu", "Untuk soal yang ingin dicek lagi.")}${ub("M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", "Waktu tetap berjalan", "Walau halaman ditutup.")}</ul>
-<div class="mulai">${s.tamu ? `<p class="small muted">Tanpa daftar, hasil hanya ada di perangkat ini.</p>` : ""}${jalan ? `<a class="btn pri block" href="/app/tryout/sesi/${jalan.id}/1">Lanjutkan</a>` : `<form method="post" action="/app/tryout/${paket}/mulai"><input type="hidden" name="csrf" value="${s.csrf}"><button class="btn pri block" type="submit">Mulai sekarang</button></form>`}<a class="ganti" href="/app/tryout">Pilih paket lain</a></div></section>`, !s.tamu));
+<div class="mulai">${s.tamu ? `<p class="small muted">Tanpa daftar, hasil hanya ada di perangkat ini.</p>` : ""}${jalan ? `<a class="btn pri block" data-ujian href="/app/tryout/sesi/${jalan.id}/1">Lanjutkan</a>` : `<form method="post" action="/app/tryout/${paket}/mulai" data-ujian><input type="hidden" name="csrf" value="${s.csrf}"><button class="btn pri block" type="submit">Mulai sekarang</button></form>`}<a class="ganti" href="/app/tryout">Pilih paket lain</a></div></section><script src="/js/waktu.js?v=4" defer></script>`, !s.tamu));
   });
   app.post("/app/tryout/:paket/mulai", async (c) => {
     const s = await siapa(c); if ("gagal" in s) return c.text("Ditolak", 403);
@@ -188,7 +191,7 @@ ${s.tamu ? `<section class="card soft"><h2>Simpan hasil berikutnya</h2><p>Hasil 
 <p class="callout" id="habis" role="alert" hidden style="margin:0 12px 12px">Waktu habis. <a href="/app/tryout/sesi/${p.id}/hasil">Lihat hasil</a></p>
 <div class="ukart soal"><span class="no">${i + 1}</span>${soalHtml(b)}${isian(b, j[`n${b.nomor}`])}</div>
 <div class="ubawah"><button class="ub prev" type="submit" name="ke" value="${i > 0 ? butir[i - 1].nomor : ""}"${i > 0 ? "" : " disabled"} aria-label="Soal sebelumnya">${kiri}<span>Kembali</span></button><label class="ub ragu"><input type="checkbox" id="ragu">Ragu-ragu</label>${akhir ? `<button class="ub fin" type="submit" name="ke" value="selesai">Selesai</button>` : `<button class="ub next" type="submit" name="ke" value="${butir[i + 1].nomor}"><span>Lanjut</span>${kanan}</button>`}</div></form>
-<div id="ajak" hidden><div><h2>Kerjakan dengan layar penuh?</h2><p>Bilah browser disembunyikan supaya lebih fokus, seperti ujian.</p><button class="btn pri" type="button" data-lp>Ya, layar penuh</button><button class="btn" type="button" data-nanti>Nanti saja</button></div></div><script src="/js/waktu.js?v=3" defer></script>`, false, true));
+<div id="ajak" hidden><div><h2>Kerjakan dengan layar penuh?</h2><p>Bilah browser disembunyikan supaya lebih fokus, seperti ujian.</p><button class="btn pri" type="button" data-lp>Ya, layar penuh</button><button class="btn" type="button" data-nanti>Nanti saja</button></div></div><script src="/js/waktu.js?v=4" defer></script>`, false, true));
   });
   app.post("/app/tryout/sesi/:id/:n", async (c) => {
     const s = await siapa(c); if ("gagal" in s) return c.text("Ditolak", 403);

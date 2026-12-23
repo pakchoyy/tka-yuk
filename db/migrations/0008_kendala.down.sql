@@ -1,0 +1,2 @@
+DROP INDEX IF EXISTS posts_ruang;
+ALTER TABLE posts DROP COLUMN ruang;

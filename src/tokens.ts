@@ -28,7 +28,7 @@ export const TEMA: Record<string, { nama: string; swatch: string; light: Record<
   hijau: { nama: "Hijau", swatch: "#15692E",
     light: { "--pri": "#15692E", "--pri-soft": "#DDF1E2", "--pri-shd": "#0D4A20" },
     dark: { "--pri": "#4ADE80", "--pri-ink": "#052E16", "--pri-soft": "#163323", "--pri-shd": "#15803D" } },
-  merah: { nama: "Merah muda", swatch: "#B0174F",
+  merah: { nama: "Pink", swatch: "#B0174F",
     light: { "--pri": "#B0174F", "--pri-soft": "#FBE1EA", "--pri-shd": "#7A0F37" },
     dark: { "--pri": "#F472B6", "--pri-ink": "#3B0A22", "--pri-soft": "#3A1828", "--pri-shd": "#BE185D" } },
 };

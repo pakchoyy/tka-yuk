@@ -278,3 +278,11 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Profil: ringkasan "Kemajuan" (misi selesai, tryout selesai, skor tertinggi, skor terakhir) untuk anak yang dipakai atau perangkat tamu.
 - Cookie tryout tamu pindah ke path /app (cookie lama di /app/tryout dihapus saat ditulis ulang) supaya ringkasan bisa membacanya.
 - Warna aplikasi: ditambah Hijau dan Merah muda (6 pilihan), kontras dicek tes.
+
+## Dasbor, lapor kendala di web, analisis guru, tryout langsung layar penuh (tayang)
+- Menu bawah 5 tab: Dasbor (/app: ringkasan kemajuan, misi berikutnya, peta, pintasan), Petualangan (/app/peta, ada petanya), Latihan, Tryout, Profil. Ringkasan dipindah dari Profil ke Dasbor.
+- Profil anak dipilih otomatis bila wali punya profil tapi pilihannya hilang (mis. setelah masuk ulang); dulu tryout meminta "Pilih profil anak".
+- Diskusi punya dua ruang: "Tanya jawab" dan "Lapor kendala". Kendala bisa dibaca semua pengguna; pesan admin berlabel "Pengembang". Migrasi 0008 (tambah kolom posts.ruang, tidak menghapus data) diterapkan ke D1 tka-yuk. Kartu "Sampaikan ke pengembang" di halaman depan kini ke ruang kendala, bukan WhatsApp.
+- Guru: langkah 3 "Pantau kemajuan siswa dan lihat materi yang perlu diperdalam". Halaman kelas menampilkan materi lemah (< 60%) gabungan semua tryout siswa, dan per siswa.
+- Tryout: "Mulai sekarang" / "Lanjutkan" langsung masuk layar penuh lalu memuat soal tanpa muat ulang (Fullscreen API butuh sentuhan pengguna). iPhone Safari tetap tidak mendukung.
+- Kartu Akun: avatar, nama, email, tombol Keluar merah. Warna aplikasi: "Merah muda" jadi "Pink", tata 2 kolom rata.

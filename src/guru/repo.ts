@@ -35,6 +35,6 @@ export async function laporan(db: D1Database, classId: string) {
   return {
     anak: await q<{ id: string; nama_panggilan: string }>(`SELECT l.id, l.nama_panggilan ${dasar} WHERE m.class_id = ? ORDER BY l.nama_panggilan`),
     misi: await q<{ learner_id: string; misi: string; langkah: string; skor_cek: number | null }>(`SELECT p.learner_id, p.misi, p.langkah, p.skor_cek ${dasar} JOIN mission_progress p ON p.learner_id = l.id WHERE m.class_id = ?`),
-    tryout: await q<{ learner_id: string; paket: string; skor: number }>(`SELECT a.learner_id, a.paket, a.skor ${dasar} JOIN attempts a ON a.learner_id = l.id WHERE m.class_id = ? AND a.selesai IS NOT NULL ORDER BY a.mulai DESC`),
+    tryout: await q<{ learner_id: string; paket: string; skor: number; mulai: number; jawaban: string }>(`SELECT a.learner_id, a.paket, a.skor, a.mulai, a.jawaban ${dasar} JOIN attempts a ON a.learner_id = l.id WHERE m.class_id = ? AND a.selesai IS NOT NULL ORDER BY a.mulai DESC`),
   };
 }

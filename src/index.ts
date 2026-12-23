@@ -111,10 +111,19 @@ async function progres(c: Context<{ Bindings: Env }>): Promise<{ p: Progres; nam
   }
   return { p, nama };
 }
-// Ringkasan kemajuan di Profil: misi dan tryout dari akun anak yang dipakai, atau dari perangkat bagi tamu.
-app.use("/app/profil", async (c, next) => {
+// Setelah masuk ulang, pilihan profil anak hilang: pilih otomatis profil pertama milik wali ini, lalu muat ulang halaman.
+app.use("/app/*", async (c, next) => {
+  const db = c.env?.DB;
+  if (c.req.method === "GET" && /^\/app(\/(peta|latihan|tryout|misi|kelas|buku)(\/|$)|$)/.test(c.req.path) && db && getCookie(c, "sesi") && !getCookie(c, "anak")) {
+    const user = await bacaSesi(db, getCookie(c, "sesi"), Date.now()), a = user && (await daftarAnak(db, user.id))[0];
+    if (a) { setCookie(c, "anak", `${a.id}.${Date.now()}`, { path: "/", secure: new URL(c.req.url).protocol === "https:", sameSite: "Lax", maxAge: 30 * 86400 }); return c.redirect(c.req.url, 302); }
+  }
   await next();
-  if (c.req.method !== "GET" || !c.res.headers.get("content-type")?.includes("text/html")) return;
+});
+// Ringkasan kemajuan di Dasbor: misi dan tryout dari akun anak yang dipakai, atau dari perangkat bagi tamu.
+app.use("/app", async (c, next) => {
+  await next();
+  if (c.req.path !== "/app" || c.req.method !== "GET" || !c.res.headers.get("content-type")?.includes("text/html")) return;
   const h = await c.res.text(); if (!h.includes("<!--RINGKAS-->")) { c.res = new Response(h, c.res); return; }
   const { p, nama } = await progres(c), kode = LOKASI.filter((l) => l.kode).map((l) => l.kode!);
   const misi = kode.filter((k) => p.get(k)?.selesai).length;

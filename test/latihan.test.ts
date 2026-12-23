@@ -96,12 +96,12 @@ test("tka-yuk: setiap layar tanpa data contoh, satu h1, landmark, tanpa skrip/fo
   }
 });
 
-test("tka-yuk: bilah bawah punya 4 tab, tepat satu aria-current", async () => {
+test("tka-yuk: bilah bawah punya 5 tab, tepat satu aria-current", async () => {
   const tab = (h: string) => [...h.matchAll(/<nav class="tabs" aria-label="Menu utama">(.*?)<\/nav>/gs)][0]?.[1] ?? "";
-  const aktif: Record<string, string> = { "/app": "Petualangan", "/app/peta": "Petualangan", "/app/latihan": "Latihan", "/app/tryout": "Tryout", "/app/profil": "Profil" };
+  const aktif: Record<string, string> = { "/app": "Dasbor", "/app/peta": "Petualangan", "/app/latihan": "Latihan", "/app/tryout": "Tryout", "/app/profil": "Profil" };
   for (const [path, label] of Object.entries(aktif)) {
     const n = tab(await (await get(path, PREVIEW)).text());
-    assert.equal((n.match(/<a /g) ?? []).length, 4, path);
+    assert.equal((n.match(/<a /g) ?? []).length, 5, path);
     assert.deepEqual([...n.matchAll(/aria-current="page"[^>]*>.*?<span>(.*?)<\/span>/gs)].map((m) => m[1]), [label], path);
   }
 });
@@ -266,7 +266,7 @@ test("tka-yuk T2: peta dan beranda menautkan ke misi nyata; Pulau Pecahan dan Ru
   assert.ok((await (await page("/app")).text()).includes('href="/app/misi/MATH-BIL-01"'));
   const kue = (v: number) => ({ cookie: `buku=${encodeURIComponent(encodeURIComponent(JSON.stringify([{ t: 1, k: "MATH-FRAC-01", j: "C", i: "x", v, m: "m" }])))}` });
   const b = await (await page("/app", kue(33))).text();
-  assert.ok(b.includes("1 dari 3") && b.includes("Perlu dipelajari lagi") && b.includes("/app/misi/MATH-BIL-01"), "beranda memakai catatan sungguhan");
+  assert.ok(b.includes("1 dari 3") && b.includes("Misi yang perlu diulang") && b.includes("/app/misi/MATH-BIL-01"), "beranda memakai catatan sungguhan");
   assert.ok((await (await page("/app/peta", kue(100))).text()).includes('class="tmp node selesai"'));
 });
 

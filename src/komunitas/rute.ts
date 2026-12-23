@@ -22,8 +22,11 @@ const depan = (nama: string) => nama.trim().split(/\s+/)[0].slice(0, 20);
 const L = "ABCDE";
 const kunci = (b: Butir) => b.tipe === "PG" ? L[b.kunci as number] : (b.kunci as number[]).map((v, i) => b.tipe === "PGK_MCMA" ? L[v] : `${i + 1}. ${b.label![v]}`).join(", ");
 
-type Post = { id: string; induk: string | null; user_id: string; isi: string; dibuat_pada: number; nama: string; balasan: number };
-const PILIH = "SELECT p.id, p.induk, p.user_id, p.isi, p.dibuat_pada, u.nama, (SELECT COUNT(*) FROM posts b WHERE b.induk = p.id AND b.disembunyikan_pada IS NULL) AS balasan FROM posts p JOIN users u ON u.id = p.user_id WHERE p.disembunyikan_pada IS NULL";
+type Post = { id: string; induk: string | null; user_id: string; isi: string; dibuat_pada: number; nama: string; email: string; balasan: number };
+const RUANG = { tanya: "Tanya jawab", kendala: "Lapor kendala" } as const;
+type Ruang = keyof typeof RUANG;
+const ruangDari = (x: unknown): Ruang => (x === "kendala" ? "kendala" : "tanya");
+const PILIH = "SELECT p.id, p.induk, p.user_id, p.isi, p.dibuat_pada, u.nama, u.email, (SELECT COUNT(*) FROM posts b WHERE b.induk = p.id AND b.disembunyikan_pada IS NULL) AS balasan FROM posts p JOIN users u ON u.id = p.user_id WHERE p.disembunyikan_pada IS NULL";
 
 export function pasangKomunitas(app: Hono<{ Bindings: Env }>) {
   async function siapa(c: C) {
@@ -46,14 +49,16 @@ export function pasangKomunitas(app: Hono<{ Bindings: Env }>) {
   const jam = (t: number) => new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(t));
   const CHAT = `<style>.obrol{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}.obrol li{max-width:85%;align-self:flex-start;background:var(--surface);border-radius:4px 16px 16px 16px;padding:8px 12px;box-shadow:0 1px 0 var(--rule)}.obrol li.aku{align-self:flex-end;background:var(--pri-soft);border-radius:16px 4px 16px 16px}.obrol b{display:block;font-size:14px;color:var(--pri)}.obrol p{margin:2px 0}.obrol .wk{display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:12.5px;color:var(--mut)}.obrol form{display:inline}.obrol .kecil{border:0;background:none;color:var(--mut);font:inherit;font-size:12.5px;text-decoration:underline;min-height:32px;padding:0 4px;cursor:pointer}
 .kirim{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding:8px 0}.kirim textarea{flex:1;min-height:48px;border-radius:24px;border:2px solid var(--rule);padding:11px 16px;font:inherit;font-size:16px;background:var(--surface);color:var(--fg);resize:none}.kirim button{flex:none;min-width:56px;min-height:48px;border:0;border-radius:24px;background:var(--pri);color:var(--pri-ink);font:inherit;font-weight:800;padding:0 16px}
-@media(min-width:900px){.kirim{bottom:0}}</style>`;
-  const pesan = (s: { csrf: string; admin: boolean; user: { id: string } }, p: Post) => { const aku = p.user_id === s.user.id; return `<li${aku ? ' class="aku"' : ""}>${aku ? "" : `<b>${esc(depan(p.nama))}</b>`}<p>${esc(p.isi).replace(/\n/g, "<br>")}</p><div class="wk"><span>${jam(p.dibuat_pada)}</span>${!aku ? `<form method="post" action="/app/diskusi/${p.id}/lapor">${hidden("csrf", s.csrf)}<button class="kecil" type="submit">Laporkan</button></form>` : ""}${aku || s.admin ? `<form method="post" action="/app/diskusi/${p.id}/hapus">${hidden("csrf", s.csrf)}<button class="kecil" type="submit">Hapus</button></form>` : ""}</div></li>`; };
+@media(min-width:900px){.kirim{bottom:0}}
+.obrol li.dev{background:#FFF1C7;color:#2B2100}.lencana{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:#7A5200;color:#fff;font-size:11.5px;font-weight:800;vertical-align:1px}
+.ruang{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px;padding:4px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--rule)}.ruang a{display:grid;place-items:center;min-height:44px;border-radius:999px;font-weight:800;color:var(--fg);text-decoration:none}.ruang a[aria-current]{background:var(--pri);color:var(--pri-ink)}</style>`;
+  const pesan = (s: { csrf: string; admin: boolean; user: { id: string } }, p: Post, dev: boolean) => { const aku = p.user_id === s.user.id; return `<li class="${aku ? "aku" : ""}${dev ? " dev" : ""}">${aku ? "" : `<b>${esc(depan(p.nama))}${dev ? ' <span class="lencana">Pengembang</span>' : ""}</b>`}<p>${esc(p.isi).replace(/\n/g, "<br>")}</p><div class="wk"><span>${jam(p.dibuat_pada)}</span>${!aku ? `<form method="post" action="/app/diskusi/${p.id}/lapor">${hidden("csrf", s.csrf)}<button class="kecil" type="submit">Laporkan</button></form>` : ""}${aku || s.admin ? `<form method="post" action="/app/diskusi/${p.id}/hapus">${hidden("csrf", s.csrf)}<button class="kecil" type="submit">Hapus</button></form>` : ""}</div></li>`; };
   app.get("/app/diskusi", async (c) => {
-    const s = await siapa(c); if (!s) return c.redirect("/masuk?ke=diskusi", 302);
-    const p = ((await s.db.prepare(`${PILIH} ORDER BY p.dibuat_pada DESC LIMIT 60`).all()).results as Post[]).reverse();
-    return c.html(layar("Diskusi", `${CHAT}<h1>Diskusi</h1><p class="small muted">Tempat bertanya kalau bingung. Semua anggota bisa membaca. Jangan tulis data pribadi anak (nama lengkap, sekolah, alamat, nomor HP).</p>
-${p.length ? `<ul class="obrol" aria-label="Pesan">${p.map((x) => pesan(s, x)).join("")}</ul>` : "<p>Belum ada pesan. Mulai dengan menyapa atau bertanya.</p>"}<span id="akhir"></span>
-<form method="post" action="/app/diskusi" class="kirim">${hidden("csrf", s.csrf)}${hidden("induk", "")}<label for="pesan" class="sr">Tulis pesan</label><textarea id="pesan" name="pesan" rows="1" minlength="2" maxlength="1000" required placeholder="Tulis pesan"></textarea><button type="submit">Kirim</button></form>`));
+    const ruang = ruangDari(c.req.query("ruang")), s = await siapa(c); if (!s) return c.redirect(`/masuk?ke=${ruang === "kendala" ? "kendala" : "diskusi"}`, 302);
+    const p = ((await s.db.prepare(`${PILIH} AND p.ruang = ? ORDER BY p.dibuat_pada DESC LIMIT 60`).bind(ruang).all()).results as Post[]).reverse();
+    return c.html(layar("Diskusi", `${CHAT}<h1>${RUANG[ruang]}</h1><nav class="ruang" aria-label="Ruang obrolan">${(Object.keys(RUANG) as Ruang[]).map((k) => `<a href="/app/diskusi?ruang=${k}"${k === ruang ? ' aria-current="page"' : ""}>${RUANG[k]}</a>`).join("")}</nav><p class="small muted">${ruang === "kendala" ? "Laporkan soal yang keliru atau aplikasi yang bermasalah. Semua pengguna bisa membaca, jadi cek dulu apakah sudah ada yang melaporkan. Pengembang menjawab di sini." : "Tempat bertanya kalau bingung. Semua anggota bisa membaca."} Jangan tulis data pribadi anak (nama lengkap, sekolah, alamat, nomor HP).</p>
+${p.length ? `<ul class="obrol" aria-label="Pesan">${p.map((x) => pesan(s, x, adalahAdmin(c.env, x.email))).join("")}</ul>` : "<p>Belum ada pesan. Mulai dengan menyapa atau bertanya.</p>"}<span id="akhir"></span>
+<form method="post" action="/app/diskusi" class="kirim">${hidden("csrf", s.csrf)}${hidden("induk", "")}${hidden("ruang", ruang)}<label for="pesan" class="sr">Tulis pesan</label><textarea id="pesan" name="pesan" rows="1" minlength="2" maxlength="1000" required placeholder="${ruang === "kendala" ? "Ceritakan kendalanya" : "Tulis pesan"}"></textarea><button type="submit">Kirim</button></form>`));
   });
   app.get("/app/diskusi/:id", async (c) => {
     const s = await siapa(c); if (!s) return c.redirect("/masuk?ke=diskusi", 302);
@@ -68,8 +73,8 @@ ${p.length ? `<ul class="obrol" aria-label="Pesan">${p.map((x) => pesan(s, x)).j
     const isi = String(s.f.pesan ?? "").replace(/\r/g, "").trim().slice(0, 1000), induk = String(s.f.induk ?? "") || null;
     if (isi.length < 2) return c.text("Tulisan terlalu pendek", 400);
     if (induk && !(await s.db.prepare("SELECT 1 AS ok FROM posts WHERE id = ? AND induk IS NULL AND disembunyikan_pada IS NULL").bind(induk).all()).results.length) return tidakAda(c);
-    await s.db.prepare("INSERT INTO posts (id, induk, user_id, isi, dibuat_pada) VALUES (?,?,?,?,?)").bind(idBaru(), induk, s.user.id, isi, Date.now()).all();
-    return c.redirect(induk ? `/app/diskusi/${induk}` : "/app/diskusi#akhir", 302);
+    await s.db.prepare("INSERT INTO posts (id, induk, user_id, isi, dibuat_pada, ruang) VALUES (?,?,?,?,?,?)").bind(idBaru(), induk, s.user.id, isi, Date.now(), ruangDari(s.f.ruang)).all();
+    return c.redirect(induk ? `/app/diskusi/${induk}` : `/app/diskusi?ruang=${ruangDari(s.f.ruang)}#akhir`, 302);
   });
   app.post("/app/diskusi/:id/:aksi", async (c) => {
     const s = await tulis(c); if (!s) return c.text("Ditolak", 403);
