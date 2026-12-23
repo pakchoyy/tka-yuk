@@ -264,3 +264,4 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Latihan: kartu berwarna per mapel dengan ikon.
 - Lanjutan: tombol bawah sama lebar (Kembali / Ragu-ragu / Lanjut); celah di atas bilah dihapus. Layar penuh sungguhan: ajakan "Kerjakan dengan layar penuh?" + tombol di bilah atas (Fullscreen API). Pindah soal memakai fetch lalu mengganti isi halaman, jadi layar penuh tidak lepas; tanpa JavaScript tetap jalan seperti biasa. iPhone Safari tidak mendukung layar penuh untuk halaman web.
 - Pojok kanan bilah soal: satu tombol berlabel "Daftar" (putih). Tombol layar penuh dipindah ke dalam panel Daftar soal.
+- Tombol pojok kanan diganti nama jadi "Nomor soal" (permintaan pemilik: "Daftar" membingungkan).
