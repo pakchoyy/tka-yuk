@@ -59,10 +59,10 @@ main .card>*+*{margin-top:14px}
 @keyframes grow{from{width:0}}
 .mrow{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;font-weight:700}.mrow .meter{grid-column:1/-1}.mrow b{font-variant-numeric:tabular-nums;font-weight:900}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{min-height:46px;border:0;border-radius:var(--rp);font:inherit;font-weight:800;color:var(--fg);background:var(--surface);box-shadow:var(--sh);cursor:pointer}.seg button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
-.map-panel[hidden]{display:none}.peta{position:relative;max-width:540px;margin:0 auto;background:#eef5bf}
+.map-panel[hidden]{display:none}.peta{position:relative;max-width:480px;margin:12px auto 0;background:#eef5bf}
 .peta img{display:block;width:100%;height:auto}
-.node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;max-width:44%;padding:5px 9px;border-radius:14px;background:rgba(255,249,226,.94);color:#284339;box-shadow:0 2px 8px #203b2638;text-decoration:none;font-weight:900;font-size:14px;white-space:normal;text-align:center}
-.node b{display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:#2f7665;color:white}.node.berjalan b{background:#de8b2d}.node:focus-visible{outline:3px solid #146958;outline-offset:3px}.all-lessons{max-width:540px;margin:12px auto}.all-lessons summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}.all-lessons[open] .lokasi{margin-top:12px}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:flex-start;gap:6px;min-height:44px;max-width:42%;padding:4px 7px;border-radius:12px;background:rgba(255,249,226,.84);color:#294536;box-shadow:none;text-decoration:none;font-weight:750;font-size:14px;line-height:1.2;white-space:normal;text-align:left}
+.node b{display:grid;place-items:center;flex:0 0 23px;height:23px;border-radius:50%;background:#387765;color:white;font-size:13px}.node.berjalan b{background:#d7812d}.node:focus-visible{outline:3px solid #146958;outline-offset:2px}.all-lessons{max-width:480px;margin:8px auto}.all-lessons summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}.all-lessons[open] .lokasi{margin-top:12px}
 .node svg{width:18px;height:18px;flex:0 0 18px}.node.segera{color:var(--mut)}
 .node.berjalan{background:var(--acc);color:var(--on-acc)}.node.belum{background:var(--surface)}
 a.node:active{transform:translate(-50%,calc(-50% + 3px))}
