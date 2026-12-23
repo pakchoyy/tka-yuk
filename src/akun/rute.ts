@@ -31,7 +31,7 @@ const tanpaDb = (c: C) => c.text("Akun belum diaktifkan", 503);
 const ke = (c: C, url: string) => c.redirect(url, 302);
 
 // Tujuan setelah masuk: daftar tetap, jadi tidak bisa dipakai mengalihkan ke situs lain.
-const TUJUAN: Record<string, string> = { guru: "/app/guru", diskusi: "/app/diskusi", paket: "/app/paket", peta: "/app/peta" };
+const TUJUAN: Record<string, string> = { ortu: "/app/profil", guru: "/app/guru", diskusi: "/app/diskusi", paket: "/app/paket", peta: "/app/peta" };
 const tujuan = (k: string | undefined) => (k && Object.hasOwn(TUJUAN, k) ? TUJUAN[k] : "/app/profil");
 const setelahMasuk = (c: C) => { const t = tujuan(getCookie(c, "ke")); deleteCookie(c, "ke", { path: "/" }); return t; };
 async function masukkan(c: C, userId: string, now: number) {
@@ -57,6 +57,7 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
   const redirectUri = (c: C) => `${new URL(c.req.url).origin}/auth/google/callback`;
   app.get("/auth/google", async (c) => {
     if (!siapGoogle(c)) return c.html(layarGoogleBelum(), 501, noindex);
+    const k = c.req.query("ke"); if (k && Object.hasOwn(TUJUAN, k)) setCookie(c, "ke", k, { path: "/", maxAge: 900, sameSite: "Lax", httpOnly: true, secure: aman(c) });
     const g = await mulaiGoogle(c.env.GOOGLE_CLIENT_ID!, redirectUri(c));
     setCookie(c, COOKIE_OAUTH, g.simpan, { path: "/auth", httpOnly: true, secure: aman(c), sameSite: "Lax", maxAge: 600 });
     return ke(c, g.url);

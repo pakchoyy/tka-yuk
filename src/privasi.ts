@@ -1,8 +1,9 @@
 // Kebijakan privasi (DRAF, menunggu persetujuan pemilik). Hanya menulis hal yang benar-benar dilakukan kode.
 import { appPage } from "./app/layout";
 
+const BALIK = `<a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:var(--pri);font-weight:800;text-decoration:none">‹ Halaman depan</a>`;
 const bagian = (judul: string, isi: string[]) => `<section class="card"><h2>${judul}</h2><ul>${isi.map((x) => `<li>${x}</li>`).join("")}</ul></section>`;
-export const privasi = () => appPage({ title: "Kebijakan privasi", active: "profil", body: `<h1>Kebijakan privasi</h1>
+export const privasi = () => appPage({ title: "Kebijakan privasi", active: "profil", nav: false, body: `${BALIK}<h1>Kebijakan privasi</h1>
 <p class="callout"><b>DRAF.</b> Belum final. TKA Yuk masih uji coba.</p>
 ${bagian("Data yang disimpan di server", [
   "Orang tua atau guru yang masuk: nama, email, dan nomor pengenal akun Google.",
@@ -30,3 +31,40 @@ ${bagian("Menghapus data", [
   "Penghapusan akun belum tersedia di aplikasi. Untuk minta hapus akun atau data, hubungi WhatsApp 0815701005745.",
 ])}
 <a class="btn block" href="/app/profil">Kembali ke Profil</a>` });
+
+// Tentang dan ketentuan pengguna (DRAF). Hanya menulis hal yang benar-benar dilakukan aplikasi.
+export const tentang = () => appPage({ title: "Tentang TKA Yuk", active: "profil", nav: false, body: `${BALIK}<h1>Tentang TKA Yuk</h1>
+<section class="card"><p>TKA Yuk adalah tempat latihan persiapan Tes Kemampuan Akademik (TKA) untuk murid kelas 6 SD/MI. Ada dua mapel: Matematika dan Bahasa Indonesia.</p></section>
+${bagian("Yang bisa dilakukan", [
+  "Belajar materi lewat misi bergambar, dengan petunjuk bertahap dan pembahasan.",
+  "Mengerjakan tryout 30 soal dengan waktu, lalu melihat skor latihan dan pembahasan.",
+  "Orang tua menyimpan hasil anak. Guru memantau nilai latihan satu kelas setelah orang tua setuju.",
+])}
+${bagian("Tentang soal", [
+  "Soal dibuat sendiri oleh TKA Yuk dengan mengacu pada kerangka TKA SD/MI dari Pusmendik.",
+  "Ini bukan soal resmi TKA, dan skor di sini adalah skor latihan, bukan skor TKA.",
+  "Soal masih ditelaah guru. Kalau menemukan soal keliru, laporkan lewat tombol di halaman soal atau WhatsApp di bawah.",
+])}
+${bagian("Pengembang", [
+  "Dikembangkan oleh pak.choyy.",
+  "Saran dan kendala: WhatsApp 0815701005745.",
+])}<p class="small muted"><a href="/ketentuan">Ketentuan pengguna</a> · <a href="/privasi">Kebijakan privasi</a></p>` });
+
+export const ketentuan = () => appPage({ title: "Ketentuan pengguna", active: "profil", nav: false, body: `${BALIK}<h1>Ketentuan pengguna</h1>
+<p class="callout"><b>DRAF.</b> Belum final. TKA Yuk masih uji coba.</p>
+${bagian("Penggunaan", [
+  "TKA Yuk dipakai untuk latihan belajar. Skor latihan tidak sama dengan skor TKA resmi dan tidak menjamin hasil ujian.",
+  "Anak bisa belajar dan mengerjakan tryout tanpa akun. Hasilnya hanya tersimpan di perangkat itu.",
+  "Akun hanya untuk orang tua dan guru, dibuat dengan akun Google. Orang tua bertanggung jawab atas profil anak yang dibuatnya.",
+])}
+${bagian("Ruang diskusi dan kelas", [
+  "Tulis dengan sopan. Jangan menulis data pribadi anak, nomor telepon, atau alamat.",
+  "Tulisan yang melanggar bisa dihapus admin. Akun yang menyalahgunakan layanan bisa ditangguhkan.",
+  "Guru hanya melihat nilai latihan anak yang orang tuanya sudah setuju bergabung ke kelas.",
+])}
+${bagian("Isi dan layanan", [
+  "Soal, materi, dan tampilan bisa diperbarui atau diperbaiki sewaktu-waktu.",
+  "Selama uji coba, layanan bisa sesekali terganggu. Kami berusaha menjaga data tetap aman.",
+  "Saat ini tidak ada yang perlu dibayar.",
+])}
+${bagian("Kontak", ["Pertanyaan tentang ketentuan ini: WhatsApp 0815701005745."])}<p class="small muted"><a href="/privasi">Kebijakan privasi</a></p>` });

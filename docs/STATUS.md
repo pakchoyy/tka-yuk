@@ -265,3 +265,10 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Lanjutan: tombol bawah sama lebar (Kembali / Ragu-ragu / Lanjut); celah di atas bilah dihapus. Layar penuh sungguhan: ajakan "Kerjakan dengan layar penuh?" + tombol di bilah atas (Fullscreen API). Pindah soal memakai fetch lalu mengganti isi halaman, jadi layar penuh tidak lepas; tanpa JavaScript tetap jalan seperti biasa. iPhone Safari tidak mendukung layar penuh untuk halaman web.
 - Pojok kanan bilah soal: satu tombol berlabel "Daftar" (putih). Tombol layar penuh dipindah ke dalam panel Daftar soal.
 - Tombol pojok kanan diganti nama jadi "Nomor soal" (permintaan pemilik: "Daftar" membingungkan).
+
+## Footer, halaman masuk per peran, tryout tamu fokus (tayang)
+- Footer: Tentang, Ketentuan pengguna (DRAF), Privasi. Grup WhatsApp dan TikTok dihapus dari footer (pak.choyy tetap ke TikTok).
+- Halaman /tentang dan /ketentuan baru, tanpa tab bawah, dengan tautan kembali ke halaman depan; /privasi juga.
+- /masuk: dua kartu "Orang tua" dan "Guru", masing-masing tombol Google sendiri (/auth/google?ke=ortu|guru menentukan tujuan setelah masuk).
+- Tamu di tryout (daftar, mulai, kirim, hasil) tanpa tab Petualangan/Latihan/Profil; ada tautan "Halaman depan". Halaman mulai tryout berwarna per mapel dengan ikon.
+- Keterangan "Mulai petualangan": "Belajar materi lewat misi". Grup WA: "Diskusi, kritik, dan saran".
