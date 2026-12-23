@@ -24,7 +24,9 @@ import { AKUN_TAMU, MENU_JS, akunMasuk } from "./kepala";
 import { bacaSesi } from "./auth/sesi";
 import { bolehBaca, bersihkanProfilTerhapus, daftarAnak, progresAnak } from "./akun/repo";
 import { beranda, latihan, peta } from "./app/screens";
-import type { Progres } from "./app/data";
+import { LOKASI, type Progres } from "./app/data";
+import { riwayat, type Percobaan } from "./tryout/inti";
+import { riwayatTamu } from "./tryout/tamu";
 import { misiByKode } from "./app/konten";
 import { bukuUlanganku, hitungCek, misiAwal, misiCek, misiContoh, misiHasil, misiLatihan, misiMateri, misiPeriksa } from "./app/misi";
 import { COOKIE_BUKU, bacaBuku, tambahCatatan, tulisBuku } from "./app/buku";
@@ -109,6 +111,21 @@ async function progres(c: Context<{ Bindings: Env }>): Promise<{ p: Progres; nam
   }
   return { p, nama };
 }
+// Ringkasan kemajuan di Profil: misi dan tryout dari akun anak yang dipakai, atau dari perangkat bagi tamu.
+app.use("/app/profil", async (c, next) => {
+  await next();
+  if (c.req.method !== "GET" || !c.res.headers.get("content-type")?.includes("text/html")) return;
+  const h = await c.res.text(); if (!h.includes("<!--RINGKAS-->")) { c.res = new Response(h, c.res); return; }
+  const { p, nama } = await progres(c), kode = LOKASI.filter((l) => l.kode).map((l) => l.kode!);
+  const misi = kode.filter((k) => p.get(k)?.selesai).length;
+  let r: Percobaan[] = [];
+  const db = c.env?.DB, user = db && await bacaSesi(db, getCookie(c, "sesi"), Date.now()), id = (getCookie(c, "anak") ?? "").split(".")[0];
+  if (db && user && id && await bolehBaca(db, user.id, id)) r = await riwayat(db, id); else if (!user) r = await riwayatTamu(c);
+  const sel = r.filter((x) => x.skor !== null), maks = sel.length ? Math.max(...sel.map((x) => x.skor!)) : null, akhir = sel[0]?.skor ?? null;
+  const ub = (n: string | number, l: string, w: string) => `<li style="--w:${w}"><b>${n}</b><span>${l}</span></li>`;
+  const html = `<style>.ringkas{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.ringkas li{padding:14px;border-radius:18px;background:var(--w);color:#1F3B36}.ringkas b{display:block;font-size:28px;line-height:1.1;font-weight:900}.ringkas span{font-size:14px;font-weight:700}@media(min-width:640px){.ringkas{grid-template-columns:repeat(4,1fr)}}</style><h2 style="margin:4px 0 10px">Kemajuan${nama ? ` ${esc(nama)}` : user ? "" : " di perangkat ini"}</h2><ul class="ringkas">${ub(`${misi}/${kode.length}`, "Misi selesai", "#CFEFE0")}${ub(sel.length, "Tryout selesai", "#FFE9A8")}${ub(maks ?? "–", "Skor tryout tertinggi", "#BFE0FF")}${ub(akhir ?? "–", "Skor tryout terakhir", "#FFC9D9")}</ul>${user && !nama ? `<p class="small muted" style="margin-top:-8px">Pilih profil anak untuk melihat kemajuannya.</p>` : ""}`;
+  c.res = new Response(h.replace("<!--RINGKAS-->", html), c.res);
+});
 app.get("/app", async (c) => { const { p, nama } = await progres(c); return c.html(beranda(p, nama)); });
 app.get("/app/peta", async (c) => c.html(peta((await progres(c)).p, c.req.query("lihat") === "daftar")));
 app.get("/app/latihan", async (c) => c.html(latihan((await progres(c)).p)));

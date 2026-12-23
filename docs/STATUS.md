@@ -272,3 +272,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - /masuk: dua kartu "Orang tua" dan "Guru", masing-masing tombol Google sendiri (/auth/google?ke=ortu|guru menentukan tujuan setelah masuk).
 - Tamu di tryout (daftar, mulai, kirim, hasil) tanpa tab Petualangan/Latihan/Profil; ada tautan "Halaman depan". Halaman mulai tryout berwarna per mapel dengan ikon.
 - Keterangan "Mulai petualangan": "Belajar materi lewat misi". Grup WA: "Diskusi, kritik, dan saran".
+
+## Hasil tryout lebih mudah dibaca, ringkasan kemajuan, 6 warna (tayang)
+- Hasil tryout: "Perlu dipelajari lagi" jadi label berwarna (tanpa kode A.3 dst., urut dari nilai terendah). Pembahasan per soal: tanda benar/salah, pilihan berwarna (Kunci hijau, Jawabanmu merah), kotak "Pembahasan" dan kotak "Tips (bukan soal)" terpisah.
+- Profil: ringkasan "Kemajuan" (misi selesai, tryout selesai, skor tertinggi, skor terakhir) untuk anak yang dipakai atau perangkat tamu.
+- Cookie tryout tamu pindah ke path /app (cookie lama di /app/tryout dihapus saat ditulis ulang) supaya ringkasan bisa membacanya.
+- Warna aplikasi: ditambah Hijau dan Merah muda (6 pilihan), kontras dicek tes.

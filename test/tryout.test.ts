@@ -61,7 +61,7 @@ test("tryout tamu: tanpa daftar, tersimpan di cookie, tanpa tulisan database, ku
   let ck = "";
   const r = async (path: string, form?: Record<string, string>, origin = HOST) => {
     const x = await app.request(HOST + path, { method: form ? "POST" : "GET", headers: { cookie: ck, ...(form ? { origin, "content-type": "application/x-www-form-urlencoded" } : {}) }, body: form && new URLSearchParams(form).toString(), redirect: "manual" }, env);
-    const n = x.headers.getSetCookie().find((c) => c.startsWith("tamu-")); if (n) ck = n.split(";")[0];
+    const n = x.headers.getSetCookie().filter((c) => c.startsWith("tamu-")).pop(); if (n) ck = n.split(";")[0];
     return x;
   };
   const soal = PAKET.get("matematika-1")!, f = { csrf: "tamu" };

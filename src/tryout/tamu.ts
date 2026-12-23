@@ -7,7 +7,8 @@ import { DURASI, KELONGGARAN, PAKET, butirUntuk, nilai, type Jawab, type Percoba
 
 type C = Context<{ Bindings: Env }>;
 type Isi = { m: number; s?: number; j: Record<string, Jawab> };
-const AWAL = "tamu-", opsi = { path: "/app/tryout" };
+// Path /app supaya ringkasan di Profil ikut membaca; cookie lama di /app/tryout dihapus saat ditulis ulang.
+const AWAL = "tamu-", opsi = { path: "/app" };
 const angka = (v: unknown) => Number.isInteger(v) && (v as number) >= -1 && (v as number) < 10;
 function baca(c: C, paket: string): Isi | null {
   try {
@@ -17,7 +18,7 @@ function baca(c: C, paket: string): Isi | null {
     return { m: x.m, s: Number.isSafeInteger(x.s) ? x.s : undefined, j };
   } catch { return null; }
 }
-const tulis = (c: C, paket: string, x: Isi) => setCookie(c, AWAL + paket, JSON.stringify(x), { ...opsi, maxAge: 30 * 86400, sameSite: "Lax", httpOnly: true, secure: new URL(c.req.url).protocol === "https:" });
+const tulis = (c: C, paket: string, x: Isi) => (setCookie(c, AWAL + paket, "", { path: "/app/tryout", maxAge: 0 }), setCookie(c, AWAL + paket, JSON.stringify(x), { ...opsi, maxAge: 30 * 86400, sameSite: "Lax", httpOnly: true, secure: new URL(c.req.url).protocol === "https:" }));
 
 export async function ambilTamu(c: C, id: string): Promise<Percobaan | undefined> {
   const paket = id.startsWith(AWAL) ? id.slice(AWAL.length) : "", x = baca(c, paket); if (!x) return undefined;

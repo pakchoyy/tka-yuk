@@ -25,6 +25,12 @@ export const TEMA: Record<string, { nama: string; swatch: string; light: Record<
   biru: { nama: "Biru", swatch: "#1D4ED8",
     light: { "--pri": "#1D4ED8", "--pri-soft": "#DBE6FD", "--pri-shd": "#13348F" },
     dark: { "--pri": "#60A5FA", "--pri-ink": "#0B1B3D", "--pri-soft": "#17284A", "--pri-shd": "#2563EB" } },
+  hijau: { nama: "Hijau", swatch: "#15692E",
+    light: { "--pri": "#15692E", "--pri-soft": "#DDF1E2", "--pri-shd": "#0D4A20" },
+    dark: { "--pri": "#4ADE80", "--pri-ink": "#052E16", "--pri-soft": "#163323", "--pri-shd": "#15803D" } },
+  merah: { nama: "Merah muda", swatch: "#B0174F",
+    light: { "--pri": "#B0174F", "--pri-soft": "#FBE1EA", "--pri-shd": "#7A0F37" },
+    dark: { "--pri": "#F472B6", "--pri-ink": "#3B0A22", "--pri-soft": "#3A1828", "--pri-shd": "#BE185D" } },
 };
 const decl = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => `${k}:${v}`).join(";");
 export const TEMA_CSS = Object.entries(TEMA).filter(([k]) => k !== "teal").map(([k, t]) =>
