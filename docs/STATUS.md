@@ -262,3 +262,4 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Halaman depan: garis bawah oranye pada "Jelajahi", titik slide lebih kecil, bagian Gratis dan Pro dihapus, orang tua/guru dijelaskan per langkah, tanya jawab dengan tombol grup WA dan "Sampaikan ke pengembang" (WA 0815701005745).
 - Profil: kartu "Mulai dari sini" (4 langkah), pilihan terang/gelap dipindah ke menu saja, tombol keluar di paling bawah, "Tanya dan diskusi" untuk siapa saja.
 - Latihan: kartu berwarna per mapel dengan ikon.
+- Lanjutan: tombol bawah sama lebar (Kembali / Ragu-ragu / Lanjut); celah di atas bilah dihapus. Layar penuh sungguhan: ajakan "Kerjakan dengan layar penuh?" + tombol di bilah atas (Fullscreen API). Pindah soal memakai fetch lalu mengganti isi halaman, jadi layar penuh tidak lepas; tanpa JavaScript tetap jalan seperti biasa. iPhone Safari tidak mendukung layar penuh untuk halaman web.

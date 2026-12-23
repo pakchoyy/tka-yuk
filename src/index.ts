@@ -154,7 +154,7 @@ pasangTryout(app);
 pasangAkun(app);
 
 app.route("/", ikon);
-app.get("/js/waktu.js", (c) => c.body(WAKTU_JS + ";" + UJIAN_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=300" }));
+app.get("/js/waktu.js", (c) => c.body(UJIAN_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=300" }));
 app.get("/privasi", (c) => c.html(privasi(), 200, noindexIfPreview(new URL(c.req.url).host, c.env)));
 app.get("/js/sinkron.js", (c) => c.body(SINKRON_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=300" }));
 app.get("/robots.txt", (c) => c.text(`User-agent: *\nAllow: /\nDisallow: /app\n\nSitemap: ${(c.env.SITE_URL ?? SITE).replace(/\/$/, "")}/sitemap.xml\n`));
