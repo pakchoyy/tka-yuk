@@ -87,11 +87,12 @@ test("latihan soal per materi: daftar materi, periksa di server, kunci tidak boc
   const { d1 } = fakeTkaDb(); const env = { DB: d1, SITE_URL: "https://tka-yuk.web.id" };
   const get = (p: string) => app.request(HOST + p, { redirect: "manual" }, env);
   const daftar = await (await get("/app/latihan")).text();
-  assert.ok(daftar.includes("Latihan soal") && daftar.includes("/app/latihan/bilangan/1") && daftar.includes("Makna ungkapan"));
-  const soal = await (await get("/app/latihan/bilangan/1")).text();
+  assert.ok(daftar.includes("Latihan soal") && daftar.includes("Menemukan informasi") && (await (await get("/app/latihan?m=mtk")).text()).includes("/app/latihan/bilangan/1/1") && daftar.includes("Makna ungkapan"));
+  const soal = await (await get("/app/latihan/bilangan/1/1")).text();
   const b = PAKET.get("matematika-1")!.find((x) => x.elemen.endsWith("Bilangan"))!;
   assert.ok(!soal.includes("Kunci") && !soal.includes(b.pembahasan.slice(0, 30)));
-  assert.equal((await get("/app/latihan/bilangan/1/periksa?b=0")).status, 302, "belum menjawab");
-  assert.equal((await get("/app/latihan/tidak-ada/1")).headers.get("location"), "/app/latihan");
-  assert.ok((await (await get("/app/latihan/bilangan/selesai?b=3")).text()).includes("3 dari"));
+  assert.equal((await get("/app/latihan/bilangan/1/1/periksa?b=0")).status, 302, "belum menjawab");
+  assert.equal((await get("/app/latihan/tidak-ada/1/1")).headers.get("location"), "/app/latihan");
+  assert.ok((await (await get("/app/latihan/bilangan/1/selesai?b=3")).text()).includes("3 dari"));
+  assert.equal((await get("/app/latihan/bilangan/9")).headers.get("location"), "/app/latihan/bilangan/1/1", "tautan lama");
 });

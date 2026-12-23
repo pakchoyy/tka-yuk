@@ -292,3 +292,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Satu soal per halaman, tanpa waktu; "Periksa jawaban" dinilai di server (GET, tanpa menyimpan data), lalu tampil Benar/Belum tepat, kunci, pembahasan, dan Tips (bukan soal). Kunci dan pembahasan tidak ada di halaman sebelum menjawab (dites).
 - Urutan materi: nilai tryout terendah di atas (anak yang dipakai, atau perangkat tamu); tanpa riwayat, urutan bawaan.
 - Daftar misi lama di tab Latihan dihapus; materi tetap di Petualangan.
+
+## Tryout dan Latihan ditata ulang (tayang)
+- Tryout: paket jadi kotak berwarna 3 kolom (nomor, jumlah soal, waktu atau skor terakhir, tombol Mulai/Lanjutkan/Ulangi). Kotak kuning besar diganti kalimat pendek; jarak antarbagian 20px.
+- Latihan: pilih mapel (Bahasa Indonesia | Matematika) → Bab → sub-bab → Latihan 1, 2, 3 … (sekitar 5 soal, dibagi rata). BI: 3 bab (Menemukan informasi, Memahami isi teks, Menilai dan menanggapi teks) dengan 10 sub-bab; Matematika: 3 bab (Bilangan, Geometri dan Pengukuran, Data) tanpa sub-bab karena data soal tidak punya sub-materi.
+- Bilah kemajuan per soal; selesai → "Lanjut ke Latihan berikutnya". Nilai terbaik tiap latihan disimpan di cookie perangkat (lt) dan tampil sebagai "✓ 4 dari 5".
+- Tautan lama /app/latihan/:materi/:n dialihkan ke Latihan 1.
