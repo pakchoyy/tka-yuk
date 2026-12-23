@@ -38,26 +38,27 @@ ${sesi.ulang.length ? `<ul class="lokasi">${sesi.ulang.map((k) => `<li><b>${esc(
 }
 
 // ---- S02 Peta (+ tampilan daftar yang dapat diakses) ----
-export function s02(daftar: boolean): string {
-  const node = (l: Lokasi) => {
-    const ik = l.status === "segera" ? icon("kunci") : l.status === "berjalan" ? icon("main") : icon("lingkar");
-    const inner = `${ik}<span class="nl">${esc(l.nama)}</span><span class="sr">, ${esc(l.mapel)}, ${STATUS_TEKS[l.status].toLowerCase()}</span>`;
-    const pos = `left:${l.x}%;top:${l.y}%`;
-    return l.status === "segera" ? `<span class="node segera" style="${pos}">${inner}</span>` : `<a class="node ${l.status}" style="${pos}" href="${l.kode ? `/app/misi/${l.kode}` : "/app/latihan"}">${inner}</a>`;
-  };
-  // Gambar peta Matematika (WebP 640px) sebagai latar; nama lokasi dan tautan dibuat dari HTML di atasnya.
-  const peta = `<div class="peta"><img src="/img/peta-matematika.webp" width="640" height="799" alt="Peta petualangan Matematika: kampung dengan papan angka, jalan setapak menuju pulau pecahan, gunung geometri, dan danau data." fetchpriority="high">
-${LOKASI.filter((l) => l.x !== undefined).map(node).join("")}</div>
-<ul class="legend" aria-label="Arti ikon"><li>${icon("main")} Sedang dikerjakan</li><li>${icon("lingkar")} Belum dimulai</li><li>${icon("kunci")} Segera hadir</li></ul>`;
-  const list = `<ol class="lokasi">${LOKASI.map(
-    (l, i) => `<li><div class="card"><p class="kode">Lokasi ${i + 1}${l.kode ? ` · ${esc(l.kode)}` : ""}</p><h2>${esc(l.nama)}</h2><p>${mapelChip(l.mapel)} <span class="muted">${esc(l.fokus)}</span></p><p>${statusPill(l.status)}</p>${l.status === "segera" ? "" : `<a class="btn block" href="${l.kode ? `/app/misi/${l.kode}` : "/app/latihan"}">${l.status === "berjalan" ? "Lanjutkan" : "Mulai"} ${esc(l.nama)}</a>`}</div></li>`,
-  ).join("")}</ol>`;
-  return appPage({
-    title: "Peta petualangan", active: "petualangan",
-    body: `<h1>Peta petualangan</h1>
-<nav class="seg" aria-label="Tampilan peta"><a href="/app/peta"${daftar ? "" : ' aria-current="true"'}>Peta</a><a href="/app/peta?lihat=daftar"${daftar ? ' aria-current="true"' : ""}>Daftar</a></nav>
-${daftar ? list : peta}`,
-  });
+export function s02(_daftar: boolean): string {
+  const math = LOKASI.filter((l) => l.mapel === "Matematika");
+  const bi = [
+    { id: "rumah", nama: "Rumah Bukti", fokus: "Kosakata dan informasi tersurat", kode: "INDO-EVIDENCE-01" },
+    { id: "menara", nama: "Menara Cerita", fokus: "Inferensi, gagasan, dan unsur cerita" },
+    { id: "balai", nama: "Balai Pendapat", fokus: "Relevansi dan kesesuaian informasi" },
+  ];
+  const maps = [
+    { id: "math", label: "Matematika", image: "/img/peta-matematika-final.png", loc: [
+      { nama: "Kampung Bilangan", fokus: "Bilangan, kelipatan, faktor, KPK dan FPB" }, { nama: "Pulau Pecahan", fokus: "Pecahan, desimal, persen dan operasi", kode: "MATH-FRAC-01" },
+      { nama: "Gunung Geometri", fokus: "Bangun, sudut, keliling, luas dan volume" }, { nama: "Pasar Ukur", fokus: "Pengukuran, konversi, waktu dan kecepatan" }, { nama: "Danau Data", fokus: "Diagram, tabel dan informasi data" },
+    ] },
+    { id: "bi", label: "Bahasa Indonesia", image: "/img/peta-bahasa-final.png", loc: bi },
+  ];
+  const mapMarkup = maps.map((m) => {
+    const coordinates = m.id === "math" ? [[78,79],[23,51],[79,42],[23,26],[78,11]] : [[79,78],[24,45],[79,13]];
+    const nodes = m.loc.map((l, i) => `<a class="node ${l.kode ? "berjalan" : "segera"}" style="left:${coordinates[i][0]}%;top:${coordinates[i][1]}%" href="${l.kode ? `/app/misi/${l.kode}` : `#lokasi-${m.id}-${i}`}" data-location="${m.id}-${i}" aria-label="Bab ${i+1}, ${esc(l.nama)}${l.kode ? ", materi tersedia" : ", belum tersedia"}"><b>${i+1}</b><span class="nl">${esc(l.nama)}</span></a>`).join("");
+    const list = `<ol class="lokasi">${m.loc.map((l,i)=>`<li id="lokasi-${m.id}-${i}"><div class="card"><p class="kode">Bab ${i+1} · ${l.kode ? "Materi tersedia" : "Belum tersedia"}</p><h2>${esc(l.nama)}</h2><p>${esc(l.fokus)}</p>${l.kode ? `<a class="btn pri block" href="/app/misi/${l.kode}">Buka misi</a>` : `<p class="muted">Materi untuk lokasi ini belum tersedia.</p>`}</div></li>`).join("")}</ol>`;
+    return `<section class="map-panel" id="map-${m.id}"${m.id === "bi" ? " hidden" : ""}><div class="peta"><img src="${m.image}" alt="Peta petualangan ${m.label}" width="724" height="2172">${nodes}</div><details class="all-lessons"><summary>☷ Semua materi</summary>${list}</details></section>`;
+  }).join("");
+  return appPage({title:"Peta petualangan",active:"petualangan",body:`<h1>Peta petualangan</h1><nav class="seg" aria-label="Pilih mata pelajaran"><button type="button" data-map="math" aria-pressed="true">Matematika</button><button type="button" data-map="bi" aria-pressed="false">Bahasa Indonesia</button></nav>${mapMarkup}<script>(()=>{const tabs=[...document.querySelectorAll('[data-map]')],panels=[...document.querySelectorAll('.map-panel')];let manual=false;function show(id){tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.map===id)));panels.forEach(p=>p.hidden=!p.id.endsWith(id));localStorage.setItem('tka-mapel',id);const y=localStorage.getItem('tka-pos-'+id);if(y&&!manual)requestAnimationFrame(()=>scrollTo(0,+y));}const initial=localStorage.getItem('tka-mapel')||'math';show(initial);tabs.forEach(t=>t.onclick=()=>show(t.dataset.map));addEventListener('scroll',()=>{manual=true;const id=localStorage.getItem('tka-mapel');localStorage.setItem('tka-pos-'+id,String(scrollY))},{passive:true});})();</script>`});
 }
 
 // ---- S03 Latihan ----
