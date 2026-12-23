@@ -286,3 +286,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Guru: langkah 3 "Pantau kemajuan siswa dan lihat materi yang perlu diperdalam". Halaman kelas menampilkan materi lemah (< 60%) gabungan semua tryout siswa, dan per siswa.
 - Tryout: "Mulai sekarang" / "Lanjutkan" langsung masuk layar penuh lalu memuat soal tanpa muat ulang (Fullscreen API butuh sentuhan pengguna). iPhone Safari tetap tidak mendukung.
 - Kartu Akun: avatar, nama, email, tombol Keluar merah. Warna aplikasi: "Merah muda" jadi "Pink", tata 2 kolom rata.
+
+## Tab Latihan jadi latihan soal per materi (tayang)
+- /app/latihan: 13 materi (Matematika: Bilangan, Geometri dan Pengukuran, Data; Bahasa Indonesia: 10 kelompok subkompetensi A.1–C.3), soal dari bank tryout (180 soal, perbaikan admin ikut, soal tersembunyi tidak muncul).
+- Satu soal per halaman, tanpa waktu; "Periksa jawaban" dinilai di server (GET, tanpa menyimpan data), lalu tampil Benar/Belum tepat, kunci, pembahasan, dan Tips (bukan soal). Kunci dan pembahasan tidak ada di halaman sebelum menjawab (dites).
+- Urutan materi: nilai tryout terendah di atas (anak yang dipakai, atau perangkat tamu); tanpa riwayat, urutan bawaan.
+- Daftar misi lama di tab Latihan dihapus; materi tetap di Petualangan.
