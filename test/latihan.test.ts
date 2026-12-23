@@ -18,11 +18,12 @@ test("tka-yuk: beranda memuat semua paket, angka dihitung dari data, Gratis/Pro 
   assert.ok(!/cbt-?\s?yuk/i.test(h), "semua dikerjakan di TKA Yuk");
   assert.ok(h.includes(`${PAKET[0].qs.length} soal untuk ${PAKET[0].minutes} menit`));
   // Pemilik meminta kata "gratis" di tombol; judul dan deskripsi untuk mesin pencari tetap tanpa kata itu.
-  assert.ok(h.includes("akunnya gratis") && h.includes("Mulai petualangan") && !/gratis/i.test(h.slice(0, h.indexOf("<style>"))));
+  assert.ok(h.includes("Jelajahi kampung, pulau, dan gunung materi") && h.includes("Mulai petualangan") && !/gratis/i.test(h.slice(0, h.indexOf("<style>"))));
   const a = { aktif: false, harga: 25000, hari: 180, bebas: ["matematika-1", "bahasa-indonesia-1"], cara: "" };
-  assert.ok(landingPage(PROD, a).includes("belum dijual") && !landingPage(PROD, a).includes(" · Pro</small>"));
+  // Bagian "Gratis dan Pro" dihapus atas permintaan pemilik; penanda Pro tetap di baris paket saat dijual.
+  assert.ok(!landingPage(PROD, a).includes(" · Pro</small>") && !landingPage(PROD, a).includes("Gratis dan Pro"));
   const jual = landingPage(PROD, { ...a, aktif: true });
-  assert.ok(jual.includes("Rp25.000") && jual.includes("dan 2 paket tryout") && jual.split(" · Pro</small>").length === 5 && !jual.includes("tryout gratis<"));
+  assert.ok(jual.split(" · Pro</small>").length === 5 && !jual.includes("tryout gratis<"));
   const g = await get("/img/dunia.webp"); assert.equal(g.headers.get("content-type"), "image/webp"); assert.ok((await g.arrayBuffer()).byteLength > 50000);
   assert.ok(h.includes('<link rel="canonical" href="https://tka-yuk.web.id/">'));
   assert.equal(r.headers.get("x-robots-tag"), null);

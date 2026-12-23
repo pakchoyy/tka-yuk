@@ -51,7 +51,7 @@ export function pasangKomunitas(app: Hono<{ Bindings: Env }>) {
   app.get("/app/diskusi", async (c) => {
     const s = await siapa(c); if (!s) return c.redirect("/masuk?ke=diskusi", 302);
     const p = ((await s.db.prepare(`${PILIH} ORDER BY p.dibuat_pada DESC LIMIT 60`).all()).results as Post[]).reverse();
-    return c.html(layar("Diskusi", `${CHAT}<h1>Diskusi</h1><p class="small muted">Untuk orang tua dan guru. Semua anggota bisa membaca. Jangan tulis data pribadi anak (nama lengkap, sekolah, alamat, nomor HP).</p>
+    return c.html(layar("Diskusi", `${CHAT}<h1>Diskusi</h1><p class="small muted">Tempat bertanya kalau bingung. Semua anggota bisa membaca. Jangan tulis data pribadi anak (nama lengkap, sekolah, alamat, nomor HP).</p>
 ${p.length ? `<ul class="obrol" aria-label="Pesan">${p.map((x) => pesan(s, x)).join("")}</ul>` : "<p>Belum ada pesan. Mulai dengan menyapa atau bertanya.</p>"}<span id="akhir"></span>
 <form method="post" action="/app/diskusi" class="kirim">${hidden("csrf", s.csrf)}${hidden("induk", "")}<label for="pesan" class="sr">Tulis pesan</label><textarea id="pesan" name="pesan" rows="1" minlength="2" maxlength="1000" required placeholder="Tulis pesan"></textarea><button type="submit">Kirim</button></form>`));
   });

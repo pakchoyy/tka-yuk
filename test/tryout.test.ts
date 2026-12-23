@@ -37,7 +37,7 @@ test("tryout: waktu dari server, simpan, kirim sekali, habis waktu dinilai, anak
   assert.equal(await mulai(), url, "menekan Mulai lagi tidak menambah waktu");
   const soal = PAKET.get("matematika-1")![0];
   const halaman = await (await r(url, a.ck)).text();
-  assert.ok(halaman.includes("sisa waktu") && !halaman.includes("Kunci:") && !halaman.includes(soal.pembahasan.slice(0, 30)), "kunci tidak bocor");
+  assert.ok(/sisa waktu/i.test(halaman) && !halaman.includes("Kunci:") && !halaman.includes(soal.pembahasan.slice(0, 30)), "kunci tidak bocor");
   await r(url, a.ck, { csrf: a.csrf, pilih: String(soal.kunci), ke: "2" });
   assert.equal((await r(url, b.ck)).status, 404, "anak lain");
   assert.equal((await r(url, a.ck, { csrf: "salah", pilih: "1", ke: "2" })).status, 403);

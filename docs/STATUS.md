@@ -255,3 +255,10 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Stabilo kuning pada "materinya" dan judul langkah "Cara belajarnya".
 - Kartu orang tua dan guru: teks diperjelas, tombol berwarna dengan panah.
 - Footer: "Bukan soal resmi TKA" dihapus (sudah ada di catatan atas), "pak.choyy" menuju TikTok.
+
+## Tryout layar penuh ala ujian, halaman depan dan profil dirapikan (tayang)
+- Layar soal tryout tanpa header dan tab: bilah atas (paket, nomor, sisa waktu, daftar soal), ukuran tulisan A/A/A, tombol bawah Kembali / Ragu-ragu / Lanjut (soal terakhir: Selesai). Ragu-ragu dan ukuran tulisan disimpan di perangkat (localStorage); jawaban tetap di server.
+- Daftar tryout dikelompokkan per mapel (Bahasa Indonesia dulu), ditambah kartu "Survei karakter dan lingkungan belajar: segera hadir". Teks: "Soal latihan disusun mengacu pada kisi-kisi TKA SD dari Pusmendik."
+- Halaman depan: garis bawah oranye pada "Jelajahi", titik slide lebih kecil, bagian Gratis dan Pro dihapus, orang tua/guru dijelaskan per langkah, tanya jawab dengan tombol grup WA dan "Sampaikan ke pengembang" (WA 0815701005745).
+- Profil: kartu "Mulai dari sini" (4 langkah), pilihan terang/gelap dipindah ke menu saja, tombol keluar di paling bawah, "Tanya dan diskusi" untuk siapa saja.
+- Latihan: kartu berwarna per mapel dengan ikon.
