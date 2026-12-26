@@ -17,6 +17,8 @@ import { SINKRON_JS } from "./akun/sinkron-klien";
 import { AJAKAN_MASUK, AJAKAN_TAMU, landingPage } from "./landing";
 import { ikon } from "./ikon";
 import tempat from "./img/tempat.webp";
+import petaMtk from "./img/peta-mtk.webp";
+import petaBi from "./img/peta-bi.webp";
 import dunia from "./img/dunia.webp"; // ikut Worker (aturan Data di wrangler.toml), turunan peta tanpa tulisan
 import { atur } from "./bayar/inti";
 import { SITE, esc } from "./util";
@@ -54,6 +56,8 @@ app.use("*", async (c, next) => {
 app.get("/js/menu.js", (c) => c.body(MENU_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=300" }));
 
 app.get("/img/tempat.webp", (c) => c.body(tempat, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
+app.get("/img/peta-mtk.webp", (c) => c.body(petaMtk, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
+app.get("/img/peta-bi.webp", (c) => c.body(petaBi, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/img/dunia.webp", (c) => c.body(dunia, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/", async (c) => {
   const host = new URL(c.req.url).host;
