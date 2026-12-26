@@ -2,7 +2,7 @@
 import { esc } from "../util";
 import { appPage, icon } from "./layout";
 import { LOKASI, STATUS_TEKS, statusLokasi, type Lokasi, type Progres, type Status } from "./data";
-import { PETA_CSS, petaMatematika } from "../kampung/layar";
+import { PETA_CSS, PETA_MAPEL, lokasiMapel, petaMapel, type MapelPeta } from "../kampung/layar";
 import { JUDUL, KODE } from "../kampung/data";
 import { MISI } from "./konten";
 import { AMBANG_ULANG } from "./misi";
@@ -27,10 +27,14 @@ ${ulang.length ? `<section class="card" aria-labelledby="ulang"><h2 id="ulang">M
 <div class="pintas"><a href="/app/tryout" style="--w:#FFE9A8">${icon("tryout")}<b>Tryout</b><small>30 soal, pakai waktu</small></a><a href="/app/latihan" style="--w:#CFEFE0">${icon("latihan")}<b>Latihan</b><small>Pilih topik</small></a><a href="/app/buku" style="--w:#BFE0FF">${icon("cek")}<b>Catatan latihan</b><small>Riwayat jawaban</small></a><a href="/app/diskusi" style="--w:#FFC9D9">${icon("obrol")}<b>Tanya jawab</b><small>Kalau bingung</small></a></div>` });
 }
 
-export function peta(p: Progres, daftar: boolean): string {
-  const kartu = (l: Lokasi) => { const s = statusLokasi(l, p); return `<li><div class="card"><h2>${esc(l.nama)}</h2><p>${chip(l.mapel)} <span class="muted">${esc(l.fokus)}</span></p><p>${pil(s)}</p>${l.kode ? `<a class="btn block" href="/app/misi/${l.kode}">${ajakan[s]} ${esc(l.nama)}</a>` : ""}</div></li>`; };
-  return appPage({ title: "Peta petualangan", active: "petualangan", body: `${daftar ? "" : PETA_CSS}<h1>${daftar ? "Peta petualangan" : "Peta Matematika"}</h1>${daftar ? "" : "<p>Pilih tempat, mulai belajar</p>"}
-<nav class="seg" aria-label="Tampilan peta"><a href="/app/peta"${daftar ? "" : ' aria-current="true"'}>Peta</a><a href="/app/peta?lihat=daftar"${daftar ? ' aria-current="true"' : ""}>Daftar</a></nav>
-${daftar ? `<ol class="lokasi">${LOKASI.map(kartu).join("")}</ol>` : `${petaMatematika(p)}<h2>Bahasa Indonesia</h2><ol class="lokasi">${LOKASI.filter((l) => l.mapel !== "Matematika").map(kartu).join("")}</ol>`}` });
+export function peta(p: Progres, lihat: MapelPeta | "daftar"): string {
+  const kartu = (l: Lokasi) => { const s = statusLokasi(l, p); return `<li><div class="card"><h3>${esc(l.nama)}</h3><p>${chip(l.mapel)} <span class="muted">${esc(l.fokus)}</span></p><p>${pil(s)}</p>${l.kode ? `<a class="btn block" href="/app/misi/${l.kode}">${ajakan[s]} ${esc(l.nama)}</a>` : `<p class="small muted">Materi belum tersedia.</p>`}</div></li>`; };
+  const pilih = (k: MapelPeta | "daftar", href: string, label: string) => `<a href="${href}"${lihat === k ? ' aria-current="page"' : ""}>${label}</a>`;
+  const isi = lihat === "daftar"
+    ? (["mtk", "bi"] as MapelPeta[]).map((m) => `<section aria-labelledby="dm-${m}"><h2 id="dm-${m}">${PETA_MAPEL[m].nama}</h2><ol class="lokasi">${lokasiMapel(m).map(kartu).join("")}</ol></section>`).join("")
+    : petaMapel(p, lihat);
+  return appPage({ title: lihat === "daftar" ? "Semua materi" : `Peta ${PETA_MAPEL[lihat].nama}`, active: "petualangan", body: `${PETA_CSS}<h1>Peta petualangan</h1><p class="muted">Pilih tempat, lalu mulai belajar. Mulai dari bawah peta.</p>
+<nav class="segp" aria-label="Pilih peta">${pilih("mtk", "/app/peta", "Matematika")}${pilih("bi", "/app/peta?mapel=bi", "Bahasa Indonesia")}${pilih("daftar", "/app/peta?lihat=daftar", "Semua materi")}</nav>
+${isi}` });
 }
 

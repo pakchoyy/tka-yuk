@@ -117,8 +117,15 @@ test("tka-yuk: S02 peta punya tampilan daftar setara, lokasi terkunci bukan taut
   assert.ok(peta.includes('class="peta-art"') && peta.includes("Pasar Ukur"));
   assert.equal((peta.match(/<a class="tmp node (?!segera)/g) ?? []).length, 2);
   const daftar = await (await get("/app/peta?lihat=daftar", PREVIEW)).text();
-  assert.equal((daftar.match(/<li><div class="card">/g) ?? []).length, 7);
-  assert.ok(daftar.includes('aria-current="true">Daftar'));
+  assert.equal((daftar.match(/<li><div class="card">/g) ?? []).length, 8);
+  assert.ok(daftar.includes('aria-current="page">Semua materi') && daftar.includes("Materi belum tersedia"));
+  assert.ok(peta.includes('src="/img/peta-mtk.webp"') && peta.includes('width="724" height="2172"'));
+  assert.ok(!/<button class="tmp node segera"[^>]*href/.test(peta), "lokasi tanpa materi tidak punya tautan Mulai");
+  const bi = await (await get("/app/peta?mapel=bi", PREVIEW)).text();
+  assert.ok(bi.includes('src="/img/peta-bi.webp"') && bi.includes('aria-current="page">Bahasa Indonesia'));
+  assert.equal((bi.match(/class="tmp node /g) ?? []).length, 3);
+  assert.equal((bi.match(/<button class="tmp node segera"/g) ?? []).length, 2);
+  assert.ok(bi.includes('href="/app/misi/INDO-EVIDENCE-01"'));
 });
 
 // ---------- token desain ----------

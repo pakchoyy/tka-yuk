@@ -298,3 +298,12 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Latihan: pilih mapel (Bahasa Indonesia | Matematika) → Bab → sub-bab → Latihan 1, 2, 3 … (sekitar 5 soal, dibagi rata). BI: 3 bab (Menemukan informasi, Memahami isi teks, Menilai dan menanggapi teks) dengan 10 sub-bab; Matematika: 3 bab (Bilangan, Geometri dan Pengukuran, Data) tanpa sub-bab karena data soal tidak punya sub-materi.
 - Bilah kemajuan per soal; selesai → "Lanjut ke Latihan berikutnya". Nilai terbaik tiap latihan disimpan di cookie perangkat (lt) dan tampil sebagai "✓ 4 dari 5".
 - Tautan lama /app/latihan/:materi/:n dialihkan ke Latihan 1.
+
+## Peta /app/peta pakai gambar final (lokal saja: belum di-push, belum di-deploy)
+- Latar: `public/img/peta-mtk.webp` dan `public/img/peta-bi.webp` (724×2172, dari gambar pemilik, tidak diubah). Thumbnail Dasbor tetap `peta-matematika.webp`.
+- Pilihan peta: Matematika (`/app/peta`), Bahasa Indonesia (`?mapel=bi`), Semua materi (`?lihat=daftar`, daftar per mapel, bisa dengan keyboard).
+- Matematika 5 lokasi (Kampung Bilangan, Pulau Pecahan, Gunung Geometri, Pasar Ukur, Danau Data). BI 3 lokasi (Rumah Bukti, Menara Cerita, Balai Pendapat; Balai Pendapat hanya tampil di peta sebagai "Segera hadir").
+- Lokasi tanpa materi berupa `<button>` tanpa Mulai ("Materi belum tersedia"). Penanda min 44×44 px, aria-label berisi urutan, nama, dan status.
+- Posisi awal di lokasi 1 (bawah); posisi gulir disimpan per mapel (localStorage), kembali saat refresh/back. Gambar gagal: pesan + penanda tetap. prefers-reduced-motion: tanpa animasi.
+- Bahan `Panduan_Penanda.json` dan `Prompt_Claude_Peta_Final.txt` tidak ada di repo/sesi; posisi penanda ditaksir dari gambar.
+- Cek: 46 tes lulus, tsc bersih; Playwright 360/390/430/1280: tanpa tumpang tindih, tanpa geser samping, 0 galat skrip.

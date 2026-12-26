@@ -136,7 +136,7 @@ app.use("/app", async (c, next) => {
   c.res = new Response(h.replace("<!--RINGKAS-->", html), c.res);
 });
 app.get("/app", async (c) => { const { p, nama } = await progres(c); return c.html(beranda(p, nama)); });
-app.get("/app/peta", async (c) => c.html(peta((await progres(c)).p, c.req.query("lihat") === "daftar")));
+app.get("/app/peta", async (c) => c.html(peta((await progres(c)).p, c.req.query("lihat") === "daftar" ? "daftar" : c.req.query("mapel") === "bi" ? "bi" : "mtk")));
 pasangLatihanSoal(app);
 pasangGuru(app);
 pasangKomunitas(app);

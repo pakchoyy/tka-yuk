@@ -5,14 +5,29 @@ const PUBLIK = JSON.stringify({ kode: KODE, buka: CERITA.buka, langkah: CERITA.l
 export const KAMPUNG_JS = `(() => {
   const D = ${PUBLIK}, d = document, gerak = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---- peta: pilih lokasi, zoom ke kampung ----
-  const pm = d.getElementById("pm");
-  if (pm) {
-    const mulai = d.getElementById("pm-mulai"), tanda = [...pm.querySelectorAll(".tmp")];
+  // ---- peta: posisi awal di lokasi pertama (bawah), posisi terakhir per mapel, pilih lokasi ----
+  const pm = d.getElementById("pm"), gulir = d.getElementById("pm-gulir");
+  if (pm && gulir) {
+    const mulai = d.getElementById("pm-mulai"), tanda = [...pm.querySelectorAll(".tmp")], kunci = "peta-pos:" + gulir.dataset.mapel;
+    const img = pm.querySelector(".peta-art"), gagal = () => pm.classList.add("gagal");
+    if (img) { img.addEventListener("error", gagal); if (img.complete && !img.naturalWidth) gagal(); }
+    // Posisi tersimpan berupa perbandingan (0–1) supaya tetap pas bila lebar layar berubah.
+    const taruh = () => {
+      let r = null; try { r = sessionStorage.getItem(kunci) ?? localStorage.getItem(kunci); } catch (e) {}
+      const maks = gulir.scrollHeight - gulir.clientHeight; if (maks <= 0) return;
+      if (r !== null && !isNaN(Number(r))) { gulir.scrollTop = Number(r) * maks; return; }
+      const awal = tanda.find((t) => t.dataset.urut === "1");
+      if (awal) gulir.scrollTop = Math.min(maks, Math.max(0, awal.offsetTop - gulir.clientHeight * 0.6));
+    };
+    taruh(); if (img && !img.complete) img.addEventListener("load", taruh, { once: true });
+    let tunda = 0;
+    const simpan = () => { const maks = gulir.scrollHeight - gulir.clientHeight; if (maks <= 0) return; const v = String(Math.round((gulir.scrollTop / maks) * 1000) / 1000); try { localStorage.setItem(kunci, v); sessionStorage.setItem(kunci, v); } catch (e) {} };
+    gulir.addEventListener("scroll", () => { clearTimeout(tunda); tunda = setTimeout(simpan, 150); }, { passive: true });
+    addEventListener("pagehide", simpan);
     const pilih = (t) => {
       tanda.forEach((x) => x.setAttribute("aria-current", String(x === t)));
       d.getElementById("pn").textContent = t.dataset.nama; d.getElementById("pf").textContent = t.dataset.fokus;
-      d.getElementById("pk").textContent = t.dataset.kode ? (t.dataset.ket || "") : "Segera hadir. Tempat ini sedang disiapkan.";
+      d.getElementById("pk").textContent = t.dataset.kode ? (t.dataset.ket || "") : "Materi belum tersedia. Tempat ini sedang disiapkan.";
       mulai.hidden = !t.dataset.kode; if (t.dataset.kode) mulai.href = "/app/misi/" + t.dataset.kode;
       pm.style.setProperty("--ox", t.style.left); pm.style.setProperty("--oy", t.style.top);
       d.getElementById("panel").scrollIntoView({ block: "nearest", behavior: gerak ? "smooth" : "auto" });
@@ -20,19 +35,14 @@ export const KAMPUNG_JS = `(() => {
     tanda.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); pilih(t); }));
     let jalan = false, jeda = 0;
     mulai.addEventListener("click", (e) => {
-      if (!mulai.href.endsWith(D.kode) || !gerak) return;
-      e.preventDefault(); if (jalan) return; jalan = true;
-      pm.scrollIntoView({ block: "center" }); requestAnimationFrame(() => pm.classList.add("dekat"));
-      jeda = setTimeout(() => location.assign(mulai.href), 750);
+      if (mulai.hidden || !gerak) return;
+      e.preventDefault(); if (jalan) return; jalan = true; simpan();
+      requestAnimationFrame(() => pm.classList.add("dekat"));
+      jeda = setTimeout(() => location.assign(mulai.href), 700);
     });
-    // Kembali dari misi: peta mengecil ke posisi semula.
-    const kembali = () => { clearTimeout(jeda); jalan = false; if (!pm.classList.contains("dekat")) return; requestAnimationFrame(() => pm.classList.remove("dekat")); };
-    addEventListener("pageshow", kembali);
-    if (new URL(location).searchParams.get("dari") === "kampung") {
-      history.replaceState(null, "", "/app/peta");
-      if (gerak) { pm.classList.add("dekat"); pm.scrollIntoView({ block: "center" }); setTimeout(() => pm.classList.remove("dekat"), 60); }
-      else d.getElementById("panel").scrollIntoView({ block: "nearest" });
-    }
+    // Kembali (tombol back / bfcache): peta kembali normal.
+    addEventListener("pageshow", () => { clearTimeout(jeda); jalan = false; pm.classList.remove("dekat"); });
+    if (new URL(location).searchParams.get("dari")) history.replaceState(null, "", location.pathname + (gulir.dataset.mapel === "bi" ? "?mapel=bi" : ""));
     return;
   }
 
