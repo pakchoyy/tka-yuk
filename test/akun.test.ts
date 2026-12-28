@@ -174,7 +174,7 @@ test("tka akun: impor catatan tamu hanya setelah dikonfirmasi, sekali jalan, tid
   const id = (x.raw.prepare("SELECT id FROM learner_profiles").get() as { id: string }).id; const t = Date.now();
   const buku = encodeURIComponent(JSON.stringify([{ t, k: "MATH-FRAC-01", j: "L", i: "MATH-FRAC-01-L1", v: 1, m: "m" }, { t: t + 1, k: "MATH-FRAC-01", j: "C", i: "MATH-FRAC-01-C", v: 67, m: "m" }]));
   const ck = `${x.cookie}; buku=${buku}`;
-  assert.ok((await (await x.r("GET", "/app/profil", { cookie: ck })).text()).includes("Pindahkan 2 catatan"));
+  assert.ok((await (await x.r("GET", "/app/profil", { cookie: ck })).text()).includes("Pindahkan hasil belajar"));
   assert.equal((x.raw.prepare("SELECT COUNT(*) n FROM notebook_entries").get() as { n: number }).n, 0, "tidak otomatis");
   assert.ok((await (await x.r("GET", "/app/impor-tamu", { cookie: ck })).text()).includes("Pindahkan"));
   assert.equal((await x.r("POST", "/app/impor-tamu", { cookie: ck, form: { csrf: "salah", anak: id, aksi: "pindahkan" } })).status, 403);
@@ -187,6 +187,21 @@ test("tka akun: impor catatan tamu hanya setelah dikonfirmasi, sekali jalan, tid
   assert.equal((x.raw.prepare("SELECT COUNT(*) n FROM audit_logs WHERE aksi='impor_tamu'").get() as { n: number }).n, 2);
   // anak orang lain tidak bisa dijadikan tujuan impor
   assert.match((await x.r("POST", "/app/impor-tamu", { cookie: ck, form: { csrf: x.csrf, anak: "bukan-milikku", aksi: "pindahkan" } })).headers.get("location") ?? "", /\/app\/profil$/);
+});
+
+test("tka akun: hasil tryout tamu ikut dipindah ke profil anak, sekali saja, cookie dikosongkan", async () => {
+  const x = await masuk(); await tambah(x, "Dika");
+  const id = (x.raw.prepare("SELECT id FROM learner_profiles").get() as { id: string }).id; const m = Date.now() - 600000;
+  const ck = `${x.cookie}; tamu-matematika-1=${encodeURIComponent(JSON.stringify({ m, s: m + 300000, j: { n1: 0, n2: 1 } }))}; tamu-matematika-2=${encodeURIComponent(JSON.stringify({ m, j: {} }))}`;
+  assert.ok((await (await x.r("GET", "/app/profil", { cookie: ck })).text()).includes("Pindahkan hasil belajar"));
+  assert.ok((await (await x.r("GET", "/app/impor-tamu", { cookie: ck })).text()).includes("1</b> hasil tryout"), "yang belum selesai tidak dihitung");
+  const r = await x.r("POST", "/app/impor-tamu", { cookie: ck, form: { csrf: x.csrf, anak: id, aksi: "pindahkan" } });
+  assert.match(r.headers.get("location") ?? "", /p=impor/);
+  assert.match((r.headers.getSetCookie?.() ?? []).join(";"), /tamu-matematika-1=;/);
+  const a = x.raw.prepare("SELECT paket, mulai, skor FROM attempts WHERE learner_id = ?").all(id) as Array<{ paket: string; mulai: number; skor: number }>;
+  assert.equal(a.length, 1); assert.equal(a[0].paket, "matematika-1"); assert.equal(a[0].mulai, m); assert.equal(typeof a[0].skor, "number");
+  await x.r("POST", "/app/impor-tamu", { cookie: ck, form: { csrf: x.csrf, anak: id, aksi: "pindahkan" } });
+  assert.equal((x.raw.prepare("SELECT COUNT(*) n FROM attempts").get() as { n: number }).n, 1, "impor ulang tidak menggandakan");
 });
 
 test("tka akun: profil terhapus dibersihkan permanen setelah 30 hari bersama progres dan catatannya", async () => {

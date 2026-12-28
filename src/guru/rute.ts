@@ -85,15 +85,16 @@ ${k.length < MAKS_KELAS ? `<form method="post" action="/app/guru/kelas" class="c
     return anak ? { ...s, anak } : null;
   }
   app.get("/app/kelas", async (c) => {
-    const s = await pilihan(c); if (!s) return c.redirect("/app/profil", 302);
+    // Belum masuk: ke halaman masuk lalu kembali ke sini. Sudah masuk tapi belum memilih anak: ke Profil.
+    const s = await pilihan(c); if (!s) return c.redirect(c.env.DB && !(await siapa(c)) ? "/masuk?ke=kelas" : "/app/profil", 302);
     const kode = rapikanKode(c.req.query("kode") ?? "");
     // Percobaan menebak kode dibatasi.
     const b = c.env.BATAS_MASUK;
     if (kode && b && !(await b.limit({ key: "kode:" + s.user.id })).success) return c.text("Terlalu banyak percobaan. Tunggu sebentar.", 429);
     const calon = kode ? await kelasByKode(s.db, kode) : undefined;
-    const ikut = await kelasAnak(s.db, s.anak.id), nama = esc(s.anak.nama_panggilan);
+    const ikut = await kelasAnak(s.db, s.anak.id), nama = esc(s.anak.nama_panggilan), sudah = calon && ikut.some((k) => k.id === calon.id);
     return c.html(layar("Gabung kelas", `<h1>Kelas ${nama}</h1>
-${calon ? `<form method="post" action="/app/kelas/gabung" class="card"><h2>${esc(calon.nama)}</h2><p>Guru: ${esc(calon.guru)}</p><p>Guru kelas ini akan bisa melihat <b>nama panggilan, progres misi, dan skor tryout</b> ${nama}. Email dan data orang tua tidak terlihat.</p>${hidden("csrf", s.csrf)}${hidden("kode", calon.kode)}<button class="btn pri block" type="submit">Setuju dan gabung</button><a class="btn block" href="/app/kelas">Batal</a></form>` : `<form method="get" action="/app/kelas" class="card">${kode ? `<p class="callout" role="alert">Kode tidak ditemukan.</p>` : ""}<label for="kd"><b>Kode kelas dari guru</b></label><input id="kd" name="kode" maxlength="12" required autocomplete="off" autocapitalize="characters" ${isian}><button class="btn pri block" type="submit">Cari kelas</button></form>`}
+${sudah ? `<p class="callout" role="status">${nama} sudah bergabung di kelas ${esc(calon!.nama)}.</p>` : ""}${calon && !sudah ? `<form method="post" action="/app/kelas/gabung" class="card"><h2>${esc(calon.nama)}</h2><p>Guru: ${esc(calon.guru)}</p><p>Guru kelas ini akan bisa melihat <b>nama panggilan, progres misi, dan skor tryout</b> ${nama}. Email dan data orang tua tidak terlihat.</p>${hidden("csrf", s.csrf)}${hidden("kode", calon.kode)}<button class="btn pri block" type="submit">Setuju dan gabung</button><a class="btn block" href="/app/kelas">Batal</a></form>` : `<form method="get" action="/app/kelas" class="card">${kode ? `<p class="callout" role="alert">Kode tidak ditemukan.</p>` : ""}<label for="kd"><b>Kode kelas dari guru</b></label><input id="kd" name="kode" maxlength="12" required autocomplete="off" autocapitalize="characters" ${isian}><button class="btn pri block" type="submit">Cari kelas</button></form>`}
 ${ikut.length ? `<section class="card"><h2>Sudah bergabung</h2><ul class="sw">${ikut.map((k) => `<li><div><b>${esc(k.nama)}</b><br><span class="muted small">Guru: ${esc(k.guru)}</span></div><form method="post" action="/app/kelas/keluar">${hidden("csrf", s.csrf)}${hidden("kelas", k.id)}<button class="btn" type="submit" aria-label="Keluar dari ${esc(k.nama)}">Keluar</button></form></li>`).join("")}</ul></section>` : ""}
 <a class="btn block" href="/app/profil">Kembali ke Profil</a>`));
   });

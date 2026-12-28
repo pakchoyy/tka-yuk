@@ -309,3 +309,10 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Cek: 46 tes lulus, tsc bersih; Playwright 360/390/430/1280: tanpa tumpang tindih, tanpa geser samping, 0 galat skrip.
 - Deploy: unggah aset baru ke Cloudflare ditolak 401 (header otorisasi unggahan aset tertimpa token dari proxy). Dua gambar peta dipindah ke `src/img` dan dilayani lewat Worker (aturan Data, sama seperti `dunia.webp`). Alamat `/img/peta-mtk.webp` dan `/img/peta-bi.webp` tetap.
 - Cek langsung di tka-yuk.web.id (390 px): kedua gambar termuat 724 px, MTK 5 lokasi, BI 3 lokasi, lokasi 1 terlihat, lokasi tanpa materi tanpa Mulai, 0 galat skrip. Halaman lain 200.
+
+## Cek logika menyeluruh (perintah pemilik "cek, ada logika yang belum bisa")
+- Telusur otomatis: 88 halaman tamu dan 220 halaman setelah masuk, tanpa 4xx/5xx dan tanpa galat skrip.
+- Alur diuji di server lokal (akun uji): tryout sampai hasil, sertifikat, cetak; misi Kampung Bilangan, Pulau Pecahan, Rumah Bukti sampai hasil; latihan per set; catatan; lapor soal; guru buat kelas, orang tua gabung dengan persetujuan, guru melihat hasil tanpa email orang tua; diskusi tanya dan kendala terpisah; admin laporan, ubah soal, bayar (tetap MATI), slide.
+- Diperbaiki: hasil tryout yang dikerjakan sebelum masuk sekarang ikut dipindah ke profil anak lewat "Pindahkan hasil belajar" (sekali saja, tidak dobel, cookie tamu dihapus; skor tetap dihitung server). Tes baru di test/akun.test.ts.
+- Diperbaiki: tamu yang membuka /app/kelas diarahkan ke halaman masuk lalu kembali ke kelas (sebelumnya ke Profil). Mencari kode kelas yang sudah diikuti menampilkan "sudah bergabung", bukan tombol gabung lagi.
+- 47 tes lulus, sudah tayang di tka-yuk.web.id.

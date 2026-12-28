@@ -30,6 +30,9 @@ export async function riwayatTamu(c: C): Promise<Percobaan[]> {
   const r = await Promise.all([...PAKET.keys()].map((k) => ambilTamu(c, AWAL + k)));
   return r.filter((p) => p !== undefined).sort((a, b) => b.mulai - a.mulai);
 }
+// Tryout tamu yang sudah dinilai; dipindah ke profil anak saat orang tua masuk.
+export const tryoutTamuSelesai = async (c: C) => (await riwayatTamu(c)).filter((p) => p.selesai !== null && p.skor !== null);
+export const hapusTamu = (c: C, paket: string) => (setCookie(c, AWAL + paket, "", { ...opsi, maxAge: 0 }), setCookie(c, AWAL + paket, "", { path: "/app/tryout", maxAge: 0 }));
 export async function mulaiTamu(c: C, paket: string): Promise<string> {
   const p = await ambilTamu(c, AWAL + paket);
   if (!p || p.selesai !== null) tulis(c, paket, { m: Date.now(), j: {} });
