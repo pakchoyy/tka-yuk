@@ -11,6 +11,8 @@ import { pasangGuru } from "./guru/rute";
 import { tampilan } from "./slide/inti";
 import { pasangKampung } from "./kampung/rute";
 import { pasangAdmin } from "./admin/rute";
+import { kontakDari, pasangKontak } from "./akun/kontak";
+import { menuAplikasi } from "./kepala";
 import { pasangKomunitas } from "./komunitas/rute";
 import { pasangKlik } from "./klik";
 import { pasangUlasan, ulasanTampil } from "./ulasan";
@@ -59,7 +61,9 @@ app.use("*", async (c, next) => {
   if (!(c.res.headers.get("content-type") ?? "").includes("text/html")) return;
   const pilihan = temaDipilih(c), gelap = getCookie(c, "mode") === "gelap", token = getCookie(c, "sesi"), db = c.env?.DB;
   const user = db && token ? await bacaSesi(db, token, Date.now()).catch(() => null) : null;
-  const { ruang, tetap } = user ? ruangDari(c.req.path, getCookie(c, "ruang")) : { ruang: "keluarga" as const, tetap: false };
+  // Peran akun menentukan menu. Tanpa data diri (belum diisi), dipakai ruang dari halaman seperti semula.
+  const kontak = user && db ? await kontakDari(db, user.id).catch(() => undefined) : undefined;
+  const { ruang, tetap } = kontak ? { ruang: kontak.peran === "guru" ? "guru" as const : "keluarga" as const, tetap: false } : user ? ruangDari(c.req.path, getCookie(c, "ruang")) : { ruang: "keluarga" as const, tetap: false };
   const tema = ruang === "guru" && !getCookie(c, "tema") ? "ungu" : pilihan;
   const app = c.req.path === "/app" || c.req.path === "/traktir" || (c.req.path.startsWith("/app/") && !c.req.path.startsWith("/app/admin"));
   const buka = c.req.method === "GET" && c.res.status === 200 && !getCookie(c, "buka") && (c.req.path === "/" || c.req.path === "/masuk" || app);
@@ -69,8 +73,8 @@ app.use("*", async (c, next) => {
   if (atribut) html = html.replace('<html lang="id">', `<html lang="id"${atribut}>`);
   if (gelap) html = html.replace('name="theme-color" content="#FBF3E1"', 'name="theme-color" content="#141F1D"');
   if (user && token) {
-    const guru = (app ? ruang : adaRuang(getCookie(c, "ruang"))) === "guru", csrf = await csrfDari(token);
-    html = html.replace(AKUN_TAMU, () => akunMasuk(guru, app)).replace(MENU_AKUN, () => menuAkun(csrf)).replace(AJAKAN_TAMU[0], AJAKAN_MASUK[0]).replace(AJAKAN_TAMU[1], AJAKAN_MASUK[1]);
+    const guru = (app || kontak ? ruang : adaRuang(getCookie(c, "ruang"))) === "guru", csrf = await csrfDari(token);
+    html = html.replace(AKUN_TAMU, () => akunMasuk(guru, app)).replace(MENU_AKUN, () => (guru ? menuAplikasi : "") + menuAkun(csrf)).replace(AJAKAN_TAMU[0], AJAKAN_MASUK[0]).replace(AJAKAN_TAMU[1], AJAKAN_MASUK[1]);
     if (app) html = pakaiKulit(html, ruang, c.req.path);
   }
   if (buka) html = html.replace(/<body[^>]*>/, (m) => m + PEMBUKA);
@@ -131,6 +135,7 @@ app.get("/mode/:nama", (c) => {
 });
 app.use("/app", gate);
 app.use("/app/*", gate);
+pasangKontak(app);
 // Progres misi: dari akun anak yang dipakai (bila ada), ditambah catatan perangkat yang belum sempat terkirim.
 async function progres(c: Context<{ Bindings: Env }>): Promise<{ p: Progres; nama?: string }> {
   const p: Progres = new Map(); let nama: string | undefined, sejak = 0;

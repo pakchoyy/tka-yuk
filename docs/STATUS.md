@@ -411,3 +411,11 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Alamat baru `/app/tempat/:id/:no`. Nomor misi di halaman soal mengikuti nomor di bagian.
 - Semua materi memakai gambar tempat dan bilah kemajuan. Halaman kelas menampilkan kelas yang sudah diikuti lebih dulu. Tabel soal sedikit lebih besar di HP.
 - Pemilik memastikan suara Yuki keluar di HP. Bukti: 55/55 tes, tidak ada halaman melebar.
+
+## Tabel/diagram soal dibuat ulang, akun orang tua dan guru dipisah, nomor WA wajib
+- 100 gambar soal (215 pemakaian) diolah `scripts/gambar/ubah.cjs`: tabel, alur, piktogram, pengumuman jadi HTML; diagram batang digambar ulang; huruf gambar bangun diperbesar. Gaya di `src/tryout/gambar-css.ts`.
+- Migrasi `0012_kontak`: satu peran per akun, nomor WhatsApp wajib, izin info aplikasi lain terpisah dan tidak wajib. Peran akun menentukan menu; halaman peran lain dialihkan.
+- Pintu admin: ketuk logo 5x ke `/app/info`. Penyebab gagal: tombol di halaman masuk menimpa tujuan admin. Panel tidak lagi disebut di Akun; bukan admin mendapat 404 tanpa kata "admin".
+- Admin: halaman Pengguna (orang tua, guru, belum isi WA) dengan tombol WhatsApp dan unduhan CSV.
+- Guru: "Aplikasi guru lainnya" di menu garis tiga dan Akun, alamat dicek dari bantuguruyuk.web.id.
+- Bukti: 58 tes lulus, 20 paket dicek di lebar 320 dan 360. Belum dicoba: HP sungguhan, masuk Google sungguhan.

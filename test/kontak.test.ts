@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { app } from "../src/index.ts";
+import { rapikanWa } from "../src/akun/kontak.ts";
+import { csvOrang } from "../src/admin/pengguna.ts";
+import { PAKET } from "../src/tryout/inti.ts";
+import { fakeTkaDb } from "./fake-d1.ts";
+const HOST = "http://localhost";
+test("nomor WhatsApp dirapikan, yang bukan nomor HP Indonesia ditolak", () => {
+  for (const x of ["0812-3456-7890", "+62 812 3456 7890", "6281234567890"]) assert.equal(rapikanWa(x), "6281234567890");
+  for (const x of ["", "021555123", "0812", "08123456789012345", "81234567890", "<b>"]) assert.equal(rapikanWa(x), null);
+});
+test("data diri wajib sekali, tujuan semula diingat, dan admin melihat daftar serta CSV", async () => {
+  const { d1, raw } = fakeTkaDb(), env = { DB: d1, DEV_LOGIN: "1", SITE_URL: HOST, ADMIN_EMAILS: "dev@example.invalid" } as never;
+  const r = (p: string, ck = "", form?: Record<string, string>, e = env) => app.request(HOST + p, { method: form ? "POST" : "GET", headers: { cookie: ck, ...(form ? { origin: HOST, "content-type": "application/x-www-form-urlencoded" } : {}) }, body: form && new URLSearchParams(form).toString() }, e);
+  const ck = (await r("/auth/dev", "", { nama: "=Bu Sari", baru: "1" })).headers.getSetCookie().find((x) => x.startsWith("sesi="))!.split(";")[0];
+  assert.equal((await r("/app/kelas?kode=ABC", ck)).headers.get("location"), "/app/data?ke=%2Fapp%2Fkelas%3Fkode%3DABC");
+  const csrf = (await (await r("/app/data", ck)).text()).match(/name="csrf" value="([0-9a-f]+)"/)![1];
+  assert.equal((await r("/app/data", ck, { csrf: "x", peran: "ortu", wa: "081234567890" })).status, 403);
+  assert.ok((await r("/app/data", ck, { csrf, peran: "ortu", wa: "12" })).headers.get("location")!.startsWith("/app/data?p=wa"));
+  assert.equal((await r("/app/data", ck, { csrf, peran: "ortu", wa: "081234567890", ke: "https://jahat.example" })).headers.get("location"), "/app");
+  assert.equal((await r("/app/data", ck, { csrf, peran: "ortu", wa: "081234567890", ke: "/app/kelas?kode=ABC" })).headers.get("location"), "/app/kelas?kode=ABC");
+  assert.deepEqual({ ...raw.prepare("SELECT peran, wa, promo FROM kontak").get() }, { peran: "ortu", wa: "6281234567890", promo: 0 });
+  assert.equal((await r("/app", ck)).status, 200);
+  const h = await (await r("/app/admin/pengguna?t=ortu", ck)).text(); assert.ok(h.includes("wa.me/6281234567890") && h.includes("Jangan kirim promosi"));
+  const csv = await (await r("/app/admin/pengguna.csv?t=ortu", ck)).text(); assert.ok(csv.includes(`"'=Bu Sari"`));
+  const bukan = { ...(env as object), ADMIN_EMAILS: "lain@example.invalid" } as never;
+  for (const p of ["/app/admin", "/app/admin/pengguna", "/app/admin/pengguna.csv"]) assert.equal((await r(p, ck, undefined, bukan)).status, 404);
+  assert.ok(csvOrang([]).includes("WhatsApp"));
+});
+test("gambar soal: tabel dan bagan berupa HTML, tidak ada huruf kecil di gambar", () => {
+  let tabel = 0;
+  for (const b of [...PAKET.values()].flat()) { const g = (b.stimulus ?? "") + (b.gambar ?? ""); if (g.includes("tbq")) tabel++;
+    for (const s of g.match(/<svg[\s\S]*?<\/svg>/g) ?? []) { const w = Number(s.match(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+)/)![1]); for (const m of s.matchAll(/font-size="([\d.]+)"/g)) assert.ok(Number(m[1]) * 290 / w >= 13, `${b.id} ${m[1]}/${w}`); } }
+  assert.ok(tabel > 40);
+});

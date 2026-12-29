@@ -16,6 +16,8 @@ export const menuAkun = (csrf: string) => `<li><form method="post" action="/kelu
 export const KONTROL = `<div class="kontrol">${AKUN_TAMU}<button class="hk burger" type="button" aria-label="Buka menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">${garis("M4 7h16M4 12h16M4 17h16")}</button></div><noscript><style>.burger{display:none!important}</style></noscript>`;
 
 const baris = (ic: string, judul: string, ket: string, id = "") => `${garis(ic)}<span class="mt"><b>${judul}</b><small${id ? ` id="${id}"` : ""}>${ket}</small></span>`;
+// Hanya untuk guru yang sudah masuk.
+export const menuAplikasi = `<li><a class="mi" href="/app/guru/aplikasi">${baris("M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z", "Aplikasi guru lainnya", "")}</a></li>`;
 export const PANEL = `<dialog id="menu" class="menu-panel" aria-labelledby="menu-j"><div class="mp"><div class="mp-a"><h2 id="menu-j">Menu</h2><button class="hk" type="button" data-tutup aria-label="Tutup menu">${garis("M6 6l12 12M18 6L6 18")}</button></div>
 <ul><li><a class="mi" href="/">${baris("M4 11l8-7 8 7v9h-5v-6H9v6H4z", "Halaman depan", "")}</a></li>
 <li><button type="button" class="mi" role="switch" aria-checked="false" id="m-gelap" aria-labelledby="m-gelap-j">${garis("M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z")}<span class="mt"><b id="m-gelap-j">Mode gelap</b><small id="m-gelap-k" role="status"></small></span><i class="saklar" aria-hidden="true"></i></button></li>
@@ -60,12 +62,11 @@ export const MENU_JS = `(() => {
   });
   // Tombol Bagikan membuka pilihan aplikasi di HP. Browser yang tidak mendukung: tombolnya disembunyikan, WhatsApp dan Salin tetap ada.
   d0("[data-bagi]").forEach((b) => { if (!navigator.share) { b.hidden = true; return; } b.addEventListener("click", () => navigator.share({ title: "TKA Yuk", text: b.dataset.bagi }).catch(() => {})); });
-  // Pintu admin tersembunyi: ketuk logo 5 kali berturut-turut. Server tetap memeriksa email admin.
   const logo = document.querySelector(".brand");
   if (logo) { let n = 0, jeda = 0; logo.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault(); n++; clearTimeout(jeda);
-    if (n >= 5) { n = 0; location.assign("/app/admin"); return; }
+    if (n >= 5) { n = 0; location.assign("/app/info"); return; }
     jeda = setTimeout(() => { n = 0; location.assign(logo.href); }, 650);
   }); }
   const rel = document.querySelector(".rel"), titik = document.querySelector(".titik");

@@ -24,7 +24,8 @@ test("admin: hanya admin; perbaikan soal tidak mengubah percobaan lama; laporan;
   const bos = await masuk("Bos"), wali = await masuk("Wali");
   raw.prepare("UPDATE users SET email = 'bos@example.invalid' WHERE nama = 'Bos'").run();
   assert.equal((await r("/app/admin", wali.ck)).status, 404);
-  const tamu = await r("/app/admin"); assert.equal(tamu.status, 302); assert.equal(tamu.headers.get("location"), "/masuk?ke=admin");
+  assert.equal((await r("/app/admin")).status, 404); assert.equal((await r("/app/info")).headers.get("location"), "/masuk?ke=info"); assert.equal((await r("/app/info", bos.ck)).headers.get("location"), "/app/admin");
+  assert.ok(!/admin/i.test(await (await r("/app/profil", bos.ck)).text()), "akun admin pun tidak menampilkan panel");
   assert.equal((await r("/app/admin", bos.ck)).status, 200);
 
   const [s1] = PAKET.get("matematika-1")!;

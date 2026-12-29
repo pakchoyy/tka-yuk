@@ -7,7 +7,7 @@ export const privasi = () => appPage({ title: "Kebijakan privasi", active: "prof
 <p class="callout"><b>DRAF.</b> Belum final. TKA Yuk masih uji coba.</p>
 ${bagian("Data yang disimpan di server", [
   "Ulasan yang Anda tulis: nama tampilan, peran, bintang, dan isinya. Ulasan tampil untuk umum di halaman depan dan bisa Anda hapus kapan saja.",
-  "Orang tua atau guru yang masuk: nama, email, dan nomor pengenal akun Google.",
+  "Orang tua atau guru yang masuk: nama, email, nomor pengenal akun Google, peran (orang tua atau guru), dan nomor WhatsApp.",
   "Sesi masuk: kode acak (yang disimpan hanya sidiknya) dan jenis peramban.",
   "Anak: nama panggilan saja, tanpa tanggal lahir, foto, atau sekolah.",
   "Belajar: misi, jawaban benar atau belum, skor latihan, dan waktunya.",
@@ -24,7 +24,9 @@ ${bagian("Data di perangkat", [
 ])}
 ${bagian("Penggunaan dan pihak lain", [
     "Jumlah klik tombol Traktir kopi dihitung per hari, tanpa akun, alamat internet, atau data perangkat.",
-  "Data dipakai hanya untuk masuk dan menyimpan progres belajar. Tidak dijual dan tidak dipakai untuk iklan.",
+  "Data belajar anak dipakai hanya untuk menyimpan progres. Data tidak dijual dan tidak diberikan ke pengiklan.",
+  "Nomor WhatsApp hanya dilihat pengembang, untuk membantu kendala dan memberi kabar tentang TKA Yuk. Info aplikasi lain hanya dikirim kalau Anda mencentang izinnya, dan izin itu bisa dicabut di Akun, Data diri.",
+  "Halaman guru memuat tautan ke aplikasi lain buatan pengembang. Tautan itu tidak membawa data Anda.",
   "Guru hanya melihat nama panggilan, progres misi, dan skor tryout anak yang orang tuanya memasukkan kode kelas dan menyetujui. Orang tua bisa keluar dari kelas kapan saja.",
   "Server dan database memakai Cloudflare. Masuk akun memakai Google.",
 ])}

@@ -54,7 +54,7 @@ export function pasangUlasan(app: Hono<{ Bindings: Env }>) {
   app.get("/app/admin/ulasan", async (c) => {
     const s = await siapa(c); if (!s?.admin) return c.text("Tidak ditemukan", 404);
     const r = (await s.db.prepare("SELECT * FROM reviews ORDER BY dibuat_pada DESC LIMIT 100").all()).results as unknown as Ulasan[];
-    return c.html(adminPage("Ulasan", "diskusi", `<style>${ULASAN_CSS}</style><h1>Ulasan</h1><p>Ulasan baru langsung tampil di halaman depan. Sembunyikan yang tidak pantas.</p>${r.length ? r.map((u) => `<section>${kartuUlasan(u)}<form method="post" action="/app/admin/ulasan/${esc(u.user_id)}" style="margin-top:10px"><input type="hidden" name="csrf" value="${s.csrf}"><button class="btn block" type="submit">${u.disembunyikan_pada ? "Tampilkan lagi" : "Sembunyikan"}</button></form></section>`).join("") : "<p>Belum ada ulasan.</p>"}`));
+    return c.html(adminPage("Ulasan", "", `<style>${ULASAN_CSS}</style><h1>Ulasan</h1><p>Ulasan baru langsung tampil di halaman depan. Sembunyikan yang tidak pantas.</p>${r.length ? r.map((u) => `<section>${kartuUlasan(u)}<form method="post" action="/app/admin/ulasan/${esc(u.user_id)}" style="margin-top:10px"><input type="hidden" name="csrf" value="${s.csrf}"><button class="btn block" type="submit">${u.disembunyikan_pada ? "Tampilkan lagi" : "Sembunyikan"}</button></form></section>`).join("") : "<p>Belum ada ulasan.</p>"}`));
   });
   app.post("/app/admin/ulasan/:id", async (c) => {
     const s = await siapa(c); if (!s?.admin || !sah(c, s.csrf, await c.req.parseBody())) return c.text("Ditolak", 403);

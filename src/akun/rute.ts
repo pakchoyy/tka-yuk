@@ -4,7 +4,7 @@ import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { Env } from "../env";
 import { bacaSesi, buatSesi, cabutSemua, cabutSesi, csrfDari, idBaru, upsertPengguna, type Pengguna } from "../auth/sesi";
 import { bersihkanProfilTerhapus, buatAnak, bolehBaca, daftarAnak, hapusAnak, periksaKiriman, progresAnak, simpanKiriman, simpanMisi } from "./repo";
-import { adalahAdmin } from "../admin/rute";
+import { kontakDari, simpanKontak } from "./kontak";
 import { mulaiGoogle, selesaiGoogle } from "../auth/google";
 import { layarGoogleGagal, layarGoogleBelum, layarImpor, layarMasuk, layarProfil } from "./layar";
 import { COOKIE_BUKU, bacaBuku } from "../app/buku";
@@ -42,7 +42,7 @@ const tanpaDb = (c: C) => c.text("Akun belum diaktifkan", 503);
 const ke = (c: C, url: string) => c.redirect(url, 302);
 
 // Tujuan setelah masuk: daftar tetap, jadi tidak bisa dipakai mengalihkan ke situs lain.
-const TUJUAN: Record<string, string> = { ortu: "/app", guru: "/app/guru", kelas: "/app/kelas", admin: "/app/admin", diskusi: "/app/diskusi", kendala: "/app/diskusi?ruang=kendala", paket: "/app/paket", tryout: "/app/tryout", ulasan: "/app/ulasan", peta: "/app/peta" };
+const TUJUAN: Record<string, string> = { ortu: "/app", guru: "/app/guru", kelas: "/app/kelas", info: "/app/info", diskusi: "/app/diskusi", kendala: "/app/diskusi?ruang=kendala", paket: "/app/paket", tryout: "/app/tryout", ulasan: "/app/ulasan", peta: "/app/peta" };
 const tujuan = (c: C, k: string | undefined) => (k && Object.hasOwn(TUJUAN, k) ? TUJUAN[k] : berandaRuang(adaRuang(getCookie(c, "ruang")) ?? "keluarga"));
 const setelahMasuk = (c: C) => { const t = tujuan(c, getCookie(c, "ke")); deleteCookie(c, "ke", { path: "/" }); return t; };
 async function masukkan(c: C, userId: string, now: number) {
@@ -111,6 +111,8 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     const now = Date.now(); let id: string;
     try { id = await upsertPengguna(c.env.DB, { sub: `dev:${nama.toLowerCase()}`, email: "dev@example.invalid", nama }, now); }
     catch (e) { if (e instanceof Error && e.message === "akun-tidak-aktif") return c.text("Akun ini sedang tidak aktif. Hubungi admin.", 403); throw e; }
+    // "baru=1" meniru akun baru yang belum mengisi data diri.
+    if (f.baru !== "1" && !(await kontakDari(c.env.DB, id))) await simpanKontak(c.env.DB, id, { peran: /guru/i.test(nama) || getCookie(c, "ke") === "guru" ? "guru" : "ortu", wa: "6281200000000", promo: 0 }, now);
     await masukkan(c, id, now);
     return ke(c, setelahMasuk(c));
   });
@@ -121,7 +123,7 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     if (semua) await cabutSemua(m.db, m.user.id); else await cabutSesi(m.db, m.token);
     deleteCookie(c, COOKIE_SESI, { path: "/" });
     deleteCookie(c, COOKIE_ANAK, { path: "/" });
-    return ke(c, f.ke === "admin" ? "/masuk?ke=admin" : "/app/profil");
+    return ke(c, f.ke === "info" ? "/masuk?ke=info" : "/app/profil");
   };
   app.post("/keluar", keluar(false));
   app.post("/keluar/semua", keluar(true));
@@ -129,8 +131,8 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
   app.get("/app/profil", async (c) => {
     const tema = getCookie(c, "tema") ?? (getCookie(c, "ruang") === "guru" ? "ungu" : "teal"), gelap = getCookie(c, "mode") === "gelap"; 
     if (!c.env.DB) return c.html(layarProfil({ dbAktif: false, devLogin: false, pengguna: null, csrf: "", tema, gelap }));
-    const m = await muat(c);
-    return c.html(layarProfil({ dbAktif: true, devLogin: c.env.DEV_LOGIN === "1", pengguna: m.user, csrf: m.csrf, ruang: adaRuang(getCookie(c, "ruang")) ?? "keluarga", admin: !!m.user && adalahAdmin(c.env, m.user.email), tema, gelap }));
+    const m = await muat(c), kontak = m.user ? await kontakDari(m.db, m.user.id) : undefined;
+    return c.html(layarProfil({ dbAktif: true, devLogin: c.env.DEV_LOGIN === "1", pengguna: m.user, csrf: m.csrf, ruang: kontak ? (kontak.peran === "guru" ? "guru" : "keluarga") : adaRuang(getCookie(c, "ruang")) ?? "keluarga", wa: kontak?.wa, tema, gelap }));
   });
   // Alamat lama: dulu ada pilihan ruang dan beranda orang tua tersendiri.
   app.get("/app/ruang", (c) => ke(c, berandaRuang(adaRuang(getCookie(c, "ruang")) ?? "keluarga")));

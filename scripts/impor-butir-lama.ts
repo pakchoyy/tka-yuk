@@ -1,4 +1,5 @@
 // Mengubah 180 butir latihan lama (enam paket CBT Yuk) menjadi seed item_versions berstatus DRAFT (belum terbit).
+// PENTING: seed/butir-lama.json sudah diolah scripts/gambar/ubah.cjs (tabel dan diagram). Jangan impor ulang tanpa menjalankannya lagi.
 // Jalankan dari akar repo:
 //   node --experimental-strip-types --no-warnings --import ./test/register.mjs tka-yuk/scripts/impor-butir-lama.ts
 // Keluaran: tka-yuk/seed/butir-lama.json. Tidak menulis ke database; Tahap 3 yang memuatnya ke D1.

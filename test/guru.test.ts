@@ -50,20 +50,24 @@ test("ruang: tiap peran punya menu sendiri, bisa diganti, dan kode kelas diingat
   const r = (path: string, cookie = "", form?: Record<string, string>) => app.request(HOST + path, { method: form ? "POST" : "GET", headers: { cookie, ...(form ? { origin: HOST, "content-type": "application/x-www-form-urlencoded" } : {}) }, body: form && new URLSearchParams(form).toString() }, env);
   const kuki = (x: Response, n: string) => x.headers.getSetCookie().find((c) => c.startsWith(n + "="))?.split(";")[0] ?? "";
   const menu = (h: string) => [...h.match(/<nav class="tabs[\s\S]*?<\/nav>/)![0].matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]).join(",");
-  const ck = kuki(await r("/auth/dev", "", { nama: "Bu Sari" }), "sesi"), t = async (p: string, c = ck) => (await r(p, c)).text();
-  assert.equal(menu(await t("/app/guru")), "Kelas,Soal,Tanya,Traktir,Akun");
+  const ck = kuki(await r("/auth/dev", "", { nama: "Bu Sari" }), "sesi"), gk = kuki(await r("/auth/dev", "", { nama: "Pak Guru" }), "sesi"), t = async (p: string, c = ck) => (await r(p, c)).text();
+  assert.equal(menu(await t("/app/guru", gk)), "Kelas,Soal,Tanya,Traktir,Akun");
   assert.equal(menu(await t("/app")), "Beranda,Petualangan,Tryout,Traktir,Akun");
-  assert.equal(kuki(await r("/app/guru", ck), "ruang"), "ruang=guru");
-  assert.ok((await t("/app/profil", ck + "; ruang=guru")).includes('class="lencana">Guru'));
-  assert.equal(menu(await t("/traktir", ck + "; ruang=guru")), "Kelas,Soal,Tanya,Traktir,Akun");
-  const akun = await t("/app/profil", ck + "; ruang=anak"); assert.ok(akun.includes("Saya guru") && akun.includes("/app/kelas") && !akun.includes('href="/app/admin"'), "admin hanya untuk admin");
+  assert.equal(kuki(await r("/app/guru", gk), "ruang"), "ruang=guru");
+  assert.ok((await t("/app/profil", gk)).includes('class="lencana">Guru'));
+  assert.equal(menu(await t("/traktir", gk)), "Kelas,Soal,Tanya,Traktir,Akun");
+  const akun = await t("/app/profil", ck + "; ruang=anak"); assert.ok(akun.includes("/app/data") && akun.includes("/app/kelas") && !/admin|\/app\/guru/i.test(akun), "akun orang tua tanpa menu guru");
+  assert.equal(menu(await t("/app/profil", ck + "; ruang=guru")), "Beranda,Petualangan,Tryout,Traktir,Akun", "peran akun mengalahkan cookie lama");
+  assert.equal((await r("/app/guru", ck)).headers.get("location"), "/app/data?jadi=guru");
+  for (const [p, l] of [["/app", "/app/guru"], ["/app/kelas", "/app/guru"], ["/app/tryout", "/app/guru/soal"]]) assert.equal((await r(p, gk)).headers.get("location"), l);
+  assert.ok((await t("/", gk)).includes("Aplikasi guru lainnya") && !(await t("/")).includes("Aplikasi guru lainnya") && (await t("/app/guru/aplikasi", gk)).includes("bantuguruyuk.web.id"));
   // Keluar ada di menu setiap halaman setelah masuk, dengan token; tamu tidak melihatnya.
   const kel = (await t("/")).match(/action="\/keluar"><input type="hidden" name="csrf" value="([0-9a-f]+)"/)!; assert.ok(kel && !(await (await r("/")).text()).includes('action="/keluar"'));
   assert.equal((await r("/app/ortu", ck)).headers.get("location"), "/app"); assert.equal((await r("/app/ruang", ck + "; ruang=guru")).headers.get("location"), "/app/guru");
   assert.equal(menu(await (await r("/app/profil")).text()), "Beranda,Petualangan,Tryout,Traktir,Akun", "tamu melihat menu belajar");
   // Tautan guru: kode tidak hilang walau belum punya profil anak.
   const csrf = (await t("/app")).match(/name="csrf" value="([0-9a-f]+)"/)![1];
-  await r("/app/guru/kelas", ck, { csrf, nama: "6B" }); const kode = (raw.prepare("SELECT kode FROM classes").get() as { kode: string }).kode;
+  await r("/app/guru/kelas", gk, { csrf: (await t("/app/guru", gk)).match(/name="csrf" value="([0-9a-f]+)"/)![1], nama: "6B" }); const kode = (raw.prepare("SELECT kode FROM classes").get() as { kode: string }).kode;
   const x = await r(`/app/kelas?kode=${kode}`, ck); assert.equal(x.headers.get("location"), "/app"); assert.equal(kuki(x, "kode"), `kode=${kode}`);
   const y = await r("/app/anak", `${ck}; kode=${kode}`, { csrf, nama: "Dika" }); assert.equal(y.headers.get("location"), "/app/kelas");
   assert.ok((await t("/app/kelas", `${ck}; kode=${kode}; ${kuki(y, "anak")}`)).includes("Setuju dan gabung"));

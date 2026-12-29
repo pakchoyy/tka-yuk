@@ -40,11 +40,11 @@ test("ulasan: hanya yang masuk, langsung tampil, aman dari HTML dan tautan, admi
 test("salah akun di pintu admin: diberi tahu emailnya sendiri, bisa ganti akun; misi dibagi tahap; dua mapel selalu tampil", async () => {
   const { d1 } = fakeTkaDb(), env = { DB: d1, DEV_LOGIN: "1", SITE_URL: HOST, ADMIN_EMAILS: "lain@example.invalid" } as never;
   const ck = (await app.request(HOST + "/auth/dev", { method: "POST", headers: { origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: "nama=Leo" }, env)).headers.getSetCookie().find((x) => x.startsWith("sesi="))!.split(";")[0];
-  const g = await app.request(HOST + "/app/admin", { headers: { cookie: ck } }, env), h = await g.text();
-  assert.equal(g.status, 404); assert.ok(h.includes("Akun ini bukan admin") && !h.includes("lain@example.invalid"));
+  const g = await app.request(HOST + "/app/info", { headers: { cookie: ck } }, env), h = await g.text();
+  assert.equal(g.status, 404); assert.ok(h.includes("Halaman tidak ada") && h.includes("Ganti akun") && !/admin/i.test(h));
   const csrf = h.match(/name="csrf" value="([0-9a-f]+)"/)![1];
-  const k = await app.request(HOST + "/keluar", { method: "POST", headers: { cookie: ck, origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: `csrf=${csrf}&ke=admin` }, env);
-  assert.equal(k.headers.get("location"), "/masuk?ke=admin");
+  const k = await app.request(HOST + "/keluar", { method: "POST", headers: { cookie: ck, origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: `csrf=${csrf}&ke=info` }, env);
+  assert.equal(k.headers.get("location"), "/masuk?ke=info");
   for (const l of LOKASI) { const b = bagian(l), k = b.flatMap(kunciBagian); assert.ok(b.length >= 2 && b.length <= 3, l.id); assert.ok(b.every((x) => x.misi.length && x.misi.length <= 11), l.id); assert.equal(new Set(k).size, k.length); assert.equal(k.length, rinci(l, new Map()).total, "tidak ada misi yang hilang"); }
   assert.equal(urlBagian("membaca-data", 14), "/app/tempat/danau/3");
   const m = kemampuan(new Map([["Data", { b: 1, t: 4 }]])); assert.ok(m.includes("25%") && m.includes("Belum ada tryout Bahasa Indonesia"));

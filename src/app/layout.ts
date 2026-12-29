@@ -1,4 +1,5 @@
 // Kerangka aplikasi Tahap 1: strip "Contoh data", bilah bawah (HP) atau rel samping (layar lebar), tanpa login, tanpa JavaScript.
+import { GAMBAR_CSS } from "../tryout/gambar-css";
 import { TOKENS_CSS, TEMA_CSS, FONT_STACK } from "../tokens";
 import { HEAD_IKON } from "../ikon";
 import { esc } from "../util";
@@ -111,6 +112,7 @@ main{overflow-wrap:anywhere}main>.peta,main>.lokasi{margin-top:16px}.chip,p>.sta
 .idx{list-style:none;margin:0;padding:0;display:grid;gap:14px}.idx a{display:block;text-decoration:none}.idx .card{display:block;transition:transform .1s,box-shadow .1s;padding:14px 18px}.idx a:active .card{transform:translateY(3px);box-shadow:0 0 0 var(--shd)}.idx b{display:block;font-size:17px}
 .langkah{display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;margin:0;padding:0;font-size:13.5px;font-weight:800;color:var(--mut)}.langkah li{display:flex;align-items:center;gap:6px;min-height:28px}.langkah li span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--rule);color:var(--fg);font-size:12.5px}.langkah li[aria-current=step]{color:var(--pri)}.langkah li[aria-current=step] span{background:var(--pri);color:var(--pri-ink)}
 .stim{margin:0 0 14px;padding:14px 16px;border-radius:var(--r1);background:var(--pri-soft);color:var(--fg);font-weight:500}.stim p{margin:0}
+${GAMBAR_CSS}
 hr{border:0;border-top:1px solid var(--rule);margin:18px 0}
 main ul{margin:0;padding-left:22px}main .sw{padding-left:0}
 .warna{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;list-style:none;margin:0;padding:0}.warna a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 8px;border-radius:var(--rp);background:var(--surface);box-shadow:var(--sh);text-decoration:none;font-weight:800}.warna i{display:block;width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 3px var(--surface),0 0 0 2px var(--c)}.warna a[aria-current=true]{box-shadow:inset 0 0 0 3px var(--pri),var(--sh)}
@@ -128,7 +130,7 @@ main ul{margin:0;padding-left:22px}main .sw{padding-left:0}
 
 export type PageOpts = { title: string; active: Tab; body: string; wide?: boolean; nav?: boolean; ujian?: boolean };
 
-const NAV_ADMIN = [["", "Ringkasan", "dasbor"], ["soal", "Soal", "latihan"], ["diskusi", "Diskusi", "obrol"], ["slide", "Gambar", "gambar"], ["video", "Video", "video"], ["bayar", "Bayar", "koin"]] as const;
+const NAV_ADMIN = [["", "Beranda", "dasbor"], ["pengguna", "Pengguna", "profil"], ["soal", "Soal", "latihan"], ["slide", "Gambar", "gambar"], ["video", "Video", "video"], ["bayar", "Bayar", "koin"]] as const;
 // Halaman admin: menu sendiri, tanpa menu anak, dengan tombol kembali ke aplikasi.
 export function adminPage(title: string, aktif: (typeof NAV_ADMIN)[number][0], body: string): string {
   const tabs = NAV_ADMIN.map(([k, l, ic]) => `<a href="/app/admin${k && `/${k}`}"${k === aktif ? ' aria-current="page"' : ""}>${icon(ic)}<span>${l}</span></a>`).join("");

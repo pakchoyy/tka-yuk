@@ -8,6 +8,7 @@ import { appPage, icon } from "../app/layout";
 import { MISI } from "../app/konten";
 import { JUDUL, KODE } from "../kampung/data";
 import { esc } from "../util";
+import { layarAplikasi } from "./aplikasi";
 import { kartuJadwal } from "../jadwal";
 import { materiOleh } from "../materi/isi";
 import { PAKET, namaPaket, pembaca } from "../tryout/inti";
@@ -44,6 +45,7 @@ export function pasangGuru(app: Hono<{ Bindings: Env }>) {
 ${k.length ? `<style>.dkelas{list-style:none;margin:0;display:grid;gap:12px}main .dkelas{padding:0}.dkelas a{display:flex;align-items:center;gap:12px;min-height:84px;padding:14px 16px;border-radius:22px;background:var(--surface);box-shadow:var(--sh);text-decoration:none}.dkelas a:active{transform:scale(.98)}.dkelas span{flex:1;min-width:0}.dkelas b{display:block;font-size:19px;line-height:1.3}.dkelas small{display:block;margin-top:2px;color:var(--mut);font-size:14.5px}</style><ul class="dkelas">${k.map((x) => `<li><a href="/app/guru/kelas/${x.id}"><span><b>${esc(x.nama)}</b><small>${jumlah.get(x.id) ?? 0} siswa · kode ${x.kode}</small></span>${icon("panah")}</a></li>`).join("")}</ul>${k.length < MAKS_KELAS ? `<details><summary>Buat kelas lain</summary><div style="padding:4px 16px 16px">${buat}</div></details>` : `<p class="callout">Sudah ${MAKS_KELAS} kelas.</p>`}`
   : `<p>Tiga langkah untuk mulai:</p>${buat}<section class="card"><h2>2. Kirim kodenya ke orang tua</h2><p>Setelah kelas jadi, ada tombol untuk mengirim pesan lewat WhatsApp.</p></section><section class="card"><h2>3. Pantau hasil siswa</h2><p>Lihat skor tryout dan materi yang perlu diperdalam, per siswa dan sekelas.</p></section>`}`));
   });
+  app.get("/app/guru/aplikasi", async (c) => (c.env.DB && await siapa(c) ? c.html(layarAplikasi()) : c.redirect("/masuk?ke=guru", 302)));
   app.get("/app/guru/panduan", async (c) => {
     if (!c.env.DB) return c.redirect("/app/profil", 302);
     if (!(await siapa(c))) return c.redirect("/masuk?ke=guru", 302);
