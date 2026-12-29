@@ -54,7 +54,7 @@ app.use("*", async (c, next) => {
   if (user) html = html.replace(AKUN_TAMU, () => akunMasuk(user.nama, esc)).replace(AJAKAN_TAMU[0], AJAKAN_MASUK[0]).replace(AJAKAN_TAMU[1], AJAKAN_MASUK[1]);
   c.res = new Response(html, c.res);
 });
-app.get("/js/menu.js", (c) => c.body(MENU_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=300" }));
+app.get("/js/menu.js", (c) => c.body(MENU_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-cache" }));
 
 app.get("/img/tempat.webp", (c) => c.body(tempat, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/img/peta-mtk.webp", (c) => c.body(petaMtk, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));

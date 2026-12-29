@@ -21,7 +21,7 @@ export const PANEL = `<dialog id="menu" class="menu-panel" aria-labelledby="menu
 <li><a class="mi" href="/traktir">${baris("M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3c-1 1.5 1 2.5 0 4M11.5 3c-1 1.5 1 2.5 0 4", "Traktir kopi", "")}</a></li></ul></div></dialog><script src="/js/menu.js" defer></script>`;
 
 export const KEPALA_CSS = `
-.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;flex:none}.mark{width:36px;height:36px}.tulisan{display:block;height:30px;width:auto}
+.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;flex:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.mark{width:36px;height:36px}.tulisan{display:block;height:30px;width:auto}
 .kontrol{display:flex;align-items:center;gap:2px;margin-left:auto;margin-right:-11px}
 .hk{display:flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:0 6px;border:0;border-radius:12px;background:none;color:var(--fg);font:inherit;font-size:15px;line-height:1.2;font-weight:700;text-decoration:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.hk svg{display:block}.hk:active,.mi:active{opacity:.6}
 .hk:focus-visible,.mi:focus-visible,.brand:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:12px}
@@ -48,7 +48,7 @@ export const MENU_JS = `(() => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault(); n++; clearTimeout(jeda);
     if (n >= 5) { n = 0; location.assign("/app/admin"); return; }
-    jeda = setTimeout(() => { n = 0; location.assign(logo.href); }, 450);
+    jeda = setTimeout(() => { n = 0; location.assign(logo.href); }, 650);
   }); }
   const rel = document.querySelector(".rel"), titik = document.querySelector(".titik");
   if (rel && titik) {

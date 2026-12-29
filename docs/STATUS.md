@@ -338,3 +338,4 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Ketuk logo di header 5 kali berturut-turut (jeda < 0,45 detik) membuka /app/admin. Satu ketukan tetap ke tujuan biasa (halaman depan atau Dasbor), dengan jeda 0,45 detik.
 - Hak admin tetap diperiksa server dari ADMIN_EMAILS: tamu diarahkan ke /masuk?ke=admin lalu kembali ke panel; akun bukan admin mendapat 404.
 - 47 tes lulus, sudah tayang.
+- Perbaikan pintu admin: ADMIN_EMAILS dipasang ulang (choiruddin2410@gmail.com); logo diberi touch-action:manipulation supaya ketukan cepat tidak dibaca zoom; jeda antar-ketukan 0,65 detik; /js/menu.js tidak lagi disimpan lama di HP (no-cache).
