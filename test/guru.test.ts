@@ -91,6 +91,7 @@ test("guru: kelas baru langsung dibuka, nama salah diberi tahu, soal dan kunci t
 test("layar pembuka hanya sekali tiap kali dibuka", async () => {
   const a = await app.request(HOST + "/", {}, {} as never), t = await a.text();
   assert.ok(t.includes("Bantu Persiapan TKA") && /TKA Yuk by <svg[\s\S]*?<\/svg> pak\.choyy/.test(t));
-  assert.ok(a.headers.getSetCookie().some((c) => c.startsWith("buka=1") && !/max-age|expires/i.test(c)));
+  assert.ok(a.headers.getSetCookie().some((c) => c.startsWith("buka=1") && /max-age=10800/i.test(c)));
   assert.ok(!(await (await app.request(HOST + "/", { headers: { cookie: "buka=1" } }, {} as never)).text()).includes('class="buka"'));
+  const sw = await app.request(HOST + "/sw.js", {}, {} as never); assert.match(sw.headers.get("content-type")!, /javascript/); assert.ok((await sw.text()).includes("Bantu Persiapan TKA"));
 });

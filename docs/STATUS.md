@@ -430,3 +430,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 ## Batas tanpa masuk
 - Tamu: tryout paket 1 dan 2 tiap mapel (`TAMU_BEBAS`), misi pertama dan kedua tiap mapel (`MISI_TAMU`). Sisanya dialihkan server ke `/masuk`. Penjelasan bergambar tetap terbuka.
 - Halaman depan menampilkan tombol "Akun" bila sesi masih berlaku, "Masuk" bila tidak.
+
+## Layar pembuka langsung dari perangkat
+- `/sw.js` menyajikan layar pembuka saat aplikasi terpasang baru dibuka (hanya `/app`, tanpa halaman asal, tanpa jendela lain), sekitar 2,6 detik. Halaman lain tidak disimpan. Dari browser: 3 detik, muncul lagi setelah 3 jam.
+- Layar ikon bawaan Android tidak bisa dihapus dari kode, hanya dipersingkat. Belum dicoba di HP sungguhan.

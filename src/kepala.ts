@@ -62,6 +62,7 @@ export const MENU_JS = `(() => {
   });
   // Tombol Bagikan membuka pilihan aplikasi di HP. Browser yang tidak mendukung: tombolnya disembunyikan, WhatsApp dan Salin tetap ada.
   d0("[data-bagi]").forEach((b) => { if (!navigator.share) { b.hidden = true; return; } b.addEventListener("click", () => navigator.share({ title: "TKA Yuk", text: b.dataset.bagi }).catch(() => {})); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
   const logo = document.querySelector(".brand");
   if (logo) { let n = 0, jeda = 0; logo.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -171,4 +172,19 @@ export const MENU_JS = `(() => {
 })();`;
 
 // Layar pembuka: sekali tiap kali aplikasi dibuka (cookie sesi). Hilang sendiri lewat CSS, jadi tidak menahan halaman; tidak tampil bila gerak dikurangi.
-export const PEMBUKA = `<div class="buka" aria-hidden="true"><style>.buka{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px calc(28px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--fg);text-align:center;visibility:hidden;opacity:0;animation:buka 1.8s ease-out}.buka .bi{margin:auto 0;display:grid;justify-items:center;gap:16px;animation:bukai .45s cubic-bezier(.2,.8,.3,1)}.buka .mark{width:92px;height:92px}.buka .tulisan{height:52px}.buka p{margin:0;font-size:18px;font-weight:700;line-height:1.4}.buka .by{display:flex;align-items:center;gap:7px;font-size:15px;color:var(--mut)}@keyframes buka{0%,82%{visibility:visible;opacity:1}100%{visibility:hidden;opacity:0}}@keyframes bukai{from{transform:scale(.9);opacity:0}}@media(prefers-reduced-motion:reduce){.buka{animation:none}}@media print{.buka{display:none}}</style><div class="bi">${MARK}${TULISAN}<p>Bantu Persiapan TKA</p></div><p class="by">TKA Yuk by <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.5 2h-3.4v13.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6z"/></svg> pak.choyy</p></div>`;
+export const PEMBUKA = `<div class="buka" aria-hidden="true"><style>.buka{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px calc(28px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--fg);text-align:center;visibility:hidden;opacity:0;animation:buka 3s ease-out}.buka .bi{margin:auto 0;display:grid;justify-items:center;gap:16px;animation:bukai .45s cubic-bezier(.2,.8,.3,1)}.buka .mark{width:92px;height:92px}.buka .tulisan{height:52px}.buka p{margin:0;font-size:18px;font-weight:700;line-height:1.4}.buka .by{display:flex;align-items:center;gap:7px;font-size:15px;color:var(--mut)}@keyframes buka{0%,88%{visibility:visible;opacity:1}100%{visibility:hidden;opacity:0}}@keyframes bukai{from{transform:scale(.9);opacity:0}}@media(prefers-reduced-motion:reduce){.buka{animation-timing-function:step-end}.buka .bi{animation:none}}@media print{.buka{display:none}}</style><div class="bi">${MARK}${TULISAN}<p>Bantu Persiapan TKA</p></div><p class="by">TKA Yuk by <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.5 2h-3.4v13.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6z"/></svg> pak.choyy</p></div>`;
+
+// Aplikasi terpasang yang baru dibuka: layar pembuka disajikan langsung dari HP, jadi layar ikon bawaan Android cepat berganti.
+// Selebihnya semua halaman tetap langsung dari server; tidak ada isi yang disimpan.
+export const LAMA_BUKA = 2600;
+const HAL_BUKA = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FBF3E1"><title>TKA Yuk</title><style>:root{--bg:#FBF3E1;--fg:#1F3B36;--mut:#4F6661;--wm-tka:#0B4F4A;--wm-yuk:#C75B00}[data-mode=gelap]{--bg:#141F1D;--fg:#F3EBD6;--mut:#B5C4BE;--wm-tka:#F3EBD6;--wm-yuk:#FFB53D}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,sans-serif}body .buka{visibility:visible;opacity:1;animation:none}</style></head><body>${PEMBUKA}<script>if(/(^|; )mode=gelap/.test(document.cookie))document.documentElement.dataset.mode="gelap";document.cookie="buka=1; path=/; max-age=10800; SameSite=Lax; Secure";setTimeout(function(){location.replace("/app")},${LAMA_BUKA})</script></body></html>`;
+export const SW_JS = `const HAL = ${JSON.stringify(HAL_BUKA)};
+addEventListener("install", () => skipWaiting());
+addEventListener("activate", (e) => e.waitUntil(clients.claim()));
+addEventListener("fetch", (e) => {
+  const r = e.request, u = new URL(r.url);
+  // Hanya pembukaan baru: tanpa halaman asal dan belum ada jendela lain.
+  if (r.mode !== "navigate" || r.method !== "GET" || r.referrer || u.pathname !== "/app" || u.search || r.cache === "reload" || r.cache === "no-cache") return;
+  e.respondWith(clients.matchAll({ type: "window", includeUncontrolled: true }).then((w) => w.some((x) => x.id !== e.resultingClientId && x.url !== "about:blank") ? fetch(r) : new Response(HAL, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } })));
+});
+`;

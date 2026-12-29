@@ -39,7 +39,7 @@ import pv9 from "./img/pv-9.webp";
 import dunia from "./img/dunia.webp"; // ikut Worker (aturan Data di wrangler.toml), turunan peta tanpa tulisan
 import { atur } from "./bayar/inti";
 import { SITE, esc } from "./util";
-import { AKUN_TAMU, MENU_AKUN, MENU_JS, PEMBUKA, akunMasuk, menuAkun } from "./kepala";
+import { AKUN_TAMU, MENU_AKUN, MENU_JS, PEMBUKA, SW_JS, akunMasuk, menuAkun } from "./kepala";
 import { bacaSesi, csrfDari } from "./auth/sesi";
 import { bolehBaca, bersihkanProfilTerhapus, daftarAnak, progresAnak } from "./akun/repo";
 import { beranda, peta } from "./app/screens";
@@ -79,9 +79,10 @@ app.use("*", async (c, next) => {
   }
   if (buka) html = html.replace(/<body[^>]*>/, (m) => m + PEMBUKA);
   c.res = new Response(html, c.res);
-  if (buka) setCookie(c, "buka", "1", { path: "/", sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });
+  if (buka) setCookie(c, "buka", "1", { path: "/", maxAge: 10800, sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });
   if (app && user && tetap && getCookie(c, "ruang") !== ruang) setCookie(c, "ruang", ruang, { path: "/", maxAge: 31536000, sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });
 });
+app.get("/sw.js", (c) => c.body(SW_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-cache" }));
 app.get("/js/menu.js", (c) => c.body(MENU_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-cache" }));
 
 app.get("/font/baloo.woff2", (c) => c.body(baloo, 200, { "Content-Type": "font/woff2", "Cache-Control": "public, max-age=31536000, immutable" }));
