@@ -18,7 +18,7 @@ export const PANEL = `<dialog id="menu" class="menu-panel" aria-labelledby="menu
 <li><a class="mi" href="/app/diskusi">${baris("M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5", "Diskusi &amp; Bantuan", "")}</a></li>
 <li><a class="mi" href="${GROUP}" target="_blank" rel="noopener">${baris("M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.4zM9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2z", "Grup WA dukungan", "")}</a></li>
 <li><button type="button" class="mi" id="m-instal" aria-describedby="m-instal-k">${baris("M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14", "Instal aplikasi", "", "m-instal-k")}</button><div id="m-cara" class="cara-instal" role="status"></div></li>
-<li><a class="mi" href="/app/paket">${baris("M4 8l4.5 4L12 5l3.5 7L20 8l-1.5 10h-13z", "Akses Pro", "")}</a></li></ul></div></dialog><script src="/js/menu.js" defer></script>`;
+<li><a class="mi" href="/traktir">${baris("M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3c-1 1.5 1 2.5 0 4M11.5 3c-1 1.5 1 2.5 0 4", "Traktir kopi", "")}</a></li></ul></div></dialog><script src="/js/menu.js" defer></script>`;
 
 export const KEPALA_CSS = `
 .brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;flex:none}.mark{width:36px;height:36px}.tulisan{display:block;height:30px;width:auto}

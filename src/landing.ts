@@ -179,7 +179,7 @@ ${HEAD_IKON}
 <div>${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></section>
 </main></div>
 <svg class="bukit" viewBox="0 0 400 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path class="b1" fill="#BFE3C6" d="M-900 100V62Q-550 36-200 62Q-120 30-40 56T120 46 280 50 440 40 600 60 950 74 1300 60V100Z"/><path class="b2" fill="#8CCB9B" d="M-900 100V80Q-550 90-200 80Q-90 52 30 74T240 66 430 72 600 64 950 76 1300 70V100Z"/><g id="r"><path fill="#FFF3D0" d="M92 58h26v18H92z"/><path fill="#C2552D" d="M86 60 105 44l19 16z"/><path fill="#8A4B2A" d="M102 66h7v10h-7z"/></g><use href="#r" x="34" y="3"/><use href="#r" x="188" y="-1"/><path stroke="#8A4B2A" stroke-width="2" d="M176 72V38"/><path fill="#D7263D" d="M177 38h18v6h-18z"/><path fill="#fff" d="M177 44h18v6h-18z"/><g fill="#3E8E5A"><circle cx="64" cy="58" r="11"/><circle cx="246" cy="52" r="12"/><circle cx="330" cy="58" r="10"/><path d="M62 60h4v16h-4zM244 54h4v18h-4zM328 60h4v14h-4z"/></g><path style="fill:var(--kaki)" d="M-900 101V92H-200Q-60 78 80 90T330 86 600 90H1300V101Z"/></svg><footer><div class="wrap">${merek("/", "TKA Yuk, beranda")}
-<nav aria-label="Tautan bawah"><a href="/tentang">Tentang</a><a href="/ketentuan">Ketentuan pengguna</a><a href="/privasi">Privasi</a></nav>
+<nav aria-label="Tautan bawah"><a href="/tentang">Tentang</a><a href="/ketentuan">Ketentuan pengguna</a><a href="/privasi">Privasi</a><a href="/traktir">Traktir kopi</a></nav>
 <p class="bot">© TKA Yuk by <a href="${TIKTOK}" target="_blank" rel="noopener" style="display:inline;min-height:0;text-decoration:underline">pak.choyy</a></p></div></footer>
 ${PANEL}</body></html>`;
 }

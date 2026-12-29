@@ -68,3 +68,14 @@ ${bagian("Isi dan layanan", [
   "Saat ini tidak ada yang perlu dibayar.",
 ])}
 ${bagian("Kontak", ["Pertanyaan tentang ketentuan ini: WhatsApp 0815701005745."])}<p class="small muted"><a href="/privasi">Kebijakan privasi</a></p>` });
+
+// Traktir kopi: dukungan sukarela lewat QRIS pemilik. Tidak membuka fitur apa pun dan tidak dicatat aplikasi.
+export const traktir = () => appPage({ title: "Traktir kopi", active: "profil", nav: false, body: `${BALIK}<style>
+.qris{display:block;width:100%;max-width:360px;height:auto;margin:14px auto 0;border-radius:18px;background:#fff;box-shadow:var(--sh)}
+.qaksi{display:grid;gap:10px;max-width:360px;margin:14px auto 0}.langkah-q{margin:0;padding-left:22px}.langkah-q li+li{margin-top:6px}
+</style><h1>Traktir kopi</h1>
+<p>TKA Yuk gratis untuk semua anak, orang tua, dan guru. Kalau terbantu, boleh traktir kopi seikhlasnya untuk Pak Choy, pembuatnya.</p>
+<img class="qris" src="/img/qris.jpg" width="1135" height="1600" alt="Kode QRIS atas nama PAK CHOY KREACY, DIGITAL &amp; KREATIF">
+<div class="qaksi"><a class="btn pri block" href="/img/qris.jpg" download="qris-tka-yuk.jpg">Simpan gambar QRIS</a></div>
+<section class="card"><h2>Caranya</h2><ol class="langkah-q"><li>Simpan gambar QRIS, atau ambil tangkapan layar.</li><li>Buka aplikasi bank atau e-wallet, pilih <b>Bayar</b> atau <b>Scan QRIS</b>, lalu ambil gambar dari galeri.</li><li>Isi nominal seikhlasnya, lalu bayar.</li></ol><p class="small muted">Kalau membuka halaman ini di laptop, pindai QRIS langsung dengan HP.</p></section>
+<p class="small muted">Traktir tidak membuka fitur tambahan dan tidak dicatat di aplikasi. Semua fitur tetap gratis. Terima kasih.</p>` });

@@ -308,9 +308,13 @@ test("tka-yuk: menu berisi empat hal, tema dan Pro jujur di semua halaman", asyn
   for (const p of ["/", "/app", "/masuk", "/privasi"]) {
     const h = await (await get(p)).text(), m = h.slice(h.indexOf('<dialog id="menu"'), h.indexOf("</dialog>"));
     assert.equal((m.match(/<li>/g) ?? []).length, 6, p);
-    for (const t of ["Beranda", "Mode gelap", "Diskusi &amp; Bantuan", "Grup WA dukungan", "Instal aplikasi", "Akses Pro"]) assert.ok(m.includes(t), `${p} ${t}`);
+    for (const t of ["Beranda", "Mode gelap", "Diskusi &amp; Bantuan", "Grup WA dukungan", "Instal aplikasi", "Traktir kopi"]) assert.ok(m.includes(t), `${p} ${t}`);
+    assert.ok(!m.includes("Akses Pro") && m.includes('href="/traktir"'), p);
     const g = await (await app.request(PREVIEW + p, { headers: { cookie: "mode=gelap" } }, { SITE_URL: PROD })).text();
     assert.ok(g.includes('data-mode="gelap"') && g.includes('name="theme-color" content="#141F1D"'), p);
   }
   assert.ok((await (await get("/app/paket")).text()).includes("Belum dijual"));
+  const t = await (await get("/traktir")).text();
+  assert.ok(t.includes('src="/img/qris.jpg"') && t.includes("Semua fitur tetap gratis") && t.includes('download="qris-tka-yuk.jpg"'));
+  const q = await get("/img/qris.jpg"); assert.equal(q.status, 200); assert.equal(q.headers.get("content-type"), "image/jpeg");
 });

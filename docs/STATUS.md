@@ -322,3 +322,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Halaman depan: penanda "Misi pertama" sekarang Kampung Bilangan → /app/misi/MATH-BIL-01 (dulu Pulau Pecahan, padahal letaknya di kampung). Slide bawaan tinggal 2 (gambar utama dan Pulau Pecahan); kode gambar lama yang tidak terpakai dihapus.
 - Dasbor: gambar kecil peta memakai potongan baru yang sama.
 - 47 tes lulus, sudah tayang, dicek langsung di tka-yuk.web.id (390 px).
+
+## Gratis + Traktir kopi (perintah pemilik)
+- Menu "Akses Pro" diganti "Traktir kopi" → halaman `/traktir` berisi QRIS pemilik (berkas JPG asli `src/img/qris.jpg`, tidak diolah; dicek terbaca sama dengan aslinya), tombol simpan gambar, dan cara bayar.
+- Tautan Traktir kopi juga di footer halaman depan dan satu kalimat kecil di halaman hasil tryout. Tidak ada pop-up; tidak di layar soal.
+- Semua fitur tetap gratis; pembayaran di aplikasi tetap MATI (pengaturan admin tidak diubah). Traktir tidak dicatat aplikasi dan tidak membuka fitur.
+- 47 tes lulus, sudah tayang.
