@@ -426,3 +426,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 ## Pintu admin memakai peran di database
 - Akun pemilik ditandai `admin` di `user_roles` (D1), secret ADMIN_EMAILS tetap jadi cadangan. Halaman masuk dari ketukan logo hanya satu tombol.
 - Yuki dihapus dari slide pertama halaman depan, tetap ada di kartu jadwal TKA. Paket terkunci tampil lebih redup untuk tamu. Label DRAF `/ketentuan` dihapus atas persetujuan pemilik.
+
+## Batas tanpa masuk
+- Tamu: tryout paket 1 dan 2 tiap mapel (`TAMU_BEBAS`), misi pertama dan kedua tiap mapel (`MISI_TAMU`). Sisanya dialihkan server ke `/masuk`. Penjelasan bergambar tetap terbuka.
+- Halaman depan menampilkan tombol "Akun" bila sesi masih berlaku, "Masuk" bila tidak.

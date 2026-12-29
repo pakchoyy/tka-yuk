@@ -42,7 +42,7 @@ const tanpaDb = (c: C) => c.text("Akun belum diaktifkan", 503);
 const ke = (c: C, url: string) => c.redirect(url, 302);
 
 // Tujuan setelah masuk: daftar tetap, jadi tidak bisa dipakai mengalihkan ke situs lain.
-const TUJUAN: Record<string, string> = { ortu: "/app", guru: "/app/guru", kelas: "/app/kelas", info: "/app/info", diskusi: "/app/diskusi", kendala: "/app/diskusi?ruang=kendala", paket: "/app/paket", tryout: "/app/tryout", ulasan: "/app/ulasan", peta: "/app/peta" };
+const TUJUAN: Record<string, string> = { ortu: "/app", guru: "/app/guru", kelas: "/app/kelas", info: "/app/info", diskusi: "/app/diskusi", kendala: "/app/diskusi?ruang=kendala", paket: "/app/paket", tryout: "/app/tryout", ulasan: "/app/ulasan", peta: "/app/peta", misi: "/app/peta" };
 const tujuan = (c: C, k: string | undefined) => (k && Object.hasOwn(TUJUAN, k) ? TUJUAN[k] : berandaRuang(adaRuang(getCookie(c, "ruang")) ?? "keluarga"));
 const setelahMasuk = (c: C) => { const t = tujuan(c, getCookie(c, "ke")); deleteCookie(c, "ke", { path: "/" }); return t; };
 async function masukkan(c: C, userId: string, now: number) {

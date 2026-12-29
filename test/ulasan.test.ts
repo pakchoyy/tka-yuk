@@ -32,7 +32,7 @@ test("ulasan: hanya yang masuk, langsung tampil, aman dari HTML dan tautan, admi
   await r(`/app/admin/ulasan/${id}`, ck, { csrf }); assert.ok(!(await depan()).includes('id="ulasan"'));
   await r("/app/ulasan", ck, u); assert.ok(!(await depan()).includes('id="ulasan"'), "tetap tersembunyi walau diubah");
   // Tamu: tiga paket saja; dijaga di server, bukan hanya di tampilan.
-  assert.equal(TAMU_BEBAS.length, 3);
+  assert.equal(TAMU_BEBAS.length, 4);
   for (const p of TAMU_BEBAS) assert.equal((await r(`/app/tryout/${p}`)).status, 200);
   assert.equal((await r("/app/tryout/matematika-3")).headers.get("location"), "/masuk?ke=tryout");
   assert.equal((await r("/app/tryout/matematika-3/mulai", "", { csrf: "tamu" })).headers.get("location"), "/masuk?ke=tryout");

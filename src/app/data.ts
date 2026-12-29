@@ -53,6 +53,14 @@ export const beresBagian = (b: Bagian, p: Progres) => kunciBagian(b).filter((k) 
 export const bagianKini = (l: Lokasi, p: Progres): Bagian => bagian(l).find((b) => beresBagian(b, p) < kunciBagian(b).length) ?? bagian(l)[0];
 export const urlBagian = (slug: string, misi = 1) => { const l = lokasiMateri(slug)!; return `/app/tempat/${l.id}/${bagian(l).find((b) => b.materi === slug && b.misi.includes(misi))?.no ?? 1}`; };
 
+// Tanpa masuk: dua misi pertama tiap mapel. Selebihnya diperiksa di server (perantara di index.ts).
+export const MISI_TAMU = new Set((["Matematika", "Bahasa Indonesia"] as const).flatMap((m) => kunciBagian(bagian(LOKASI.find((l) => l.mapel === m)!)[0]).slice(0, 2)));
+// Kunci misi dari alamat halaman pengerjaan; undefined bila bukan halaman misi.
+export function misiDariAlamat(path: string): string | undefined {
+  const a = /^\/app\/misi\/([^/]+)/.exec(path), b = /^\/app\/latihan\/([^/]+)\/(\d+)\//.exec(path);
+  return a ? a[1] : b ? kunciMisi(b[1], Number(b[2])) : undefined;
+}
+
 // Tamu: nilai misi disimpan ringkas di cookie "mis" ("nomor materi.misi.skor", dipisah "_"). Pemilik akun: di database.
 export const COOKIE_MIS = "mis";
 const URUT = LOKASI.flatMap((l) => l.materi);

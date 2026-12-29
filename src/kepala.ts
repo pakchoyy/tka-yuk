@@ -9,7 +9,7 @@ const garis = (d: string) => `<svg viewBox="0 0 24 24" width="22" height="22" fi
 // Diganti inisial pengguna oleh perantara di index.ts bila sesi masih berlaku.
 export const AKUN_TAMU = `<a class="hk" href="/masuk" aria-label="Masuk">${garis("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0")}<span>Masuk</span></a>`;
 // Sudah masuk: di aplikasi hanya ruang guru yang diberi label; di halaman depan ada ikon akun.
-export const akunMasuk = (guru: boolean, app: boolean) => (app ? (guru ? `<b class="lencana">Guru</b>` : "") : `<a class="siapa" href="/app/profil" aria-label="Akun saya">${garis("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0")}</a>`);
+export const akunMasuk = (guru: boolean, app: boolean) => (app ? (guru ? `<b class="lencana">Guru</b>` : "") : `<a class="siapa" href="/app/profil" aria-label="Akun saya">${garis("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0")}<span>Akun</span></a>`);
 // Isi menu yang hanya ada setelah masuk.
 export const MENU_AKUN = "<!--AKUN-->";
 export const menuAkun = (csrf: string) => `<li><form method="post" action="/keluar"><input type="hidden" name="csrf" value="${csrf}"><button class="mi mi-k" type="submit">${baris("M10 4H5v16h5M14 8l4 4-4 4M18 12H9", "Keluar", "")}</button></form></li>`;
@@ -31,7 +31,7 @@ export const KEPALA_CSS = `
 .kontrol{display:flex;align-items:center;gap:2px;margin-left:auto;margin-right:-11px}
 .hk{display:flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:0 6px;border:0;border-radius:12px;background:none;color:var(--fg);font:inherit;font-size:15px;line-height:1.2;font-weight:700;text-decoration:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.hk svg{display:block}.hk:active,.mi:active{opacity:.6}
 .hk:focus-visible,.mi:focus-visible,.brand:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:12px}
-.siapa{display:grid;place-items:center;width:44px;height:44px;margin-right:4px;border-radius:50%;background:var(--pri);color:var(--pri-ink);font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap;text-decoration:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.siapa:active{opacity:.75}.siapa:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+.siapa{display:inline-flex;align-items:center;gap:5px;padding:0 14px 0 10px;height:44px;margin-right:4px;border-radius:999px;background:var(--pri);color:var(--pri-ink);font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap;text-decoration:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.siapa:active{opacity:.75}.siapa:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
 .menu-panel{position:fixed;inset:calc(60px + env(safe-area-inset-top,0px)) 10px auto auto;width:min(276px,calc(100vw - 20px));max-width:none;height:auto;max-height:calc(100dvh - 80px);margin:0;padding:0;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(8,20,18,.22);background:var(--surface);color:var(--fg);overflow-y:auto;overscroll-behavior:contain}
 .menu-panel[open]{animation:masuk .14s ease-out;transform-origin:top right}.menu-panel::backdrop{background:rgba(8,20,18,.25)}@keyframes masuk{from{opacity:0;transform:scale(.96)}}
 html.terkunci{overflow:hidden}
@@ -42,7 +42,7 @@ html.terkunci{overflow:hidden}
 .mi[aria-disabled=true]{cursor:default}.mi[aria-disabled=true]:active{opacity:1}
 .saklar{flex:none;position:relative;width:52px;height:30px;border-radius:15px;background:var(--mut);transition:background .15s}.saklar::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--surface);transition:transform .15s}[aria-checked=true] .saklar{background:var(--pri)}[aria-checked=true] .saklar::after{transform:translateX(22px)}
 .cara-instal:not(:empty){margin:0 10px 14px;padding:12px 14px;border-radius:12px;background:var(--pri-soft);font-size:15px;line-height:1.5}.cara-instal ol{margin:6px 0 0;padding-left:20px}
-@media(max-width:350px){.hk span{display:none}.tulisan{height:26px}.mark{width:34px;height:34px}}
+@media(max-width:350px){.hk span{display:none}.siapa svg{display:none}.siapa{padding:0 12px;margin-right:0}.tulisan{height:26px}.mark{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.menu-panel[open]{animation:none}.saklar,.saklar::after{transition:none}}
 @media print{.kontrol,.menu-panel{display:none!important}}
 `;

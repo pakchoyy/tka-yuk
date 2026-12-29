@@ -43,7 +43,7 @@ import { AKUN_TAMU, MENU_AKUN, MENU_JS, PEMBUKA, akunMasuk, menuAkun } from "./k
 import { bacaSesi, csrfDari } from "./auth/sesi";
 import { bolehBaca, bersihkanProfilTerhapus, daftarAnak, progresAnak } from "./akun/repo";
 import { beranda, peta } from "./app/screens";
-import { COOKIE_MIS, bacaMis, kunciMisi, misiSelesai, type Progres } from "./app/data";
+import { COOKIE_MIS, bacaMis, kunciMisi, misiSelesai, type Progres, MISI_TAMU, misiDariAlamat } from "./app/data";
 import { riwayatTamu } from "./tryout/tamu";
 import { misiByKode } from "./app/konten";
 import { bukuUlanganku, hitungCek, misiAwal, misiCek, misiContoh, misiHasil, misiLatihan, misiMateri, misiPeriksa } from "./app/misi";
@@ -137,7 +137,7 @@ app.use("/app", gate);
 app.use("/app/*", gate);
 pasangKontak(app);
 // Progres misi: dari akun anak yang dipakai (bila ada), ditambah catatan perangkat yang belum sempat terkirim.
-async function progres(c: Context<{ Bindings: Env }>): Promise<{ p: Progres; nama?: string }> {
+async function progres(c: Context<{ Bindings: Env }>): Promise<{ p: Progres; nama?: string; tamu: boolean }> {
   const p: Progres = new Map(); let nama: string | undefined, sejak = 0;
   const db = c.env?.DB, user = db && await bacaSesi(db, getCookie(c, "sesi"), Date.now());
   const [id, t] = (getCookie(c, "anak") ?? "").split(".");
@@ -149,7 +149,7 @@ async function progres(c: Context<{ Bindings: Env }>): Promise<{ p: Progres; nam
   for (const e of bacaBuku(getCookie(c, COOKIE_BUKU)).filter((x) => x.t >= sejak).reverse()) {
     const l = p.get(e.k); p.set(e.k, e.j === "C" ? { selesai: true, skor: e.v } : l ?? { selesai: false, skor: null });
   }
-  return { p, nama };
+  return { p, nama, tamu: !!db && !user };
 }
 // Setelah masuk ulang, pilihan profil anak hilang: pilih otomatis profil pertama milik wali ini, lalu muat ulang halaman.
 app.use("/app/*", async (c, next) => {
@@ -167,6 +167,12 @@ app.get("/app", async (c) => {
   return c.html(beranda(p, Date.now(), { misi: misiSelesai(p), tryout: sel.length, tinggi: sel.length ? Math.max(...sel.map((x) => x.skor!)) : null }));
 });
 app.get("/app/peta", async (c) => { const { p, nama } = await progres(c); return c.html(peta(p, c.req.query("lihat") === "daftar" ? "daftar" : c.req.query("mapel") === "bi" ? "bi" : "mtk", nama)); });
+// Tamu hanya bisa mengerjakan misi di MISI_TAMU. Tanpa database tidak ada cara masuk, jadi semua terbuka.
+app.use("/app/*", async (c, next) => {
+  const db = c.env?.DB, k = misiDariAlamat(c.req.path);
+  if (db && k && !MISI_TAMU.has(k) && !(await bacaSesi(db, getCookie(c, "sesi"), Date.now()))) return c.redirect("/masuk?ke=misi", 302);
+  await next();
+});
 pasangLatihanSoal(app, progres);
 pasangMateri(app);
 pasangGuru(app);

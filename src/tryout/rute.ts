@@ -240,7 +240,7 @@ const kodeJawab = (j: Jawab) => ([] as number[]).concat(j).join("-");
 const bacaKode = (b: Butir, s: string): Jawab => { const a = s.split("-").map(Number); return b.tipe === "PG" ? a[0] : a; };
 const LCSS = `<style>.ltkep{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-weight:800;color:var(--mut);font-size:15px}.ltkep a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--pri-soft);color:var(--pri);text-decoration:none}.titik{display:flex;gap:6px;margin:0 0 14px}.titik i{flex:1;height:8px;border-radius:8px;background:var(--rule)}.titik i.ok{background:var(--pri);opacity:.45}.titik i.kini{background:var(--pri)}
 .vonis{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border-radius:18px;font-weight:800;font-size:18px}.vonis i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;font-style:normal;font-size:20px}.vonis.ok{background:var(--ok-bg)}.vonis.ok i{background:var(--ok)}.vonis.no{background:var(--bad-bg)}.vonis.no i{background:var(--bad)}.skor{font-size:44px;font-weight:900;margin:4px 0}.nos{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--mut)}.bawahl{display:grid;gap:10px}</style>`;
-export function pasangLatihanSoal(app: Hono<{ Bindings: Env }>, progres: (c: C) => Promise<{ p: Progres }>) {
+export function pasangLatihanSoal(app: Hono<{ Bindings: Env }>, progres: (c: C) => Promise<{ p: Progres; tamu: boolean }>) {
   const latih = (title: string, body: string) => appPage({ title, active: "petualangan", body: CSS + HCSS + LCSS + body });
   async function bank(c: C) {
     const now = Date.now(), semua: Butir[] = [];
@@ -262,13 +262,13 @@ export function pasangLatihanSoal(app: Hono<{ Bindings: Env }>, progres: (c: C) 
     }
     return hasil;
   }
-  app.get("/app/tempat/:id", async (c) => { const l = lokasiOleh(c.req.param("id")); return l ? c.html(layarTempat(l, (await progres(c)).p)) : c.redirect("/app/peta", 302); });
+  app.get("/app/tempat/:id", async (c) => { const l = lokasiOleh(c.req.param("id")); if (!l) return c.redirect("/app/peta", 302); const { p, tamu } = await progres(c); return c.html(layarTempat(l, p, tamu)); });
   app.get("/app/tempat/:id/:no", async (c) => {
     const l = lokasiOleh(c.req.param("id")); if (!l) return c.redirect("/app/peta", 302);
     const bg = bagian(l).find((x) => String(x.no) === c.req.param("no")); if (!bg) return c.redirect(`/app/tempat/${l.id}`, 302);
-    const [topik, kuat, { p }, vid] = await Promise.all([bank(c), kekuatan(c), progres(c), videoMateri(c.env.DB)]);
+    const [topik, kuat, { p, tamu }, vid] = await Promise.all([bank(c), kekuatan(c), progres(c), videoMateri(c.env.DB)]);
     const lemah = new Map([...kuat].filter(([, v]) => v.b / v.t < 0.6).map(([k, v]) => [k, Math.round((100 * v.b) / v.t)]));
-    return c.html(layarBagian(l, bg, p, new Map([...topik].map(([k, t]) => [k, t.set.length])), lemah, new Set(vid.keys())));
+    return c.html(layarBagian(l, bg, p, new Map([...topik].map(([k, t]) => [k, t.set.length])), lemah, new Set(vid.keys()), tamu));
   });
   app.get("/app/latihan", (c) => c.redirect("/app/peta?lihat=daftar", 302)); // alamat lama
   const ambilSet = async (c: C) => { const t = (await bank(c)).get(c.req.param("topik") ?? ""), si = Number(c.req.param("set")), set = t && Number.isInteger(si) ? t.set[si - 1] : undefined; return t && set ? { t, si, set } : null; };

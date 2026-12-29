@@ -10,6 +10,7 @@ import type { Tampilan } from "./slide/inti";
 import { kartuJadwal } from "./jadwal";
 import { MASKOT_CSS, maskot } from "./maskot";
 import { TAMU_BEBAS } from "./tryout/tamu";
+import { MISI_TAMU } from "./app/data";
 import { ULASAN_CSS, kartuUlasan, type Ulasan } from "./ulasan";
 import { KEPALA_CSS, KONTROL, PANEL, merek } from "./kepala";
 import { esc, fmt, GROUP, TIKTOK } from "./util";
@@ -39,7 +40,7 @@ const KERANGKA = "https://pusmendik.kemendikdasmen.go.id/tka/kerangka/sd/";
 const num = (p: { title: string }) => p.title.split(" · ").pop()!;
 const FAQ: Array<[string, string]> = [
   ["Apakah ini soal TKA yang asli?", `Bukan. Soalnya dibuat sendiri mengikuti kisi-kisi TKA SD, untuk latihan. Nilainya juga nilai latihan, bukan nilai resmi TKA. Waktu ${menit} menit adalah acuan latihan.`],
-  ["Harus daftar dulu?", `Petualangan dan ${TAMU_BEBAS.length} paket tryout bisa langsung dikerjakan. Untuk membuka semua paket dan menyimpan hasil, orang tua masuk dengan akun Google.`],
+  ["Harus daftar dulu?", `Tidak, untuk mencoba. ${TAMU_BEBAS.length} paket tryout dan ${MISI_TAMU.size} misi petualangan bisa langsung dikerjakan. Sisanya terbuka setelah orang tua masuk dengan akun Google.`],
   ["Bagaimana kalau halaman tertutup di tengah jalan?", `Buka lagi di HP yang sama, lalu tekan Lanjutkan. Jawaban sebelumnya masih ada, tetapi waktunya tetap berjalan.`],
   ["Data anak apa yang disimpan?", `Hanya nama panggilan dan hasil belajarnya. Tidak ada foto, tanggal lahir, atau nama sekolah.`],
 ];
@@ -188,7 +189,7 @@ ${kartuJadwal(d.now, maskot(62))}<p class="note">Soal latihan buatan TKA Yuk, me
 <details class="contoh"><summary>Lihat contoh pembahasan</summary><div class="q"><p class="t">${fmt(sample.q)}</p>
 <ul class="opts">${s.opts.map((o, i) => `<li${i === s.ans ? ' class="ok"' : ""}><i>${L[i]}</i><span>${esc(o)}</span>${i === s.ans ? '<span class="k">Kunci</span>' : ""}</li>`).join("")}</ul>
 <div class="why"><b>Pembahasan</b>${fmt(sample.why)}</div></div></details></section>
-<section id="paket" aria-labelledby="hp"><div class="sh"><h2 id="hp">${jual ? "Pilih tryout" : "Pilih tryout gratis"}</h2><p>Setiap paket berisi ${perPaket} soal untuk ${menit} menit. ${d.masuk ? "Kalau baru mulai, pilih Paket 1." : "Paket bergembok terbuka setelah masuk."}</p></div>
+<section id="paket" aria-labelledby="hp"><div class="sh"><h2 id="hp">${jual ? "Pilih tryout" : "Pilih tryout gratis"}</h2><p>Setiap paket berisi ${perPaket} soal untuk ${menit} menit. ${d.masuk ? "Anda sudah masuk, jadi semua paket terbuka." : "Paket bergembok terbuka setelah masuk."}</p></div>
 <div class="pilih">${MAPEL.map((m, mi) => `<div class="mapel" style="--c:${mi === 0 ? "var(--acc)" : "#A9DDD3"}"><h3>${mi === 0 ? IKON.mtk : IKON.indo}<span>${esc(m.name)}<small>${m.pakets.length} paket, pilih nomornya</small></span></h3>
 <div class="grid">${m.pakets.map((p, pi) => `<a class="batu" href="/app/tryout/${esc(p.id)}"><i aria-hidden="true">${pi + 1}</i><b class="sr">${esc(m.name)} ${esc(num(p))}</b><small class="sr">${p.qs.length} soal · ${p.minutes} menit${jual ? ` · ${terbuka(p.id) ? "Gratis" : "Pro"}` : ""}</small>${jual && !terbuka(p.id) ? `<em aria-hidden="true">Pro</em>` : !d.masuk && !TAMU_BEBAS.includes(p.id) ? `<em class="gmb"><span class="sr">Masuk untuk membuka</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"/></svg></em>` : ""}</a>`).join("")}</div></div>`).join("")}</div>
 </section>

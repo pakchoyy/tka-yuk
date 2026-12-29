@@ -86,20 +86,21 @@ test("tryout tamu: tanpa daftar, tersimpan di cookie, tanpa tulisan database, ku
 });
 
 test("latihan soal per materi: daftar materi, periksa di server, kunci tidak bocor sebelum dijawab", async () => {
-  const { d1 } = fakeTkaDb(); const env = { DB: d1, SITE_URL: "https://tka-yuk.web.id" };
-  const get = (p: string) => app.request(HOST + p, { redirect: "manual" }, env);
+  const { d1 } = fakeTkaDb(); const env = { DB: d1, SITE_URL: "https://tka-yuk.web.id", DEV_LOGIN: "1" };
+  const get = (p: string, cookie = "") => app.request(HOST + p, { redirect: "manual", headers: { cookie } }, env);
+  const ck = (await app.request(HOST + "/auth/dev", { method: "POST", headers: { origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: "nama=Ani" }, env)).headers.getSetCookie().find((x) => x.startsWith("sesi="))!.split(";")[0];
   assert.equal((await get("/app/latihan")).headers.get("location"), "/app/peta?lihat=daftar", "alamat lama");
   // Setiap materi milik tepat satu tempat, dan setiap soal punya materi.
   assert.deepEqual(LOKASI.flatMap((l) => l.materi).sort(), MATERI.map((m) => m.slug).sort());
   assert.ok([...PAKET.values()].flat().every((b) => materiUntuk(b)));
-  for (const l of LOKASI) { const h = (await Promise.all([1, 2, 3].map(async (n) => (await get(`/app/tempat/${l.id}/${n}`)).text()))).join(""); for (const m of l.materi) assert.ok(h.includes(`/app/materi/${m}"`) && h.includes(`/app/latihan/${m}/1/1`), l.id); }
-  const d = "/app/latihan/kpk-fpb/1", set = [...PAKET.values()].flat().filter((b) => materiUntuk(b)?.slug === "kpk-fpb").slice(0, 5), kode = (j: Jawab) => ([] as number[]).concat(j).join("-");
-  const soal = await (await get(`${d}/1`)).text(); assert.ok(!soal.includes("Kunci") && !soal.includes(set[0].pembahasan.slice(0, 30)));
+  for (const l of LOKASI) { const h = (await Promise.all([1, 2, 3].map(async (n) => (await get(`/app/tempat/${l.id}/${n}`, ck)).text()))).join(""); for (const m of l.materi) assert.ok(h.includes(`/app/materi/${m}"`) && h.includes(`/app/latihan/${m}/1/1`), l.id); }
+  const d = "/app/latihan/operasi-hitung/1", set = [...PAKET.values()].flat().filter((b) => materiUntuk(b)?.slug === "operasi-hitung").slice(0, Number(/dari (\d)/.exec(await (await get("/app/latihan/operasi-hitung/1/1")).text())![1])), kode = (j: Jawab) => ([] as number[]).concat(j).join("-");
+  const soal = await (await get(`${d}/1`)).text(); assert.ok(set.length >= 4 && !soal.includes("Kunci") && !soal.includes(set[0].pembahasan.slice(0, 30)));
   assert.equal((await get(`${d}/1/periksa?a=`)).status, 302, "belum menjawab");
-  assert.equal((await get("/app/latihan/tidak-ada/1/1")).headers.get("location"), "/app/peta?lihat=daftar");
+  assert.equal((await get("/app/latihan/tidak-ada/1/1", ck)).headers.get("location"), "/app/peta?lihat=daftar");
   // Skor dihitung server dari jawaban; alamat yang dipotong atau dikarang dikembalikan ke soal pertama.
   const benarSemua = set.map((b) => kode(b.kunci)).join("_"), x = await get(`${d}/selesai?a=${benarSemua}`);
-  assert.ok((await x.text()).includes("5 dari 5")); assert.match(x.headers.get("set-cookie")!, /mis=1\.1\.100/);
+  assert.ok((await x.text()).includes(`${set.length} dari ${set.length}`)); assert.match(x.headers.get("set-cookie")!, /mis=0\.1\.100/);
   for (const q of ["b=5", "a=1_1", "a=x_x_x_x_x"]) assert.equal((await get(`${d}/selesai?${q}`)).headers.get("location"), `${d}/1`);
   assert.equal(tulisMis("1.1.100", "kpk-fpb", 1, 40), "1.1.100", "nilai terbaik disimpan");
 });
