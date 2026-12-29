@@ -92,7 +92,7 @@ test("latihan soal per materi: daftar materi, periksa di server, kunci tidak boc
   // Setiap materi milik tepat satu tempat, dan setiap soal punya materi.
   assert.deepEqual(LOKASI.flatMap((l) => l.materi).sort(), MATERI.map((m) => m.slug).sort());
   assert.ok([...PAKET.values()].flat().every((b) => materiUntuk(b)));
-  for (const l of LOKASI) { const h = await (await get(`/app/tempat/${l.id}`)).text(); for (const m of l.materi) assert.ok(h.includes(`/app/materi/${m}"`) && h.includes(`/app/latihan/${m}/1/1`), l.id); }
+  for (const l of LOKASI) { const h = (await Promise.all([1, 2, 3].map(async (n) => (await get(`/app/tempat/${l.id}/${n}`)).text()))).join(""); for (const m of l.materi) assert.ok(h.includes(`/app/materi/${m}"`) && h.includes(`/app/latihan/${m}/1/1`), l.id); }
   const d = "/app/latihan/kpk-fpb/1", set = [...PAKET.values()].flat().filter((b) => materiUntuk(b)?.slug === "kpk-fpb").slice(0, 5), kode = (j: Jawab) => ([] as number[]).concat(j).join("-");
   const soal = await (await get(`${d}/1`)).text(); assert.ok(!soal.includes("Kunci") && !soal.includes(set[0].pembahasan.slice(0, 30)));
   assert.equal((await get(`${d}/1/periksa?a=`)).status, 302, "belum menjawab");

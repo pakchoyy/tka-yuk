@@ -4,7 +4,7 @@ import { app } from "../src/index.ts";
 import { fakeTkaDb } from "./fake-d1.ts";
 import { sisaHari, kartuJadwal } from "../src/jadwal.ts";
 import { TAMU_BEBAS } from "../src/tryout/tamu.ts";
-import { bagiTahap } from "../src/tempat/layar.ts";
+import { LOKASI, bagian, kunciBagian, rinci, urlBagian } from "../src/app/data.ts";
 import { kemampuan } from "../src/tryout/kemampuan.ts";
 const HOST = "http://localhost";
 test("jadwal: hitung mundur menurut WIB, berganti saat ujian, hilang setelah hasil", () => {
@@ -45,7 +45,8 @@ test("salah akun di pintu admin: diberi tahu emailnya sendiri, bisa ganti akun; 
   const csrf = h.match(/name="csrf" value="([0-9a-f]+)"/)![1];
   const k = await app.request(HOST + "/keluar", { method: "POST", headers: { cookie: ck, origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: `csrf=${csrf}&ke=admin` }, env);
   assert.equal(k.headers.get("location"), "/masuk?ke=admin");
-  for (let n = 1; n <= 14; n++) { const t = bagiTahap(n); assert.ok(t.length <= 3 && t.every((x) => x.length >= 1 && x.length <= 5)); assert.deepEqual(t.flat(), Array.from({ length: n }, (_, i) => i + 1)); }
+  for (const l of LOKASI) { const b = bagian(l), k = b.flatMap(kunciBagian); assert.ok(b.length >= 2 && b.length <= 3, l.id); assert.ok(b.every((x) => x.misi.length && x.misi.length <= 11), l.id); assert.equal(new Set(k).size, k.length); assert.equal(k.length, rinci(l, new Map()).total, "tidak ada misi yang hilang"); }
+  assert.equal(urlBagian("membaca-data", 14), "/app/tempat/danau/3");
   const m = kemampuan(new Map([["Data", { b: 1, t: 4 }]])); assert.ok(m.includes("25%") && m.includes("Belum ada tryout Bahasa Indonesia"));
   for (let i = 1; i <= 9; i++) assert.equal((await app.request(`${HOST}/img/pv-${i}.webp`, {}, env)).headers.get("content-type"), "image/webp");
 });

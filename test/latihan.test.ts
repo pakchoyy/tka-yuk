@@ -79,7 +79,7 @@ test("tka-yuk: gambar ada sebagai berkas WebP di public/img, kode bebas blob bas
 test("tka-yuk: /app terbuka di domain utama dan pratinjau, selalu noindex", async () => {
   for (const host of [PROD, PREVIEW]) { const p = await get("/app", host); assert.equal(p.status, 200); assert.match(p.headers.get("x-robots-tag") ?? "", /noindex/); }
 });
-const LAYAR = ["/app", "/app/peta", "/app/peta?lihat=daftar", "/app/tempat/kampung", "/app/tempat/menara", "/app/tryout", "/app/profil"];
+const LAYAR = ["/app", "/app/peta", "/app/peta?lihat=daftar", "/app/tempat/kampung", "/app/tempat/kampung/1", "/app/tempat/menara/3", "/app/tryout", "/app/profil"];
 
 test("tka-yuk: setiap layar tanpa data contoh, satu h1, landmark, tanpa skrip/font luar/gratis", async () => {
   for (const path of LAYAR) {
@@ -116,7 +116,7 @@ test("tka-yuk: peta punya tampilan daftar setara, semua lokasi bisa dibuka", asy
   assert.ok(peta.includes('class="peta-art"') && peta.includes("Pasar Ukur"));
   assert.equal((peta.match(/<a class="tmp node /g) ?? []).length, 5);
   const daftar = await (await get("/app/peta?lihat=daftar", PREVIEW)).text();
-  assert.equal((daftar.match(/<li><div class="card">/g) ?? []).length, 8);
+  assert.equal((daftar.match(/<li><a class="dtp"/g) ?? []).length, 8);
   assert.ok(daftar.includes('aria-current="page">Semua materi'));
   assert.ok(!/Segera hadir|belum tersedia/.test(peta + daftar));
   assert.ok(peta.includes('src="/img/peta-mtk.webp"') && peta.includes('width="724" height="2172"'));
@@ -267,7 +267,7 @@ test("tka-yuk T2: hasil cek mandiri dihitung benar (skor, per keterampilan, atur
 
 test("tka-yuk T2: peta dan beranda menautkan ke misi nyata; Pulau Pecahan dan Rumah Bukti", async () => {
   const peta = await (await page("/app/peta")).text(); assert.ok(peta.includes('href="/app/tempat/pulau"'));
-  const daftar = await (await page("/app/peta?lihat=daftar")).text(); assert.ok(daftar.includes("/app/tempat/rumah") && (await (await page("/app/tempat/rumah")).text()).includes("/app/misi/INDO-EVIDENCE-01"));
+  const daftar = await (await page("/app/peta?lihat=daftar")).text(); assert.ok(daftar.includes("/app/tempat/rumah") && (await (await page("/app/tempat/rumah/1")).text()).includes("/app/misi/INDO-EVIDENCE-01"));
   assert.ok((await (await page("/app")).text()).includes('href="/app/tempat/kampung"'));
   const kue = (v: number) => ({ cookie: `buku=${encodeURIComponent(encodeURIComponent(JSON.stringify([{ t: 1, k: "MATH-FRAC-01", j: "C", i: "x", v, m: "m" }])))}` });
   const b = await (await page("/app", kue(33))).text();

@@ -3,8 +3,8 @@ import { kartuJadwal } from "../jadwal";
 import { KOPI } from "../materi/rute";
 import { esc } from "../util";
 import { appPage, icon } from "./layout";
-import { LOKASI, STATUS_TEKS, rinci, statusLokasi, type Lokasi, type Progres, type Status } from "./data";
-import { PETA_CSS, PETA_MAPEL, lokasiMapel, petaMapel, type MapelPeta } from "../kampung/layar";
+import { bagian, bagianKini, LOKASI, STATUS_TEKS, rinci, statusLokasi, type Lokasi, type Progres, type Status } from "./data";
+import { PETA_CSS, PETA_MAPEL, lokasiMapel, gambarTempat, petaMapel, type MapelPeta } from "../kampung/layar";
 
 const chip = (m: Lokasi["mapel"]) => `<span class="chip ${m === "Matematika" ? "mtk" : "bi"}">${esc(m)}</span>`;
 const ikon: Record<Status, "main" | "lingkar" | "cek"> = { berjalan: "main", belum: "lingkar", selesai: "cek" };
@@ -25,12 +25,12 @@ ${lanjut ? `<section class="card soft" aria-labelledby="misi"><p class="kode">${
 }
 
 export function peta(p: Progres, lihat: MapelPeta | "daftar", nama = ""): string {
-  const kartu = (l: Lokasi) => { const s = statusLokasi(l, p), r = rinci(l, p); return `<li><div class="card"><h3>${esc(l.nama)}</h3><p>${chip(l.mapel)} <span class="muted">${esc(l.fokus)}</span></p><p>${pil(s, s === "berjalan" ? `${r.selesai} dari ${r.total} misi` : STATUS_TEKS[s])}</p><a class="btn block" href="/app/tempat/${l.id}" aria-label="Buka ${esc(l.nama)}">Buka</a></div></li>`; };
+  const kartu = (l: Lokasi) => { const s = statusLokasi(l, p), r = rinci(l, p); return `<li><a class="dtp" href="/app/tempat/${l.id}">${gambarTempat(l, 340)}<span><b>${esc(l.nama)}</b><span>${esc(l.fokus)}</span><i style="--v:${Math.round((100 * r.selesai) / r.total)}%"></i><small>${s === "berjalan" ? `Bagian ${bagianKini(l, p).no} dari ${bagian(l).length}` : s === "selesai" ? "Selesai" : `${bagian(l).length} bagian`}</small></span></a></li>`; };
   const pilih = (k: MapelPeta | "daftar", href: string, label: string) => `<a href="${href}"${lihat === k ? ' aria-current="page"' : ""}>${label}</a>`;
   const isi = lihat === "daftar"
     ? (["mtk", "bi"] as MapelPeta[]).map((m) => `<section aria-labelledby="dm-${m}"><h2 id="dm-${m}">${PETA_MAPEL[m].nama}</h2><ol class="lokasi">${lokasiMapel(m).map(kartu).join("")}</ol></section>`).join("")
     : petaMapel(p, lihat, nama);
-  return appPage({ title: lihat === "daftar" ? "Semua materi" : `Peta ${PETA_MAPEL[lihat].nama}`, active: "petualangan", body: `${PETA_CSS}<h1>Peta petualangan</h1><p class="muted">${lihat === "daftar" ? "Tiap tempat berisi penjelasan dan misi." : "Ketuk tempat yang ingin kamu kunjungi."}</p>
+  return appPage({ title: lihat === "daftar" ? "Semua materi" : `Peta ${PETA_MAPEL[lihat].nama}`, active: "petualangan", body: `${PETA_CSS}<style>main .lokasi{margin-top:12px}.dtp{display:grid;grid-template-columns:112px minmax(0,1fr);border-radius:22px;overflow:hidden;background:var(--surface);color:var(--fg);text-decoration:none;box-shadow:var(--sh);touch-action:manipulation}.dtp:active{transform:translateY(2px)}.dtp .tgbr{width:112px;height:100%;aspect-ratio:auto;min-height:124px}.dtp>span{display:grid;align-content:center;gap:5px;padding:14px 16px;font-size:15px;line-height:1.35}.dtp b{font:800 19px/1.2 "Baloo TKA",system-ui,sans-serif}.dtp i{height:8px;margin-top:4px;border-radius:8px;background:var(--rule);overflow:hidden}.dtp i::after{content:"";display:block;height:100%;width:var(--v);background:var(--pri)}.dtp small{font-size:13.5px;font-weight:700;color:var(--mut)}</style><h1>Peta petualangan</h1><p class="muted">${lihat === "daftar" ? "Tiap tempat berisi penjelasan dan misi." : "Ketuk tempat yang ingin kamu kunjungi."}</p>
 <nav class="segp" aria-label="Pilih peta">${pilih("mtk", "/app/peta", "Matematika")}${pilih("bi", "/app/peta?mapel=bi", "Bahasa Indonesia")}${pilih("daftar", "/app/peta?lihat=daftar", "Semua materi")}</nav>
 ${isi}` });
 }

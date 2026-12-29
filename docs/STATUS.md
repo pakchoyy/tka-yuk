@@ -405,3 +405,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Misi tiap materi dibagi paling banyak 3 tahap. Kelas guru: tombol Salin kode terpisah, WhatsApp hijau.
 - Pintu admin dengan akun lain sekarang menampilkan email yang dipakai dan tombol Ganti akun.
 - Bukti: 55/55 tes, tsc bersih, tidak ada halaman melebar.
+
+## Tiap tempat dibagi 2 atau 3 bagian (sudah tayang)
+- "Kampung Bilangan 1, 2, 3": satu materi satu bagian, materi yang misinya banyak dipecah (`bagian` di `src/app/data.ts`). Kunci progres tidak berubah, jadi hasil lama tetap terbaca.
+- Alamat baru `/app/tempat/:id/:no`. Nomor misi di halaman soal mengikuti nomor di bagian.
+- Semua materi memakai gambar tempat dan bilah kemajuan. Halaman kelas menampilkan kelas yang sudah diikuti lebih dulu. Tabel soal sedikit lebih besar di HP.
+- Pemilik memastikan suara Yuki keluar di HP. Bukti: 55/55 tes, tidak ada halaman melebar.

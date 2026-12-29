@@ -3,7 +3,7 @@ import type { Hono } from "hono";
 import type { Env } from "../env";
 import { appPage, icon } from "../app/layout";
 import { esc } from "../util";
-import { lokasiMateri } from "../app/data";
+import { lokasiMateri, urlBagian } from "../app/data";
 import { MATERI, materiOleh, type Materi } from "./isi";
 import { pasangVideoPublik, videoMateri } from "./video";
 
@@ -32,7 +32,7 @@ export function pasangMateri(app: Hono<{ Bindings: Env }>) {
 ${v ? `<video class="mvid" controls playsinline preload="metadata" src="/video/${v.id}" aria-label="Video penjelasan ${esc(m.judul)}"></video>` : `<div class="mkunci">${icon("video")}<p><b>Video penjelasan</b>Sedang dibuat. Sementara, lihat gambarnya di bawah.</p>${icon("kunci")}</div>`}
 <ol class="mstep">${m.langkah.map((l) => `<li><span class="no" aria-hidden="true"></span><div class="mgbr">${l.gbr}</div><p>${teks(l.t)}</p></li>`).join("")}</ol>
 <section class="mingat"><h2>Ingat ini</h2><dl>${m.ingat.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section>
-<a class="btn pri block" href="/app/latihan/${m.slug}/1/1">Coba soalnya</a><a class="btn block" href="/app/tempat/${lok.id}">Kembali ke ${esc(lok.nama)}</a>` }));
+<a class="btn pri block" href="/app/latihan/${m.slug}/1/1">Coba soalnya</a><a class="btn block" href="${urlBagian(m.slug)}">Kembali ke ${esc(lok.nama)}</a>` }));
   });
 }
 export const tautMateri = (m: Materi | undefined) => (m ? `<a class="btn block" href="/app/materi/${m.slug}">${icon("cek")}Lihat gambarnya: ${esc(m.judul)}</a>` : "");

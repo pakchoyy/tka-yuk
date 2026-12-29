@@ -37,6 +37,22 @@ export function rinci(l: Lokasi, p: Progres): { selesai: number; total: number; 
 export const statusLokasi = (l: Lokasi, p: Progres): Status => { const r = rinci(l, p); return r.selesai >= r.total ? "selesai" : r.mulai ? "berjalan" : "belum"; };
 export const misiSelesai = (p: Progres) => [...p.values()].filter((x) => x.selesai).length;
 
+// Tiap tempat dibagi 2 atau 3 bagian ("Kampung Bilangan 1, 2, 3") supaya misinya tidak menumpuk.
+// Satu materi satu bagian; bila materinya kurang dari itu, materi yang misinya paling banyak dipecah.
+export type Bagian = { no: number; materi: string; misi: number[]; kode?: string; pecahan: boolean };
+const potong = (n: number, k: number): number[][] => { const a: number[][] = []; for (let i = 0, d = 1; i < k; i++) { const u = Math.ceil((n - d + 1) / (k - i)); a.push(Array.from({ length: u }, (_, j) => d + j)); d += u; } return a; };
+const BAGIAN = new Map(LOKASI.map((l) => {
+  const n = l.materi.map((m) => jumlahSet(SOAL.get(m) ?? 0)), k = n.map(() => 1), total = n.reduce((a, b) => a + b, 0), mau = Math.max(l.materi.length, total > 9 && l.materi.length !== 2 || total > 20 ? 3 : 2);
+  while (k.reduce((a, b) => a + b, 0) < mau) { const i = n.map((x, j) => x / k[j]).reduce((b, x, j, a) => (x > a[b] ? j : b), 0); k[i]++; }
+  return [l.id, l.materi.flatMap((m, i) => potong(n[i], k[i]).map((misi) => ({ materi: m, misi, pecahan: k[i] > 1 }))).map((b, i): Bagian => ({ ...b, no: i + 1, ...(i === 0 && l.kode ? { kode: l.kode } : {}) }))] as const;
+}));
+export const bagian = (l: Lokasi): Bagian[] => BAGIAN.get(l.id)!;
+export const kunciBagian = (b: Bagian) => [...(b.kode ? [b.kode] : []), ...b.misi.map((i) => kunciMisi(b.materi, i))];
+export const beresBagian = (b: Bagian, p: Progres) => kunciBagian(b).filter((k) => p.get(k)?.selesai).length;
+// Bagian yang sedang dikerjakan: yang pertama belum beres.
+export const bagianKini = (l: Lokasi, p: Progres): Bagian => bagian(l).find((b) => beresBagian(b, p) < kunciBagian(b).length) ?? bagian(l)[0];
+export const urlBagian = (slug: string, misi = 1) => { const l = lokasiMateri(slug)!; return `/app/tempat/${l.id}/${bagian(l).find((b) => b.materi === slug && b.misi.includes(misi))?.no ?? 1}`; };
+
 // Tamu: nilai misi disimpan ringkas di cookie "mis" ("nomor materi.misi.skor", dipisah "_"). Pemilik akun: di database.
 export const COOKIE_MIS = "mis";
 const URUT = LOKASI.flatMap((l) => l.materi);

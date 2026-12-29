@@ -1,7 +1,7 @@
 // Tampilan peta Matematika dan halaman Misi 1. Interaksi ada di klien.ts; tanpa JavaScript peta tetap bisa dipakai.
 import { esc } from "../util";
 import { appPage } from "../app/layout";
-import { LOKASI, rinci, statusLokasi, type Lokasi, type Progres } from "../app/data";
+import { bagian, bagianKini, LOKASI, rinci, statusLokasi, type Lokasi, type Progres } from "../app/data";
 import { JUDUL } from "./data";
 import { MASKOT_CSS, maskot } from "../maskot";
 import { KAMPUNG_SVG } from "./gambar";
@@ -19,8 +19,8 @@ const SAPA: Record<string, string> = {
   kampung: "Di sini kamu belajar menghitung: urutan operasi, KPK, FPB, dan persen.", pulau: "Di sini kamu belajar membandingkan dan menghitung pecahan.", gunung: "Di sini kamu belajar sudut, luas, dan volume.", pasar: "Di sini kamu belajar satuan, waktu, dan kecepatan.", danau: "Di sini kamu belajar membaca tabel dan diagram.",
   rumah: "Di sini kamu belajar mencari informasi di dalam teks dan tabel.", menara: "Di sini kamu belajar ide pokok, tokoh cerita, dan makna kata.", balai: "Di sini kamu belajar memberi tanggapan pada bacaan.",
 };
-export const gambarTempat = (l: Lokasi): string => {
-  const [x, y] = BANGUNAN[l.id], w = 600, h = 340, vx = Math.min(724 - w, Math.max(0, x * 724 - w / 2)), vy = Math.max(0, y * 2172 - h / 2);
+export const gambarTempat = (l: Lokasi, w = 600): string => {
+  const [x, y] = BANGUNAN[l.id], h = Math.min(w, 340), vx = Math.min(724 - w, Math.max(0, x * 724 - w / 2)), vy = Math.max(0, y * 2172 - h / 2);
   return `<svg class="tgbr" viewBox="${Math.round(vx)} ${Math.round(vy)} ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(l.nama)}"><image href="${PETA_MAPEL[l.mapel === "Matematika" ? "mtk" : "bi"].gambar}" width="724" height="2172"/></svg>`;
 };
 const POS: Record<string, [number, number]> = { kampung: [40, 90.5], pulau: [60, 49], gunung: [21, 31.5], pasar: [79, 35.5], danau: [78, 9.5], rumah: [24, 90], menara: [24, 40], balai: [78, 11] };
@@ -58,7 +58,7 @@ ${MASKOT_CSS}
 @media(prefers-reduced-motion:reduce){.awan,.tmp .yuki,.sapa.jalan .sapa-b{animation:none}}
 </style>`;
 
-const KET = (l: Lokasi, p: Progres, pertama: boolean) => { const r = rinci(l, p); return r.selesai >= r.total ? "Selesai" : r.mulai ? `${r.selesai} misi selesai` : pertama ? "Mulai di sini" : `${l.materi.length} materi`; };
+const KET = (l: Lokasi, p: Progres, pertama: boolean) => { const r = rinci(l, p); return r.selesai >= r.total ? "Selesai" : r.mulai ? `Bagian ${bagianKini(l, p).no} dari ${bagian(l).length}` : pertama ? "Mulai di sini" : `${bagian(l).length} bagian`; };
 const AWAN = (atas: number, tunda: number, lebar: number) => `<svg class="awan" viewBox="0 0 150 60" style="top:${atas}%;width:${lebar}px;animation-delay:${tunda}s" aria-hidden="true"><path fill="#fff" d="M28 54a20 20 0 0 1 3-39.7A27 27 0 0 1 82 12a21 21 0 0 1 32 11 16 16 0 0 1 6 31Z"/></svg>`;
 export function petaMapel(p: Progres, m: MapelPeta, nama = ""): string {
   const lok = lokasiMapel(m), info = PETA_MAPEL[m], k = lok.find((l) => statusLokasi(l, p) !== "selesai") ?? lok[0];
@@ -82,6 +82,6 @@ const CSS = `<style>
 @media(prefers-reduced-motion:reduce){.masuk-apel,.halus{animation:none}}
 </style>`;
 export function misiKampung(): string {
-  return appPage({ title: JUDUL, active: "petualangan", nav: false, body: `${CSS}<a class="btn" href="/app/tempat/kampung"><span aria-hidden="true">←</span>&nbsp;Kembali</a>${KAMPUNG_SVG}<p class="kode">Kampung Bilangan · Misi 1</p><h1>${esc(JUDUL)}</h1>
+  return appPage({ title: JUDUL, active: "petualangan", nav: false, body: `${CSS}<a class="btn" href="/app/tempat/kampung/1"><span aria-hidden="true">←</span>&nbsp;Kembali</a>${KAMPUNG_SVG}<p class="kode">Kampung Bilangan · Misi 1</p><h1>${esc(JUDUL)}</h1>
 <div id="misi" class="card panggung" aria-live="polite"><noscript><p>Misi ini perlu JavaScript. Aktifkan JavaScript, atau pilih misi lain dari <a href="/app/peta">peta</a>.</p></noscript></div><script src="/js/kampung.js" defer></script>` });
 }
