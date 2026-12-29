@@ -339,3 +339,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Hak admin tetap diperiksa server dari ADMIN_EMAILS: tamu diarahkan ke /masuk?ke=admin lalu kembali ke panel; akun bukan admin mendapat 404.
 - 47 tes lulus, sudah tayang.
 - Perbaikan pintu admin: ADMIN_EMAILS dipasang ulang (choiruddin2410@gmail.com); logo diberi touch-action:manipulation supaya ketukan cepat tidak dibaca zoom; jeda antar-ketukan 0,65 detik; /js/menu.js tidak lagi disimpan lama di HP (no-cache).
+
+## Panel admin dirapikan
+- Halaman /app/admin: 4 angka ringkasan (akun, profil anak, tryout selesai, misi selesai), "Perlu dicek" (laporan soal, tulisan dilaporkan, kendala 7 hari) dengan jumlah, "Soal tryout" per mapel, "Kelola", dan "Akun pengguna". Fungsi dan hak akses tidak berubah.
+- Cek Playwright 360 gelap dan 390 terang dengan akun uji: tanpa geser samping, semua tautan 200, 0 galat. 47 tes lulus, sudah tayang.

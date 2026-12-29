@@ -69,11 +69,40 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
     const lap = (await s.db.prepare("SELECT id, butir, isi, dibuat_pada FROM reports WHERE selesai_pada IS NULL ORDER BY dibuat_pada DESC LIMIT 50").all()).results as Array<{ id: string; butir: string; isi: string }>;
     const email = c.req.query("email")?.trim() ?? "";
     const akun = email ? (await s.db.prepare("SELECT id, nama, email, status FROM users WHERE email = ? COLLATE NOCASE").bind(email).all()).results as Array<{ id: string; nama: string; email: string; status: string }> : [];
-    return c.html(layar("Admin", `<h1>Admin</h1>
-<section class="card"><h2>Laporan soal</h2>${lap.length ? `<ul class="sw">${lap.map((l) => `<li><div><b>${esc(l.butir)}</b><br>${esc(l.isi)}</div><div class="row"><a class="btn" href="/app/admin/soal/${esc(l.butir)}">Perbaiki</a><form method="post" action="/app/admin/laporan/${l.id}">${hidden("csrf", s.csrf)}<button class="btn" type="submit">Selesai</button></form></div></li>`).join("")}</ul>` : "<p>Belum ada laporan.</p>"}</section>
-<p><a class="btn block" href="/app/admin/slide">Gambar halaman depan</a></p><p><a class="btn block" href="/app/admin/bayar">Pembayaran dan akses</a></p><p><a class="btn block" href="/app/admin/diskusi">Moderasi diskusi</a></p>
-<section class="card"><h2>Soal tryout</h2>${[...PAKET.keys()].map((k) => `<p><a class="btn block" href="/app/admin/paket/${k}">${esc(namaPaket(k))}</a></p>`).join("")}</section>
-<form method="get" action="/app/admin" class="card"><h2>Akun</h2><label for="em"><b>Email akun</b></label><input id="em" name="email" type="email" required value="${esc(email)}" ${gaya}><button class="btn block" type="submit">Cari</button>${email && !akun.length ? "<p>Tidak ditemukan.</p>" : ""}</form>
+    const angka = async (sql: string) => Number(((await s.db.prepare(sql).all()).results[0] as { n: number } | undefined)?.n ?? 0);
+    const seminggu = Date.now() - 7 * 86400000;
+    const [nOrtu, nAnak, nTryout, nMisi, nLaporPost, nKendala, bayar] = await Promise.all([
+      angka("SELECT COUNT(*) n FROM users"), angka("SELECT COUNT(*) n FROM learner_profiles WHERE dihapus_pada IS NULL"),
+      angka("SELECT COUNT(*) n FROM attempts WHERE selesai IS NOT NULL"), angka("SELECT COUNT(*) n FROM mission_progress WHERE langkah = 'selesai'"),
+      angka("SELECT COUNT(*) n FROM posts WHERE dilaporkan_pada IS NOT NULL AND disembunyikan_pada IS NULL"),
+      angka(`SELECT COUNT(*) n FROM posts WHERE ruang = 'kendala' AND induk IS NULL AND disembunyikan_pada IS NULL AND dibuat_pada > ${seminggu}`), atur(s.db)]);
+    const ik = (d: string) => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+    const IK = { soal: "M6 4h12v16H6zM9 9h6M9 13h4", bendera: "M5 21V4M5 4h11l-2 4 2 4H5", obrol: "M4 5h16v11H9l-5 4z", gambar: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01", koin: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9.5c0-1.4 1.3-2 3-2s3 .7 3 2-1.3 1.8-3 2.3-3 1-3 2.4 1.3 2.3 3 2.3 3-.8 3-2M12 6v1.5M12 16.5V18", panah: "M9 5l7 7-7 7" };
+    const baris = (href: string, i: string, judul: string, ket: string, n?: number) => `<a class="adm-r" href="${href}"><span class="adm-i">${ik(i)}</span><span class="adm-t"><b>${judul}</b><small>${ket}</small></span>${n !== undefined ? `<span class="adm-n${n ? " ada" : ""}">${n}</span>` : ""}<span class="adm-p">${ik(IK.panah)}</span></a>`;
+    return c.html(layar("Panel admin", `<style>
+.adm-ring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}.adm-ring div{padding:12px 14px;border-radius:18px;background:var(--surface);box-shadow:var(--sh)}.adm-ring b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.adm-ring small{display:block;color:var(--mut);font-size:13px;font-weight:700}
+@media(min-width:600px){.adm-ring{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.adm-g{margin:0 0 18px;border-radius:22px;background:var(--surface);box-shadow:var(--sh);overflow:hidden}.adm-g>h2{margin:0;padding:14px 16px 4px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.adm-r{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px;color:var(--fg);text-decoration:none;border-top:1px solid var(--rule);touch-action:manipulation}.adm-g>h2+.adm-r{border-top:0}a.adm-r:active{background:var(--pri-soft)}
+.adm-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--pri-soft);color:var(--pri)}.adm-t{flex:1;min-width:0}.adm-t b{display:block;font-size:16px}.adm-t small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.adm-n{flex:none;min-width:28px;padding:2px 8px;border-radius:999px;background:var(--rule);font-weight:800;text-align:center;font-variant-numeric:tabular-nums}.adm-n.ada{background:var(--acc);color:var(--on-acc)}.adm-p{flex:none;color:var(--mut)}
+.adm-m{margin:0;padding:0 16px 4px;font-size:16px}.adm-paket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 16px 14px}.adm-paket a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px;border-radius:14px;background:var(--pri-soft);color:var(--fg);font-weight:800;text-align:center;text-decoration:none;touch-action:manipulation}
+.adm-lap{list-style:none;margin:0;padding:0 16px 8px}.adm-lap li{padding:10px 0;border-top:1px solid var(--rule)}.adm-lap li:first-child{border-top:0}.adm-lap .row{margin-top:8px}
+.adm-cari{padding:4px 16px 16px}.adm-cari .btn{margin-top:8px}
+</style><h1>Panel admin</h1><p class="muted" style="margin-bottom:14px">Hanya akun admin yang bisa membuka halaman ini.</p>
+<div class="adm-ring" role="list"><div role="listitem"><b>${nOrtu}</b><small>Akun terdaftar</small></div><div role="listitem"><b>${nAnak}</b><small>Profil anak</small></div><div role="listitem"><b>${nTryout}</b><small>Tryout selesai</small></div><div role="listitem"><b>${nMisi}</b><small>Misi selesai</small></div></div>
+<section class="adm-g" aria-labelledby="h-cek"><h2 id="h-cek">Perlu dicek</h2>
+${lap.length ? baris("#laporan", IK.soal, "Laporan soal", "Soal yang dilaporkan keliru oleh pengguna", lap.length) : `<div class="adm-r"><span class="adm-i">${ik(IK.soal)}</span><span class="adm-t"><b>Laporan soal</b><small>Belum ada laporan</small></span><span class="adm-n">0</span></div>`}
+${baris("/app/admin/diskusi", IK.obrol, "Tulisan dilaporkan", "Tulisan diskusi yang dilaporkan pengguna", nLaporPost)}
+${baris("/app/diskusi?ruang=kendala", IK.bendera, "Lapor kendala", "Kendala baru 7 hari terakhir. Balas dari sini.", nKendala)}
+</section>
+${lap.length ? `<section class="adm-g" id="laporan" aria-labelledby="h-lap"><h2 id="h-lap">Laporan soal</h2><ul class="adm-lap">${lap.map((l) => `<li><b>${esc(l.butir)}</b><br>${esc(l.isi)}<div class="row"><a class="btn" href="/app/admin/soal/${esc(l.butir)}">Perbaiki soal</a><form method="post" action="/app/admin/laporan/${l.id}">${hidden("csrf", s.csrf)}<button class="btn" type="submit">Tandai selesai</button></form></div></li>`).join("")}</ul></section>` : ""}
+<section class="adm-g" aria-labelledby="h-soal"><h2 id="h-soal">Soal tryout</h2><p class="small muted" style="margin:0;padding:0 16px 8px">Pilih paket untuk mengubah atau menyembunyikan soal.</p>${["Matematika", "Bahasa Indonesia"].map((m) => `<h3 class="adm-m">${m}</h3><div class="adm-paket">${[...PAKET.keys()].filter((k) => namaPaket(k).startsWith(m)).map((k) => `<a href="/app/admin/paket/${k}" aria-label="${esc(namaPaket(k))}">Paket ${esc(namaPaket(k).slice(m.length).trim())}</a>`).join("")}</div>`).join("")}</section>
+<section class="adm-g" aria-labelledby="h-kelola"><h2 id="h-kelola">Kelola</h2>
+${baris("/app/admin/slide", IK.gambar, "Gambar halaman depan", "Tambah, urutkan, atau sembunyikan slide")}
+${baris("/app/admin/bayar", IK.koin, "Pembayaran", bayar.aktif ? "MENYALA. Atur harga dan akses." : "Mati. Semua fitur gratis.")}
+</section>
+<section class="adm-g" aria-labelledby="h-akun"><h2 id="h-akun">Akun pengguna</h2><form method="get" action="/app/admin" class="adm-cari"><label for="em"><b>Cari dengan email</b></label><input id="em" name="email" type="email" required value="${esc(email)}" ${gaya}><button class="btn block" type="submit">Cari akun</button>${email && !akun.length ? `<p role="status">Akun dengan email itu tidak ditemukan.</p>` : ""}</form></section>
 ${akun.map((a) => `<form method="post" action="/app/admin/akun/${a.id}" class="card"><p><b>${esc(a.nama)}</b><br>${esc(a.email)}<br>Status: ${a.status}</p>${hidden("csrf", s.csrf)}${a.id === s.user.id ? "<p>Ini akunmu sendiri.</p>" : `<button class="btn block" type="submit" name="status" value="${a.status === "aktif" ? "ditangguhkan" : "aktif"}">${a.status === "aktif" ? "Tangguhkan akun" : "Aktifkan lagi"}</button>`}</form>`).join("")}`));
   });
   app.get("/app/admin/bayar", async (c) => {
