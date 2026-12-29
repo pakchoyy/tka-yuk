@@ -1,10 +1,9 @@
-// Kebijakan privasi (DRAF, menunggu persetujuan pemilik). Hanya menulis hal yang benar-benar dilakukan kode.
+// Kebijakan privasi (disetujui pemilik 29 Desember 2026). Hanya menulis hal yang benar-benar dilakukan kode.
 import { appPage } from "./app/layout";
 
 const BALIK = `<a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:var(--pri);font-weight:800;text-decoration:none">‹ Halaman depan</a>`;
 const bagian = (judul: string, isi: string[]) => `<section class="card"><h2>${judul}</h2><ul>${isi.map((x) => `<li>${x}</li>`).join("")}</ul></section>`;
 export const privasi = () => appPage({ title: "Kebijakan privasi", active: "profil", nav: false, body: `${BALIK}<h1>Kebijakan privasi</h1>
-<p class="callout"><b>DRAF.</b> Belum final. TKA Yuk masih uji coba.</p>
 ${bagian("Data yang disimpan di server", [
   "Ulasan yang Anda tulis: nama tampilan, peran, bintang, dan isinya. Ulasan tampil untuk umum di halaman depan dan bisa Anda hapus kapan saja.",
   "Orang tua atau guru yang masuk: nama, email, nomor pengenal akun Google, peran (orang tua atau guru), dan nomor WhatsApp.",

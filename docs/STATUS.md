@@ -419,3 +419,6 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Admin: halaman Pengguna (orang tua, guru, belum isi WA) dengan tombol WhatsApp dan unduhan CSV.
 - Guru: "Aplikasi guru lainnya" di menu garis tiga dan Akun, alamat dicek dari bantuguruyuk.web.id.
 - Bukti: 58 tes lulus, 20 paket dicek di lebar 320 dan 360. Belum dicoba: HP sungguhan, masuk Google sungguhan.
+
+## Kebijakan privasi disetujui pemilik
+- Label DRAF dihapus dari `/privasi`. `/ketentuan` masih berlabel DRAF, belum disetujui.

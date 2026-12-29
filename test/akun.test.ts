@@ -265,7 +265,7 @@ test("tka akun: pembatas login, halaman privasi, dan pembersihan terjadwal", asy
   assert.equal((await tolak("GET", "/auth/google")).status, 429);
   assert.equal((await tolak("GET", "/privasi")).status, 200);
   const p = await (await mk({})("GET", "/privasi")).text();
-  assert.ok(p.includes("DRAF") && p.includes("30 hari"));
+  assert.ok(!p.includes("DRAF") && p.includes("30 hari"));
   const x = await masuk(); await tambah(x, "Dika");
   x.raw.prepare("UPDATE learner_profiles SET dihapus_pada = 1").run();
   const { default: worker } = await import("../src/index.ts");
