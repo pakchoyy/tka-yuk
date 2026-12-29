@@ -6,7 +6,7 @@ import type { Env } from "../env";
 import { bacaSesi, csrfDari, idBaru } from "../auth/sesi";
 import { bolehBaca } from "../akun/repo";
 import { adalahAdmin } from "../admin/rute";
-import { appPage } from "../app/layout";
+import { adminPage, appPage } from "../app/layout";
 import { esc } from "../util";
 import { PAKET, ambil, butirUntuk, namaPaket, type Butir } from "../tryout/inti";
 
@@ -88,7 +88,7 @@ ${p.length ? `<ul class="obrol" aria-label="Pesan">${p.map((x) => pesan(s, x, ad
   app.get("/app/admin/diskusi", async (c) => {
     const s = await siapa(c); if (!s?.admin) return tidakAda(c);
     const p = (await s.db.prepare(`${PILIH} AND p.dilaporkan_pada IS NOT NULL ORDER BY p.dilaporkan_pada DESC LIMIT 50`).all()).results as Post[];
-    return c.html(layar("Moderasi", `<h1>Tulisan dilaporkan</h1>${p.length ? p.map((x) => `${kartu(s, x, false)}<form method="post" action="/app/diskusi/${x.id}/aman">${hidden("csrf", s.csrf)}<button class="btn block" type="submit">Aman, abaikan laporan</button></form>`).join("") : "<p>Tidak ada laporan.</p>"}<a class="btn block" href="/app/admin">Kembali</a>`));
+    return c.html(adminPage("Moderasi", "diskusi", `<h1>Tulisan dilaporkan</h1>${p.length ? p.map((x) => `${kartu(s, x, false)}<form method="post" action="/app/diskusi/${x.id}/aman">${hidden("csrf", s.csrf)}<button class="btn block" type="submit">Aman, abaikan laporan</button></form>`).join("") : "<p>Tidak ada laporan.</p>"}`));
   });
 
   // ---- cetak dan sertifikat (hanya percobaan selesai milik anak yang dipakai) ----

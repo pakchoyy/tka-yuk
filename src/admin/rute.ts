@@ -3,15 +3,28 @@ import type { Context, Hono } from "hono";
 import { getCookie } from "hono/cookie";
 import type { Env } from "../env";
 import { bacaSesi, cabutSemua, csrfDari, idBaru } from "../auth/sesi";
-import { appPage } from "../app/layout";
+import { adminPage, appPage } from "../app/layout";
 import { esc } from "../util";
 import { PAKET, SEMUA, butirUntuk, namaPaket, type Butir } from "../tryout/inti";
 
+import { rekapKlik } from "../klik";
 import { pasangSlide } from "../slide/rute";
 import { atur, beri, cabut, sampai, simpanAtur } from "../bayar/inti";
 
 type C = Context<{ Bindings: Env }>;
 const layar = (title: string, body: string) => appPage({ title, active: "profil", body });
+const ADM_CSS = `
+.adm-ring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}.adm-ring div{padding:12px 14px;border-radius:18px;background:var(--surface);box-shadow:var(--sh)}.adm-ring b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.adm-ring small{display:block;color:var(--mut);font-size:13px;font-weight:700}
+@media(min-width:600px){.adm-ring{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.adm-g{margin:0 0 18px;border-radius:22px;background:var(--surface);box-shadow:var(--sh);overflow:hidden}.adm-g>h2{margin:0;padding:14px 16px 4px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.adm-r{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px;color:var(--fg);text-decoration:none;border-top:1px solid var(--rule);touch-action:manipulation}.adm-g>h2+.adm-r{border-top:0}a.adm-r:active{background:var(--pri-soft)}
+.adm-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--pri-soft);color:var(--pri)}.adm-t{flex:1;min-width:0}.adm-t b{display:block;font-size:16px}.adm-t small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.adm-n{flex:none;min-width:28px;padding:2px 8px;border-radius:999px;background:var(--rule);font-weight:800;text-align:center;font-variant-numeric:tabular-nums}.adm-n.ada{background:var(--acc);color:var(--on-acc)}.adm-p{flex:none;color:var(--mut)}
+.adm-m{margin:0;padding:0 16px 4px;font-size:16px}.adm-paket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 16px 14px}.adm-paket a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px;border-radius:14px;background:var(--pri-soft);color:var(--fg);font-weight:800;text-align:center;text-decoration:none;touch-action:manipulation}
+.adm-lap{list-style:none;margin:0;padding:0 16px 8px}.adm-lap li{padding:10px 0;border-top:1px solid var(--rule)}.adm-lap li:first-child{border-top:0}.adm-lap .row{margin-top:8px}
+.adm-kopi{width:100%;border-collapse:collapse;font-size:14px}.adm-kopi th,.adm-kopi td{padding:9px 6px;border-top:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}.adm-kopi thead th{border-top:0;color:var(--mut);font-size:12px}.adm-kopi th:first-child{text-align:left;padding-left:16px}.adm-kopi td{font-weight:800;font-size:16px}.adm-kopi tr>*:last-child{padding-right:16px}
+.adm-cari{padding:4px 16px 16px}.adm-cari .btn{margin-top:8px}
+`;
 const gaya = 'style="min-height:48px;width:100%;border-radius:14px;border:2px solid var(--rule);padding:10px 14px;font:inherit;background:var(--surface);color:var(--fg)"';
 const hidden = (n: string, v: string) => `<input type="hidden" name="${n}" value="${esc(v)}">`;
 const area = (id: string, label: string, isi: string, baris = 4) => `<label for="${id}"><b>${label}</b></label><textarea id="${id}" name="${id}" rows="${baris}" required ${gaya}>${esc(isi)}</textarea>`;
@@ -60,7 +73,7 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
     return c.redirect("/app/lapor?ok=1", 302);
   });
 
-  pasangSlide(app, { siapa, tulis, layar, gaya, catat });
+  pasangSlide(app, { siapa, tulis, layar: (t, b) => adminPage(t, "slide", b), gaya, catat });
 
   // Selain admin: halaman admin dianggap tidak ada.
   const bukanAdmin = (c: C) => c.text("Tidak ditemukan", 404);
@@ -71,37 +84,24 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
     const akun = email ? (await s.db.prepare("SELECT id, nama, email, status FROM users WHERE email = ? COLLATE NOCASE").bind(email).all()).results as Array<{ id: string; nama: string; email: string; status: string }> : [];
     const angka = async (sql: string) => Number(((await s.db.prepare(sql).all()).results[0] as { n: number } | undefined)?.n ?? 0);
     const seminggu = Date.now() - 7 * 86400000;
-    const [nOrtu, nAnak, nTryout, nMisi, nLaporPost, nKendala, bayar] = await Promise.all([
+    const [nOrtu, nAnak, nTryout, nMisi, nLaporPost, nKendala] = await Promise.all([
       angka("SELECT COUNT(*) n FROM users"), angka("SELECT COUNT(*) n FROM learner_profiles WHERE dihapus_pada IS NULL"),
       angka("SELECT COUNT(*) n FROM attempts WHERE selesai IS NOT NULL"), angka("SELECT COUNT(*) n FROM mission_progress WHERE langkah = 'selesai'"),
       angka("SELECT COUNT(*) n FROM posts WHERE dilaporkan_pada IS NOT NULL AND disembunyikan_pada IS NULL"),
-      angka(`SELECT COUNT(*) n FROM posts WHERE ruang = 'kendala' AND induk IS NULL AND disembunyikan_pada IS NULL AND dibuat_pada > ${seminggu}`), atur(s.db)]);
+      angka(`SELECT COUNT(*) n FROM posts WHERE ruang = 'kendala' AND induk IS NULL AND disembunyikan_pada IS NULL AND dibuat_pada > ${seminggu}`)]);
+    const klik = await rekapKlik(s.db, Date.now());
     const ik = (d: string) => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-    const IK = { soal: "M6 4h12v16H6zM9 9h6M9 13h4", bendera: "M5 21V4M5 4h11l-2 4 2 4H5", obrol: "M4 5h16v11H9l-5 4z", gambar: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01", koin: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9.5c0-1.4 1.3-2 3-2s3 .7 3 2-1.3 1.8-3 2.3-3 1-3 2.4 1.3 2.3 3 2.3 3-.8 3-2M12 6v1.5M12 16.5V18", panah: "M9 5l7 7-7 7" };
+    const IK = { soal: "M6 4h12v16H6zM9 9h6M9 13h4", bendera: "M5 21V4M5 4h11l-2 4 2 4H5", obrol: "M4 5h16v11H9l-5 4z", panah: "M9 5l7 7-7 7" };
     const baris = (href: string, i: string, judul: string, ket: string, n?: number) => `<a class="adm-r" href="${href}"><span class="adm-i">${ik(i)}</span><span class="adm-t"><b>${judul}</b><small>${ket}</small></span>${n !== undefined ? `<span class="adm-n${n ? " ada" : ""}">${n}</span>` : ""}<span class="adm-p">${ik(IK.panah)}</span></a>`;
-    return c.html(layar("Panel admin", `<style>
-.adm-ring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}.adm-ring div{padding:12px 14px;border-radius:18px;background:var(--surface);box-shadow:var(--sh)}.adm-ring b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.adm-ring small{display:block;color:var(--mut);font-size:13px;font-weight:700}
-@media(min-width:600px){.adm-ring{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.adm-g{margin:0 0 18px;border-radius:22px;background:var(--surface);box-shadow:var(--sh);overflow:hidden}.adm-g>h2{margin:0;padding:14px 16px 4px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.adm-r{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px;color:var(--fg);text-decoration:none;border-top:1px solid var(--rule);touch-action:manipulation}.adm-g>h2+.adm-r{border-top:0}a.adm-r:active{background:var(--pri-soft)}
-.adm-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--pri-soft);color:var(--pri)}.adm-t{flex:1;min-width:0}.adm-t b{display:block;font-size:16px}.adm-t small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
-.adm-n{flex:none;min-width:28px;padding:2px 8px;border-radius:999px;background:var(--rule);font-weight:800;text-align:center;font-variant-numeric:tabular-nums}.adm-n.ada{background:var(--acc);color:var(--on-acc)}.adm-p{flex:none;color:var(--mut)}
-.adm-m{margin:0;padding:0 16px 4px;font-size:16px}.adm-paket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 16px 14px}.adm-paket a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px;border-radius:14px;background:var(--pri-soft);color:var(--fg);font-weight:800;text-align:center;text-decoration:none;touch-action:manipulation}
-.adm-lap{list-style:none;margin:0;padding:0 16px 8px}.adm-lap li{padding:10px 0;border-top:1px solid var(--rule)}.adm-lap li:first-child{border-top:0}.adm-lap .row{margin-top:8px}
-.adm-cari{padding:4px 16px 16px}.adm-cari .btn{margin-top:8px}
-</style><h1>Panel admin</h1><p class="muted" style="margin-bottom:14px">Hanya akun admin yang bisa membuka halaman ini.</p>
+    return c.html(adminPage("Panel admin", "", `<style>${ADM_CSS}</style><h1>Panel admin</h1><p class="muted" style="margin-bottom:14px">Hanya akun admin yang bisa membuka halaman ini.</p>
 <div class="adm-ring" role="list"><div role="listitem"><b>${nOrtu}</b><small>Akun terdaftar</small></div><div role="listitem"><b>${nAnak}</b><small>Profil anak</small></div><div role="listitem"><b>${nTryout}</b><small>Tryout selesai</small></div><div role="listitem"><b>${nMisi}</b><small>Misi selesai</small></div></div>
 <section class="adm-g" aria-labelledby="h-cek"><h2 id="h-cek">Perlu dicek</h2>
 ${lap.length ? baris("#laporan", IK.soal, "Laporan soal", "Soal yang dilaporkan keliru oleh pengguna", lap.length) : `<div class="adm-r"><span class="adm-i">${ik(IK.soal)}</span><span class="adm-t"><b>Laporan soal</b><small>Belum ada laporan</small></span><span class="adm-n">0</span></div>`}
 ${baris("/app/admin/diskusi", IK.obrol, "Tulisan dilaporkan", "Tulisan diskusi yang dilaporkan pengguna", nLaporPost)}
-${baris("/app/diskusi?ruang=kendala", IK.bendera, "Lapor kendala", "Kendala baru 7 hari terakhir. Balas dari sini.", nKendala)}
+${baris("/app/diskusi?ruang=kendala", IK.bendera, "Lapor kendala", "Kendala baru 7 hari terakhir. Dibuka di aplikasi.", nKendala)}
 </section>
 ${lap.length ? `<section class="adm-g" id="laporan" aria-labelledby="h-lap"><h2 id="h-lap">Laporan soal</h2><ul class="adm-lap">${lap.map((l) => `<li><b>${esc(l.butir)}</b><br>${esc(l.isi)}<div class="row"><a class="btn" href="/app/admin/soal/${esc(l.butir)}">Perbaiki soal</a><form method="post" action="/app/admin/laporan/${l.id}">${hidden("csrf", s.csrf)}<button class="btn" type="submit">Tandai selesai</button></form></div></li>`).join("")}</ul></section>` : ""}
-<section class="adm-g" aria-labelledby="h-soal"><h2 id="h-soal">Soal tryout</h2><p class="small muted" style="margin:0;padding:0 16px 8px">Pilih paket untuk mengubah atau menyembunyikan soal.</p>${["Matematika", "Bahasa Indonesia"].map((m) => `<h3 class="adm-m">${m}</h3><div class="adm-paket">${[...PAKET.keys()].filter((k) => namaPaket(k).startsWith(m)).map((k) => `<a href="/app/admin/paket/${k}" aria-label="${esc(namaPaket(k))}">Paket ${esc(namaPaket(k).slice(m.length).trim())}</a>`).join("")}</div>`).join("")}</section>
-<section class="adm-g" aria-labelledby="h-kelola"><h2 id="h-kelola">Kelola</h2>
-${baris("/app/admin/slide", IK.gambar, "Gambar halaman depan", "Tambah, urutkan, atau sembunyikan slide")}
-${baris("/app/admin/bayar", IK.koin, "Pembayaran", bayar.aktif ? "MENYALA. Atur harga dan akses." : "Mati. Semua fitur gratis.")}
-</section>
+<section class="adm-g" aria-labelledby="h-kopi"><h2 id="h-kopi">Traktir kopi</h2><table class="adm-kopi"><thead><tr><th scope="col">Klik</th><th scope="col">Hari ini</th><th scope="col">7 hari</th><th scope="col">Semua</th></tr></thead><tbody>${([["traktir", "Tombol Traktir kopi"], ["qris", "Simpan gambar QRIS"]] as const).map(([k, l]) => { const x = klik.find((y) => y.nama === k); return `<tr><th scope="row">${l}</th><td>${x?.ini ?? 0}</td><td>${x?.pekan ?? 0}</td><td>${x?.semua ?? 0}</td></tr>`; }).join("")}</tbody></table><p class="small muted" style="margin:0;padding:0 16px 14px">Ini jumlah klik, bukan jumlah yang membayar. Uang masuk dicek di aplikasi QRIS.</p></section>
 <section class="adm-g" aria-labelledby="h-akun"><h2 id="h-akun">Akun pengguna</h2><form method="get" action="/app/admin" class="adm-cari"><label for="em"><b>Cari dengan email</b></label><input id="em" name="email" type="email" required value="${esc(email)}" ${gaya}><button class="btn block" type="submit">Cari akun</button>${email && !akun.length ? `<p role="status">Akun dengan email itu tidak ditemukan.</p>` : ""}</form></section>
 ${akun.map((a) => `<form method="post" action="/app/admin/akun/${a.id}" class="card"><p><b>${esc(a.nama)}</b><br>${esc(a.email)}<br>Status: ${a.status}</p>${hidden("csrf", s.csrf)}${a.id === s.user.id ? "<p>Ini akunmu sendiri.</p>" : `<button class="btn block" type="submit" name="status" value="${a.status === "aktif" ? "ditangguhkan" : "aktif"}">${a.status === "aktif" ? "Tangguhkan akun" : "Aktifkan lagi"}</button>`}</form>`).join("")}`));
   });
@@ -112,10 +112,10 @@ ${akun.map((a) => `<form method="post" action="/app/admin/akun/${a.id}" class="c
     const habis = u ? await sampai(s.db, u.id) : 0;
     const cek = (n: string, on: boolean, label: string) => `<label class="opt"><input type="checkbox" name="${n}"${on ? " checked" : ""}><span class="k" aria-hidden="true">✓</span><span>${label}</span></label>`;
     const angka = (n: string, label: string, v: number) => `<label for="${n}"><b>${label}</b></label><input id="${n}" name="${n}" type="number" min="1" required value="${v}" ${gaya}>`;
-    return c.html(layar("Pembayaran", `<h1>Pembayaran dan akses</h1><p class="callout">Pembayaran sekarang <b>${a.aktif ? "MENYALA" : "MATI"}</b>.${p === "kurang" ? " Belum tersimpan: untuk menyalakan, isi cara bayar." : p === "ok" ? " Tersimpan." : ""}</p>
+    return c.html(adminPage("Pembayaran", "bayar", `<h1>Pembayaran dan akses</h1><p class="callout">Pembayaran sekarang <b>${a.aktif ? "MENYALA" : "MATI"}</b>.${p === "kurang" ? " Belum tersimpan: untuk menyalakan, isi cara bayar." : p === "ok" ? " Tersimpan." : ""}</p>
 <form method="post" action="/app/admin/bayar" class="card">${hidden("csrf", s.csrf)}${cek("aktif", a.aktif, "Nyalakan pembayaran")}${angka("harga", "Harga (rupiah)", a.harga)}${angka("hari", "Lama aktif (hari)", a.hari)}<label for="cara"><b>Cara bayar (tampil ke orang tua)</b></label><textarea id="cara" name="cara" rows="4" maxlength="600" ${gaya}>${esc(a.cara)}</textarea><fieldset class="opts"><legend>Paket yang terbuka tanpa bayar</legend>${[...PAKET.keys()].map((k) => cek(`b_${k}`, a.bebas.includes(k), esc(namaPaket(k)))).join("")}</fieldset><button class="btn pri block" type="submit">Simpan</button></form>
 <form method="get" action="/app/admin/bayar" class="card"><h2>Aktifkan akses orang tua</h2><label for="em"><b>Email akun</b></label><input id="em" name="email" type="email" required value="${esc(email)}" ${gaya}><button class="btn block" type="submit">Cari</button>${email && !u ? "<p>Tidak ditemukan. Orang tua harus sudah pernah masuk.</p>" : ""}</form>
-${u ? `<form method="post" action="/app/admin/akses/${u.id}" class="card"><p><b>${esc(u.nama)}</b><br>${esc(u.email)}<br>${habis > Date.now() ? `Aktif sampai ${new Date(habis).toISOString().slice(0, 10)}` : "Belum aktif"}</p>${hidden("csrf", s.csrf)}<button class="btn pri block" type="submit" name="aksi" value="beri">Sudah bayar: tambah ${a.hari} hari</button>${habis > Date.now() ? `<button class="btn block" type="submit" name="aksi" value="cabut">Cabut akses</button>` : ""}</form>` : ""}<a class="btn block" href="/app/admin">Kembali</a>`));
+${u ? `<form method="post" action="/app/admin/akses/${u.id}" class="card"><p><b>${esc(u.nama)}</b><br>${esc(u.email)}<br>${habis > Date.now() ? `Aktif sampai ${new Date(habis).toISOString().slice(0, 10)}` : "Belum aktif"}</p>${hidden("csrf", s.csrf)}<button class="btn pri block" type="submit" name="aksi" value="beri">Sudah bayar: tambah ${a.hari} hari</button>${habis > Date.now() ? `<button class="btn block" type="submit" name="aksi" value="cabut">Cabut akses</button>` : ""}</form>` : ""}`));
   });
   app.post("/app/admin/bayar", async (c) => {
     const s = await tulis(c); if (!s?.admin) return bukanAdmin(c);
@@ -134,10 +134,14 @@ ${u ? `<form method="post" action="/app/admin/akses/${u.id}" class="card"><p><b>
     await catat(s.db, s.user.id, `akses_${s.f.aksi}`, u.id);
     return c.redirect(`/app/admin/bayar?email=${encodeURIComponent(u.email)}`, 302);
   });
+  app.get("/app/admin/soal", async (c) => {
+    const s = await siapa(c); if (!s?.admin) return bukanAdmin(c);
+    return c.html(adminPage("Soal tryout", "soal", `<style>${ADM_CSS}</style><h1 style="margin-bottom:14px">Soal tryout</h1><section class="adm-g" aria-labelledby="h-soal"><h2 id="h-soal">Pilih paket</h2><p class="small muted" style="margin:0;padding:0 16px 8px">Pilih paket untuk mengubah atau menyembunyikan soal.</p>${["Matematika", "Bahasa Indonesia"].map((m) => `<h3 class="adm-m">${m}</h3><div class="adm-paket">${[...PAKET.keys()].filter((k) => namaPaket(k).startsWith(m)).map((k) => `<a href="/app/admin/paket/${k}" aria-label="${esc(namaPaket(k))}">Paket ${esc(namaPaket(k).slice(m.length).trim())}</a>`).join("")}</div>`).join("")}</section>`));
+  });
   app.get("/app/admin/paket/:paket", async (c) => {
     const s = await siapa(c); const paket = c.req.param("paket"); if (!s?.admin || !PAKET.has(paket)) return bukanAdmin(c);
     const tampil = new Set((await butirUntuk(s.db, paket, Date.now())).map((b) => b.id));
-    return c.html(layar(namaPaket(paket), `<h1>${esc(namaPaket(paket))}</h1><section class="card"><ul class="sw">${PAKET.get(paket)!.map((b) => `<li><div>${b.nomor}. ${esc(b.pertanyaan.slice(0, 80))}${tampil.has(b.id) ? "" : " <b>(disembunyikan)</b>"}</div><a class="btn" href="/app/admin/soal/${b.id}" aria-label="Ubah soal ${b.nomor}">Ubah</a></li>`).join("")}</ul></section><a class="btn block" href="/app/admin">Kembali</a>`));
+    return c.html(adminPage(namaPaket(paket), "soal", `<h1>${esc(namaPaket(paket))}</h1><section class="card"><ul class="sw">${PAKET.get(paket)!.map((b) => `<li><div>${b.nomor}. ${esc(b.pertanyaan.slice(0, 80))}${tampil.has(b.id) ? "" : " <b>(disembunyikan)</b>"}</div><a class="btn" href="/app/admin/soal/${b.id}" aria-label="Ubah soal ${b.nomor}">Ubah</a></li>`).join("")}</ul></section><a class="btn block" href="/app/admin/soal">Semua paket</a>`));
   });
   const terkini = async (db: D1Database, id: string): Promise<Butir> => {
     const v = (await db.prepare("SELECT data FROM item_versions WHERE butir = ? ORDER BY dibuat_pada DESC LIMIT 1").bind(id).all()).results[0] as { data: string } | undefined;
@@ -146,8 +150,8 @@ ${u ? `<form method="post" action="/app/admin/akses/${u.id}" class="card"><p><b>
   app.get("/app/admin/soal/:id", async (c) => {
     const s = await siapa(c); const id = c.req.param("id"); if (!s?.admin || !SEMUA.has(id)) return bukanAdmin(c);
     const b = await terkini(s.db, id);
-    return c.html(layar("Ubah soal", `<h1>Ubah soal</h1><p class="callout">${esc(id)}. Perubahan berlaku untuk tryout yang dimulai sesudahnya.${c.req.query("p") === "salah" ? " <b>Belum tersimpan: periksa jumlah pilihan dan format kunci.</b>" : c.req.query("p") === "ok" ? " <b>Tersimpan.</b>" : ""}</p>
-<form method="post" action="/app/admin/soal/${id}" class="card">${hidden("csrf", s.csrf)}${area("pertanyaan", "Pertanyaan", b.pertanyaan)}${area("pilihan", `${b.pilihan.length} pilihan, satu per baris`, b.pilihan.join("\n"), b.pilihan.length + 1)}<label for="kunci"><b>Kunci</b> (${b.tipe === "PG" ? "satu huruf" : b.tipe === "PGK_MCMA" ? "huruf dipisah koma" : `${b.label!.join(" atau ")}, dipisah koma`})</label><input id="kunci" name="kunci" required value="${esc(tulisKunci(b))}" ${gaya}>${area("pembahasan", "Pembahasan", b.pembahasan)}<label class="opt"><input type="checkbox" name="tersembunyi"${b.tersembunyi ? " checked" : ""}><span class="k" aria-hidden="true">!</span><span>Sembunyikan soal ini</span></label><button class="btn pri block" type="submit">Simpan</button></form><a class="btn block" href="/app/admin">Kembali</a>`));
+    return c.html(adminPage("Ubah soal", "soal", `<h1>Ubah soal</h1><p class="callout">${esc(id)}. Perubahan berlaku untuk tryout yang dimulai sesudahnya.${c.req.query("p") === "salah" ? " <b>Belum tersimpan: periksa jumlah pilihan dan format kunci.</b>" : c.req.query("p") === "ok" ? " <b>Tersimpan.</b>" : ""}</p>
+<form method="post" action="/app/admin/soal/${id}" class="card">${hidden("csrf", s.csrf)}${area("pertanyaan", "Pertanyaan", b.pertanyaan)}${area("pilihan", `${b.pilihan.length} pilihan, satu per baris`, b.pilihan.join("\n"), b.pilihan.length + 1)}<label for="kunci"><b>Kunci</b> (${b.tipe === "PG" ? "satu huruf" : b.tipe === "PGK_MCMA" ? "huruf dipisah koma" : `${b.label!.join(" atau ")}, dipisah koma`})</label><input id="kunci" name="kunci" required value="${esc(tulisKunci(b))}" ${gaya}>${area("pembahasan", "Pembahasan", b.pembahasan)}<label class="opt"><input type="checkbox" name="tersembunyi"${b.tersembunyi ? " checked" : ""}><span class="k" aria-hidden="true">!</span><span>Sembunyikan soal ini</span></label><button class="btn pri block" type="submit">Simpan</button></form><a class="btn block" href="/app/admin/paket/${b.paket}">Kembali ke ${esc(namaPaket(b.paket))}</a>`));
   });
   app.post("/app/admin/soal/:id", async (c) => {
     const s = await tulis(c); const id = c.req.param("id"); if (!s?.admin || !SEMUA.has(id)) return bukanAdmin(c);

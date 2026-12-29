@@ -343,3 +343,10 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 ## Panel admin dirapikan
 - Halaman /app/admin: 4 angka ringkasan (akun, profil anak, tryout selesai, misi selesai), "Perlu dicek" (laporan soal, tulisan dilaporkan, kendala 7 hari) dengan jumlah, "Soal tryout" per mapel, "Kelola", dan "Akun pengguna". Fungsi dan hak akses tidak berubah.
 - Cek Playwright 360 gelap dan 390 terang dengan akun uji: tanpa geser samping, semua tautan 200, 0 galat. 47 tes lulus, sudah tayang.
+
+## Audit 180 soal, tampilan admin terpisah, penghitung Traktir kopi
+- Audit: 180 soal dibaca satu per satu dan kuncinya dihitung/dicocokkan ulang oleh Claude terhadap kerangka Pusmendik SD (salinan 22 Des 2026). Bukan telaah guru; status soal tetap DRAFT.
+- Hasil: tidak ada kunci yang salah. Diperbaiki: 4 soal di luar kerangka diganti (MTK 2 no. 18-19 skala peta; MTK 3 no. 12-13 koordinat denah); MTK 1 no. 15 satuan cm jadi dm; BI 2 no. 3 pengecoh, no. 9 huruf pada pembahasan, no. 24 "sebelum" jadi "paling lambat"; BI 3 no. 22 pengecoh "hektare" ambigu diganti.
+- Catatan terbuka: angka/konteks mirip antar paket (piktogram MTK 1 no. 27-28 = MTK 2 no. 25-26; FPB 42/56 MTK 2 no. 6 = MTK 3 no. 6). Fiksi BI memakai sudut pandang orang ketiga, kerangka menyebut orang pertama.
+- Admin: `adminPage` dengan menu Ringkasan, Soal, Diskusi, Gambar, Bayar, dan tombol Kembali ke aplikasi. Halaman baru /app/admin/soal.
+- Klik: tabel `klik` (migrasi 0009), POST /klik/traktir dan /klik/qris; hanya jumlah per hari, tanpa identitas.

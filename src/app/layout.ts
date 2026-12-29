@@ -9,6 +9,8 @@ export type Tab = "dasbor" | "petualangan" | "latihan" | "tryout" | "profil" | "
 export const ICON = {
   panah: "M9 5l7 7-7 7",
   obrol: "M4 5h16v11H9l-5 4z",
+  gambar: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01",
+  koin: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9.5c0-1.4 1.3-2 3-2s3 .7 3 2-1.3 1.8-3 2.3-3 1-3 2.4 1.3 2.3 3 2.3 3-.8 3-2M12 6v1.5M12 16.5V18",
   dasbor: "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z",
   peta: "M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 7zM9 4v13M15 7v12.5",
   latihan: "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6",
@@ -113,6 +115,22 @@ main ul{margin:0;padding-left:22px}main .sw{padding-left:0}
 `;
 
 export type PageOpts = { title: string; active: Tab; body: string; wide?: boolean; nav?: boolean; ujian?: boolean };
+
+const NAV_ADMIN = [["", "Ringkasan", "dasbor"], ["soal", "Soal", "latihan"], ["diskusi", "Diskusi", "obrol"], ["slide", "Gambar", "gambar"], ["bayar", "Bayar", "koin"]] as const;
+// Halaman admin: menu sendiri, tanpa menu anak, dengan tombol kembali ke aplikasi.
+export function adminPage(title: string, aktif: (typeof NAV_ADMIN)[number][0], body: string): string {
+  const tabs = NAV_ADMIN.map(([k, l, ic]) => `<a href="/app/admin${k && `/${k}`}"${k === aktif ? ' aria-current="page"' : ""}>${icon(ic)}<span>${l}</span></a>`).join("");
+  return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(title)} · Admin TKA Yuk</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FBF3E1">
+${HEAD_IKON}<style>${APP_CSS}
+@media(max-width:380px){.adm-b{font-size:16px!important;gap:6px!important}.adm-k{font-size:13px!important;padding-right:10px!important}}.adm-b{white-space:nowrap;display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;color:var(--fg);text-decoration:none;min-height:44px}.adm-b b{padding:3px 10px;border-radius:10px;background:var(--fg);color:var(--bg);font-size:13px}
+.adm-k{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;background:var(--pri-soft);color:var(--fg);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}.adm-k svg{width:20px;height:20px}
+@media(min-width:900px){.adm-b{position:fixed;left:20px;top:48px;z-index:31}.ah{justify-content:flex-end}}</style></head><body class="admin">
+<a class="skip" href="#isi">Lewati ke isi</a>
+<header><div class="ah"><a class="adm-b" href="/app/admin">TKA Yuk <b>Admin</b></a><a class="adm-k" href="/app">${icon("kembali")}Kembali ke aplikasi</a></div></header>
+<main id="isi" tabindex="-1">${body}</main>
+<nav class="tabs" aria-label="Menu admin">${tabs}</nav></body></html>`;
+}
 
 export function appPage(o: PageOpts): string {
   const nav = o.nav !== false && !o.ujian;

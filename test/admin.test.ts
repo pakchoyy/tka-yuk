@@ -42,6 +42,8 @@ test("admin: hanya admin; perbaikan soal tidak mengubah percobaan lama; laporan;
 
   await r("/app/lapor", wali.ck, { csrf: wali.csrf, butir: s1.id, isi: "Kuncinya <b>salah</b>" });
   const panel = await (await r("/app/admin", bos.ck)).text();
+  assert.ok(panel.includes("Kembali ke aplikasi") && !panel.includes('aria-label="Menu utama"'), "admin punya menu sendiri");
+  for (const u of ["soal", "diskusi", "slide", "bayar"]) { const h = await (await r(`/app/admin/${u}`, bos.ck)).text(); assert.ok(h.includes('aria-label="Menu admin"'), u); assert.equal((await r(`/app/admin/${u}`, wali.ck)).status, 404, u); }
   assert.ok(panel.includes("Kuncinya &lt;b&gt;salah") && !panel.includes("Kuncinya <b>"));
 
   const id = (raw.prepare("SELECT id FROM users WHERE nama='Wali'").get() as { id: string }).id;

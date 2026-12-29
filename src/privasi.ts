@@ -22,6 +22,7 @@ ${bagian("Data di perangkat", [
   "Tanpa masuk, catatan latihan hanya ada di perangkat ini.",
 ])}
 ${bagian("Penggunaan dan pihak lain", [
+    "Jumlah klik tombol Traktir kopi dihitung per hari, tanpa akun, alamat internet, atau data perangkat.",
   "Data dipakai hanya untuk masuk dan menyimpan progres belajar. Tidak dijual dan tidak dipakai untuk iklan.",
   "Guru hanya melihat nama panggilan, progres misi, dan skor tryout anak yang orang tuanya memasukkan kode kelas dan menyetujui. Orang tua bisa keluar dari kelas kapan saja.",
   "Server dan database memakai Cloudflare. Masuk akun memakai Google.",
@@ -78,4 +79,4 @@ export const traktir = () => appPage({ title: "Traktir kopi", active: "profil", 
 <img class="qris" src="/img/qris.jpg" width="1135" height="1600" alt="Kode QRIS atas nama PAK CHOY KREACY, DIGITAL &amp; KREATIF">
 <div class="qaksi"><a class="btn pri block" href="/img/qris.jpg" download="qris-tka-yuk.jpg">Simpan gambar QRIS</a></div>
 <section class="card"><h2>Caranya</h2><ol class="langkah-q"><li>Simpan gambar QRIS, atau ambil tangkapan layar.</li><li>Buka aplikasi bank atau e-wallet, pilih <b>Bayar</b> atau <b>Scan QRIS</b>, lalu ambil gambar dari galeri.</li><li>Isi nominal seikhlasnya, lalu bayar.</li></ol><p class="small muted">Kalau membuka halaman ini di laptop, pindai QRIS langsung dengan HP.</p></section>
-<p class="small muted">Traktir tidak membuka fitur tambahan dan tidak dicatat di aplikasi. Semua fitur tetap gratis. Terima kasih.</p>` });
+<p class="small muted">Traktir tidak membuka fitur tambahan. Aplikasi hanya menghitung jumlah klik tombol ini, tanpa mencatat siapa yang menekan atau membayar. Semua fitur tetap gratis. Terima kasih.</p>` });

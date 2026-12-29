@@ -369,7 +369,7 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 2,
    "stimulus": null,
-   "pertanyaan": "Kakak menjahit taplak meja berbentuk trapesium seperti gambar. Luas taplak tersebut adalah … cm².",
+   "pertanyaan": "Kakak menjahit taplak meja berbentuk trapesium seperti gambar. Luas taplak tersebut adalah … dm².",
    "pilihan": [
     "24",
     "30",
@@ -378,8 +378,8 @@
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Luas trapesium = (jumlah sisi sejajar) × tinggi : 2 = (6 + 10) × 4 : 2 = 16 × 4 : 2 = 32 cm².\n40 salah karena hanya 10 × 4; 64 (tidak ada di pilihan) karena lupa dibagi 2.\n**Trik:** sisi sejajar dijumlah dulu, baru kali tinggi, lalu bagi 2.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Taplak meja berbentuk trapesium</figcaption><svg viewBox=\"0 0 360 180\" role=\"img\" aria-label=\"Trapesium dengan sisi atas 6 cm, sisi bawah 10 cm, tinggi 4 cm\"><polygon points=\"90,30 270,30 330,150 30,150\" fill=\"#93C5FD\" fill-opacity=\".45\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"90\" y1=\"30\" x2=\"90\" y2=\"150\" stroke=\"currentColor\" stroke-dasharray=\"5 4\"/><rect x=\"90\" y=\"140\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"currentColor\"/><text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">6 cm</text><text x=\"180\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">10 cm</text><text x=\"84\" y=\"95\" text-anchor=\"end\" font-size=\"12\" fill=\"currentColor\">4 cm</text></svg></figure>",
+   "pembahasan": "Luas trapesium = (jumlah sisi sejajar) × tinggi : 2 = (6 + 10) × 4 : 2 = 16 × 4 : 2 = 32 dm².\n40 salah karena hanya 10 × 4; 64 (tidak ada di pilihan) karena lupa dibagi 2.\n**Trik:** sisi sejajar dijumlah dulu, baru kali tinggi, lalu bagi 2.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Taplak meja berbentuk trapesium</figcaption><svg viewBox=\"0 0 360 180\" role=\"img\" aria-label=\"Trapesium dengan sisi atas 6 dm, sisi bawah 10 dm, tinggi 4 dm\"><polygon points=\"90,30 270,30 330,150 30,150\" fill=\"#93C5FD\" fill-opacity=\".45\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"90\" y1=\"30\" x2=\"90\" y2=\"150\" stroke=\"currentColor\" stroke-dasharray=\"5 4\"/><rect x=\"90\" y=\"140\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"currentColor\"/><text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">6 dm</text><text x=\"180\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">10 dm</text><text x=\"84\" y=\"95\" text-anchor=\"end\" font-size=\"12\" fill=\"currentColor\">4 dm</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
@@ -1237,17 +1237,17 @@
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
    "level": 2,
-   "stimulus": "<p>Peta berikut menunjukkan letak rumah Budi, pasar, dan kebun.</p><figure class=\"lt-fig\"><figcaption>Peta rumah Budi, pasar, dan kebun</figcaption><svg viewBox=\"0 0 340 190\" role=\"img\" aria-label=\"Peta: Rumah ke Pasar 6 cm, Pasar ke Kebun 4 cm, skala 1 banding 50.000\"><line x1=\"40\" y1=\"140\" x2=\"190\" y2=\"140\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"190\" y1=\"140\" x2=\"190\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"115\" y=\"133\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">6 cm</text><text x=\"198\" y=\"94\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">4 cm</text><circle cx=\"40\" cy=\"140\" r=\"7\" fill=\"#F472B6\" stroke=\"currentColor\"/><text x=\"40\" y=\"162\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Rumah</text><circle cx=\"190\" cy=\"140\" r=\"7\" fill=\"#F59E0B\" stroke=\"currentColor\"/><text x=\"190\" y=\"162\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Pasar</text><circle cx=\"190\" cy=\"40\" r=\"7\" fill=\"#10B981\" stroke=\"currentColor\"/><text x=\"190\" y=\"26\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Kebun</text><line x1=\"300\" y1=\"60\" x2=\"300\" y2=\"25\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"300,18 294,30 306,30\" fill=\"currentColor\"/><text x=\"300\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">U</text><text x=\"330\" y=\"180\" text-anchor=\"end\" font-size=\"12\" fill=\"currentColor\">Skala 1 : 50.000</text></svg></figure>",
-   "pertanyaan": "Jarak sebenarnya dari rumah Budi ke pasar adalah ….",
+   "stimulus": "<p>Setiap pagi Budi bersepeda mengantar sayur. Jarak rumah ke pasar 2,4 km. Jarak pasar ke kebun 1.600 m. Budi selalu melewati pasar.</p>",
+   "pertanyaan": "Jarak dari rumah Budi ke kebun melalui pasar adalah … km.",
    "pilihan": [
-    "3 km",
-    "30 km",
-    "300 m",
-    "0,3 km"
+    "4",
+    "40",
+    "18,4",
+    "2,56"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Skala 1 : 50.000 berarti 1 cm di peta = 50.000 cm sebenarnya.\n6 × 50.000 = 300.000 cm. 300.000 cm = 3.000 m = 3 km.\n**Trik:** 100.000 cm = 1 km, jadi cukup bagi dengan 100.000 (coret lima nol).",
+   "pembahasan": "Samakan satuannya dulu: 1.600 m = 1,6 km. Jarak seluruhnya 2,4 + 1,6 = 4 km.\n18,4 salah karena 1.600 m dianggap 16 km; 2,56 salah karena 1.600 m dianggap 0,16 km.\n**Trik:** 1 km = 1.000 m, jadi dari m ke km dibagi 1.000.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1261,12 +1261,12 @@
    "tipe": "PGK_KATEGORI",
    "elemen": "Geometri dan Pengukuran",
    "level": 3,
-   "stimulus": "<p>Peta berikut menunjukkan letak rumah Budi, pasar, dan kebun.</p><figure class=\"lt-fig\"><figcaption>Peta rumah Budi, pasar, dan kebun</figcaption><svg viewBox=\"0 0 340 190\" role=\"img\" aria-label=\"Peta: Rumah ke Pasar 6 cm, Pasar ke Kebun 4 cm, skala 1 banding 50.000\"><line x1=\"40\" y1=\"140\" x2=\"190\" y2=\"140\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"190\" y1=\"140\" x2=\"190\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"115\" y=\"133\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">6 cm</text><text x=\"198\" y=\"94\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">4 cm</text><circle cx=\"40\" cy=\"140\" r=\"7\" fill=\"#F472B6\" stroke=\"currentColor\"/><text x=\"40\" y=\"162\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Rumah</text><circle cx=\"190\" cy=\"140\" r=\"7\" fill=\"#F59E0B\" stroke=\"currentColor\"/><text x=\"190\" y=\"162\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Pasar</text><circle cx=\"190\" cy=\"40\" r=\"7\" fill=\"#10B981\" stroke=\"currentColor\"/><text x=\"190\" y=\"26\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Kebun</text><line x1=\"300\" y1=\"60\" x2=\"300\" y2=\"25\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"300,18 294,30 306,30\" fill=\"currentColor\"/><text x=\"300\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">U</text><text x=\"330\" y=\"180\" text-anchor=\"end\" font-size=\"12\" fill=\"currentColor\">Skala 1 : 50.000</text></svg></figure>",
-   "pertanyaan": "Tentukan Benar atau Salah setiap pernyataan berdasarkan peta!",
+   "stimulus": "<p>Setiap pagi Budi bersepeda mengantar sayur. Jarak rumah ke pasar 2,4 km. Jarak pasar ke kebun 1.600 m. Budi selalu melewati pasar.</p>",
+   "pertanyaan": "Tentukan Benar atau Salah setiap pernyataan berdasarkan perjalanan Budi!",
    "pilihan": [
-    "Jarak sebenarnya dari rumah ke kebun melalui pasar adalah 5 km.",
-    "Jarak sebenarnya dari pasar ke kebun adalah 20 km.",
-    "Jika Budi bersepeda dari rumah ke pasar dengan kecepatan 10 km/jam, ia memerlukan waktu 18 menit."
+    "Jarak rumah ke pasar 800 m lebih jauh daripada jarak pasar ke kebun.",
+    "Jarak pasar ke kebun sama dengan 16 dam.",
+    "Jika kecepatan Budi 8 km/jam, perjalanan dari rumah ke pasar memerlukan waktu 18 menit."
    ],
    "label": [
     "Benar",
@@ -1277,7 +1277,7 @@
     1,
     0
    ],
-   "pembahasan": "Pasar–kebun: 4 × 50.000 = 200.000 cm = 2 km, bukan 20 km (pernyataan 2 salah).\nRumah–pasar–kebun: 3 + 2 = 5 km (benar).\nWaktu = jarak : kecepatan = 3 : 10 jam = 3/10 × 60 menit = 18 menit (benar).\n**Trik:** ubah ke km lebih dulu, lalu jam ke menit dengan dikali 60.",
+   "pembahasan": "2,4 km = 2.400 m. Selisihnya 2.400 − 1.600 = 800 m (benar).\n1 dam = 10 m, jadi 1.600 m = 160 dam, bukan 16 dam (salah).\nWaktu = jarak : kecepatan = 2,4 : 8 = 0,3 jam = 0,3 × 60 menit = 18 menit (benar).\n**Trik:** ubah semua jarak ke satuan yang sama sebelum membandingkan.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1874,17 +1874,17 @@
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
    "level": 1,
-   "stimulus": "<p>Denah berikut menunjukkan letak beberapa tempat di Kebun Binatang Ceria.</p><figure class=\"lt-fig\"><figcaption>Denah Kebun Binatang Ceria (1 petak = 1 satuan)</figcaption><svg viewBox=\"0 0 330 215\" role=\"img\" aria-label=\"Denah berpetak. Pintu masuk (1, 1), kandang gajah (6, 2), kandang harimau (2, 5), kandang panda (7, 6), kantin (4, 4).\"><line x1=\"30\" x2=\"30\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"190\" y2=\"190\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"30\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">0</text><text x=\"22\" y=\"194\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">0</text><line x1=\"50\" x2=\"50\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"170\" y2=\"170\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"50\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">1</text><text x=\"22\" y=\"174\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">1</text><line x1=\"70\" x2=\"70\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"150\" y2=\"150\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"70\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">2</text><text x=\"22\" y=\"154\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">2</text><line x1=\"90\" x2=\"90\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"130\" y2=\"130\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"90\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">3</text><text x=\"22\" y=\"134\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">3</text><line x1=\"110\" x2=\"110\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"110\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">4</text><text x=\"22\" y=\"114\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">4</text><line x1=\"130\" x2=\"130\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"90\" y2=\"90\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"130\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">5</text><text x=\"22\" y=\"94\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">5</text><line x1=\"150\" x2=\"150\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"70\" y2=\"70\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"150\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">6</text><text x=\"22\" y=\"74\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">6</text><line x1=\"170\" x2=\"170\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"50\" y2=\"50\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"170\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">7</text><text x=\"22\" y=\"54\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">7</text><line x1=\"190\" x2=\"190\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"30\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"190\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">8</text><text x=\"22\" y=\"34\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">8</text><line x1=\"30\" x2=\"190\" y1=\"190\" y2=\"190\" stroke=\"currentColor\"/><line x1=\"30\" x2=\"30\" y1=\"190\" y2=\"30\" stroke=\"currentColor\"/><circle cx=\"50\" cy=\"170\" r=\"8\" fill=\"#10B981\"/><text x=\"50\" y=\"174\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#111\">P</text><circle cx=\"150\" cy=\"150\" r=\"8\" fill=\"#2563EB\"/><text x=\"150\" y=\"154\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#111\">G</text><circle cx=\"70\" cy=\"90\" r=\"8\" fill=\"#F59E0B\"/><text x=\"70\" y=\"94\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#111\">H</text><circle cx=\"170\" cy=\"70\" r=\"8\" fill=\"#F472B6\"/><text x=\"170\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#111\">D</text><circle cx=\"110\" cy=\"110\" r=\"8\" fill=\"#93C5FD\"/><text x=\"110\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#111\">K</text><text x=\"208\" y=\"50\" text-anchor=\"start\" font-size=\"11\" fill=\"currentColor\">P = Pintu masuk</text><text x=\"208\" y=\"70\" text-anchor=\"start\" font-size=\"11\" fill=\"currentColor\">G = Kandang gajah</text><text x=\"208\" y=\"90\" text-anchor=\"start\" font-size=\"11\" fill=\"currentColor\">H = Kandang harimau</text><text x=\"208\" y=\"110\" text-anchor=\"start\" font-size=\"11\" fill=\"currentColor\">D = Kandang panda</text><text x=\"208\" y=\"130\" text-anchor=\"start\" font-size=\"11\" fill=\"currentColor\">K = Kantin</text></svg></figure>",
-   "pertanyaan": "Letak kandang harimau (H) pada denah adalah ….",
+   "stimulus": "<p>Kebun Binatang Ceria mempunyai dua kandang baru. Kandang kelinci berbentuk persegi panjang dengan panjang 12 m dan lebar 9 m. Kandang kura-kura berbentuk persegi dengan panjang sisi 10 m. Sekeliling setiap kandang dipasang pagar.</p>",
+   "pertanyaan": "Panjang pagar untuk mengelilingi kandang kelinci adalah … m.",
    "pilihan": [
-    "(2, 5)",
-    "(5, 2)",
-    "(2, 4)",
-    "(5, 5)"
+    "42",
+    "21",
+    "84",
+    "108"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "H berada 2 petak ke kanan dan 5 petak ke atas dari titik 0, jadi (2, 5).\n(5, 2) tertukar urutannya.\n**Trik:** urutan koordinat: mendatar dulu (ke kanan), baru tegak (ke atas).",
+   "pembahasan": "Pagar mengelilingi kandang, jadi yang dihitung keliling: 2 × (12 + 9) = 2 × 21 = 42 m.\n21 salah karena baru satu panjang dan satu lebar; 108 adalah luasnya.\n**Trik:** \"mengelilingi\" berarti keliling, \"menutupi\" berarti luas.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1898,13 +1898,13 @@
    "tipe": "PGK_MCMA",
    "elemen": "Geometri dan Pengukuran",
    "level": 2,
-   "stimulus": "<p>Denah berikut menunjukkan letak beberapa tempat di Kebun Binatang Ceria.</p><figure class=\"lt-fig\"><figcaption>Denah Kebun Binatang Ceria (1 petak = 1 satuan)</figcaption><svg viewBox=\"0 0 330 215\" role=\"img\" aria-label=\"Denah berpetak. Pintu masuk (1, 1), kandang gajah (6, 2), kandang harimau (2, 5), kandang panda (7, 6), kantin (4, 4).\"><line x1=\"30\" x2=\"30\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"190\" y2=\"190\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"30\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">0</text><text x=\"22\" y=\"194\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">0</text><line x1=\"50\" x2=\"50\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"170\" y2=\"170\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"50\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">1</text><text x=\"22\" y=\"174\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">1</text><line x1=\"70\" x2=\"70\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"150\" y2=\"150\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"70\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">2</text><text x=\"22\" y=\"154\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">2</text><line x1=\"90\" x2=\"90\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"130\" y2=\"130\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"90\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">3</text><text x=\"22\" y=\"134\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">3</text><line x1=\"110\" x2=\"110\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"110\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">4</text><text x=\"22\" y=\"114\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">4</text><line x1=\"130\" x2=\"130\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"90\" y2=\"90\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"130\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">5</text><text x=\"22\" y=\"94\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">5</text><line x1=\"150\" x2=\"150\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"70\" y2=\"70\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"150\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">6</text><text x=\"22\" y=\"74\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">6</text><line x1=\"170\" x2=\"170\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"50\" y2=\"50\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"170\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">7</text><text x=\"22\" y=\"54\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">7</text><line x1=\"190\" x2=\"190\" y1=\"190\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><line x1=\"30\" x2=\"190\" y1=\"30\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".2\"/><text x=\"190\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">8</text><text x=\"22\" y=\"34\" text-anchor=\"end\" font-size=\"11\" fill=\"currentColor\">8</text><line x1=\"30\" x2=\"190\" y1=\"190\" y2=\"190\" stroke=\"currentColor\"/><line x1=\"30\" x2=\"30\" y1=\"190\" y2=\"30\" stroke=\"currentColor\"/><circle cx=\"50\" cy=\"170\" r=\"8\" fill=\"#10B981\"/><text x=\"50\" y=\"174\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#111\">P</text><circle cx=\"150\" cy=\"150\" r=\"8\" fill=\"#2563EB\"/><text x=\"150\" y=\"154\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#111\">G</text><circle cx=\"70\" cy=\"90\" r=\"8\" fill=\"#F59E0B\"/><text x=\"70\" y=\"94\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#111\">H</text><circle cx=\"170\" cy=\"70\" r=\"8\" fill=\"#F472B6\"/><text x=\"170\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#111\">D</text><circle cx=\"110\" cy=\"110\" r=\"8\" fill=\"#93C5FD\"/><text x=\"110\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#111\">K</text><text x=\"208\" y=\"50\" text-anchor=\"start\" font-size=\"11\" fill=\"currentColor\">P = Pintu masuk</text><text x=\"208\" y=\"70\" text-anchor=\"start\" font-size=\"11\" fill=\"currentColor\">G = Kandang gajah</text><text x=\"208\" y=\"90\" text-anchor=\"start\" font-size=\"11\" fill=\"currentColor\">H = Kandang harimau</text><text x=\"208\" y=\"110\" text-anchor=\"start\" font-size=\"11\" fill=\"currentColor\">D = Kandang panda</text><text x=\"208\" y=\"130\" text-anchor=\"start\" font-size=\"11\" fill=\"currentColor\">K = Kantin</text></svg></figure>",
-   "pertanyaan": "Pilih **semua** pernyataan yang benar berdasarkan denah!",
+   "stimulus": "<p>Kebun Binatang Ceria mempunyai dua kandang baru. Kandang kelinci berbentuk persegi panjang dengan panjang 12 m dan lebar 9 m. Kandang kura-kura berbentuk persegi dengan panjang sisi 10 m. Sekeliling setiap kandang dipasang pagar.</p>",
+   "pertanyaan": "Pilih **semua** pernyataan yang benar tentang kedua kandang!",
    "pilihan": [
-    "Kantin berada di (4, 4).",
-    "Dari pintu masuk ke kandang gajah: 5 satuan ke kanan dan 1 satuan ke atas.",
-    "Kandang harimau dan kandang panda berada pada garis mendatar yang sama.",
-    "Jika 1 satuan = 50 m, jarak mendatar dari pintu masuk ke kandang panda 300 m."
+    "Luas kandang kelinci 108 m².",
+    "Kandang kelinci lebih luas 8 m² daripada kandang kura-kura.",
+    "Pagar kandang kura-kura lebih panjang daripada pagar kandang kelinci.",
+    "Jika harga rumput Rp5.000 per m², rumput untuk seluruh lantai kandang kura-kura Rp500.000."
    ],
    "label": null,
    "kunci": [
@@ -1912,7 +1912,7 @@
     1,
     3
    ],
-   "pembahasan": "K ada di (4, 4) (benar).\nPintu (1, 1) ke gajah (6, 2): 6 − 1 = 5 ke kanan, 2 − 1 = 1 ke atas (benar).\nHarimau di ketinggian 5, panda di 6, jadi tidak sejajar mendatar (salah).\nPintu (1) ke panda (7): 6 satuan × 50 m = 300 m (benar).\n**Trik:** kurangkan koordinatnya untuk tahu berapa langkah ke kanan dan ke atas.",
+   "pembahasan": "Luas kandang kelinci 12 × 9 = 108 m² (benar). Luas kandang kura-kura 10 × 10 = 100 m², selisihnya 8 m² (benar).\nKeliling kandang kura-kura 4 × 10 = 40 m, lebih pendek daripada 42 m (salah).\nBiaya rumput 100 × Rp5.000 = Rp500.000 (benar).\n**Trik:** tulis luas dan keliling kedua kandang dulu, lalu cek setiap pilihan.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3209,14 +3209,14 @@
     "tidak peduli pada kesulitan hewan lain",
     "penakut",
     "suka menolong",
-    "pemalas makan"
+    "pelupa"
    ],
    "label": null,
    "kunci": [
     0,
     1
    ],
-   "pembahasan": "Ronggo memamerkan paruh dan berkata tidak ada paruh seindah miliknya (sombong). Ia menolak membantu lalu terbang menjauh (tidak peduli). \"Suka menolong\" baru muncul di paragraf (5), bukan di awal. Penakut dan pemalas makan tidak ada buktinya.\n**Trik:** perhatikan batas paragraf yang diminta soal; watak di akhir cerita bisa berbeda.",
+   "pembahasan": "Ronggo memamerkan paruh dan berkata tidak ada paruh seindah miliknya (sombong). Ia menolak membantu lalu terbang menjauh (tidak peduli). \"Suka menolong\" baru muncul di paragraf (5), bukan di awal. Penakut dan pelupa tidak ada buktinya.\n**Trik:** perhatikan batas paragraf yang diminta soal; watak di akhir cerita bisa berbeda.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3368,7 +3368,7 @@
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Di akhir cerita Ronggo memakai kelebihannya (paruh kuat) untuk menolong. Yoga memakai kelebihannya (pandai matematika) untuk menolong teman. Pilihan A justru mirip sikap Ronggo di awal; C dan D hanya mirip benda (burung, air).\n**Trik:** cari kesamaan sikap, bukan kesamaan benda atau tempat.",
+   "pembahasan": "Di akhir cerita Ronggo memakai kelebihannya (paruh kuat) untuk menolong. Yoga memakai kelebihannya (pandai matematika) untuk menolong teman. Pilihan A justru mirip sikap Ronggo di awal; B dan C hanya mirip benda (burung, air).\n**Trik:** cari kesamaan sikap, bukan kesamaan benda atau tempat.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3709,7 +3709,7 @@
    "tipe": "PG",
    "elemen": "B.3 Makna ungkapan",
    "level": null,
-   "stimulus": "<p class=\"lt-tt\">Teks 4 · Percakapan di Depan Mading</p>\n<p><b>Nadia:</b> Bim, sudah baca pengumuman Pekan Literasi? Kita kan kelas 6. Kita boleh ikut lomba membaca puisi.</p>\n<p><b>Bima:</b> Sudah, Nad. Sebenarnya aku ingin ikut. Namun, aku gugup kalau harus tampil. Penontonnya pasti banyak sekali.</p>\n<p><b>Nadia:</b> Jangan berkecil hati. Kamu pernah membaca puisi di kelas. Bacaanmu bagus sekali waktu itu. Bagaimana kalau kita latihan bersama? Kita berlatih setiap pulang sekolah. Aku bisa jadi penontonmu.</p>\n<p><b>Bima:</b> Wah, ide bagus! Oh ya, aku mau ikut tukar buku. Bukuku banyak yang lusuh dan sobek.</p>\n<p><b>Nadia:</b> Eh, jangan yang sobek, Bim. Yang boleh ditukar hanya buku layak baca. Pilih yang masih bagus saja, ya.</p>\n<p><b>Bima:</b> Oh, begitu aturannya. Nanti aku pilih di rumah.</p>\n<p><b>Nadia:</b> Jangan lupa mendaftar lomba juga. Daftarlah ke Bu Ratna. Daftar sebelum hari Jumat, 15 Januari.</p>\n<p><b>Bima:</b> Baik, besok pagi aku mendaftar. Sekarang aku malah tidak sabar ingin tampil! Terima kasih, Nad. Kamu memang teman yang ringan tangan.</p>\n<p><b>Nadia:</b> Sama-sama, Bim. Ayo kita mulai latihan hari ini! Aku tunggu di perpustakaan, ya.</p>",
+   "stimulus": "<p class=\"lt-tt\">Teks 4 · Percakapan di Depan Mading</p>\n<p><b>Nadia:</b> Bim, sudah baca pengumuman Pekan Literasi? Kita kan kelas 6. Kita boleh ikut lomba membaca puisi.</p>\n<p><b>Bima:</b> Sudah, Nad. Sebenarnya aku ingin ikut. Namun, aku gugup kalau harus tampil. Penontonnya pasti banyak sekali.</p>\n<p><b>Nadia:</b> Jangan berkecil hati. Kamu pernah membaca puisi di kelas. Bacaanmu bagus sekali waktu itu. Bagaimana kalau kita latihan bersama? Kita berlatih setiap pulang sekolah. Aku bisa jadi penontonmu.</p>\n<p><b>Bima:</b> Wah, ide bagus! Oh ya, aku mau ikut tukar buku. Bukuku banyak yang lusuh dan sobek.</p>\n<p><b>Nadia:</b> Eh, jangan yang sobek, Bim. Yang boleh ditukar hanya buku layak baca. Pilih yang masih bagus saja, ya.</p>\n<p><b>Bima:</b> Oh, begitu aturannya. Nanti aku pilih di rumah.</p>\n<p><b>Nadia:</b> Jangan lupa mendaftar lomba juga. Daftarlah ke Bu Ratna. Paling lambat hari Jumat, 15 Januari.</p>\n<p><b>Bima:</b> Baik, besok pagi aku mendaftar. Sekarang aku malah tidak sabar ingin tampil! Terima kasih, Nad. Kamu memang teman yang ringan tangan.</p>\n<p><b>Nadia:</b> Sama-sama, Bim. Ayo kita mulai latihan hari ini! Aku tunggu di perpustakaan, ya.</p>",
    "pertanyaan": "Ungkapan **ringan tangan** yang diucapkan Bima kepada Nadia bermakna ….",
    "pilihan": [
     "suka memukul",
@@ -3733,7 +3733,7 @@
    "tipe": "PG",
    "elemen": "B.2 Perubahan perasaan",
    "level": null,
-   "stimulus": "<p class=\"lt-tt\">Teks 4 · Percakapan di Depan Mading</p>\n<p><b>Nadia:</b> Bim, sudah baca pengumuman Pekan Literasi? Kita kan kelas 6. Kita boleh ikut lomba membaca puisi.</p>\n<p><b>Bima:</b> Sudah, Nad. Sebenarnya aku ingin ikut. Namun, aku gugup kalau harus tampil. Penontonnya pasti banyak sekali.</p>\n<p><b>Nadia:</b> Jangan berkecil hati. Kamu pernah membaca puisi di kelas. Bacaanmu bagus sekali waktu itu. Bagaimana kalau kita latihan bersama? Kita berlatih setiap pulang sekolah. Aku bisa jadi penontonmu.</p>\n<p><b>Bima:</b> Wah, ide bagus! Oh ya, aku mau ikut tukar buku. Bukuku banyak yang lusuh dan sobek.</p>\n<p><b>Nadia:</b> Eh, jangan yang sobek, Bim. Yang boleh ditukar hanya buku layak baca. Pilih yang masih bagus saja, ya.</p>\n<p><b>Bima:</b> Oh, begitu aturannya. Nanti aku pilih di rumah.</p>\n<p><b>Nadia:</b> Jangan lupa mendaftar lomba juga. Daftarlah ke Bu Ratna. Daftar sebelum hari Jumat, 15 Januari.</p>\n<p><b>Bima:</b> Baik, besok pagi aku mendaftar. Sekarang aku malah tidak sabar ingin tampil! Terima kasih, Nad. Kamu memang teman yang ringan tangan.</p>\n<p><b>Nadia:</b> Sama-sama, Bim. Ayo kita mulai latihan hari ini! Aku tunggu di perpustakaan, ya.</p>",
+   "stimulus": "<p class=\"lt-tt\">Teks 4 · Percakapan di Depan Mading</p>\n<p><b>Nadia:</b> Bim, sudah baca pengumuman Pekan Literasi? Kita kan kelas 6. Kita boleh ikut lomba membaca puisi.</p>\n<p><b>Bima:</b> Sudah, Nad. Sebenarnya aku ingin ikut. Namun, aku gugup kalau harus tampil. Penontonnya pasti banyak sekali.</p>\n<p><b>Nadia:</b> Jangan berkecil hati. Kamu pernah membaca puisi di kelas. Bacaanmu bagus sekali waktu itu. Bagaimana kalau kita latihan bersama? Kita berlatih setiap pulang sekolah. Aku bisa jadi penontonmu.</p>\n<p><b>Bima:</b> Wah, ide bagus! Oh ya, aku mau ikut tukar buku. Bukuku banyak yang lusuh dan sobek.</p>\n<p><b>Nadia:</b> Eh, jangan yang sobek, Bim. Yang boleh ditukar hanya buku layak baca. Pilih yang masih bagus saja, ya.</p>\n<p><b>Bima:</b> Oh, begitu aturannya. Nanti aku pilih di rumah.</p>\n<p><b>Nadia:</b> Jangan lupa mendaftar lomba juga. Daftarlah ke Bu Ratna. Paling lambat hari Jumat, 15 Januari.</p>\n<p><b>Bima:</b> Baik, besok pagi aku mendaftar. Sekarang aku malah tidak sabar ingin tampil! Terima kasih, Nad. Kamu memang teman yang ringan tangan.</p>\n<p><b>Nadia:</b> Sama-sama, Bim. Ayo kita mulai latihan hari ini! Aku tunggu di perpustakaan, ya.</p>",
    "pertanyaan": "Perubahan perasaan Bima dari awal sampai akhir percakapan adalah ….",
    "pilihan": [
     "dari senang menjadi sedih",
@@ -3757,13 +3757,13 @@
    "tipe": "PGK_MCMA",
    "elemen": "C.2 Kesesuaian antarteks",
    "level": null,
-   "stimulus": "<p class=\"lt-tt\">Teks 4 · Percakapan di Depan Mading</p>\n<p><b>Nadia:</b> Bim, sudah baca pengumuman Pekan Literasi? Kita kan kelas 6. Kita boleh ikut lomba membaca puisi.</p>\n<p><b>Bima:</b> Sudah, Nad. Sebenarnya aku ingin ikut. Namun, aku gugup kalau harus tampil. Penontonnya pasti banyak sekali.</p>\n<p><b>Nadia:</b> Jangan berkecil hati. Kamu pernah membaca puisi di kelas. Bacaanmu bagus sekali waktu itu. Bagaimana kalau kita latihan bersama? Kita berlatih setiap pulang sekolah. Aku bisa jadi penontonmu.</p>\n<p><b>Bima:</b> Wah, ide bagus! Oh ya, aku mau ikut tukar buku. Bukuku banyak yang lusuh dan sobek.</p>\n<p><b>Nadia:</b> Eh, jangan yang sobek, Bim. Yang boleh ditukar hanya buku layak baca. Pilih yang masih bagus saja, ya.</p>\n<p><b>Bima:</b> Oh, begitu aturannya. Nanti aku pilih di rumah.</p>\n<p><b>Nadia:</b> Jangan lupa mendaftar lomba juga. Daftarlah ke Bu Ratna. Daftar sebelum hari Jumat, 15 Januari.</p>\n<p><b>Bima:</b> Baik, besok pagi aku mendaftar. Sekarang aku malah tidak sabar ingin tampil! Terima kasih, Nad. Kamu memang teman yang ringan tangan.</p>\n<p><b>Nadia:</b> Sama-sama, Bim. Ayo kita mulai latihan hari ini! Aku tunggu di perpustakaan, ya.</p>",
+   "stimulus": "<p class=\"lt-tt\">Teks 4 · Percakapan di Depan Mading</p>\n<p><b>Nadia:</b> Bim, sudah baca pengumuman Pekan Literasi? Kita kan kelas 6. Kita boleh ikut lomba membaca puisi.</p>\n<p><b>Bima:</b> Sudah, Nad. Sebenarnya aku ingin ikut. Namun, aku gugup kalau harus tampil. Penontonnya pasti banyak sekali.</p>\n<p><b>Nadia:</b> Jangan berkecil hati. Kamu pernah membaca puisi di kelas. Bacaanmu bagus sekali waktu itu. Bagaimana kalau kita latihan bersama? Kita berlatih setiap pulang sekolah. Aku bisa jadi penontonmu.</p>\n<p><b>Bima:</b> Wah, ide bagus! Oh ya, aku mau ikut tukar buku. Bukuku banyak yang lusuh dan sobek.</p>\n<p><b>Nadia:</b> Eh, jangan yang sobek, Bim. Yang boleh ditukar hanya buku layak baca. Pilih yang masih bagus saja, ya.</p>\n<p><b>Bima:</b> Oh, begitu aturannya. Nanti aku pilih di rumah.</p>\n<p><b>Nadia:</b> Jangan lupa mendaftar lomba juga. Daftarlah ke Bu Ratna. Paling lambat hari Jumat, 15 Januari.</p>\n<p><b>Bima:</b> Baik, besok pagi aku mendaftar. Sekarang aku malah tidak sabar ingin tampil! Terima kasih, Nad. Kamu memang teman yang ringan tangan.</p>\n<p><b>Nadia:</b> Sama-sama, Bim. Ayo kita mulai latihan hari ini! Aku tunggu di perpustakaan, ya.</p>",
    "pertanyaan": "Bandingkan Teks 4 dengan pengumuman (Teks 3). Pilih **semua** isi percakapan yang **sesuai** dengan pengumuman!",
    "pilihan": [
     "Nadia dan Bima yang duduk di kelas 6 boleh ikut lomba membaca puisi.",
     "Buku yang boleh ditukar hanyalah buku yang layak baca.",
     "Bima boleh menukar buku-bukunya yang lusuh dan sobek.",
-    "Pendaftaran lomba disampaikan kepada Bu Ratna sebelum Jumat, 15 Januari."
+    "Pendaftaran lomba disampaikan kepada Bu Ratna paling lambat Jumat, 15 Januari."
    ],
    "label": null,
    "kunci": [
@@ -3785,7 +3785,7 @@
    "tipe": "PGK_MCMA",
    "elemen": "B.1 Watak tokoh",
    "level": null,
-   "stimulus": "<p class=\"lt-tt\">Teks 4 · Percakapan di Depan Mading</p>\n<p><b>Nadia:</b> Bim, sudah baca pengumuman Pekan Literasi? Kita kan kelas 6. Kita boleh ikut lomba membaca puisi.</p>\n<p><b>Bima:</b> Sudah, Nad. Sebenarnya aku ingin ikut. Namun, aku gugup kalau harus tampil. Penontonnya pasti banyak sekali.</p>\n<p><b>Nadia:</b> Jangan berkecil hati. Kamu pernah membaca puisi di kelas. Bacaanmu bagus sekali waktu itu. Bagaimana kalau kita latihan bersama? Kita berlatih setiap pulang sekolah. Aku bisa jadi penontonmu.</p>\n<p><b>Bima:</b> Wah, ide bagus! Oh ya, aku mau ikut tukar buku. Bukuku banyak yang lusuh dan sobek.</p>\n<p><b>Nadia:</b> Eh, jangan yang sobek, Bim. Yang boleh ditukar hanya buku layak baca. Pilih yang masih bagus saja, ya.</p>\n<p><b>Bima:</b> Oh, begitu aturannya. Nanti aku pilih di rumah.</p>\n<p><b>Nadia:</b> Jangan lupa mendaftar lomba juga. Daftarlah ke Bu Ratna. Daftar sebelum hari Jumat, 15 Januari.</p>\n<p><b>Bima:</b> Baik, besok pagi aku mendaftar. Sekarang aku malah tidak sabar ingin tampil! Terima kasih, Nad. Kamu memang teman yang ringan tangan.</p>\n<p><b>Nadia:</b> Sama-sama, Bim. Ayo kita mulai latihan hari ini! Aku tunggu di perpustakaan, ya.</p>",
+   "stimulus": "<p class=\"lt-tt\">Teks 4 · Percakapan di Depan Mading</p>\n<p><b>Nadia:</b> Bim, sudah baca pengumuman Pekan Literasi? Kita kan kelas 6. Kita boleh ikut lomba membaca puisi.</p>\n<p><b>Bima:</b> Sudah, Nad. Sebenarnya aku ingin ikut. Namun, aku gugup kalau harus tampil. Penontonnya pasti banyak sekali.</p>\n<p><b>Nadia:</b> Jangan berkecil hati. Kamu pernah membaca puisi di kelas. Bacaanmu bagus sekali waktu itu. Bagaimana kalau kita latihan bersama? Kita berlatih setiap pulang sekolah. Aku bisa jadi penontonmu.</p>\n<p><b>Bima:</b> Wah, ide bagus! Oh ya, aku mau ikut tukar buku. Bukuku banyak yang lusuh dan sobek.</p>\n<p><b>Nadia:</b> Eh, jangan yang sobek, Bim. Yang boleh ditukar hanya buku layak baca. Pilih yang masih bagus saja, ya.</p>\n<p><b>Bima:</b> Oh, begitu aturannya. Nanti aku pilih di rumah.</p>\n<p><b>Nadia:</b> Jangan lupa mendaftar lomba juga. Daftarlah ke Bu Ratna. Paling lambat hari Jumat, 15 Januari.</p>\n<p><b>Bima:</b> Baik, besok pagi aku mendaftar. Sekarang aku malah tidak sabar ingin tampil! Terima kasih, Nad. Kamu memang teman yang ringan tangan.</p>\n<p><b>Nadia:</b> Sama-sama, Bim. Ayo kita mulai latihan hari ini! Aku tunggu di perpustakaan, ya.</p>",
    "pertanyaan": "Pilih **semua** watak Nadia yang tergambar dalam percakapan!",
    "pilihan": [
     "suka memberi semangat",
@@ -4497,16 +4497,15 @@
     "sawah",
     "penghargaan",
     "ladang",
-    "hektare",
+    "mainan",
     "pemerintah"
    ],
    "label": null,
    "kunci": [
     0,
-    2,
-    3
+    2
    ],
-   "pembahasan": "Sawah dan ladang adalah tempat bertani; hektare adalah satuan luas yang dipakai untuk lahan pertanian. Penghargaan dan pemerintah tidak berhubungan khusus dengan pertanian.\n**Trik:** kelompokkan kata menurut bidang; kata yang beda kelompok adalah pengecoh.",
+   "pembahasan": "Sawah dan ladang adalah tempat bertani. Penghargaan, mainan, dan pemerintah tidak berhubungan khusus dengan pertanian.\n**Trik:** kelompokkan kata menurut bidang; kata yang beda kelompok adalah pengecoh.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,

@@ -42,6 +42,11 @@ html.terkunci{overflow:hidden}
 
 // Slide halaman depan: titik penunjuk. Tanpa skrip, slide tetap bisa digeser.
 export const MENU_JS = `(() => {
+  // Hitung klik Traktir kopi (jumlah saja, tanpa identitas).
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href="/traktir"],a[href="/img/qris.jpg"]');
+    if (a && navigator.sendBeacon) navigator.sendBeacon("/klik/" + (a.hasAttribute("download") ? "qris" : "traktir"));
+  });
   // Pintu admin tersembunyi: ketuk logo 5 kali berturut-turut. Server tetap memeriksa email admin.
   const logo = document.querySelector(".brand");
   if (logo) { let n = 0, jeda = 0; logo.addEventListener("click", (e) => {
