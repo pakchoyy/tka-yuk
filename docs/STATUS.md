@@ -359,3 +359,10 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - 16 penjelasan bergambar `/app/materi`; admin bisa mengunggah satu video per materi (MP4/WebM, 15 MB, disimpan di D1 karena R2 belum aktif). Migrasi `0010` sudah diterapkan.
 - Ajakan traktir: Dasbor, ruang orang tua, hasil tryout, akhir latihan; paling sering sekali per 3 hari, 30 hari setelah menekan Traktir.
 - Bukti: 50 tes lulus; uji browser 360/390/1280, terang dan gelap; unggah dan putar video di lokal. Situs asli dicek sebagai tamu saja. Belum diuji di HP sungguhan.
+
+## Paket 6–10 dan pengecil video otomatis (sudah tayang)
+- 300 soal baru (`scripts/paket/mtk2.py`, `bi2.py`), total 10 paket Matematika dan 10 Bahasa Indonesia (600 soal). Kunci Matematika dihitung ulang oleh skrip; paket 1–5 tidak berubah. Semua masih DRAFT, belum dicek guru.
+- Teks Bahasa Indonesia nonpuisi 167–192 kata, rata-rata 4,5–5,9 kata per kalimat; ke-10 subkompetensi ada di tiap paket.
+- Video admin dikecilkan di browser sebelum diunggah (Mediabunny, MPL-2.0; sumber `scripts/kompres/kompres.js`, buat ulang `npm run kompres`). Batas server tetap 15 MB.
+- Bukti: 50 tes lulus, tsc bersih, 300 soal baru dibuka satu per satu di lebar 360 tanpa meluber. Video uji 18,3 MB menjadi 3,9 MB dan bisa diputar (jalur WebM). Jalur MP4/H.264 belum diuji karena Chromium uji tidak punya pengubahnya: perlu dicoba di HP sungguhan.
+- Pilihan paket di halaman depan diringkas menjadi kotak nomor; daftar tryout 2 kolom di HP, 5 di laptop.

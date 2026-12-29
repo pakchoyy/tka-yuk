@@ -5,8 +5,8 @@ import { fakeTkaDb } from "./fake-d1.ts";
 import { PAKET, benar, nilai, bacaJawab, type Jawab } from "../src/tryout/inti.ts";
 
 const HOST = "https://tka-yuk.abc.workers.dev";
-test("tryout: 10 paket x 30 soal; kunci sempurna = 100, kosong = 0; tiap tipe dinilai utuh", () => {
-  assert.equal(PAKET.size, 10);
+test("tryout: 20 paket x 30 soal; kunci sempurna = 100, kosong = 0; tiap tipe dinilai utuh", () => {
+  assert.equal(PAKET.size, 20);
   for (const b of PAKET.values()) {
     assert.equal(b.length, 30);
     const kunci = Object.fromEntries(b.map((x) => [`n${x.nomor}`, x.kunci])) as Record<string, Jawab>;

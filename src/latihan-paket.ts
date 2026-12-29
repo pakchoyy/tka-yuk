@@ -1,4 +1,4 @@
-// Daftar paket untuk halaman depan (5 per mapel, masing-masing 30 soal / 75 menit). Paket 4 ke atas berasal dari seed/butir-baru.json.
+// Daftar paket untuk halaman depan (10 per mapel, masing-masing 30 soal / 75 menit). Paket 4 ke atas berasal dari seed/butir-baru.json.
 import type { Paket } from "./latihan-core";
 import { P as mtk1 } from "./latihan/mtk1";
 import { P as mtk2 } from "./latihan/mtk2";

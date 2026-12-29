@@ -23,7 +23,7 @@ test("tka-yuk: beranda memuat semua paket, angka dihitung dari data, Gratis/Pro 
   // Bagian "Gratis dan Pro" dihapus atas permintaan pemilik; penanda Pro tetap di baris paket saat dijual.
   assert.ok(!landingPage(PROD, a).includes(" · Pro</small>") && !landingPage(PROD, a).includes("Gratis dan Pro"));
   const jual = landingPage(PROD, { ...a, aktif: true });
-  assert.ok(jual.split(" · Pro</small>").length === 9 && !jual.includes("tryout gratis<"));
+  assert.ok(jual.split(" · Pro</small>").length === 19 && !jual.includes("tryout gratis<"));
   const g = await get("/img/dunia.webp"); assert.equal(g.headers.get("content-type"), "image/webp"); assert.ok((await g.arrayBuffer()).byteLength > 50000);
   assert.ok(h.includes('<link rel="canonical" href="https://tka-yuk.web.id/">'));
   assert.equal(r.headers.get("x-robots-tag"), null);

@@ -4,6 +4,7 @@ import type { Env } from "../env";
 import { idBaru } from "../auth/sesi";
 import { esc } from "../util";
 import { MATERI, materiOleh } from "./isi";
+import KOMPRES from "./kompres.klien.txt";
 
 export const POTONG = 384 * 1024, MAKS_VIDEO = 15_000_000;
 type Baris = { id: string; materi: string; jenis: string; ukuran: number; siap: number };
@@ -36,6 +37,7 @@ export function pasangVideoPublik(app: Hono<{ Bindings: Env }>) {
     return new Response(new ReadableStream({ async pull(k) { const isi = n < akhir ? await potongan(db, id, n++) : null; if (isi) k.enqueue(isi); else k.close(); } }), { headers: { ...h, "Content-Length": String(v.ukuran) } });
   });
   app.get("/js/video.js", (c) => c.body(VIDEO_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-cache" }));
+  app.get("/js/kompres.js", (c) => c.body(KOMPRES, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=3600" }));
 }
 
 export function pasangVideoAdmin(app: Hono<{ Bindings: Env }>, { siapa, layar, catat }: { siapa: (c: C) => Promise<Admin>; layar: (t: string, b: string) => string; catat: (db: D1Database, u: string, aksi: string, detail: string) => Promise<unknown> }) {
@@ -47,8 +49,8 @@ export function pasangVideoAdmin(app: Hono<{ Bindings: Env }>, { siapa, layar, c
     const kartu = (mapel: string) => `<h2>${mapel}</h2>${MATERI.filter((m) => m.mapel === mapel).map((m) => { const v = ada.get(m.slug);
       return `<section class="card vk" data-materi="${m.slug}"><h3>${esc(m.judul)}</h3>${v ? `<p class="status ok">Ada video, ${(v.ukuran / 1e6).toFixed(1).replace(".", ",")} MB</p>` : `<p class="small muted">Belum ada video. Anak melihat gambar dan penjelasan.</p>`}
 <p class="vs" role="status" hidden></p><progress max="100" value="0" hidden aria-label="Proses unggah"></progress>
-<div class="row"><label class="btn${v ? "" : " pri"}">${v ? "Ganti video" : "Pilih video"}<input type="file" accept="video/mp4,video/webm,video/quicktime" class="sr"></label>${v ? `<button class="btn" type="button" data-hapus="${v.id}">Hapus video</button>` : ""}<a class="btn" href="/app/materi/${m.slug}">Lihat halaman</a></div></section>`; }).join("")}`;
-    return c.html(layar("Video penjelasan", `<style>#video-admin{display:grid;gap:16px}#video-admin h2{margin-top:14px}.vk h3{margin:0;font-size:17px}.vk progress{width:100%;height:14px;accent-color:var(--pri)}.vk label.btn{position:relative;cursor:pointer}.vk label.btn:focus-within{outline:3px solid var(--fg);outline-offset:2px}.vk [hidden]{display:none}</style><h1>Video penjelasan</h1><p>Satu materi berisi satu video. Pakai MP4, paling besar 15 MB (kira-kira 1 sampai 3 menit). Setelah terunggah, video langsung tampil di halaman materinya.</p><div id="video-admin" data-csrf="${esc(s.csrf)}">${kartu("Matematika")}${kartu("Bahasa Indonesia")}</div><script src="/js/video.js" defer></script>`));
+<div class="row"><label class="btn${v ? "" : " pri"}">${v ? "Ganti video" : "Pilih video"}<input type="file" accept="video/*" class="sr"></label>${v ? `<button class="btn" type="button" data-hapus="${v.id}">Hapus video</button>` : ""}<a class="btn" href="/app/materi/${m.slug}">Lihat halaman</a></div></section>`; }).join("")}`;
+    return c.html(layar("Video penjelasan", `<style>#video-admin{display:grid;gap:16px}#video-admin h2{margin-top:14px}.vk h3{margin:0;font-size:17px}.vk progress{width:100%;height:14px;accent-color:var(--pri)}.vk label.btn{position:relative;cursor:pointer}.vk label.btn:focus-within{outline:3px solid var(--fg);outline-offset:2px}.vk [hidden]{display:none}</style><h1>Video penjelasan</h1><p>Satu materi berisi satu video. Pilih video langsung dari HP atau laptop. Ukurannya dikecilkan otomatis sebelum diunggah. Paling lama sekitar 8 menit, dan 1 sampai 3 menit paling enak ditonton anak.</p><div id="video-admin" data-csrf="${esc(s.csrf)}">${kartu("Matematika")}${kartu("Bahasa Indonesia")}</div><script src="/js/video.js" defer></script>`));
   });
   app.post("/app/admin/video/:materi/mulai", async (c) => {
     const s = await tulis(c); if (!s) return tolak(c);
@@ -110,19 +112,32 @@ const VIDEO_JS = `(() => {
     }
   };
   const b64 = (blob) => new Promise((y, n) => { const f = new FileReader(); f.onload = () => y(String(f.result).split(",")[1]); f.onerror = n; f.readAsDataURL(blob); });
+  // Alat pengecil hanya diunduh saat ada video yang dipilih.
+  const alat = () => window.kecilkanVideo ? Promise.resolve() : new Promise((y, n) => { const s = document.createElement("script"); s.src = "/js/kompres.js"; s.onload = y; s.onerror = () => { s.remove(); n(new Error("x")); }; document.head.append(s); });
+  const mb = (n) => (n / 1e6).toFixed(1).replace(".", ",") + " MB";
+  const kecilkan = async (f, kabar) => {
+    try { await alat(); const h = await window.kecilkanVideo(f, MAKS, kabar); return h.size < f.size || f.size > MAKS || !/mp4|webm/.test(f.type) ? h : f; }
+    catch (x) {
+      if (f.size <= MAKS && /mp4|webm/.test(f.type)) return f;
+      throw window.kecilkanVideo && x instanceof window.kecilkanVideo.Pesan ? x : new Error("Video ini " + mb(f.size) + " dan gagal dikecilkan. Coba lagi lewat Chrome di laptop.");
+    }
+  };
+  const MAKS = ${MAKS_VIDEO};
   let sibuk = false;
   addEventListener("beforeunload", (e) => { if (sibuk) e.preventDefault(); });
   akar.addEventListener("change", async (e) => {
-    const inp = e.target, f = inp.files && inp.files[0], k = inp.closest(".vk"); if (!f || !k) return;
+    const inp = e.target, asli = inp.files && inp.files[0], k = inp.closest(".vk"); if (!asli || !k) return;
     const st = k.querySelector(".vs"), pr = k.querySelector("progress"), bilang = (t) => { st.hidden = false; st.textContent = t; };
     if (sibuk) { bilang("Tunggu unggahan yang lain selesai dulu."); inp.value = ""; return; }
-    if (f.size > ${MAKS_VIDEO}) { bilang("Video ini " + (f.size / 1e6).toFixed(1).replace(".", ",") + " MB. Paling besar 15 MB, jadi kecilkan dulu."); inp.value = ""; return; }
-    sibuk = true; pr.hidden = false; pr.value = 0; bilang("Mengunggah. Jangan tutup halaman ini.");
+    sibuk = true; pr.hidden = false; pr.value = 0; bilang("Mengecilkan video. Jangan tutup halaman ini.");
+    let layar; try { layar = await navigator.wakeLock.request("screen"); } catch {}
     try {
+      const f = await kecilkan(asli, (p) => { pr.value = Math.round(100 * p); bilang("Mengecilkan video, " + Math.round(100 * p) + "%. Jangan tutup halaman ini."); });
+      pr.value = 0; bilang((f.size < asli.size ? "Ukuran dari " + mb(asli.size) + " menjadi " + mb(f.size) + ". " : "") + "Mengunggah. Jangan tutup halaman ini.");
       const m = await kirim(k.dataset.materi + "/mulai?ukuran=" + f.size, ""), n = Math.ceil(f.size / m.potong);
       for (let i = 0; i < n; i++) { await kirim(m.id + "/potong/" + i, await b64(f.slice(i * m.potong, (i + 1) * m.potong))); pr.value = Math.round(100 * (i + 1) / n); }
       await kirim(m.id + "/selesai", ""); sibuk = false; location.reload();
-    } catch (x) { sibuk = false; pr.hidden = true; inp.value = ""; bilang(x.message); }
+    } catch (x) { sibuk = false; pr.hidden = true; inp.value = ""; bilang(x.message); } finally { if (layar) layar.release().catch(() => {}); }
   });
   akar.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-hapus]"); if (!b || sibuk) return;

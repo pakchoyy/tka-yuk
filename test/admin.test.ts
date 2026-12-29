@@ -6,7 +6,7 @@ import { PAKET, SEMUA } from "../src/tryout/inti.ts";
 import { bacaKunci, tulisKunci } from "../src/admin/rute.ts";
 
 const HOST = "https://tka-yuk.abc.workers.dev";
-test("admin: kunci semua 300 soal bisa ditulis dan dibaca kembali", () => {
+test("admin: kunci semua 600 soal bisa ditulis dan dibaca kembali", () => {
   for (const b of SEMUA.values()) assert.deepEqual(bacaKunci(b, tulisKunci(b)), b.kunci, b.id);
 });
 

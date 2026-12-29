@@ -8,6 +8,7 @@ export async function resolve(specifier, context, next) {
 export async function load(url, context, next) {
   // Berkas gambar dibaca sebagai data, sama seperti aturan Data di wrangler.toml.
   if (/\.(webp|png|ico|jpg)$/.test(url)) return { format: "module", shortCircuit: true, source: `import { readFileSync } from "node:fs"; export default new Uint8Array(readFileSync(new URL(${JSON.stringify(url)}))).buffer;` };
+  if (url.endsWith(".txt")) return { format: "module", shortCircuit: true, source: `import { readFileSync } from "node:fs"; export default readFileSync(new URL(${JSON.stringify(url)}), "utf8");` };
   if (url.endsWith(".json")) return next(url, { ...context, importAttributes: { type: "json" } });
   return next(url, context);
 }
