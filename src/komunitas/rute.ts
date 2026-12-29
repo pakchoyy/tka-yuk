@@ -32,7 +32,7 @@ export function pasangKomunitas(app: Hono<{ Bindings: Env }>) {
   async function siapa(c: C) {
     if (!c.env.DB) return null;
     const token = getCookie(c, "sesi"), user = await bacaSesi(c.env.DB, token, Date.now());
-    return user && token ? { db: c.env.DB, user, csrf: await csrfDari(token), admin: adalahAdmin(c.env, user.email) } : null;
+    return user && token ? { db: c.env.DB, user, csrf: await csrfDari(token), admin: user.peran.includes("admin") || adalahAdmin(c.env, user.email) } : null;
   }
   async function tulis(c: C) {
     const s = await siapa(c); if (!s) return null;

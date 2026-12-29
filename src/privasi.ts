@@ -35,7 +35,7 @@ ${bagian("Menghapus data", [
 ])}
 <a class="btn block" href="/app/profil">Kembali ke Profil</a>` });
 
-// Tentang dan ketentuan pengguna (DRAF). Hanya menulis hal yang benar-benar dilakukan aplikasi.
+// Tentang dan ketentuan pengguna (disetujui pemilik 29 Desember 2026). Hanya menulis hal yang benar-benar dilakukan aplikasi.
 export const tentang = () => appPage({ title: "Tentang TKA Yuk", active: "profil", nav: false, body: `${BALIK}<h1>Tentang TKA Yuk</h1>
 <section class="card"><p>TKA Yuk adalah tempat latihan persiapan Tes Kemampuan Akademik (TKA) untuk murid kelas 6 SD/MI. Ada dua mapel: Matematika dan Bahasa Indonesia.</p></section>
 ${bagian("Yang bisa dilakukan", [
@@ -54,7 +54,6 @@ ${bagian("Pengembang", [
 ])}<p class="small muted"><a href="/ketentuan">Ketentuan pengguna</a> · <a href="/privasi">Kebijakan privasi</a></p>` });
 
 export const ketentuan = () => appPage({ title: "Ketentuan pengguna", active: "profil", nav: false, body: `${BALIK}<h1>Ketentuan pengguna</h1>
-<p class="callout"><b>DRAF.</b> Belum final. TKA Yuk masih uji coba.</p>
 ${bagian("Penggunaan", [
   "TKA Yuk dipakai untuk latihan belajar. Skor latihan tidak sama dengan skor TKA resmi dan tidak menjamin hasil ujian.",
   "Anak bisa belajar dan mengerjakan tryout tanpa akun. Hasilnya hanya tersimpan di perangkat itu.",

@@ -22,7 +22,7 @@ export const isiSalah = (nama: string, isi: string) => nama.length < 2 || nama.l
 export function pasangUlasan(app: Hono<{ Bindings: Env }>) {
   async function siapa(c: C) {
     const token = getCookie(c, "sesi"), user = c.env.DB ? await bacaSesi(c.env.DB, token, Date.now()) : null; if (!user || !token) return null;
-    return { db: c.env.DB!, user, admin: adalahAdmin(c.env, user.email ?? ""), csrf: await csrfDari(token) };
+    return { db: c.env.DB!, user, admin: user.peran.includes("admin") || adalahAdmin(c.env, user.email ?? ""), csrf: await csrfDari(token) };
   }
   const sah = (c: C, csrf: string, f: Record<string, unknown>) => { const o = c.req.header("origin"); return (!o || o === new URL(c.req.url).origin) && f.csrf === csrf; };
   app.get("/app/ulasan", async (c) => {

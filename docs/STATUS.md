@@ -422,3 +422,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 
 ## Kebijakan privasi disetujui pemilik
 - Label DRAF dihapus dari `/privasi`. `/ketentuan` masih berlabel DRAF, belum disetujui.
+
+## Pintu admin memakai peran di database
+- Akun pemilik ditandai `admin` di `user_roles` (D1), secret ADMIN_EMAILS tetap jadi cadangan. Halaman masuk dari ketukan logo hanya satu tombol.
+- Yuki dihapus dari slide pertama halaman depan, tetap ada di kartu jadwal TKA. Paket terkunci tampil lebih redup untuk tamu. Label DRAF `/ketentuan` dihapus atas persetujuan pemilik.

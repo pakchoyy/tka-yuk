@@ -34,3 +34,12 @@ test("gambar soal: tabel dan bagan berupa HTML, tidak ada huruf kecil di gambar"
     for (const s of g.match(/<svg[\s\S]*?<\/svg>/g) ?? []) { const w = Number(s.match(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+)/)![1]); for (const m of s.matchAll(/font-size="([\d.]+)"/g)) assert.ok(Number(m[1]) * 290 / w >= 13, `${b.id} ${m[1]}/${w}`); } }
   assert.ok(tabel > 40);
 });
+test("peran admin di database membuka panel tanpa ADMIN_EMAILS; akun lain tetap 404", async () => {
+  const { d1, raw } = fakeTkaDb(), env = { DB: d1, DEV_LOGIN: "1", SITE_URL: HOST } as never;
+  const masuk = async (nama: string) => (await app.request(HOST + "/auth/dev", { method: "POST", headers: { origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: `nama=${nama}` }, env)).headers.getSetCookie().find((x) => x.startsWith("sesi="))!.split(";")[0];
+  const bos = await masuk("Bos"), lain = await masuk("Lain");
+  raw.prepare("INSERT INTO user_roles (user_id, peran) SELECT id, 'admin' FROM users WHERE nama = 'Bos'").run();
+  const st = async (p: string, ck: string) => { const x = await app.request(HOST + p, { headers: { cookie: ck } }, env); return `${x.status}${x.headers.get("location") ?? ""}`; };
+  assert.equal(await st("/app/info", bos), "302/app/admin"); assert.equal(await st("/app/admin", bos), "200");
+  assert.equal(await st("/app/info", lain), "404"); assert.equal(await st("/app/admin", lain), "404");
+});
