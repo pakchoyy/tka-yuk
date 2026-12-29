@@ -42,6 +42,14 @@ html.terkunci{overflow:hidden}
 
 // Slide halaman depan: titik penunjuk. Tanpa skrip, slide tetap bisa digeser.
 export const MENU_JS = `(() => {
+  // Pintu admin tersembunyi: ketuk logo 5 kali berturut-turut. Server tetap memeriksa email admin.
+  const logo = document.querySelector(".brand");
+  if (logo) { let n = 0, jeda = 0; logo.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault(); n++; clearTimeout(jeda);
+    if (n >= 5) { n = 0; location.assign("/app/admin"); return; }
+    jeda = setTimeout(() => { n = 0; location.assign(logo.href); }, 450);
+  }); }
   const rel = document.querySelector(".rel"), titik = document.querySelector(".titik");
   if (rel && titik) {
     const isi = [...rel.children], diam = matchMedia("(prefers-reduced-motion:reduce)").matches;

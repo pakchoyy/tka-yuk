@@ -333,3 +333,8 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Masalah: peta punya gulir sendiri (kotak dengan tinggi terbatas), jadi menggeser di atas peta tidak menggulir halaman.
 - Perbaikan: peta ikut gulir halaman; kotak keterangan tempat + tombol Mulai menempel di atas menu bawah (di desktop 16 px dari bawah). Posisi awal tetap di lokasi 1, posisi terakhir per mapel tetap diingat (sekarang posisi halaman).
 - Cek Playwright 360/390/430/1280 (layar sentuh): gulir di atas peta menggerakkan halaman, panel selalu terlihat, lokasi 1 tidak tertutup panel, refresh mengembalikan posisi, tanpa geser samping, 0 galat. 47 tes lulus, sudah tayang.
+
+## Pintu admin: ketuk logo 5 kali
+- Ketuk logo di header 5 kali berturut-turut (jeda < 0,45 detik) membuka /app/admin. Satu ketukan tetap ke tujuan biasa (halaman depan atau Dasbor), dengan jeda 0,45 detik.
+- Hak admin tetap diperiksa server dari ADMIN_EMAILS: tamu diarahkan ke /masuk?ke=admin lalu kembali ke panel; akun bukan admin mendapat 404.
+- 47 tes lulus, sudah tayang.

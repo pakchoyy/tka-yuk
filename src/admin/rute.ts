@@ -65,7 +65,7 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
   // Selain admin: halaman admin dianggap tidak ada.
   const bukanAdmin = (c: C) => c.text("Tidak ditemukan", 404);
   app.get("/app/admin", async (c) => {
-    const s = await siapa(c); if (!s?.admin) return bukanAdmin(c);
+    const s = await siapa(c); if (!s && c.env.DB) return c.redirect("/masuk?ke=admin", 302); if (!s?.admin) return bukanAdmin(c);
     const lap = (await s.db.prepare("SELECT id, butir, isi, dibuat_pada FROM reports WHERE selesai_pada IS NULL ORDER BY dibuat_pada DESC LIMIT 50").all()).results as Array<{ id: string; butir: string; isi: string }>;
     const email = c.req.query("email")?.trim() ?? "";
     const akun = email ? (await s.db.prepare("SELECT id, nama, email, status FROM users WHERE email = ? COLLATE NOCASE").bind(email).all()).results as Array<{ id: string; nama: string; email: string; status: string }> : [];

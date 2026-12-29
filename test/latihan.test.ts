@@ -305,6 +305,7 @@ test("tka-yuk: tampilan selalu terang kecuali pengguna memilih gelap", async () 
 
 test("tka-yuk: menu berisi empat hal, tema dan Pro jujur di semua halaman", async () => {
   const js = await (await get("/js/menu.js")).text(); new Function(js);
+  assert.ok(js.includes("n >= 5") && js.includes('location.assign("/app/admin")'), "ketuk logo 5x ke admin");
   for (const p of ["/", "/app", "/masuk", "/privasi"]) {
     const h = await (await get(p)).text(), m = h.slice(h.indexOf('<dialog id="menu"'), h.indexOf("</dialog>"));
     assert.equal((m.match(/<li>/g) ?? []).length, 6, p);
