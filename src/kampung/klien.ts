@@ -11,18 +11,20 @@ export const KAMPUNG_JS = `(() => {
     const mulai = d.getElementById("pm-mulai"), tanda = [...pm.querySelectorAll(".tmp")], kunci = "peta-pos:" + gulir.dataset.mapel;
     const img = pm.querySelector(".peta-art"), gagal = () => pm.classList.add("gagal");
     if (img) { img.addEventListener("error", gagal); if (img.complete && !img.naturalWidth) gagal(); }
-    // Posisi tersimpan berupa perbandingan (0–1) supaya tetap pas bila lebar layar berubah.
+    // Peta ikut gulir halaman. Posisi disimpan per mapel sebagai perbandingan (0–1) supaya tetap pas bila lebar layar berubah.
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const maksG = () => d.documentElement.scrollHeight - innerHeight;
     const taruh = () => {
       let r = null; try { r = sessionStorage.getItem(kunci) ?? localStorage.getItem(kunci); } catch (e) {}
-      const maks = gulir.scrollHeight - gulir.clientHeight; if (maks <= 0) return;
-      if (r !== null && !isNaN(Number(r))) { gulir.scrollTop = Number(r) * maks; return; }
+      const maks = maksG(); if (maks <= 0) return;
+      if (r !== null && !isNaN(Number(r))) { scrollTo(0, Number(r) * maks); return; }
       const awal = tanda.find((t) => t.dataset.urut === "1");
-      if (awal) gulir.scrollTop = Math.min(maks, Math.max(0, awal.offsetTop - gulir.clientHeight * 0.6));
+      if (awal) scrollTo(0, Math.min(maks, Math.max(0, awal.getBoundingClientRect().top + scrollY - innerHeight * 0.45)));
     };
     taruh(); if (img && !img.complete) img.addEventListener("load", taruh, { once: true });
     let tunda = 0;
-    const simpan = () => { const maks = gulir.scrollHeight - gulir.clientHeight; if (maks <= 0) return; const v = String(Math.round((gulir.scrollTop / maks) * 1000) / 1000); try { localStorage.setItem(kunci, v); sessionStorage.setItem(kunci, v); } catch (e) {} };
-    gulir.addEventListener("scroll", () => { clearTimeout(tunda); tunda = setTimeout(simpan, 150); }, { passive: true });
+    const simpan = () => { const maks = maksG(); if (maks <= 0) return; const v = String(Math.round((scrollY / maks) * 1000) / 1000); try { localStorage.setItem(kunci, v); sessionStorage.setItem(kunci, v); } catch (e) {} };
+    addEventListener("scroll", () => { clearTimeout(tunda); tunda = setTimeout(simpan, 150); }, { passive: true });
     addEventListener("pagehide", simpan);
     const pilih = (t) => {
       tanda.forEach((x) => x.setAttribute("aria-current", String(x === t)));
@@ -30,7 +32,6 @@ export const KAMPUNG_JS = `(() => {
       d.getElementById("pk").textContent = t.dataset.kode ? (t.dataset.ket || "") : "Materi belum tersedia. Tempat ini sedang disiapkan.";
       mulai.hidden = !t.dataset.kode; if (t.dataset.kode) mulai.href = "/app/misi/" + t.dataset.kode;
       pm.style.setProperty("--ox", t.style.left); pm.style.setProperty("--oy", t.style.top);
-      d.getElementById("panel").scrollIntoView({ block: "nearest", behavior: gerak ? "smooth" : "auto" });
     };
     tanda.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); pilih(t); }));
     let jalan = false, jeda = 0;

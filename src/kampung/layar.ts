@@ -20,7 +20,6 @@ export const lokasiMapel = (m: MapelPeta) => LOKASI_PETA.filter((l) => (l.mapel 
 export const PETA_CSS = `<style>
 .segp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 12px;padding:5px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--rule)}.segp a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:0 6px;border-radius:999px;font-weight:800;font-size:14.5px;line-height:1.15;color:var(--fg);text-decoration:none}.segp a[aria-current=page]{background:var(--pri);color:var(--pri-ink)}
 .pm-bingkai{position:relative;max-width:480px;margin:0 auto;border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh);background:#9CCB5B}
-.pm-gulir{max-height:min(64dvh,1440px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
 .pm{position:relative}.peta-art{display:block;width:100%;height:auto;aspect-ratio:724/2172}
 .pm.gagal .peta-art{visibility:hidden}.pm-gagal{display:none;position:absolute;left:12px;right:12px;top:12px;margin:0;padding:10px 12px;border-radius:14px;background:#FFF9EA;color:#123F31;font-weight:700;font-size:14px}.pm.gagal .pm-gagal{display:block}
 .tmp{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;min-width:44px;min-height:44px;padding:0;border:0;background:none;font:inherit;text-align:center;text-decoration:none;color:#123F31;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -31,7 +30,11 @@ export const PETA_CSS = `<style>
 .tmp b{display:block;font-size:15px;font-weight:800}.tmp small{display:block;font-size:12.5px;font-weight:700;color:#3F5A52}
 .tmp[aria-current=true] i{background:#FFC94D;color:#123F31;box-shadow:0 0 0 4px #123F31}
 .tmp:active i{transform:scale(.93)}.tmp:focus-visible{outline:3px solid #123F31;outline-offset:3px;border-radius:16px}
-.panel{max-width:480px;margin:12px auto 0}.panel h2{margin:0 0 4px}.panel .btn{margin-top:10px}#pm-mulai[hidden]{display:none}
+/* Peta ikut gulir halaman (tidak ada gulir di dalam gulir). Keterangan tempat menempel di atas menu bawah. */
+.panel{position:sticky;bottom:calc(81px + env(safe-area-inset-bottom,0px));z-index:5;max-width:480px;margin:12px auto 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 14px}
+main .panel>*{margin:0}.panel h2{grid-column:1;font-size:18px;line-height:1.25}.panel p{grid-column:1;font-size:14px;line-height:1.35}#pf{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main .panel .btn{grid-column:2;grid-row:1/4;width:auto;min-width:96px;margin:0}#pm-mulai[hidden]{display:none}
+@media(min-width:900px){.panel{bottom:16px}}
 .pm .peta-art{transform-origin:var(--ox,40%) var(--oy,90%);transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .35s ease .35s}.pm.dekat .peta-art{transform:scale(2.4);opacity:0}.pm.dekat .tmp{opacity:0}
 @media(max-width:370px){.tmp span{max-width:128px;padding:3px 8px 4px}.tmp b{font-size:14px}.tmp small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.pm .peta-art{transition:none}}

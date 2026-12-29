@@ -328,3 +328,8 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Tautan Traktir kopi juga di footer halaman depan dan satu kalimat kecil di halaman hasil tryout. Tidak ada pop-up; tidak di layar soal.
 - Semua fitur tetap gratis; pembayaran di aplikasi tetap MATI (pengaturan admin tidak diubah). Traktir tidak dicatat aplikasi dan tidak membuka fitur.
 - 47 tes lulus, sudah tayang.
+
+## Peta: gulir tidak tertahan
+- Masalah: peta punya gulir sendiri (kotak dengan tinggi terbatas), jadi menggeser di atas peta tidak menggulir halaman.
+- Perbaikan: peta ikut gulir halaman; kotak keterangan tempat + tombol Mulai menempel di atas menu bawah (di desktop 16 px dari bawah). Posisi awal tetap di lokasi 1, posisi terakhir per mapel tetap diingat (sekarang posisi halaman).
+- Cek Playwright 360/390/430/1280 (layar sentuh): gulir di atas peta menggerakkan halaman, panel selalu terlihat, lokasi 1 tidak tertutup panel, refresh mengembalikan posisi, tanpa geser samping, 0 galat. 47 tes lulus, sudah tayang.
