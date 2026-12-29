@@ -1,6 +1,6 @@
 // Laporan soal (pengguna) dan panel admin. Admin = peran "admin" di user_roles (hanya diisi langsung di database) atau email di secret ADMIN_EMAILS; diperiksa di server pada setiap permintaan.
 import type { Context, Hono } from "hono";
-import { getCookie } from "hono/cookie";
+import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { Env } from "../env";
 import { bacaSesi, cabutSemua, csrfDari, idBaru } from "../auth/sesi";
 import { adminPage, appPage } from "../app/layout";
@@ -83,6 +83,12 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
 
   // Selain admin: halaman admin dianggap tidak ada.
   const bukanAdmin = (c: C) => c.text("Tidak ditemukan", 404);
+  // "Kembali ke aplikasi": satu-satunya cara admin keluar dari panel. Berakhir saat panel dibuka lagi, masuk ulang, atau aplikasi dibuka dari ikon.
+  app.get("/app/admin/tutup", async (c) => {
+    const s = await siapa(c); if (!s?.admin) return bukanAdmin(c);
+    setCookie(c, "lihat", "app", { path: "/", maxAge: 43200, sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });
+    return c.redirect("/app", 302);
+  });
   // Tujuan ketuk logo 5 kali.
   app.get("/app/info", async (c) => {
     if (!c.env.DB) return bukanAdmin(c);
@@ -102,6 +108,7 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
   });
   app.get("/app/admin", async (c) => {
     const s = await siapa(c); if (!s?.admin) return bukanAdmin(c);
+    deleteCookie(c, "lihat", { path: "/" });
     const lap = (await s.db.prepare("SELECT id, butir, isi, dibuat_pada FROM reports WHERE selesai_pada IS NULL ORDER BY dibuat_pada DESC LIMIT 50").all()).results as Array<{ id: string; butir: string; isi: string }>;
     const email = c.req.query("email")?.trim() ?? "";
     const akun = email ? (await s.db.prepare("SELECT id, nama, email, status FROM users WHERE email = ? COLLATE NOCASE").bind(email).all()).results as Array<{ id: string; nama: string; email: string; status: string }> : [];
@@ -131,7 +138,7 @@ ${baris("/app/diskusi?ruang=kendala", IK.bendera, "Lapor kendala", "Kendala baru
 </section>
 ${lap.length ? `<section class="adm-g" id="laporan" aria-labelledby="h-lap"><h2 id="h-lap">Laporan soal</h2><ul class="adm-lap">${lap.map((l) => `<li><b>${esc(l.butir)}</b><br>${esc(l.isi)}<div class="row"><a class="btn" href="/app/admin/soal/${esc(l.butir)}">Perbaiki soal</a><form method="post" action="/app/admin/laporan/${l.id}">${hidden("csrf", s.csrf)}<button class="btn" type="submit">Tandai selesai</button></form></div></li>`).join("")}</ul></section>` : ""}
 <section class="adm-g" aria-labelledby="h-kopi"><h2 id="h-kopi">Traktir kopi</h2><table class="adm-kopi"><thead><tr><th scope="col">Klik</th><th scope="col">Hari ini</th><th scope="col">7 hari</th><th scope="col">Semua</th></tr></thead><tbody>${([["traktir", "Tombol Traktir kopi"], ["qris", "Simpan gambar QRIS"]] as const).map(([k, l]) => { const x = klik.find((y) => y.nama === k); return `<tr><th scope="row">${l}</th><td>${x?.ini ?? 0}</td><td>${x?.pekan ?? 0}</td><td>${x?.semua ?? 0}</td></tr>`; }).join("")}</tbody></table><p class="small muted" style="margin:0;padding:0 16px 14px">Ini jumlah klik, bukan jumlah yang membayar. Uang masuk dicek di aplikasi QRIS.</p></section>
-<section class="adm-g" aria-labelledby="h-akun"><h2 id="h-akun">Akun pengguna</h2><form method="get" action="/app/admin" class="adm-cari"><label for="em"><b>Cari dengan email</b></label><input id="em" name="email" type="email" required value="${esc(email)}" ${gaya}><button class="btn block" type="submit">Cari akun</button>${email && !akun.length ? `<p role="status">Akun dengan email itu tidak ditemukan.</p>` : ""}</form></section>
+<section class="adm-g" aria-labelledby="h-akun"><h2 id="h-akun">Akun pengguna</h2><form method="get" action="/app/admin" class="adm-cari"><label for="em"><b>Cari dengan email</b></label><input id="em" name="email" type="email" required value="${esc(email)}" ${gaya}><button class="btn block" type="submit">Cari akun</button>${email && !akun.length ? `<p role="status">Akun dengan email itu tidak ditemukan.</p>` : ""}</form></section><form method="post" action="/keluar">${hidden("csrf", s.csrf)}<button class="btn block" type="submit">Keluar dari akun ini</button></form>
 ${akun.map((a) => `<form method="post" action="/app/admin/akun/${a.id}" class="card"><p><b>${esc(a.nama)}</b><br>${esc(a.email)}<br>Status: ${a.status}</p>${hidden("csrf", s.csrf)}${a.id === s.user.id ? "<p>Ini akunmu sendiri.</p>" : `<button class="btn block" type="submit" name="status" value="${a.status === "aktif" ? "ditangguhkan" : "aktif"}">${a.status === "aktif" ? "Tangguhkan akun" : "Aktifkan lagi"}</button>`}</form>`).join("")}`));
   });
   app.get("/app/admin/bayar", async (c) => {

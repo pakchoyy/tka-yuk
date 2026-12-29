@@ -142,7 +142,7 @@ ${HEAD_IKON}<style>${APP_CSS}
 .adm-k{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;background:var(--pri-soft);color:var(--fg);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}.adm-k svg{width:20px;height:20px}
 @media(min-width:900px){.admin .tabs{grid-template-columns:1fr}.admin .tabs a{font-size:15.5px;padding:0 14px}.adm-b{position:fixed;left:20px;top:48px;z-index:31}.ah{justify-content:flex-end}}</style></head><body class="admin">
 <a class="skip" href="#isi">Lewati ke isi</a>
-<header><div class="ah"><a class="adm-b" href="/app/admin">TKA Yuk <b>Admin</b></a><a class="adm-k" href="/app">${icon("kembali")}Kembali ke aplikasi</a></div></header>
+<header><div class="ah"><a class="adm-b" href="/app/admin">TKA Yuk <b>Admin</b></a><a class="adm-k" href="/app/admin/tutup">${icon("kembali")}Kembali ke aplikasi</a></div></header>
 <main id="isi" tabindex="-1">${body}</main>
 <nav class="tabs" aria-label="Menu admin">${tabs}</nav></body></html>`;
 }

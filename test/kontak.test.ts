@@ -14,7 +14,7 @@ test("nomor WhatsApp dirapikan, yang bukan nomor HP Indonesia ditolak", () => {
 test("data diri wajib sekali, tujuan semula diingat, dan admin melihat daftar serta CSV", async () => {
   const { d1, raw } = fakeTkaDb(), env = { DB: d1, DEV_LOGIN: "1", SITE_URL: HOST, ADMIN_EMAILS: "dev@example.invalid" } as never;
   const r = (p: string, ck = "", form?: Record<string, string>, e = env) => app.request(HOST + p, { method: form ? "POST" : "GET", headers: { cookie: ck, ...(form ? { origin: HOST, "content-type": "application/x-www-form-urlencoded" } : {}) }, body: form && new URLSearchParams(form).toString() }, e);
-  const ck = (await r("/auth/dev", "", { nama: "=Bu Sari", baru: "1" })).headers.getSetCookie().find((x) => x.startsWith("sesi="))!.split(";")[0];
+  const ck = (await r("/auth/dev", "", { nama: "=Bu Sari", baru: "1" })).headers.getSetCookie().find((x) => x.startsWith("sesi="))!.split(";")[0] + "; lihat=app";
   assert.equal((await r("/app/kelas?kode=ABC", ck)).headers.get("location"), "/app/data?ke=%2Fapp%2Fkelas%3Fkode%3DABC");
   const csrf = (await (await r("/app/data", ck)).text()).match(/name="csrf" value="([0-9a-f]+)"/)![1];
   assert.equal((await r("/app/data", ck, { csrf: "x", peran: "ortu", wa: "081234567890" })).status, 403);
@@ -54,4 +54,16 @@ test("tamu: dua misi pertama tiap mapel terbuka, sisanya diminta masuk; setelah 
   assert.ok((await (await r("/app/tempat/kampung/1")).text()).includes("masuk untuk membuka"));
   const ck = (await app.request(HOST + "/auth/dev", { method: "POST", headers: { origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: "nama=Ani" }, env)).headers.getSetCookie().find((x) => x.startsWith("sesi="))!.split(";")[0];
   assert.equal((await r("/app/latihan/membaca-data/1/1", ck)).status, 200); assert.ok(!(await (await r("/app/tempat/kampung/1", ck)).text()).includes("masuk untuk membuka"));
+});
+test("admin tetap di panel sampai menekan Kembali ke aplikasi", async () => {
+  const { d1, raw } = fakeTkaDb(), env = { DB: d1, DEV_LOGIN: "1", SITE_URL: HOST } as never;
+  const ck = (await app.request(HOST + "/auth/dev", { method: "POST", headers: { origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: "nama=Bos" }, env)).headers.getSetCookie().find((x) => x.startsWith("sesi="))!.split(";")[0];
+  const r = (p: string, k = ck) => app.request(HOST + p, { headers: { cookie: k } }, env);
+  assert.equal((await r("/app")).status, 200); assert.equal((await r("/app/admin/tutup")).status, 404);
+  raw.prepare("INSERT INTO user_roles (user_id, peran) SELECT id, 'admin' FROM users").run();
+  for (const p of ["/app", "/app/guru", "/app/profil", "/app/data"]) assert.equal((await r(p)).headers.get("location"), "/app/admin", p);
+  assert.ok((await (await r("/app/admin")).text()).includes('href="/app/admin/tutup"'));
+  const t = await r("/app/admin/tutup"); assert.equal(t.headers.get("location"), "/app"); assert.ok(t.headers.getSetCookie().some((x) => x.startsWith("lihat=app")));
+  assert.equal((await r("/app", ck + "; lihat=app")).status, 200);
+  assert.ok((await r("/app/admin", ck + "; lihat=app")).headers.getSetCookie().some((x) => /^lihat=;/.test(x)), "membuka panel lagi mengunci kembali");
 });

@@ -434,3 +434,6 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 ## Layar pembuka langsung dari perangkat
 - `/sw.js` menyajikan layar pembuka saat aplikasi terpasang baru dibuka (hanya `/app`, tanpa halaman asal, tanpa jendela lain), sekitar 2,6 detik. Halaman lain tidak disimpan. Dari browser: 3 detik, muncul lagi setelah 3 jam.
 - Layar ikon bawaan Android tidak bisa dihapus dari kode, hanya dipersingkat. Belum dicoba di HP sungguhan.
+
+## Admin tetap di panel
+- Akun admin yang membuka `/app`, `/app/guru`, `/app/profil`, atau `/app/data` dibawa ke `/app/admin`. Keluar hanya lewat "Kembali ke aplikasi" (cookie `lihat`, berakhir saat panel dibuka lagi, masuk ulang, atau dibuka dari ikon).

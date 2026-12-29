@@ -5,6 +5,7 @@ import type { Env } from "../env";
 import { bacaSesi, csrfDari } from "../auth/sesi";
 import { appPage } from "../app/layout";
 import { esc } from "../util";
+import { adalahAdmin } from "../admin/rute";
 
 type C = Context<{ Bindings: Env }>;
 export type Kontak = { peran: "ortu" | "guru"; wa: string; promo: number };
@@ -25,6 +26,11 @@ export function pasangKontak(app: Hono<{ Bindings: Env }>) {
   // Halaman yang dibuka akun yang sudah masuk: minta data diri dulu, lalu arahkan sesuai perannya.
   const jaga = async (c: C, next: () => Promise<void>) => {
     const db = c.env?.DB, p = c.req.path;
+    // Admin selalu dibawa ke panelnya, kecuali ia sendiri menekan "Kembali ke aplikasi" (cookie "lihat").
+    if (c.req.method === "GET" && db && getCookie(c, "sesi") && getCookie(c, "lihat") !== "app" && /^\/app(\/(guru|profil|data|ortu))?$/.test(p)) {
+      const a = await bacaSesi(db, getCookie(c, "sesi"), Date.now());
+      if (a && (a.peran.includes("admin") || adalahAdmin(c.env, a.email))) return c.redirect("/app/admin", 302);
+    }
     if (c.req.method !== "GET" || !db || !getCookie(c, "sesi") || /^\/app\/(admin|info|data|sinkron)(\/|$)/.test(p)) return next();
     const u = await bacaSesi(db, getCookie(c, "sesi"), Date.now()); if (!u) return next();
     const k = await kontakDari(db, u.id), q = new URL(c.req.url).search;

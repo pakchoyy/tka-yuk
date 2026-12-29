@@ -47,6 +47,7 @@ const tujuan = (c: C, k: string | undefined) => (k && Object.hasOwn(TUJUAN, k) ?
 const setelahMasuk = (c: C) => { const t = tujuan(c, getCookie(c, "ke")); deleteCookie(c, "ke", { path: "/" }); return t; };
 async function masukkan(c: C, userId: string, now: number) {
   const token = await buatSesi(c.env.DB!, userId, c.req.header("user-agent") ?? "", now);
+  deleteCookie(c, "lihat", { path: "/" });
   setCookie(c, COOKIE_SESI, token, { path: "/", httpOnly: true, secure: aman(c), sameSite: "Lax", maxAge: MASA_SESI / 1000 });
 }
 
