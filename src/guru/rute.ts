@@ -8,6 +8,8 @@ import { appPage, icon } from "../app/layout";
 import { MISI } from "../app/konten";
 import { JUDUL, KODE } from "../kampung/data";
 import { esc } from "../util";
+import { kartuJadwal } from "../jadwal";
+import { MASKOT_CSS } from "../maskot";
 import { materiOleh } from "../materi/isi";
 import { PAKET, namaPaket, pembaca } from "../tryout/inti";
 import { lemah, tambahMateri, type PerMateri } from "../tryout/analisis";
@@ -38,7 +40,7 @@ export function pasangGuru(app: Hono<{ Bindings: Env }>) {
     const k = await kelasGuru(s.db, s.user.id);
     const jumlah = new Map(((await s.db.prepare("SELECT m.class_id id, COUNT(*) n FROM memberships m JOIN classes c ON c.id = m.class_id JOIN learner_profiles l ON l.id = m.learner_id AND l.dihapus_pada IS NULL WHERE c.guru_id = ? GROUP BY m.class_id").bind(s.user.id).all()).results as Array<{ id: string; n: number }>).map((x) => [x.id, x.n]));
     const buat = `<form method="post" action="/app/guru/kelas" class="${k.length ? "tform" : "card"}">${k.length ? "" : "<h2>1. Buat kelas</h2>"}<label for="nk">Nama kelas</label><input id="nk" name="nama" maxlength="40" required placeholder="Contoh: Kelas 6A" enterkeyhint="done" ${isian}>${hidden("csrf", s.csrf)}<button class="btn pri block" type="submit">Buat kelas</button></form>`;
-    return c.html(layar("Kelas guru", `<h1>Kelas saya</h1>${c.req.query("p") === "nama" ? `<p class="callout" role="alert">Kelas belum dibuat. Isi nama kelas, paling panjang 40 huruf, tanpa tanda &lt; dan &gt;.</p>` : ""}
+    return c.html(layar("Kelas guru", `<style>${MASKOT_CSS}</style><h1>Kelas saya</h1>${kartuJadwal(Date.now())}${c.req.query("p") === "nama" ? `<p class="callout" role="alert">Kelas belum dibuat. Isi nama kelas, paling panjang 40 huruf, tanpa tanda &lt; dan &gt;.</p>` : ""}
 ${k.length ? `<style>.dkelas{list-style:none;margin:0;display:grid;gap:12px}main .dkelas{padding:0}.dkelas a{display:flex;align-items:center;gap:12px;min-height:84px;padding:14px 16px;border-radius:22px;background:var(--surface);box-shadow:var(--sh);text-decoration:none}.dkelas a:active{transform:scale(.98)}.dkelas span{flex:1;min-width:0}.dkelas b{display:block;font-size:19px;line-height:1.3}.dkelas small{display:block;margin-top:2px;color:var(--mut);font-size:14.5px}</style><ul class="dkelas">${k.map((x) => `<li><a href="/app/guru/kelas/${x.id}"><span><b>${esc(x.nama)}</b><small>${jumlah.get(x.id) ?? 0} siswa · kode ${x.kode}</small></span>${icon("panah")}</a></li>`).join("")}</ul>${k.length < MAKS_KELAS ? `<details><summary>Buat kelas lain</summary><div style="padding:4px 16px 16px">${buat}</div></details>` : `<p class="callout">Sudah ${MAKS_KELAS} kelas.</p>`}`
   : `<p>Tiga langkah untuk mulai:</p>${buat}<section class="card"><h2>2. Kirim kodenya ke orang tua</h2><p>Setelah kelas jadi, ada tombol untuk mengirim pesan lewat WhatsApp.</p></section><section class="card"><h2>3. Pantau hasil siswa</h2><p>Lihat skor tryout dan materi yang perlu diperdalam, per siswa dan sekelas.</p></section>`}`));
   });

@@ -23,7 +23,7 @@ const BERKAS: Record<string, ArrayBuffer> = {
 };
 // Naikkan VERSI bila gambar ikon diganti, supaya browser mengambil yang baru.
 const VERSI = "?v=3";
-export const HEAD_IKON = `<link rel="icon" href="/icons/favicon.ico${VERSI}" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png${VERSI}"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png${VERSI}"><link rel="manifest" href="/manifest.webmanifest">`;
+export const HEAD_IKON = `<link rel="preload" href="/font/baloo.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/icons/favicon.ico${VERSI}" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png${VERSI}"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png${VERSI}"><link rel="manifest" href="/manifest.webmanifest">`;
 const entri = (berkas: string, ukuran: number, purpose: string) => ({ src: `/icons/${berkas}-${ukuran}.png${VERSI}`, sizes: `${ukuran}x${ukuran}`, type: "image/png", purpose });
 const MANIFEST = JSON.stringify({
   id: "/app", name: "TKA Yuk | Bantu Persiapan TKA", short_name: "TKA Yuk", description: "Latihan TKA SD Matematika dan Bahasa Indonesia dengan pembahasan.",

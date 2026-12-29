@@ -389,3 +389,11 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Kelas guru: Salin tautan dan Bagikan (menu berbagi HP; disembunyikan bila browser tidak mendukung).
 - Pembuka memakai logo TikTok; nama di manifest "TKA Yuk | Bantu Persiapan TKA", ikon v=3.
 - Bukti: 52 tes lulus, tsc bersih; telusur tamu 360px, keluarga 320 dan 1280px, guru dan admin 320px tanpa luapan. Belum diuji di HP sungguhan.
+
+## Yuki, hitung mundur TKA, ulasan, dan batas tamu (sudah tayang)
+- Peta: selalu terbuka di tempat yang sedang dikerjakan (sebelumnya memakai posisi gulir lama). Tempat diketuk: gambar mendekat, Yuki menyapa, suara lewat pembaca teks bawaan perangkat (hanya bila ada suara Indonesia).
+- Kartu jadwal TKA SD 2027 (`src/jadwal.ts`) di halaman depan, beranda, dan kelas guru; hari dihitung WIB. Tanggal hasil berbeda antarsumber (10 dan 14 Mei), jadi hanya ditulis "Mei". Rincian sesi berasal dari kiriman pemilik.
+- Tamu: 3 paket (`TAMU_BEBAS`), dijaga di server. Percobaan yang sedang berjalan tetap bisa dilanjutkan.
+- Ulasan (`src/ulasan.ts`, migrasi 0011): satu per akun, langsung tampil, admin bisa menyembunyikan. Tidak ada ulasan contoh.
+- Menu garis tiga tanpa halaman guru dan warna aplikasi (keduanya ada di Akun). Video per materi terkunci sampai diunggah.
+- Bukti: 54/54 tes, tsc bersih, tidak ada halaman melebar di 320, 360, dan 1280. Suara belum diuji di HP sungguhan.

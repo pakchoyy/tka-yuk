@@ -8,42 +8,49 @@ export const KAMPUNG_JS = `(() => {
   // ---- peta: posisi awal di lokasi pertama (bawah), posisi terakhir per mapel, pilih lokasi ----
   const pm = d.getElementById("pm"), gulir = d.getElementById("pm-gulir");
   if (pm && gulir) {
-    const mulai = d.getElementById("pm-mulai"), tanda = [...pm.querySelectorAll(".tmp")], kunci = "peta-pos:" + gulir.dataset.mapel;
+    const mulai = d.getElementById("pm-mulai"), tanda = [...pm.querySelectorAll(".tmp")];
     const img = pm.querySelector(".peta-art"), gagal = () => pm.classList.add("gagal");
     if (img) { img.addEventListener("error", gagal); if (img.complete && !img.naturalWidth) gagal(); }
-    // Peta ikut gulir halaman. Posisi disimpan per mapel sebagai perbandingan (0–1) supaya tetap pas bila lebar layar berubah.
+    // Peta ikut gulir halaman dan selalu dibuka di tempat yang sedang dikerjakan (tempat Yuki berdiri).
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    const maksG = () => d.documentElement.scrollHeight - innerHeight;
-    const taruh = () => {
-      let r = null; try { r = sessionStorage.getItem(kunci) ?? localStorage.getItem(kunci); } catch (e) {}
-      const maks = maksG(); if (maks <= 0) return;
-      if (r !== null && !isNaN(Number(r))) { scrollTo(0, Number(r) * maks); return; }
-      const awal = tanda.find((t) => t.dataset.urut === "1");
-      if (awal) scrollTo(0, Math.min(maks, Math.max(0, awal.getBoundingClientRect().top + scrollY - innerHeight * 0.45)));
+    const kini = tanda.find((t) => t.getAttribute("aria-current") === "true") || tanda[0];
+    const taruh = () => scrollTo(0, Math.max(0, kini.getBoundingClientRect().top + scrollY - innerHeight * 0.45));
+    taruh();
+    // ---- suara: pembaca teks bawaan HP. Hanya dipakai bila ada suara Indonesia, supaya pengucapannya benar. ----
+    const TS = window.speechSynthesis || null, sapa = d.getElementById("sapa"), art = sapa.querySelector(".sapa-art"), sb = d.getElementById("sapa-s");
+    const daftar = () => (TS ? TS.getVoices() : []), indo = () => daftar().find((v) => /^(id|in)([-_]|$)/i.test(v.lang));
+    daftar();
+    let nyala = true, kalimat = ""; try { nyala = localStorage.getItem("suara") !== "mati"; } catch (e) {}
+    const diam = () => { if (TS) TS.cancel(); sapa.classList.remove("bicara"); };
+    const bicara = () => {
+      diam(); if (!TS || !nyala || (daftar().length && !indo())) return;
+      const u = new SpeechSynthesisUtterance(kalimat), v = indo(); u.lang = "id-ID"; if (v) u.voice = v; u.rate = 0.95; u.pitch = 1.3;
+      u.onstart = () => sapa.classList.add("bicara"); u.onend = u.onerror = () => sapa.classList.remove("bicara"); TS.speak(u);
     };
-    taruh(); if (img && !img.complete) img.addEventListener("load", taruh, { once: true });
-    let tunda = 0;
-    const simpan = () => { const maks = maksG(); if (maks <= 0) return; const v = String(Math.round((scrollY / maks) * 1000) / 1000); try { localStorage.setItem(kunci, v); sessionStorage.setItem(kunci, v); } catch (e) {} };
-    addEventListener("scroll", () => { clearTimeout(tunda); tunda = setTimeout(simpan, 150); }, { passive: true });
-    addEventListener("pagehide", simpan);
-    const pilih = (t) => {
-      tanda.forEach((x) => x.setAttribute("aria-current", String(x === t)));
-      d.getElementById("pn").textContent = t.dataset.nama; d.getElementById("pf").textContent = t.dataset.fokus;
-      d.getElementById("pk").textContent = t.dataset.ket || "";
-      mulai.href = "/app/tempat/" + t.dataset.id;
-      pm.style.setProperty("--ox", t.style.left); pm.style.setProperty("--oy", t.style.top);
+    const labelSuara = () => { sb.hidden = !TS || (daftar().length > 0 && !indo()); sb.style.visibility = sb.hidden ? "hidden" : ""; sb.setAttribute("aria-pressed", String(nyala)); sb.querySelector("span").textContent = nyala ? "Suara nyala" : "Suara mati"; };
+    sb.addEventListener("click", () => { nyala = !nyala; try { localStorage.setItem("suara", nyala ? "nyala" : "mati"); } catch (e) {} labelSuara(); nyala ? bicara() : diam(); });
+    const sambut = (t) => {
+      const k = t.dataset.kotak.split(",").map(Number), r = img.getBoundingClientRect(), anak = gulir.dataset.anak;
+      d.getElementById("sapa-j").textContent = t.dataset.nama; d.getElementById("sapa-t").textContent = "Halo" + (anak ? ", " + anak : "") + "! " + t.dataset.sapa;
+      kalimat = "Halo" + (anak ? ", " + anak : "") + "! Aku Yuki. Selamat datang di " + t.dataset.nama + ". " + t.dataset.sapa + " Ayo mulai!";
+      d.getElementById("sapa-go").href = t.href; labelSuara();
+      sapa.classList.remove("jalan"); sapa.showModal(); d.documentElement.style.overflow = "hidden";
+      const s0 = sapa.getBoundingClientRect(), W = s0.width, H = s0.height, w = r.width, h = r.height;
+      art.style.width = w + "px"; art.style.height = h + "px";
+      const s = Math.max(W / w, (W * 1.02) / (k[2] * w)), jepit = (v, a, b) => Math.min(b, Math.max(a, v));
+      const x = jepit(W / 2 - k[0] * w * s, W - w * s, 0), y = jepit(H * 0.36 - k[1] * h * s, H - h * s, 0);
+      const tuju = "translate(" + x + "px," + y + "px) scale(" + s + ")";
+      if (gerak) { art.style.transform = "translate(" + (r.left - s0.left) + "px," + (r.top - s0.top) + "px) scale(1)"; art.getBoundingClientRect(); sapa.classList.add("jalan"); }
+      art.style.transform = tuju; bicara();
     };
-    tanda.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); pilih(t); }));
-    let jalan = false, jeda = 0;
-    mulai.addEventListener("click", (e) => {
-      if (!gerak) return;
-      e.preventDefault(); if (jalan) return; jalan = true; simpan();
-      requestAnimationFrame(() => pm.classList.add("dekat"));
-      jeda = setTimeout(() => location.assign(mulai.href), 700);
-    });
-    // Kembali (tombol back / bfcache): peta kembali normal.
-    addEventListener("pageshow", () => { clearTimeout(jeda); jalan = false; pm.classList.remove("dekat"); });
-    if (new URL(location).searchParams.get("dari")) history.replaceState(null, "", location.pathname + (gulir.dataset.mapel === "bi" ? "?mapel=bi" : ""));
+    sapa.addEventListener("close", () => { diam(); d.documentElement.style.overflow = ""; });
+    d.getElementById("sapa-x").addEventListener("click", () => sapa.close());
+    if (sapa.showModal) {
+      const buka = (t) => (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || pm.classList.contains("gagal")) return; e.preventDefault(); sambut(t); };
+      tanda.forEach((t) => t.addEventListener("click", buka(t)));
+      mulai.addEventListener("click", buka(tanda.find((t) => t.dataset.id === mulai.dataset.id)));
+    }
+    addEventListener("pagehide", diam); addEventListener("pageshow", (e) => { if (e.persisted && sapa.open) sapa.close(); });
     return;
   }
 

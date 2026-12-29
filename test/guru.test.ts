@@ -56,7 +56,7 @@ test("ruang: tiap peran punya menu sendiri, bisa diganti, dan kode kelas diingat
   assert.equal(kuki(await r("/app/guru", ck), "ruang"), "ruang=guru");
   assert.ok((await t("/app/profil", ck + "; ruang=guru")).includes('class="lencana">Guru'));
   assert.equal(menu(await t("/traktir", ck + "; ruang=guru")), "Kelas,Soal,Tanya,Traktir,Akun");
-  const akun = await t("/app/profil", ck + "; ruang=anak"); assert.ok(akun.includes("Halaman guru") && !akun.includes('href="/app/admin"'), "admin hanya untuk admin");
+  const akun = await t("/app/profil", ck + "; ruang=anak"); assert.ok(akun.includes("Saya guru") && akun.includes("/app/kelas") && !akun.includes('href="/app/admin"'), "admin hanya untuk admin");
   // Keluar ada di menu setiap halaman setelah masuk, dengan token; tamu tidak melihatnya.
   const kel = (await t("/")).match(/action="\/keluar"><input type="hidden" name="csrf" value="([0-9a-f]+)"/)!; assert.ok(kel && !(await (await r("/")).text()).includes('action="/keluar"'));
   assert.equal((await r("/app/ortu", ck)).headers.get("location"), "/app"); assert.equal((await r("/app/ruang", ck + "; ruang=guru")).headers.get("location"), "/app/guru");

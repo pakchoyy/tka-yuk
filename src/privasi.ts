@@ -6,6 +6,7 @@ const bagian = (judul: string, isi: string[]) => `<section class="card"><h2>${ju
 export const privasi = () => appPage({ title: "Kebijakan privasi", active: "profil", nav: false, body: `${BALIK}<h1>Kebijakan privasi</h1>
 <p class="callout"><b>DRAF.</b> Belum final. TKA Yuk masih uji coba.</p>
 ${bagian("Data yang disimpan di server", [
+  "Ulasan yang Anda tulis: nama tampilan, peran, bintang, dan isinya. Ulasan tampil untuk umum di halaman depan dan bisa Anda hapus kapan saja.",
   "Orang tua atau guru yang masuk: nama, email, dan nomor pengenal akun Google.",
   "Sesi masuk: kode acak (yang disimpan hanya sidiknya) dan jenis peramban.",
   "Anak: nama panggilan saja, tanpa tanggal lahir, foto, atau sekolah.",

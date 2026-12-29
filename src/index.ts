@@ -13,6 +13,7 @@ import { pasangKampung } from "./kampung/rute";
 import { pasangAdmin } from "./admin/rute";
 import { pasangKomunitas } from "./komunitas/rute";
 import { pasangKlik } from "./klik";
+import { pasangUlasan, ulasanTampil } from "./ulasan";
 import { adaRuang, pakaiKulit, ruangDari } from "./ruang/kulit";
 import { pasangMateri } from "./materi/rute";
 import { ketentuan, privasi, tentang, traktir } from "./privasi";
@@ -23,6 +24,7 @@ import { ikon } from "./ikon";
 import tempat from "./img/tempat.webp";
 import petaMtk from "./img/peta-mtk.webp";
 import petaBi from "./img/peta-bi.webp";
+import baloo from "./font/baloo.woff2";
 import dunia from "./img/dunia.webp"; // ikut Worker (aturan Data di wrangler.toml), turunan peta tanpa tulisan
 import { atur } from "./bayar/inti";
 import { SITE, esc } from "./util";
@@ -59,7 +61,7 @@ app.use("*", async (c, next) => {
   if (gelap) html = html.replace('name="theme-color" content="#FBF3E1"', 'name="theme-color" content="#141F1D"');
   if (user && token) {
     const guru = (app ? ruang : adaRuang(getCookie(c, "ruang"))) === "guru", csrf = await csrfDari(token);
-    html = html.replace(AKUN_TAMU, () => akunMasuk(guru, app)).replace(MENU_AKUN, () => menuAkun(guru, csrf)).replace(AJAKAN_TAMU[0], AJAKAN_MASUK[0]).replace(AJAKAN_TAMU[1], AJAKAN_MASUK[1]);
+    html = html.replace(AKUN_TAMU, () => akunMasuk(guru, app)).replace(MENU_AKUN, () => menuAkun(csrf)).replace(AJAKAN_TAMU[0], AJAKAN_MASUK[0]).replace(AJAKAN_TAMU[1], AJAKAN_MASUK[1]);
     if (app) html = pakaiKulit(html, ruang, c.req.path);
   }
   if (buka) html = html.replace(/<body[^>]*>/, (m) => m + PEMBUKA);
@@ -69,6 +71,7 @@ app.use("*", async (c, next) => {
 });
 app.get("/js/menu.js", (c) => c.body(MENU_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-cache" }));
 
+app.get("/font/baloo.woff2", (c) => c.body(baloo, 200, { "Content-Type": "font/woff2", "Cache-Control": "public, max-age=31536000, immutable" }));
 app.get("/img/tempat.webp", (c) => c.body(tempat, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/img/peta-mtk.webp", (c) => c.body(petaMtk, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/img/peta-bi.webp", (c) => c.body(petaBi, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
@@ -78,7 +81,9 @@ app.get("/", async (c) => {
   // Keterangan Gratis/Pro mengikuti pengaturan admin; bila database tidak terbaca, bagian harga tidak ditampilkan.
   const akses = c.env.DB ? await atur(c.env.DB).catch(() => null) : null;
   const slide = c.env.DB ? await tampilan(c.env.DB).catch(() => undefined) : undefined;
-  return c.html(landingPage(c.env.SITE_URL ?? SITE, akses, slide), 200, { "Cache-Control": "private, no-cache", ...noindexIfPreview(host, c.env) });
+  const ulasan = c.env.DB ? await ulasanTampil(c.env.DB, 8).catch(() => []) : [];
+  const masuk = c.env.DB ? !!(await bacaSesi(c.env.DB, getCookie(c, "sesi"), Date.now()).catch(() => null)) : false;
+  return c.html(landingPage(c.env.SITE_URL ?? SITE, akses, slide, { now: Date.now(), ulasan, masuk }), 200, { "Cache-Control": "private, no-cache", ...noindexIfPreview(host, c.env) });
 });
 
 // Aplikasi: selalu noindex, tidak disimpan di cache bersama.
@@ -143,13 +148,14 @@ app.use("/app/*", async (c, next) => {
 app.get("/app", async (c) => {
   const k = await berandaKeluarga(c); if (k) return c.html(k);
   const { p } = await progres(c), sel = c.env?.DB ? (await riwayatTamu(c)).filter((x) => x.skor !== null) : [];
-  return c.html(beranda(p, { misi: misiSelesai(p), tryout: sel.length, tinggi: sel.length ? Math.max(...sel.map((x) => x.skor!)) : null }));
+  return c.html(beranda(p, Date.now(), { misi: misiSelesai(p), tryout: sel.length, tinggi: sel.length ? Math.max(...sel.map((x) => x.skor!)) : null }));
 });
-app.get("/app/peta", async (c) => c.html(peta((await progres(c)).p, c.req.query("lihat") === "daftar" ? "daftar" : c.req.query("mapel") === "bi" ? "bi" : "mtk")));
+app.get("/app/peta", async (c) => { const { p, nama } = await progres(c); return c.html(peta(p, c.req.query("lihat") === "daftar" ? "daftar" : c.req.query("mapel") === "bi" ? "bi" : "mtk", nama)); });
 pasangLatihanSoal(app, progres);
 pasangMateri(app);
 pasangGuru(app);
 pasangKomunitas(app);
+pasangUlasan(app);
 pasangAdmin(app);
 
 // ---- Tahap 2: alur belajar satu misi (tanpa JavaScript; kunci dipakai di server) ----

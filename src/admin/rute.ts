@@ -100,6 +100,7 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
 <section class="adm-g" aria-labelledby="h-cek"><h2 id="h-cek">Perlu dicek</h2>
 ${lap.length ? baris("#laporan", IK.soal, "Laporan soal", "Soal yang dilaporkan keliru oleh pengguna", lap.length) : `<div class="adm-r"><span class="adm-i">${ik(IK.soal)}</span><span class="adm-t"><b>Laporan soal</b><small>Belum ada laporan</small></span><span class="adm-n">0</span></div>`}
 ${baris("/app/admin/diskusi", IK.obrol, "Tulisan dilaporkan", "Tulisan diskusi yang dilaporkan pengguna", nLaporPost)}
+${baris("/app/admin/ulasan", IK.obrol, "Ulasan", "Tampil di halaman depan")}
 ${baris("/app/diskusi?ruang=kendala", IK.bendera, "Lapor kendala", "Kendala baru 7 hari terakhir. Dibuka di aplikasi.", nKendala)}
 </section>
 ${lap.length ? `<section class="adm-g" id="laporan" aria-labelledby="h-lap"><h2 id="h-lap">Laporan soal</h2><ul class="adm-lap">${lap.map((l) => `<li><b>${esc(l.butir)}</b><br>${esc(l.isi)}<div class="row"><a class="btn" href="/app/admin/soal/${esc(l.butir)}">Perbaiki soal</a><form method="post" action="/app/admin/laporan/${l.id}">${hidden("csrf", s.csrf)}<button class="btn" type="submit">Tandai selesai</button></form></div></li>`).join("")}</ul></section>` : ""}

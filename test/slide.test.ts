@@ -27,11 +27,11 @@ test("slide: hanya admin; jenis dibaca dari isi; tampil di halaman depan; tahan 
   const id = (raw.prepare("SELECT id FROM slides").get() as { id: string }).id, g = await r(`/img/slide/${id}`);
   assert.equal(g.headers.get("content-type"), "image/webp"); assert.equal((await g.arrayBuffer()).byteLength, 16);
   let h = await (await r("/")).text();
-  assert.ok(h.includes(`/img/slide/${id}`) && h.includes("Ayo &lt;b&gt;") && h.includes('src="/img/dunia.webp"') && h.includes('class="titik"'));
+  assert.ok(h.includes(`/img/slide/${id}`) && h.includes("Ayo &lt;b&gt;") && h.includes('src="/img/dunia.webp?v=3"') && h.includes('class="titik"'));
   await r("/app/admin/slide/bawaan", bos.ck, { csrf: bos.csrf }); h = await (await r("/")).text();
-  assert.ok(!h.includes('src="/img/dunia.webp"') && !h.includes('class="titik"'));
+  assert.ok(!h.includes('src="/img/dunia.webp?v=3"') && !h.includes('class="titik"'));
   await r(`/app/admin/slide/${id}`, bos.ck, { ...isi, csrf: bos.csrf, aksi: "simpan" }); h = await (await r("/")).text();
-  assert.ok(!h.includes(`/img/slide/${id}`) && h.includes('src="/img/dunia.webp"'), "slide mati, gambar bawaan kembali");
+  assert.ok(!h.includes(`/img/slide/${id}`) && h.includes('src="/img/dunia.webp?v=3"'), "slide mati, gambar bawaan kembali");
   await r(`/app/admin/slide/${id}`, bos.ck, { csrf: bos.csrf, aksi: "hapus" }); assert.equal((await r(`/img/slide/${id}`)).status, 404);
   raw.exec("DROP TABLE slides"); assert.equal((await r("/")).status, 200);
 });

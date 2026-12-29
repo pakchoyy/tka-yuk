@@ -2,7 +2,10 @@
 // Teal #087570 dan kuning #FFC94D mengikuti paket desain. Warna lain (krem, hijau tua, merah muda, mint) adalah pilihan
 // yang disetujui pemilik lewat pratinjau gaya (PROVISIONAL sampai ditinjau penelaah). Tanpa gradien, tanpa kaca, tanpa glow.
 // Warna utama bisa diganti per pengguna lewat atribut data-tema (lihat TEMA di bawah). Radius hanya tiga: r1, r2, rp.
-export const TOKENS_CSS = `:root{
+// Judul memakai Baloo 2 (SIL OFL 1.1, src/font), huruf yang sama dengan tulisan merek; dilayani sendiri di /font/baloo.woff2.
+export const TOKENS_CSS = `@font-face{font-family:"Baloo TKA";src:url(/font/baloo.woff2) format("woff2");font-weight:600 900;font-display:swap}
+h1,h2,h3{font-family:"Baloo TKA",system-ui,-apple-system,Roboto,sans-serif}
+:root{
 --bg:#FBF3E1;--surface:#FFFDF5;--ink:#1F3B36;--fg:#1F3B36;--mut:#566B65;--rule:#E4D6B4;--shd:#E4D6B4;
 --pri:#087570;--pri-ink:#FFFFFF;--pri-soft:#DCEFE9;--pri-shd:#05514D;
 --acc:#FFC94D;--sel:#FFE9A8;--sky:#BFE0FF;--pink:#FFC9D9;--mint:#CFEFE0;--on-fill:#1F3B36;--on-acc:#1F3B36;--wm-tka:#0B4F4A;--wm-yuk:#C75B00;

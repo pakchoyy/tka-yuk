@@ -7,9 +7,10 @@ import { bolehBaca } from "../akun/repo";
 import { appPage, icon } from "../app/layout";
 import { esc } from "../util";
 import { atur, bolehPaket, rupiah, sampai } from "../bayar/inti";
-import { ambilTamu, kirimTamu, mulaiTamu, riwayatTamu, simpanTamu } from "./tamu";
+import { TAMU_BEBAS, ambilTamu, kirimTamu, mulaiTamu, riwayatTamu, simpanTamu } from "./tamu";
 import { materiOleh, materiUntuk } from "../materi/isi";
 import { KOPI, tautMateri } from "../materi/rute";
+import { videoMateri } from "../materi/video";
 import { simpanMisi } from "../akun/repo";
 import { COOKIE_MIS, jumlahSet, kunciMisi, lokasiMateri, lokasiOleh, tulisMis, type Progres } from "../app/data";
 import { layarTempat } from "../tempat/layar";
@@ -101,15 +102,15 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     for (const k of PAKET.keys()) jumlah.set(k, isi(k, now).length);
     const a = await atur(s.db), akses = !a.aktif || (await sampai(s.db, s.uid)) > now;
     const baris = (k: string, urut: number) => {
-      const jalan = r.find((p) => p.paket === k && p.selesai === null && p.tenggat > now), kunci = !akses && !a.bebas.includes(k);
-      const tuju = jalan ? `/app/tryout/sesi/${jalan.id}/1` : kunci ? "/app/paket" : `/app/tryout/${k}`, label = jalan ? "Lanjutkan" : kunci ? `${icon("kunci")} Buka` : "Mulai";
-      const sk = r.find((p) => p.paket === k && p.skor !== null)?.skor, lbl = jalan || kunci || sk == null ? label : "Ulangi";
-      return `<li><a class="ptile${jalan ? " jalan" : ""}" href="${tuju}" aria-label="${jalan ? "Lanjutkan" : kunci ? "Buka akses" : "Pilih"} ${esc(namaPaket(k))}"><i>${urut}</i><b>Paket ${urut}</b><small>${jumlah.get(k)} soal</small><small>${sk == null ? `${DURASI / 60000} menit` : `Skor ${sk}`}</small><em>${lbl}</em></a></li>`;
+      const jalan = r.find((p) => p.paket === k && p.selesai === null && p.tenggat > now), kunci = !akses && !a.bebas.includes(k), tutup = s.tamu && !jalan && !TAMU_BEBAS.includes(k);
+      const tuju = jalan ? `/app/tryout/sesi/${jalan.id}/1` : tutup ? "/masuk?ke=tryout" : kunci ? "/app/paket" : `/app/tryout/${k}`, label = jalan ? "Lanjutkan" : tutup ? `${icon("kunci")} Masuk` : kunci ? `${icon("kunci")} Buka` : "Mulai";
+      const sk = r.find((p) => p.paket === k && p.skor !== null)?.skor, lbl = jalan || tutup || kunci || sk == null ? label : "Ulangi";
+      return `<li><a class="ptile${jalan ? " jalan" : ""}" href="${tuju}" aria-label="${jalan ? "Lanjutkan" : tutup ? "Masuk untuk membuka" : kunci ? "Buka akses" : "Pilih"} ${esc(namaPaket(k))}"><i>${urut}</i><b>Paket ${urut}</b><small>${jumlah.get(k)} soal</small><small>${sk == null ? `${DURASI / 60000} menit` : `Skor ${sk}`}</small><em>${lbl}</em></a></li>`;
     };
     const mapel = [...new Set([...PAKET.values()].map((x) => x[0].mapel))].sort((x, y) => (x === "Bahasa Indonesia" ? -1 : y === "Bahasa Indonesia" ? 1 : 0));
     const kartu = mapel.map((m) => { const ks = [...PAKET.keys()].filter((k) => PAKET.get(k)![0].mapel === m); return `<section class="tmapel ${m === "Matematika" ? "mtk" : "bi"}"><div class="tkep">${m === "Matematika" ? IK_MTK : IK_BI}<div><h2>${esc(m)}</h2><p>${ks.length} paket</p></div></div><ul class="ptiles">${ks.map((k, i) => baris(k, i + 1)).join("")}</ul></section>`; }).join("");
     const lalu = r.filter((p) => p.selesai !== null || p.tenggat <= now);
-    return c.html(layar("Tryout", `${TCSS}${s.tamu ? BALIK : ""}<h1>Tryout</h1><p class="tsub">Satu paket berisi 30 soal dengan waktu 75 menit, seperti ujian. Soal disusun mengacu pada kisi-kisi TKA SD dari Pusmendik.</p>${s.tamu ? `<p class="callout" style="margin:0 0 20px">Bisa langsung dikerjakan tanpa daftar. <a href="/masuk">Masuk</a> kalau ingin hasilnya tersimpan.</p>` : ""}${kartu}<section class="tmapel segera"><div class="tkep">${IK_SURVEI}<div><h2>Survei karakter dan lingkungan belajar</h2><p>Segera hadir</p></div></div></section>${lalu.length ? `<section class="card"><h2>Riwayat</h2><ul class="sw">${lalu.map((p) => `<li><div><b>${esc(namaPaket(p.paket))}</b><br><span class="muted small">${tgl(p.mulai)}${p.skor === null ? "" : ` · skor latihan ${p.skor}`}</span></div><a class="btn" href="/app/tryout/sesi/${p.id}/hasil">Lihat</a></li>`).join("")}</ul></section>` : ""}`, !s.tamu));
+    return c.html(layar("Tryout", `${TCSS}${s.tamu ? BALIK : ""}<h1>Tryout</h1><p class="tsub">Satu paket berisi 30 soal dengan waktu 75 menit, seperti ujian. Soal disusun mengacu pada kisi-kisi TKA SD dari Pusmendik.</p>${s.tamu ? `<p class="callout" style="margin:0 0 20px">${TAMU_BEBAS.length} paket bisa dicoba tanpa daftar. <a href="/masuk?ke=tryout">Masuk</a> untuk membuka semua paket dan menyimpan hasilnya.</p>` : ""}${kartu}<section class="tmapel segera"><div class="tkep">${IK_SURVEI}<div><h2>Survei karakter dan lingkungan belajar</h2><p>Segera hadir</p></div></div></section>${lalu.length ? `<section class="card"><h2>Riwayat</h2><ul class="sw">${lalu.map((p) => `<li><div><b>${esc(namaPaket(p.paket))}</b><br><span class="muted small">${tgl(p.mulai)}${p.skor === null ? "" : ` · skor latihan ${p.skor}`}</span></div><a class="btn" href="/app/tryout/sesi/${p.id}/hasil">Lihat</a></li>`).join("")}</ul></section>` : ""}`, !s.tamu));
   });
 
   // Guru membaca soal, kunci, dan pembahasan tanpa mengerjakan dan tanpa profil anak.
@@ -131,6 +132,8 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
   app.get("/app/tryout/:paket", async (c) => {
     const paket = c.req.param("paket"); if (!PAKET.has(paket)) return c.redirect("/app/tryout", 302);
     const s = await siapa(c); if ("gagal" in s) return c.html(s.gagal!);
+    const lanjutan = s.tamu && (await riwayatTamu(c)).some((p) => p.paket === paket && p.selesai === null);
+    if (s.tamu && !lanjutan && !TAMU_BEBAS.includes(paket)) return c.redirect("/masuk?ke=tryout", 302);
     if (!(await bolehPaket(s.db, s.uid, paket, Date.now()))) return c.redirect("/app/paket", 302);
     const jalan = (s.tamu ? await riwayatTamu(c) : await riwayat(s.db, s.anak)).find((p) => p.paket === paket && p.selesai === null && p.tenggat > Date.now());
     const n = (await butirUntuk(s.db, paket, Date.now())).length;
@@ -144,6 +147,7 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     const s = await siapa(c); if ("gagal" in s) return c.text("Ditolak", 403);
     const paket = c.req.param("paket");
     if (!sah(c, s.csrf, await c.req.parseBody()) || !PAKET.has(paket)) return c.text("Ditolak", 403);
+    if (s.tamu && !TAMU_BEBAS.includes(paket)) return c.redirect("/masuk?ke=tryout", 302);
     if (!(await bolehPaket(s.db, s.uid, paket, Date.now()))) return c.redirect("/app/paket", 302);
     if (s.tamu) return c.redirect(`/app/tryout/sesi/${await mulaiTamu(c, paket)}/1`, 302);
     // Percobaan lama yang waktunya habis dinilai dulu supaya bisa mulai baru.
@@ -260,9 +264,9 @@ export function pasangLatihanSoal(app: Hono<{ Bindings: Env }>, progres: (c: C) 
   }
   app.get("/app/tempat/:id", async (c) => {
     const l = lokasiOleh(c.req.param("id")); if (!l) return c.redirect("/app/peta", 302);
-    const [topik, kuat, { p }] = await Promise.all([bank(c), kekuatan(c), progres(c)]);
+    const [topik, kuat, { p }, vid] = await Promise.all([bank(c), kekuatan(c), progres(c), videoMateri(c.env.DB)]);
     const lemah = new Map([...kuat].filter(([, v]) => v.b / v.t < 0.6).map(([k, v]) => [k, Math.round((100 * v.b) / v.t)]));
-    return c.html(layarTempat(l, p, new Map([...topik].map(([k, t]) => [k, t.set.length])), lemah));
+    return c.html(layarTempat(l, p, new Map([...topik].map(([k, t]) => [k, t.set.length])), lemah, new Set(vid.keys())));
   });
   app.get("/app/latihan", (c) => c.redirect("/app/peta?lihat=daftar", 302)); // alamat lama
   const ambilSet = async (c: C) => { const t = (await bank(c)).get(c.req.param("topik") ?? ""), si = Number(c.req.param("set")), set = t && Number.isInteger(si) ? t.set[si - 1] : undefined; return t && set ? { t, si, set } : null; };

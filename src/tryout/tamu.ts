@@ -5,6 +5,8 @@ import { getCookie, setCookie } from "hono/cookie";
 import type { Env } from "../env";
 import { DURASI, KELONGGARAN, PAKET, butirUntuk, nilai, type Jawab, type Percobaan } from "./inti";
 
+// Paket yang bisa dikerjakan tanpa daftar; selebihnya setelah masuk. Percobaan lama di perangkat tetap bisa dilanjutkan.
+export const TAMU_BEBAS = ["matematika-1", "bahasa-indonesia-1", "matematika-2"];
 type C = Context<{ Bindings: Env }>;
 type Isi = { m: number; s?: number; j: Record<string, Jawab> };
 // Path /app supaya ringkasan di Profil ikut membaca; cookie lama di /app/tryout dihapus saat ditulis ulang.

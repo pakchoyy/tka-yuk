@@ -306,8 +306,8 @@ test("tka-yuk: menu berisi empat hal, tema dan Pro jujur di semua halaman", asyn
   assert.ok(js.includes("n >= 5") && js.includes('location.assign("/app/admin")'), "ketuk logo 5x ke admin");
   for (const p of ["/", "/app", "/masuk", "/privasi"]) {
     const h = await (await get(p)).text(), m = h.slice(h.indexOf('<dialog id="menu"')).split("</dialog>")[0];
-    assert.equal((m.match(/<li>/g) ?? []).length, 7, p);
-    for (const t of ["Halaman depan", "Warna aplikasi", "Mode gelap", "Diskusi &amp; Bantuan", "Grup WA dukungan", "Instal aplikasi", "Traktir kopi"]) assert.ok(m.includes(t), `${p} ${t}`);
+    assert.equal((m.match(/<li>/g) ?? []).length, 6, p);
+    for (const t of ["Halaman depan", "Mode gelap", "Diskusi &amp; Bantuan", "Grup WA dukungan", "Instal aplikasi", "Traktir kopi"]) assert.ok(m.includes(t), `${p} ${t}`);
     assert.ok(!m.includes("Akses Pro") && m.includes('href="/traktir"'), p);
     const g = await (await app.request(PREVIEW + p, { headers: { cookie: "mode=gelap" } }, { SITE_URL: PROD })).text();
     assert.ok(g.includes('data-mode="gelap"') && g.includes('name="theme-color" content="#141F1D"'), p);

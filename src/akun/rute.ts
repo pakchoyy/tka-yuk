@@ -15,7 +15,7 @@ import { PAKET, namaPaket, riwayat, pembaca } from "../tryout/inti";
 import { tambahMateri, type PerMateri } from "../tryout/analisis";
 import { adaRuang, berandaRuang } from "../ruang/kulit";
 import { layarOrtu, type RingkasAnak } from "../ruang/ortu";
-import { kelasAnak } from "../guru/repo";
+import { sudahUlas } from "../ulasan";
 
 const PESAN: Record<string, string> = { penuh: "Sudah 5 profil. Hapus satu untuk menambah.", nama: "Nama panggilan belum sesuai (1 sampai 30 huruf).", impor: "Hasil belajar berhasil dipindahkan." };
 
@@ -40,7 +40,7 @@ const tanpaDb = (c: C) => c.text("Akun belum diaktifkan", 503);
 const ke = (c: C, url: string) => c.redirect(url, 302);
 
 // Tujuan setelah masuk: daftar tetap, jadi tidak bisa dipakai mengalihkan ke situs lain.
-const TUJUAN: Record<string, string> = { ortu: "/app", guru: "/app/guru", kelas: "/app/kelas", admin: "/app/admin", diskusi: "/app/diskusi", kendala: "/app/diskusi?ruang=kendala", paket: "/app/paket", peta: "/app/peta" };
+const TUJUAN: Record<string, string> = { ortu: "/app", guru: "/app/guru", kelas: "/app/kelas", admin: "/app/admin", diskusi: "/app/diskusi", kendala: "/app/diskusi?ruang=kendala", paket: "/app/paket", tryout: "/app/tryout", ulasan: "/app/ulasan", peta: "/app/peta" };
 const tujuan = (c: C, k: string | undefined) => (k && Object.hasOwn(TUJUAN, k) ? TUJUAN[k] : berandaRuang(adaRuang(getCookie(c, "ruang")) ?? "keluarga"));
 const setelahMasuk = (c: C) => { const t = tujuan(c, getCookie(c, "ke")); deleteCookie(c, "ke", { path: "/" }); return t; };
 async function masukkan(c: C, userId: string, now: number) {
@@ -54,12 +54,12 @@ export async function berandaKeluarga(c: C): Promise<string | null> {
   const m = await muat(c); if (!m.user) return null;
   const baca = await pembaca(m.db);
   const anak: RingkasAnak[] = await Promise.all((await daftarAnak(m.db, m.user.id)).map(async (a) => {
-    const [misi, r, kelas] = await Promise.all([progresAnak(m.db, a.id), riwayat(m.db, a.id), kelasAnak(m.db, a.id)]), sel = r.filter((x) => x.skor !== null), materi: PerMateri = new Map();
+    const [misi, r] = await Promise.all([progresAnak(m.db, a.id), riwayat(m.db, a.id)]), sel = r.filter((x) => x.skor !== null), materi: PerMateri = new Map();
     for (const t of sel.slice(0, 10)) tambahMateri(baca, t, materi);
-    return { ...a, kelas: kelas.map((k) => k.nama), misi: misi.filter((x) => x.langkah === "selesai").length, tryout: sel.length, akhir: sel[0]?.skor ?? null, akhirNama: sel[0] && PAKET.has(sel[0].paket) ? namaPaket(sel[0].paket) : "", tinggi: sel.length ? Math.max(...sel.map((x) => x.skor!)) : null, materi };
+    return { ...a, misi: misi.filter((x) => x.langkah === "selesai").length, tryout: sel.length, akhir: sel[0]?.skor ?? null, akhirNama: sel[0] && PAKET.has(sel[0].paket) ? namaPaket(sel[0].paket) : "", tinggi: sel.length ? Math.max(...sel.map((x) => x.skor!)) : null, materi };
   }));
   const p = c.req.query("p") ?? "";
-  return layarOrtu({ anak, csrf: m.csrf, tamu: bacaBuku(getCookie(c, COOKIE_BUKU)).length + bacaMis(getCookie(c, COOKIE_MIS)).length + (await tryoutTamuSelesai(c)).length, pesan: Object.hasOwn(PESAN, p) ? PESAN[p] : "" });
+  return layarOrtu({ now: Date.now(), nama: (m.user.nama || "").trim().split(/\s+/)[0], ulas: anak.some((a) => a.misi || a.tryout) && !(await sudahUlas(m.db, m.user.id)), anak, csrf: m.csrf, tamu: bacaBuku(getCookie(c, COOKIE_BUKU)).length + bacaMis(getCookie(c, COOKIE_MIS)).length + (await tryoutTamuSelesai(c)).length, pesan: Object.hasOwn(PESAN, p) ? PESAN[p] : "" });
 }
 
 export function pasangAkun(app: Hono<{ Bindings: Env }>) {

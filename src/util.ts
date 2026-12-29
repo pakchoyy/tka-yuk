@@ -5,4 +5,4 @@ export const SITE = "https://tka-yuk.web.id";
 export const GROUP = "https://chat.whatsapp.com/ISP53K6YxsmIL9kXLFKj4W";
 export const CHANNEL = "https://whatsapp.com/channel/0029VbEGfOh1XquXeYnHCw2V";
 export const TIKTOK = "https://www.tiktok.com/@pak.choyy";
-export const MARK = `<img class="mark" src="/icons/icon-192.png?v=2" width="36" height="36" alt="" style="border-radius:24%">`;
+export const MARK = `<img class="mark" src="/icons/icon-192.png?v=3" width="36" height="36" alt="" style="border-radius:24%">`;
