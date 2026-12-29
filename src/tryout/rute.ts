@@ -8,8 +8,11 @@ import { appPage, icon } from "../app/layout";
 import { esc } from "../util";
 import { atur, bolehPaket, rupiah, sampai } from "../bayar/inti";
 import { ambilTamu, kirimTamu, mulaiTamu, riwayatTamu, simpanTamu } from "./tamu";
-import { materiUntuk } from "../materi/isi";
+import { materiOleh, materiUntuk } from "../materi/isi";
 import { KOPI, tautMateri } from "../materi/rute";
+import { simpanMisi } from "../akun/repo";
+import { COOKIE_MIS, jumlahSet, kunciMisi, lokasiMateri, lokasiOleh, tulisMis, type Progres } from "../app/data";
+import { layarTempat } from "../tempat/layar";
 import { DURASI, KELONGGARAN, PAKET, ambil, bacaJawab, benar, butirUntuk, pembaca, kirim, mulai, namaPaket, nilai, riwayat, simpanJawab, terisi, type Butir, type Jawab, type Percobaan } from "./inti";
 
 type C = Context<{ Bindings: Env }>;
@@ -65,11 +68,6 @@ function isian(b: Butir, j: Jawab | undefined): string {
   const ganda = b.tipe === "PGK_MCMA";
   return `<fieldset class="opts"><legend>${ganda ? "Pilih semua jawaban yang benar" : "Pilih satu jawaban"}</legend>${b.pilihan.map((p, i) => opsi(ganda ? "checkbox" : "radio", ganda ? `p${i}` : "pilih", String(i), ganda ? Array.isArray(j) && j.includes(i) : j === i, L[i], teks(p))).join("")}</fieldset>`;
 }
-const teksJawab = (b: Butir, j: Jawab | undefined) => {
-  if (!terisi(b, j)) return "Belum dijawab";
-  if (b.tipe === "PGK_KATEGORI") return (j as number[]).map((v, i) => `${i + 1}. ${b.label![v]}`).join(", ");
-  return ([] as number[]).concat(j as Jawab).map((i) => L[i]).join(", ");
-};
 
 // Pernyataan soal kategori beserta kuncinya; jawaban anak ditampilkan bila ada.
 const pernyataan = (b: Butir, j?: Jawab, anak = false) => `<ul class="pil">${b.pilihan.map((p, i) => { const k = (b.kunci as number[])[i], v = Array.isArray(j) ? j[i] : -1, ada = v >= 0; return `<li${anak ? ` class="${ada && v === k ? "kun" : "sal"}"` : ""}><i>${i + 1}</i><span>${teks(p)}<small class="kj">${anak ? `Jawabanmu: ${ada ? esc(b.label![v]) : "tidak dijawab"}<br>` : ""}Kunci: <b>${esc(b.label![k])}</b></small></span></li>`; }).join("")}</ul>`;
@@ -229,35 +227,26 @@ ${s.tamu ? `<section class="card soft"><h2>Simpan hasil berikutnya</h2><p>Hasil 
   });
 }
 
-// ---- Latihan soal per materi: Bab → sub-bab → Latihan 1, 2, 3 (5 soal). Soal dari bank tryout, tanpa waktu, diperiksa di server. ----
-const BI_TOPIK: Record<string, string> = { "A.1": "Kosakata dan istilah", "A.2": "Mengenali isi teks", "A.3": "Tabel, bagan, dan ikhtisar", "A.4": "Informasi tersurat", "B.1": "Ide pokok, watak, dan amanat", "B.2": "Perubahan dalam cerita", "B.3": "Makna ungkapan", "C.1": "Kaitan dengan kehidupan", "C.2": "Kesesuaian teks dan gambar", "C.3": "Perasaan pembaca" };
-const BI_BAB: Record<string, string> = { A: "Menemukan informasi", B: "Memahami isi teks", C: "Menilai dan menanggapi teks" };
-const topikDari = (b: Butir) => (b.mapel === "Matematika" ? nm(b.elemen) : BI_TOPIK[b.elemen.split(" ")[0]] ?? nm(b.elemen));
-const babDari = (b: Butir) => (b.mapel === "Matematika" ? nm(b.elemen) : BI_BAB[b.elemen[0]] ?? "Lainnya");
-const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const PER_SET = 5;
+// ---- Misi latihan per materi: 5 soal per misi dari bank tryout, tanpa waktu, diperiksa di server. Daftarnya ada di halaman tiap tempat di peta. ----
 // Bagi rata: 34 soal → 7 set (5,5,5,5,5,5,4); 6 soal → 2 set (3,3).
-const bagiSet = <T,>(a: T[]) => { const n = Math.max(1, Math.ceil(a.length / PER_SET)), out: T[][] = []; let k = 0; for (let i = 0; i < n; i++) { const m = Math.ceil((a.length - k) / (n - i)); out.push(a.slice(k, k + m)); k += m; } return out; };
-type Topik = { nama: string; mapel: string; bab: string; butir: Butir[]; set: Butir[][] };
-const LCSS = `<style>.lsub{margin:0 0 14px;color:var(--mut)}.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 18px;padding:5px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--rule)}.seg2 a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;font-weight:800;color:var(--fg);text-decoration:none}.seg2 a[aria-current]{background:var(--pri);color:var(--pri-ink)}
-.bab{margin:0 0 20px;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:var(--sh)}.bab>header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--wb);color:#1F3B36}.bab>header i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#FFFDF6;font-style:normal;font-weight:900;font-size:18px}.bab>header small{display:block;font-size:13px;font-weight:700;opacity:.75}.bab>header h2{margin:0;font-size:19px;line-height:1.25}
-.sub{padding:14px 16px 16px}.sub+.sub{border-top:1px solid var(--rule)}.sub h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;font-size:16px}.sub h3 .ul{font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--bad-bg);color:var(--bad)}
-.sets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.sets a{display:flex;flex-direction:column;gap:2px;min-height:78px;padding:10px 12px;border-radius:16px;background:var(--bg);color:var(--fg);text-decoration:none;box-shadow:inset 0 0 0 2px var(--rule)}.sets a:active{transform:scale(.97)}.sets b{font-size:15px}.sets small{font-size:13px;color:var(--mut)}.sets a.done{background:var(--ok-bg);box-shadow:inset 0 0 0 2px var(--ok)}.sets a.done small{color:var(--ok);font-weight:800}
-.ltkep{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-weight:800;color:var(--mut);font-size:15px}.ltkep a{display:inline-flex;align-items:center;min-height:44px;color:var(--pri)}.titik{display:flex;gap:6px;margin:0 0 14px}.titik i{flex:1;height:8px;border-radius:8px;background:var(--rule)}.titik i.ok{background:var(--pri);opacity:.45}.titik i.kini{background:var(--pri)}
-.vonis{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border-radius:18px;font-weight:800;font-size:18px}.vonis i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;font-style:normal;font-size:20px}.vonis.ok{background:var(--ok-bg)}.vonis.ok i{background:var(--ok)}.vonis.no{background:var(--bad-bg)}.vonis.no i{background:var(--bad)}.skor{font-size:44px;font-weight:900;margin:4px 0}.bawahl{display:grid;gap:10px}</style>`;
-const WARNA_BAB = ["#CDEFE6", "#FFE7A8", "#BFE0FF", "#FFD6E4"];
-export function pasangLatihanSoal(app: Hono<{ Bindings: Env }>) {
-  const latih = (title: string, body: string) => appPage({ title, active: "latihan", body: CSS + HCSS + LCSS + body });
+const bagiSet = <T,>(a: T[]) => { const n = jumlahSet(a.length), out: T[][] = []; let k = 0; for (let i = 0; i < n; i++) { const m = Math.ceil((a.length - k) / (n - i)); out.push(a.slice(k, k + m)); k += m; } return out; };
+type Topik = { nama: string; slug: string; set: Butir[][] };
+// Jawaban misi dibawa di alamat ("2_0-2_1-0-1"), jadi skor selalu dihitung ulang di server.
+const kodeJawab = (j: Jawab) => ([] as number[]).concat(j).join("-");
+const bacaKode = (b: Butir, s: string): Jawab => { const a = s.split("-").map(Number); return b.tipe === "PG" ? a[0] : a; };
+const LCSS = `<style>.ltkep{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-weight:800;color:var(--mut);font-size:15px}.ltkep a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--pri-soft);color:var(--pri);text-decoration:none}.titik{display:flex;gap:6px;margin:0 0 14px}.titik i{flex:1;height:8px;border-radius:8px;background:var(--rule)}.titik i.ok{background:var(--pri);opacity:.45}.titik i.kini{background:var(--pri)}
+.vonis{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border-radius:18px;font-weight:800;font-size:18px}.vonis i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;font-style:normal;font-size:20px}.vonis.ok{background:var(--ok-bg)}.vonis.ok i{background:var(--ok)}.vonis.no{background:var(--bad-bg)}.vonis.no i{background:var(--bad)}.skor{font-size:44px;font-weight:900;margin:4px 0}.nos{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--mut)}.bawahl{display:grid;gap:10px}</style>`;
+export function pasangLatihanSoal(app: Hono<{ Bindings: Env }>, progres: (c: C) => Promise<{ p: Progres }>) {
+  const latih = (title: string, body: string) => appPage({ title, active: "petualangan", body: CSS + HCSS + LCSS + body });
   async function bank(c: C) {
     const now = Date.now(), semua: Butir[] = [];
     const isi = c.env.DB ? await pembaca(c.env.DB) : (k: string) => PAKET.get(k)!.filter((b) => !b.tersembunyi);
     for (const k of PAKET.keys()) semua.push(...isi(k, now));
-    const topik = new Map<string, Topik>();
-    for (const b of semua) { const n = topikDari(b), k = slug(n); const t = topik.get(k) ?? { nama: n, mapel: b.mapel, bab: babDari(b), butir: [], set: [] }; t.butir.push(b); topik.set(k, t); }
-    for (const t of topik.values()) t.set = bagiSet(t.butir);
-    return topik;
+    const per = new Map<string, Butir[]>();
+    for (const b of semua) { const s = materiUntuk(b)?.slug; if (s) per.set(s, [...(per.get(s) ?? []), b]); }
+    return new Map<string, Topik>([...per].map(([slug, b]) => [slug, { slug, nama: materiOleh(slug)!.judul, set: bagiSet(b) }]));
   }
-  // Persentase benar per sub-bab dari tryout selesai (anak yang dipakai, atau perangkat ini bagi tamu).
+  // Persentase benar per materi dari tryout selesai (anak yang dipakai, atau perangkat ini bagi tamu).
   async function kekuatan(c: C) {
     const hasil = new Map<string, { b: number; t: number }>(); const db = c.env.DB; if (!db) return hasil;
     const user = await bacaSesi(db, getCookie(c, "sesi"), Date.now()), anak = (getCookie(c, "anak") ?? "").split(".")[0];
@@ -265,49 +254,48 @@ export function pasangLatihanSoal(app: Hono<{ Bindings: Env }>) {
     const baca = await pembaca(db);
     for (const p of r.filter((x) => x.selesai !== null && PAKET.has(x.paket))) {
       const j = JSON.parse(p.jawaban) as Record<string, Jawab>;
-      for (const b of baca(p.paket, p.mulai)) { const k = slug(topikDari(b)), x = hasil.get(k) ?? { b: 0, t: 0 }; x.t++; if (benar(b, j[`n${b.nomor}`])) x.b++; hasil.set(k, x); }
+      for (const b of baca(p.paket, p.mulai)) { const k = materiUntuk(b)?.slug; if (!k) continue; const x = hasil.get(k) ?? { b: 0, t: 0 }; x.t++; if (benar(b, j[`n${b.nomor}`])) x.b++; hasil.set(k, x); }
     }
     return hasil;
   }
-  // Nilai terbaik tiap latihan disimpan di cookie perangkat (bukan data akun).
-  const nilaiLatihan = (c: C): Record<string, number> => { try { const o = JSON.parse(getCookie(c, "lt") ?? "{}"); return o && typeof o === "object" ? o : {}; } catch { return {}; } };
-  app.get("/app/latihan", async (c) => {
-    const m = c.req.query("m") === "mtk" ? "Matematika" : "Bahasa Indonesia", topik = await bank(c), kuat = await kekuatan(c), lt = nilaiLatihan(c);
-    const pr = (k: string) => { const x = kuat.get(k); return x && x.t ? Math.round((100 * x.b) / x.t) : null; };
-    const ks = [...topik.keys()].filter((k) => topik.get(k)!.mapel === m), bab = [...new Set(ks.map((k) => topik.get(k)!.bab))];
-    const sub = (k: string, judul: boolean) => { const t = topik.get(k)!, p = pr(k);
-      return `<div class="sub">${judul || (p !== null && p < 60) ? `<h3>${judul ? esc(t.nama) : ""}${p !== null && p < 60 ? `<span class="ul">Perlu diulang · ${p}%</span>` : ""}</h3>` : ""}<ul class="sets">${t.set.map((s, i) => { const n = lt[`${k}:${i + 1}`]; return `<li><a href="/app/latihan/${k}/${i + 1}/1"${n !== undefined ? ' class="done"' : ""}><b>Latihan ${i + 1}</b><small>${n !== undefined ? `✓ ${n} dari ${s.length}` : `${s.length} soal`}</small></a></li>`; }).join("")}</ul></div>`; };
-    const kartu = bab.map((b, i) => { const isi = ks.filter((k) => topik.get(k)!.bab === b), mtk = m === "Matematika";
-      return `<section class="bab" style="--wb:${WARNA_BAB[i % WARNA_BAB.length]}"><header><i>${i + 1}</i><div><small>Bab ${i + 1}${mtk ? "" : ` · ${isi.length} sub-bab`}</small><h2>${esc(b)}</h2></div></header>${isi.map((k) => sub(k, !mtk)).join("")}</section>`; }).join("");
-    return c.html(latih("Latihan", `<h1>Latihan soal</h1><p class="lsub">Pilih bab, lalu kerjakan satu latihan. Satu latihan berisi sekitar ${PER_SET} soal, tanpa waktu, langsung ada pembahasannya.</p>
-<nav class="seg2" aria-label="Mata pelajaran"><a href="/app/latihan"${m === "Bahasa Indonesia" ? ' aria-current="page"' : ""}>Bahasa Indonesia</a><a href="/app/latihan?m=mtk"${m === "Matematika" ? ' aria-current="page"' : ""}>Matematika</a></nav><p style="margin:0 0 18px"><a class="btn block" href="/app/materi#${m === "Matematika" ? "mtk" : "bi"}">Belum paham? Lihat penjelasan bergambar</a></p>${kartu}`));
+  app.get("/app/tempat/:id", async (c) => {
+    const l = lokasiOleh(c.req.param("id")); if (!l) return c.redirect("/app/peta", 302);
+    const [topik, kuat, { p }] = await Promise.all([bank(c), kekuatan(c), progres(c)]);
+    const lemah = new Map([...kuat].filter(([, v]) => v.b / v.t < 0.6).map(([k, v]) => [k, Math.round((100 * v.b) / v.t)]));
+    return c.html(layarTempat(l, p, new Map([...topik].map(([k, t]) => [k, t.set.length])), lemah));
   });
+  app.get("/app/latihan", (c) => c.redirect("/app/peta?lihat=daftar", 302)); // alamat lama
   const ambilSet = async (c: C) => { const t = (await bank(c)).get(c.req.param("topik") ?? ""), si = Number(c.req.param("set")), set = t && Number.isInteger(si) ? t.set[si - 1] : undefined; return t && set ? { t, si, set } : null; };
   const ambilSoal = async (c: C) => { const x = await ambilSet(c), n = Number(c.req.param("n")); return x && Number.isInteger(n) && n >= 1 && n <= x.set.length ? { ...x, n, b: x.set[n - 1] } : null; };
-  const daftarUrl = (t: Topik) => `/app/latihan${t.mapel === "Matematika" ? "?m=mtk" : ""}`;
-  const kepala = (t: Topik, si: number, n: number, len: number, hasil?: boolean[]) => `<div class="ltkep"><span>${esc(t.nama)} · Latihan ${si}</span><a href="${daftarUrl(t)}">Berhenti</a></div><div class="titik" role="img" aria-label="Soal ${n} dari ${len}">${Array.from({ length: len }, (_, i) => `<i class="${i < n - 1 || (hasil && i === n - 1) ? "ok" : i === n - 1 ? "kini" : ""}"></i>`).join("")}</div>`;
+  const daftarUrl = (t: Topik) => `/app/tempat/${lokasiMateri(t.slug)!.id}`;
+  // Jawaban sebelum soal ke-n; null bila alamatnya tidak utuh.
+  const jawabAwal = (c: C, n: number) => { const a = (c.req.query("a") ?? "").split("_").filter(Boolean); return a.length === n && a.every((x) => /^\d(-\d){0,9}$/.test(x)) ? a : null; };
+  const hitung = (set: Butir[], a: string[]) => a.filter((x, i) => benar(set[i], bacaKode(set[i], x))).length;
+  const kepala = (t: Topik, si: number, n: number, len: number, hasil?: boolean[]) => `<div class="ltkep"><span>${esc(t.nama)}, misi ${si}</span><a href="${daftarUrl(t)}">Berhenti</a></div><div class="titik" role="img" aria-label="Soal ${n} dari ${len}">${Array.from({ length: len }, (_, i) => `<i class="${i < n - 1 || (hasil && i === n - 1) ? "ok" : i === n - 1 ? "kini" : ""}"></i>`).join("")}</div>`;
   app.get("/app/latihan/:topik/:n{[0-9]+}", (c) => c.redirect(`/app/latihan/${c.req.param("topik")}/1/1`, 302));
   app.get("/app/latihan/:topik/:set/selesai", async (c) => {
-    const x = await ambilSet(c); if (!x) return c.redirect("/app/latihan", 302);
-    const k = c.req.param("topik"), b = Math.max(0, Math.min(x.set.length, Number(c.req.query("b")) || 0)), lt = nilaiLatihan(c), kunci = `${k}:${x.si}`;
-    lt[kunci] = Math.max(lt[kunci] ?? 0, b); setCookie(c, "lt", JSON.stringify(lt), { path: "/app", maxAge: 365 * 86400, sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });
-    const r = b / x.set.length, ada = x.si < x.t.set.length;
-    return c.html(latih(`Latihan ${x.t.nama}`, `<div class="ltkep"><span>${esc(x.t.nama)} · Latihan ${x.si}</span></div><section class="card"><p class="muted">Jawaban benar</p><p class="skor">${b} dari ${x.set.length}</p><p>${r >= 0.8 ? "Hebat! Latihan ini sudah kamu kuasai." : r >= 0.6 ? "Sudah lumayan. Baca lagi pembahasan soal yang salah." : "Masih perlu diulang. Buka dulu Penjelasan bergambar, lalu latihan lagi."}</p><div class="bawahl">${ada ? `<a class="btn pri block" href="/app/latihan/${k}/${x.si + 1}/1">Lanjut ke Latihan ${x.si + 1}</a>` : ""}<a class="btn${ada ? "" : " pri"} block" href="/app/latihan/${k}/${x.si}/1">Ulangi Latihan ${x.si}</a><a class="btn block" href="${daftarUrl(x.t)}">Pilih bab lain</a></div></section>${KOPI}`));
+    const x = await ambilSet(c); if (!x) return c.redirect("/app/peta?lihat=daftar", 302);
+    const a = jawabAwal(c, x.set.length); if (!a) return c.redirect(`/app/latihan/${x.t.slug}/${x.si}/1`, 302);
+    const b = hitung(x.set, a), r = b / x.set.length, skor = Math.round(100 * r), ada = x.si < x.t.set.length;
+    const db = c.env.DB, user = db && await bacaSesi(db, getCookie(c, "sesi"), Date.now()), anak = (getCookie(c, "anak") ?? "").split(".")[0];
+    if (db && user && anak && await bolehBaca(db, user.id, anak)) await simpanMisi(db, anak, kunciMisi(x.t.slug, x.si), skor, Date.now());
+    else if (!user) setCookie(c, COOKIE_MIS, tulisMis(getCookie(c, COOKIE_MIS), x.t.slug, x.si, skor), { path: "/", maxAge: 365 * 86400, sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });
+    return c.html(latih(`Misi ${x.t.nama}`, `<div class="ltkep"><span>${esc(x.t.nama)}, misi ${x.si}</span></div><h1>Misi selesai</h1><section class="card"><p class="muted">Jawaban benar</p><p class="skor">${b} dari ${x.set.length}</p><p>${r >= 0.8 ? "Hebat! Misi ini sudah kamu kuasai." : r >= 0.6 ? "Sudah lumayan. Baca lagi pembahasan soal yang salah." : "Masih perlu diulang. Lihat dulu penjelasannya, lalu coba lagi."}</p><div class="bawahl">${r < 0.6 ? `<a class="btn pri block" href="/app/materi/${x.t.slug}">Lihat penjelasannya</a>` : ada ? `<a class="btn pri block" href="/app/latihan/${x.t.slug}/${x.si + 1}/1">Lanjut ke misi ${x.si + 1}</a>` : ""}<a class="btn block" href="/app/latihan/${x.t.slug}/${x.si}/1">Ulangi misi ini</a><a class="btn block" href="${daftarUrl(x.t)}">Kembali ke ${esc(lokasiMateri(x.t.slug)!.nama)}</a></div></section>${KOPI}`));
   });
   app.get("/app/latihan/:topik/:set/:n", async (c) => {
-    const x = await ambilSoal(c); if (!x) return c.redirect("/app/latihan", 302);
-    const skor = Math.max(0, Math.min(x.n - 1, Number(c.req.query("b")) || 0));
-    return c.html(latih(`Latihan ${x.t.nama}`, `${kepala(x.t, x.si, x.n, x.set.length)}<form method="get" action="/app/latihan/${c.req.param("topik")}/${x.si}/${x.n}/periksa" class="card soal"><input type="hidden" name="b" value="${skor}"><p class="small muted" style="margin:0 0 8px">Soal ${x.n} dari ${x.set.length}</p>${soalHtml(x.b)}${isian(x.b, undefined)}<button class="btn pri block" type="submit">Periksa jawaban</button></form>`));
+    const x = await ambilSoal(c); if (!x) return c.redirect("/app/peta?lihat=daftar", 302);
+    const a = jawabAwal(c, x.n - 1); if (!a) return c.redirect(`/app/latihan/${x.t.slug}/${x.si}/1`, 302);
+    return c.html(latih(`Misi ${x.t.nama}`, `${kepala(x.t, x.si, x.n, x.set.length)}<form method="get" action="/app/latihan/${x.t.slug}/${x.si}/${x.n}/periksa" class="card soal"><input type="hidden" name="a" value="${a.join("_")}"><h1 class="nos">Soal ${x.n} dari ${x.set.length}</h1>${soalHtml(x.b)}${isian(x.b, undefined)}<button class="btn pri block" type="submit">Periksa jawaban</button></form>`));
   });
   app.get("/app/latihan/:topik/:set/:n/periksa", async (c) => {
-    const x = await ambilSoal(c); if (!x) return c.redirect("/app/latihan", 302);
-    const q = c.req.query(), jw = bacaJawab(x.b, q), tp = c.req.param("topik"), dasar = `/app/latihan/${tp}/${x.si}`;
-    const awal = Math.max(0, Math.min(x.n - 1, Number(q.b) || 0));
-    if (jw === null) return c.redirect(`${dasar}/${x.n}?b=${awal}`, 302);
-    const ok = benar(x.b, jw), skor = awal + (ok ? 1 : 0), [bahas, trik] = x.b.pembahasan.split(/\*\*Trik:?\*\*\s*/);
+    const x = await ambilSoal(c); if (!x) return c.redirect("/app/peta?lihat=daftar", 302);
+    const jw = bacaJawab(x.b, c.req.query()), dasar = `/app/latihan/${x.t.slug}/${x.si}`, a = jawabAwal(c, x.n - 1);
+    if (!a) return c.redirect(`${dasar}/1`, 302);
+    if (jw === null || !terisi(x.b, jw)) return c.redirect(`${dasar}/${x.n}?a=${a.join("_")}`, 302);
+    const ok = benar(x.b, jw), semua = [...a, kodeJawab(jw)].join("_"), [bahas, trik] = x.b.pembahasan.split(/\*\*Trik:?\*\*\s*/);
     const kunci = ([] as number[]).concat(x.b.kunci as number | number[]), pilih = x.b.tipe === "PGK_KATEGORI" ? [] : ([] as number[]).concat(jw as number | number[]);
-    const akhir = x.n >= x.set.length, lanjut = akhir ? `${dasar}/selesai?b=${skor}` : `${dasar}/${x.n + 1}?b=${skor}`;
-    return c.html(latih(`Latihan ${x.t.nama}`, `${kepala(x.t, x.si, x.n, x.set.length, [ok])}<p class="vonis ${ok ? "ok" : "no"}" role="status"><i aria-hidden="true">${ok ? "✓" : "✕"}</i>${ok ? "Benar!" : "Belum tepat"}</p><section class="card soal">${soalHtml(x.b)}${x.b.tipe === "PGK_KATEGORI" ? `<p><b>Jawabanmu:</b> ${esc(teksJawab(x.b, jw))}<br><b>Kunci:</b> ${esc(teksJawab(x.b, x.b.kunci))}</p>` : `<ul class="pil">${x.b.pilihan.map((o, k) => `<li class="${kunci.includes(k) ? "kun" : pilih.includes(k) ? "sal" : ""}"><i>${L[k]}</i><span>${teks(o)}</span>${kunci.includes(k) ? "<em>Kunci</em>" : pilih.includes(k) ? "<em>Jawabanmu</em>" : ""}</li>`).join("")}</ul>`}
+    const akhir = x.n >= x.set.length, lanjut = akhir ? `${dasar}/selesai?a=${semua}` : `${dasar}/${x.n + 1}?a=${semua}`;
+    return c.html(latih(`Misi ${x.t.nama}`, `${kepala(x.t, x.si, x.n, x.set.length, [ok])}<h1 class="vonis ${ok ? "ok" : "no"}"><i aria-hidden="true">${ok ? "✓" : "✕"}</i>${ok ? "Benar!" : "Belum tepat"}</h1><section class="card soal">${soalHtml(x.b)}${x.b.tipe === "PGK_KATEGORI" ? pernyataan(x.b, jw, true) : `<ul class="pil">${x.b.pilihan.map((o, k) => `<li class="${kunci.includes(k) ? "kun" : pilih.includes(k) ? "sal" : ""}"><i>${L[k]}</i><span>${teks(o)}</span>${kunci.includes(k) ? "<em>Kunci</em>" : pilih.includes(k) ? "<em>Jawabanmu</em>" : ""}</li>`).join("")}</ul>`}
 <div class="kotak-b bahas"><p class="lbl">${IK_LAMPU}Pembahasan</p><p>${teks(bahas)}</p></div>${trik ? `<div class="kotak-b trik"><p class="lbl">${IK_BINTANG}Tips <small>(bukan soal)</small></p><p>${teks(trik)}</p></div>` : ""}${ok ? "" : tautMateri(materiUntuk(x.b))}</section><a class="btn pri block" href="${lanjut}">${akhir ? "Lihat hasil" : "Soal berikutnya"}</a>`));
   });
 }

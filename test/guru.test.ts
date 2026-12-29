@@ -16,7 +16,7 @@ test("guru: kelas, gabung dengan persetujuan wali, laporan tanpa data wali, akse
     return { ck, csrf };
   };
   assert.equal((await r("/app/guru")).headers.get("location"), "/masuk?ke=guru");
-  for (const [k, u] of [["diskusi", "/app/diskusi"], ["paket", "/app/paket"], ["ortu", "/app/ortu"], ["https://jahat.example", "/app/ruang"], ["constructor", "/app/ruang"]]) {
+  for (const [k, u] of [["diskusi", "/app/diskusi"], ["paket", "/app/paket"], ["ortu", "/app"], ["https://jahat.example", "/app"], ["constructor", "/app"]]) {
     const x = await r(`/masuk?ke=${k}`), ck = x.headers.getSetCookie().find((c) => c.startsWith("ke="))!.split(";")[0];
     const y = await app.request(HOST + "/auth/dev", { method: "POST", headers: { cookie: ck, origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: "nama=Uji" }, env);
     assert.equal(y.headers.get("location"), u, k);
@@ -25,7 +25,7 @@ test("guru: kelas, gabung dengan persetujuan wali, laporan tanpa data wali, akse
   const ke = kuki(await r("/masuk?ke=guru"), "ke");
   const dev = await r("/auth/dev", ke, { nama: "Pak Guru" });
   assert.equal(dev.headers.get("location"), "/app/guru", "guru kembali ke halaman kelas");
-  assert.equal((await r("/masuk", kuki(dev, "sesi"))).headers.get("location"), "/app/ruang", "sudah masuk tidak ditanya lagi");
+  assert.equal((await r("/masuk", kuki(dev, "sesi"))).headers.get("location"), "/app", "sudah masuk tidak ditanya lagi");
   const guru = await masuk("Pak Guru"), lain = await masuk("Guru Lain"), wali = await masuk("Wali Rahasia", "Dika");
   await r("/app/guru/kelas", guru.ck, { csrf: guru.csrf, nama: "6A" });
   const k = { ...(raw.prepare("SELECT id, kode FROM classes").get() as { id: string; kode: string }) };
@@ -51,24 +51,23 @@ test("ruang: tiap peran punya menu sendiri, bisa diganti, dan kode kelas diingat
   const kuki = (x: Response, n: string) => x.headers.getSetCookie().find((c) => c.startsWith(n + "="))?.split(";")[0] ?? "";
   const menu = (h: string) => [...h.match(/<nav class="tabs[\s\S]*?<\/nav>/)![0].matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]).join(",");
   const ck = kuki(await r("/auth/dev", "", { nama: "Bu Sari" }), "sesi"), t = async (p: string, c = ck) => (await r(p, c)).text();
-  assert.equal(menu(await t("/app/ortu")), "Anak saya,Kelas,Tanya,Akun");
-  assert.equal(menu(await t("/app/guru")), "Kelas saya,Soal,Tanya,Akun");
-  assert.equal(menu(await t("/app")), "Dasbor,Petualangan,Latihan,Tryout,Profil");
+  assert.equal(menu(await t("/app/guru")), "Kelas,Soal,Tanya,Traktir,Akun");
+  assert.equal(menu(await t("/app")), "Beranda,Petualangan,Tryout,Traktir,Akun");
   assert.equal(kuki(await r("/app/guru", ck), "ruang"), "ruang=guru");
-  assert.ok((await t("/app/profil", ck + "; ruang=guru")).includes('aria-label="Guru. Ganti pemakai"'));
-  assert.ok((await t("/app/profil", ck + "; ruang=ortu")).includes('aria-label="Orang tua. Ganti pemakai"'));
-  const anak = await t("/app/profil", ck + "; ruang=anak"); assert.ok(!anak.includes('action="/keluar"') && anak.includes("Halaman orang tua"), "keluar akun tidak di ruang anak");
-  const pilih = await t("/app/ruang"); assert.ok(pilih.includes('href="/app/guru"') && !pilih.includes('href="/app/admin"'), "admin hanya untuk admin");
-  assert.equal((await r("/app/ruang")).headers.get("location"), "/masuk");
-  assert.equal((await r("/app/ortu")).headers.get("location"), "/masuk?ke=ortu");
-  assert.equal(menu(await (await r("/app/profil")).text()), "Dasbor,Petualangan,Latihan,Tryout,Profil", "tamu melihat menu belajar");
+  assert.ok((await t("/app/profil", ck + "; ruang=guru")).includes('class="lencana">Guru'));
+  assert.equal(menu(await t("/traktir", ck + "; ruang=guru")), "Kelas,Soal,Tanya,Traktir,Akun");
+  const akun = await t("/app/profil", ck + "; ruang=anak"); assert.ok(akun.includes("Halaman guru") && !akun.includes('href="/app/admin"'), "admin hanya untuk admin");
+  // Keluar ada di menu setiap halaman setelah masuk, dengan token; tamu tidak melihatnya.
+  const kel = (await t("/")).match(/action="\/keluar"><input type="hidden" name="csrf" value="([0-9a-f]+)"/)!; assert.ok(kel && !(await (await r("/")).text()).includes('action="/keluar"'));
+  assert.equal((await r("/app/ortu", ck)).headers.get("location"), "/app"); assert.equal((await r("/app/ruang", ck + "; ruang=guru")).headers.get("location"), "/app/guru");
+  assert.equal(menu(await (await r("/app/profil")).text()), "Beranda,Petualangan,Tryout,Traktir,Akun", "tamu melihat menu belajar");
   // Tautan guru: kode tidak hilang walau belum punya profil anak.
-  const csrf = (await t("/app/ortu")).match(/name="csrf" value="([0-9a-f]+)"/)![1];
+  const csrf = (await t("/app")).match(/name="csrf" value="([0-9a-f]+)"/)![1];
   await r("/app/guru/kelas", ck, { csrf, nama: "6B" }); const kode = (raw.prepare("SELECT kode FROM classes").get() as { kode: string }).kode;
-  const x = await r(`/app/kelas?kode=${kode}`, ck); assert.equal(x.headers.get("location"), "/app/ortu"); assert.equal(kuki(x, "kode"), `kode=${kode}`);
+  const x = await r(`/app/kelas?kode=${kode}`, ck); assert.equal(x.headers.get("location"), "/app"); assert.equal(kuki(x, "kode"), `kode=${kode}`);
   const y = await r("/app/anak", `${ck}; kode=${kode}`, { csrf, nama: "Dika" }); assert.equal(y.headers.get("location"), "/app/kelas");
   assert.ok((await t("/app/kelas", `${ck}; kode=${kode}; ${kuki(y, "anak")}`)).includes("Setuju dan gabung"));
-  assert.ok((await t("/app/ortu")).includes("Dika mulai belajar"));
+  assert.ok((await t("/app")).includes("Dika mulai belajar"));
 });
 
 test("guru: kelas baru langsung dibuka, nama salah diberi tahu, soal dan kunci terbaca tanpa profil anak", async () => {
@@ -87,7 +86,7 @@ test("guru: kelas baru langsung dibuka, nama salah diberi tahu, soal dan kunci t
 });
 test("layar pembuka hanya sekali tiap kali dibuka", async () => {
   const a = await app.request(HOST + "/", {}, {} as never), t = await a.text();
-  assert.ok(t.includes("Bantu Persiapan TKA") && t.includes("TikTok pak.choyy"));
+  assert.ok(t.includes("Bantu Persiapan TKA") && /TKA Yuk by <svg[\s\S]*?<\/svg> pak\.choyy/.test(t));
   assert.ok(a.headers.getSetCookie().some((c) => c.startsWith("buka=1") && !/max-age|expires/i.test(c)));
   assert.ok(!(await (await app.request(HOST + "/", { headers: { cookie: "buka=1" } }, {} as never)).text()).includes('class="buka"'));
 });

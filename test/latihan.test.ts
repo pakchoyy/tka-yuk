@@ -79,7 +79,7 @@ test("tka-yuk: gambar ada sebagai berkas WebP di public/img, kode bebas blob bas
 test("tka-yuk: /app terbuka di domain utama dan pratinjau, selalu noindex", async () => {
   for (const host of [PROD, PREVIEW]) { const p = await get("/app", host); assert.equal(p.status, 200); assert.match(p.headers.get("x-robots-tag") ?? "", /noindex/); }
 });
-const LAYAR = ["/app", "/app/peta", "/app/peta?lihat=daftar", "/app/latihan", "/app/tryout", "/app/profil"];
+const LAYAR = ["/app", "/app/peta", "/app/peta?lihat=daftar", "/app/tempat/kampung", "/app/tempat/menara", "/app/tryout", "/app/profil"];
 
 test("tka-yuk: setiap layar tanpa data contoh, satu h1, landmark, tanpa skrip/font luar/gratis", async () => {
   for (const path of LAYAR) {
@@ -98,7 +98,7 @@ test("tka-yuk: setiap layar tanpa data contoh, satu h1, landmark, tanpa skrip/fo
 
 test("tka-yuk: bilah bawah punya 5 tab, tepat satu aria-current", async () => {
   const tab = (h: string) => [...h.matchAll(/<nav class="tabs" aria-label="Menu utama">(.*?)<\/nav>/gs)][0]?.[1] ?? "";
-  const aktif: Record<string, string> = { "/app": "Dasbor", "/app/peta": "Petualangan", "/app/latihan": "Latihan", "/app/tryout": "Tryout", "/app/profil": "Profil" };
+  const aktif: Record<string, string> = { "/app": "Beranda", "/app/peta": "Petualangan", "/app/tempat/pasar": "Petualangan", "/app/tryout": "Tryout", "/traktir": "Traktir", "/app/profil": "Akun" };
   for (const [path, label] of Object.entries(aktif)) {
     const n = tab(await (await get(path, PREVIEW)).text());
     assert.equal((n.match(/<a /g) ?? []).length, 5, path);
@@ -111,21 +111,19 @@ test("tka-yuk: radio tetap terlihat di peramban tanpa :has() (cadangan @supports
   assert.ok(h.includes("@supports not selector(:has(*))") && /\.opt input\{position:static;opacity:1/.test(h));
 });
 
-test("tka-yuk: S02 peta punya tampilan daftar setara, lokasi terkunci bukan tautan", async () => {
+test("tka-yuk: peta punya tampilan daftar setara, semua lokasi bisa dibuka", async () => {
   const peta = await (await get("/app/peta", PREVIEW)).text();
-  assert.equal((peta.match(/class="tmp node segera"/g) ?? []).length, 3);
   assert.ok(peta.includes('class="peta-art"') && peta.includes("Pasar Ukur"));
-  assert.equal((peta.match(/<a class="tmp node (?!segera)/g) ?? []).length, 2);
+  assert.equal((peta.match(/<a class="tmp node /g) ?? []).length, 5);
   const daftar = await (await get("/app/peta?lihat=daftar", PREVIEW)).text();
   assert.equal((daftar.match(/<li><div class="card">/g) ?? []).length, 8);
-  assert.ok(daftar.includes('aria-current="page">Semua materi') && daftar.includes("Materi belum tersedia"));
+  assert.ok(daftar.includes('aria-current="page">Semua materi'));
+  assert.ok(!/Segera hadir|belum tersedia/.test(peta + daftar));
   assert.ok(peta.includes('src="/img/peta-mtk.webp"') && peta.includes('width="724" height="2172"'));
-  assert.ok(!/<button class="tmp node segera"[^>]*href/.test(peta), "lokasi tanpa materi tidak punya tautan Mulai");
   const bi = await (await get("/app/peta?mapel=bi", PREVIEW)).text();
   assert.ok(bi.includes('src="/img/peta-bi.webp"') && bi.includes('aria-current="page">Bahasa Indonesia'));
   assert.equal((bi.match(/class="tmp node /g) ?? []).length, 3);
-  assert.equal((bi.match(/<button class="tmp node segera"/g) ?? []).length, 2);
-  assert.ok(bi.includes('href="/app/misi/INDO-EVIDENCE-01"'));
+  assert.ok(bi.includes('href="/app/tempat/balai"'));
 });
 
 // ---------- token desain ----------
@@ -268,13 +266,13 @@ test("tka-yuk T2: hasil cek mandiri dihitung benar (skor, per keterampilan, atur
 });
 
 test("tka-yuk T2: peta dan beranda menautkan ke misi nyata; Pulau Pecahan dan Rumah Bukti", async () => {
-  const peta = await (await page("/app/peta")).text(); assert.ok(peta.includes('href="/app/misi/MATH-FRAC-01"'));
-  const daftar = await (await page("/app/peta?lihat=daftar")).text(); assert.ok(daftar.includes("/app/misi/INDO-EVIDENCE-01"));
-  assert.ok((await (await page("/app")).text()).includes('href="/app/misi/MATH-BIL-01"'));
+  const peta = await (await page("/app/peta")).text(); assert.ok(peta.includes('href="/app/tempat/pulau"'));
+  const daftar = await (await page("/app/peta?lihat=daftar")).text(); assert.ok(daftar.includes("/app/tempat/rumah") && (await (await page("/app/tempat/rumah")).text()).includes("/app/misi/INDO-EVIDENCE-01"));
+  assert.ok((await (await page("/app")).text()).includes('href="/app/tempat/kampung"'));
   const kue = (v: number) => ({ cookie: `buku=${encodeURIComponent(encodeURIComponent(JSON.stringify([{ t: 1, k: "MATH-FRAC-01", j: "C", i: "x", v, m: "m" }])))}` });
   const b = await (await page("/app", kue(33))).text();
-  assert.ok(b.includes("1 dari 3") && b.includes("Misi yang perlu diulang") && b.includes("/app/misi/MATH-BIL-01"), "beranda memakai catatan sungguhan");
-  assert.ok((await (await page("/app/peta", kue(100))).text()).includes('class="tmp node selesai"'));
+  assert.ok(b.includes("<b>1</b><span>misi selesai") && b.includes("/app/tempat/pulau"), "beranda memakai catatan sungguhan");
+  assert.ok((await (await page("/app/peta", kue(100))).text()).includes('class="tmp node berjalan"'));
 });
 
 test("tka-yuk T2: seed 180 butir lama berstatus DRAFT, semua punya kunci, pembahasan, dan elemen", () => {
@@ -308,8 +306,8 @@ test("tka-yuk: menu berisi empat hal, tema dan Pro jujur di semua halaman", asyn
   assert.ok(js.includes("n >= 5") && js.includes('location.assign("/app/admin")'), "ketuk logo 5x ke admin");
   for (const p of ["/", "/app", "/masuk", "/privasi"]) {
     const h = await (await get(p)).text(), m = h.slice(h.indexOf('<dialog id="menu"')).split("</dialog>")[0];
-    assert.equal((m.match(/<li>/g) ?? []).length, 6, p);
-    for (const t of ["Beranda", "Mode gelap", "Diskusi &amp; Bantuan", "Grup WA dukungan", "Instal aplikasi", "Traktir kopi"]) assert.ok(m.includes(t), `${p} ${t}`);
+    assert.equal((m.match(/<li>/g) ?? []).length, 7, p);
+    for (const t of ["Halaman depan", "Warna aplikasi", "Mode gelap", "Diskusi &amp; Bantuan", "Grup WA dukungan", "Instal aplikasi", "Traktir kopi"]) assert.ok(m.includes(t), `${p} ${t}`);
     assert.ok(!m.includes("Akses Pro") && m.includes('href="/traktir"'), p);
     const g = await (await app.request(PREVIEW + p, { headers: { cookie: "mode=gelap" } }, { SITE_URL: PROD })).text();
     assert.ok(g.includes('data-mode="gelap"') && g.includes('name="theme-color" content="#141F1D"'), p);

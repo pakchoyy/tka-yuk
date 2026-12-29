@@ -4,7 +4,7 @@ import { HEAD_IKON } from "../ikon";
 import { esc } from "../util";
 import { KEPALA_CSS, KONTROL, PANEL, merek } from "../kepala";
 
-export type Tab = "dasbor" | "petualangan" | "latihan" | "tryout" | "profil" | "";
+export type Tab = "dasbor" | "petualangan" | "tryout" | "traktir" | "profil" | "";
 
 export const ICON = {
   panah: "M9 5l7 7-7 7",
@@ -21,6 +21,8 @@ export const ICON = {
   main: "M8 5.5v13l11-6.5z",
   kunci: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6zM12 15v2",
   salah: "M6 6l12 12M18 6L6 18",
+  rumah: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
+  kopi: "M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3c-1 1.5 1 2.5 0 4M11.5 3c-1 1.5 1 2.5 0 4",
   soal: "M6 3h12v18H6zM9 8h6M9 12h6M9 16h3",
   info: "M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
   kembali: "M15 5l-7 7 7 7",
@@ -31,11 +33,11 @@ export const icon = (k: keyof typeof ICON) =>
   `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
 
 const NAV: Array<{ tab: Exclude<Tab, "">; href: string; label: string; ic: keyof typeof ICON }> = [
-  { tab: "dasbor", href: "/app", label: "Dasbor", ic: "dasbor" },
+  { tab: "dasbor", href: "/app", label: "Beranda", ic: "rumah" },
   { tab: "petualangan", href: "/app/peta", label: "Petualangan", ic: "peta" },
-  { tab: "latihan", href: "/app/latihan", label: "Latihan", ic: "latihan" },
   { tab: "tryout", href: "/app/tryout", label: "Tryout", ic: "tryout" },
-  { tab: "profil", href: "/app/profil", label: "Profil", ic: "profil" },
+  { tab: "traktir", href: "/traktir", label: "Traktir", ic: "kopi" },
+  { tab: "profil", href: "/app/profil", label: "Akun", ic: "profil" },
 ];
 
 export const APP_CSS = TOKENS_CSS + TEMA_CSS + `
@@ -56,7 +58,7 @@ main label[for]{display:block;font-weight:700}main label[for]+input,main label[f
 .ujian legend{padding-top:14px}.stim p+p{margin-top:12px}.stim .lt-tt{font-weight:800}main p a:not([class]){color:var(--pri);font-weight:800;text-decoration:none}main p a:not([class]):active{opacity:.6}.kbl{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-6px;color:var(--pri);font-weight:800;text-decoration:none}.kbl svg{width:20px;height:20px}.kbl:active{opacity:.6}body:not(.ujian) #isi>.kbl+h1{margin-top:2px}.kr{background:var(--pri-soft)}.kr+main{padding-top:20px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--surface);border-top:1px solid var(--rule);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 .tabs.t4{grid-template-columns:repeat(4,1fr)}.tabs a{touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 0;font-size:12px;font-weight:800;color:var(--mut);text-decoration:none;border-radius:var(--r1);position:relative}
-.tabs a[aria-current=page]{color:var(--pri)}.tabs a[aria-current=page]::after{content:"";position:absolute;bottom:2px;width:30px;height:4px;border-radius:4px;background:var(--pri)}
+.tabs a[aria-current=page]{color:var(--pri)}.tabs a[href="/traktir"]{color:#A34A00}[data-mode=gelap] .tabs a[href="/traktir"]{color:#FFC94D}.tabs a[aria-current=page]::after{content:"";position:absolute;bottom:2px;width:30px;height:4px;border-radius:4px;background:var(--pri)}
 .card{background:var(--surface);border-radius:var(--r2);padding:18px;box-shadow:var(--sh)}.card.soft{background:var(--mint);color:var(--on-fill)}.card.soft .muted,.card.soft .kode{color:var(--on-fill);opacity:.8}
 main .card>*+*{margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 20px;border-radius:var(--rp);font:inherit;font-weight:800;line-height:1.3;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;text-decoration:none;border:0;background:var(--surface);color:var(--fg);cursor:pointer;box-shadow:var(--sh);transition:transform .1s,box-shadow .1s}
@@ -133,7 +135,7 @@ ${HEAD_IKON}<style>${APP_CSS}
 .adm-k{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;background:var(--pri-soft);color:var(--fg);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}.adm-k svg{width:20px;height:20px}
 @media(min-width:900px){.admin .tabs{grid-template-columns:1fr}.admin .tabs a{font-size:15.5px;padding:0 14px}.adm-b{position:fixed;left:20px;top:48px;z-index:31}.ah{justify-content:flex-end}}</style></head><body class="admin">
 <a class="skip" href="#isi">Lewati ke isi</a>
-<header><div class="ah"><a class="adm-b" href="/app/admin">TKA Yuk <b>Admin</b></a><a class="adm-k" href="/app/ruang">${icon("kembali")}Kembali ke aplikasi</a></div></header>
+<header><div class="ah"><a class="adm-b" href="/app/admin">TKA Yuk <b>Admin</b></a><a class="adm-k" href="/app">${icon("kembali")}Kembali ke aplikasi</a></div></header>
 <main id="isi" tabindex="-1">${body}</main>
 <nav class="tabs" aria-label="Menu admin">${tabs}</nav></body></html>`;
 }

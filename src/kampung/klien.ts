@@ -29,14 +29,14 @@ export const KAMPUNG_JS = `(() => {
     const pilih = (t) => {
       tanda.forEach((x) => x.setAttribute("aria-current", String(x === t)));
       d.getElementById("pn").textContent = t.dataset.nama; d.getElementById("pf").textContent = t.dataset.fokus;
-      d.getElementById("pk").textContent = t.dataset.kode ? (t.dataset.ket || "") : "Materi belum tersedia. Tempat ini sedang disiapkan.";
-      mulai.hidden = !t.dataset.kode; if (t.dataset.kode) mulai.href = "/app/misi/" + t.dataset.kode;
+      d.getElementById("pk").textContent = t.dataset.ket || "";
+      mulai.href = "/app/tempat/" + t.dataset.id;
       pm.style.setProperty("--ox", t.style.left); pm.style.setProperty("--oy", t.style.top);
     };
     tanda.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); pilih(t); }));
     let jalan = false, jeda = 0;
     mulai.addEventListener("click", (e) => {
-      if (mulai.hidden || !gerak) return;
+      if (!gerak) return;
       e.preventDefault(); if (jalan) return; jalan = true; simpan();
       requestAnimationFrame(() => pm.classList.add("dekat"));
       jeda = setTimeout(() => location.assign(mulai.href), 700);

@@ -3,6 +3,7 @@ import type { Hono } from "hono";
 import type { Env } from "../env";
 import { appPage, icon } from "../app/layout";
 import { esc } from "../util";
+import { lokasiMateri } from "../app/data";
 import { MATERI, materiOleh, type Materi } from "./isi";
 import { pasangVideoPublik, videoMateri } from "./video";
 
@@ -21,16 +22,16 @@ export function pasangMateri(app: Hono<{ Bindings: Env }>) {
   app.get("/app/materi", async (c) => {
     const v = await videoMateri(c.env?.DB);
     const daftar = (mapel: Materi["mapel"], w: string) => `<h2 id="${mapel === "Matematika" ? "mtk" : "bi"}">${mapel}</h2><ul class="mlist" style="--w:${w}">${MATERI.filter((m) => m.mapel === mapel).map((m, i) => `<li><a href="/app/materi/${m.slug}"><i aria-hidden="true">${i + 1}</i><span><b>${esc(m.judul)}</b><small>${esc(m.buka)}</small></span>${v.has(m.slug) ? "<em>Video</em>" : ""}</a></li>`).join("")}</ul>`;
-    return c.html(appPage({ title: "Penjelasan bergambar", active: "latihan", body: `${CSS}<h1>Penjelasan bergambar</h1><p>Lihat gambarnya, baca penjelasan pendeknya, lalu coba soalnya.</p>${daftar("Matematika", "#FFE9A8")}${daftar("Bahasa Indonesia", "#BFE0FF")}` }));
+    return c.html(appPage({ title: "Penjelasan bergambar", active: "petualangan", body: `${CSS}<h1>Penjelasan bergambar</h1><p>Lihat gambarnya, baca penjelasan pendeknya, lalu coba soalnya.</p>${daftar("Matematika", "#FFE9A8")}${daftar("Bahasa Indonesia", "#BFE0FF")}` }));
   });
   app.get("/app/materi/:slug", async (c) => {
     const m = materiOleh(c.req.param("slug")); if (!m) return c.redirect("/app/materi", 302);
-    const v = (await videoMateri(c.env?.DB)).get(m.slug), se = MATERI.filter((x) => x.mapel === m.mapel), lanjut = se[se.indexOf(m) + 1];
-    return c.html(appPage({ title: m.judul, active: "latihan", body: `${CSS}<h1>${esc(m.judul)}</h1><p class="mbuka">${esc(m.buka)}</p>
+    const v = (await videoMateri(c.env?.DB)).get(m.slug), lok = lokasiMateri(m.slug)!;
+    return c.html(appPage({ title: m.judul, active: "petualangan", body: `${CSS}<h1>${esc(m.judul)}</h1><p class="mbuka">${esc(m.buka)}</p>
 ${v ? `<video class="mvid" controls playsinline preload="metadata" src="/video/${v.id}" aria-label="Video penjelasan ${esc(m.judul)}"></video>` : ""}
 <ol class="mstep">${m.langkah.map((l) => `<li><span class="no" aria-hidden="true"></span><div class="mgbr">${l.gbr}</div><p>${teks(l.t)}</p></li>`).join("")}</ol>
 <section class="mingat"><h2>Ingat ini</h2><dl>${m.ingat.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section>
-<a class="btn pri block" href="${m.latihan}">Coba soalnya</a><div class="row"><a class="btn" href="/app/materi">Semua materi</a>${lanjut ? `<a class="btn" href="/app/materi/${lanjut.slug}">Materi berikutnya</a>` : ""}</div>` }));
+<a class="btn pri block" href="/app/latihan/${m.slug}/1/1">Coba soalnya</a><a class="btn block" href="/app/tempat/${lok.id}">Kembali ke ${esc(lok.nama)}</a>` }));
   });
 }
 export const tautMateri = (m: Materi | undefined) => (m ? `<a class="btn block" href="/app/materi/${m.slug}">${icon("cek")}Lihat gambarnya: ${esc(m.judul)}</a>` : "");

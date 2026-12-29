@@ -5,7 +5,7 @@ import { Hono, type Context, type MiddlewareHandler } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { TEMA } from "./tokens";
 import type { Env } from "./env";
-import { pasangAkun } from "./akun/rute";
+import { berandaKeluarga, pasangAkun } from "./akun/rute";
 import { pasangLatihanSoal, pasangTryout, UJIAN_JS, WAKTU_JS } from "./tryout/rute";
 import { pasangGuru } from "./guru/rute";
 import { tampilan } from "./slide/inti";
@@ -13,7 +13,7 @@ import { pasangKampung } from "./kampung/rute";
 import { pasangAdmin } from "./admin/rute";
 import { pasangKomunitas } from "./komunitas/rute";
 import { pasangKlik } from "./klik";
-import { NAMA_RUANG, adaRuang, pakaiKulit, ruangDari, temaRuang } from "./ruang/kulit";
+import { adaRuang, pakaiKulit, ruangDari } from "./ruang/kulit";
 import { pasangMateri } from "./materi/rute";
 import { ketentuan, privasi, tentang, traktir } from "./privasi";
 import qris from "./img/qris.jpg";
@@ -26,12 +26,11 @@ import petaBi from "./img/peta-bi.webp";
 import dunia from "./img/dunia.webp"; // ikut Worker (aturan Data di wrangler.toml), turunan peta tanpa tulisan
 import { atur } from "./bayar/inti";
 import { SITE, esc } from "./util";
-import { AKUN_TAMU, MENU_JS, PEMBUKA, akunMasuk } from "./kepala";
-import { bacaSesi } from "./auth/sesi";
+import { AKUN_TAMU, MENU_AKUN, MENU_JS, PEMBUKA, akunMasuk, menuAkun } from "./kepala";
+import { bacaSesi, csrfDari } from "./auth/sesi";
 import { bolehBaca, bersihkanProfilTerhapus, daftarAnak, progresAnak } from "./akun/repo";
 import { beranda, peta } from "./app/screens";
-import { LOKASI, type Progres } from "./app/data";
-import { riwayat, type Percobaan } from "./tryout/inti";
+import { COOKIE_MIS, bacaMis, kunciMisi, misiSelesai, type Progres } from "./app/data";
 import { riwayatTamu } from "./tryout/tamu";
 import { misiByKode } from "./app/konten";
 import { bukuUlanganku, hitungCek, misiAwal, misiCek, misiContoh, misiHasil, misiLatihan, misiMateri, misiPeriksa } from "./app/misi";
@@ -47,19 +46,22 @@ const noindexIfPreview = (host: string, e: Env): Record<string, string> => (isPr
 app.use("*", async (c, next) => {
   await next();
   if (!(c.res.headers.get("content-type") ?? "").includes("text/html")) return;
-  const tema = temaDipilih(c), gelap = getCookie(c, "mode") === "gelap", token = getCookie(c, "sesi"), db = c.env?.DB;
+  const pilihan = temaDipilih(c), gelap = getCookie(c, "mode") === "gelap", token = getCookie(c, "sesi"), db = c.env?.DB;
   const user = db && token ? await bacaSesi(db, token, Date.now()).catch(() => null) : null;
-  const { ruang, tetap } = user ? ruangDari(c.req.path, getCookie(c, "ruang")) : { ruang: "anak" as const, tetap: false };
-  const app = c.req.path === "/app" || (c.req.path.startsWith("/app/") && !c.req.path.startsWith("/app/admin"));
+  const { ruang, tetap } = user ? ruangDari(c.req.path, getCookie(c, "ruang")) : { ruang: "keluarga" as const, tetap: false };
+  const tema = ruang === "guru" && !getCookie(c, "tema") ? "ungu" : pilihan;
+  const app = c.req.path === "/app" || c.req.path === "/traktir" || (c.req.path.startsWith("/app/") && !c.req.path.startsWith("/app/admin"));
   const buka = c.req.method === "GET" && c.res.status === 200 && !getCookie(c, "buka") && (c.req.path === "/" || c.req.path === "/masuk" || app);
   if (tema === "teal" && !gelap && !user && !buka) return;
   let html = await c.res.text();
-  const warna = (app && user && c.req.path !== "/app/ruang" && temaRuang(ruang)) || tema;
-  const atribut = (warna !== "teal" ? ` data-tema="${warna}"` : "") + (gelap ? ' data-mode="gelap"' : "");
+  const atribut = (tema !== "teal" && (ruang !== "guru" || app || getCookie(c, "tema")) ? ` data-tema="${tema}"` : "") + (gelap ? ' data-mode="gelap"' : "");
   if (atribut) html = html.replace('<html lang="id">', `<html lang="id"${atribut}>`);
   if (gelap) html = html.replace('name="theme-color" content="#FBF3E1"', 'name="theme-color" content="#141F1D"');
-  if (user) html = html.replace(AKUN_TAMU, () => akunMasuk(NAMA_RUANG[app ? ruang : adaRuang(getCookie(c, "ruang")) ?? "akun"])).replace(AJAKAN_TAMU[0], AJAKAN_MASUK[0]).replace(AJAKAN_TAMU[1], AJAKAN_MASUK[1]);
-  if (app && user && c.req.path !== "/app/ruang") html = pakaiKulit(html, ruang, c.req.path);
+  if (user && token) {
+    const guru = (app ? ruang : adaRuang(getCookie(c, "ruang"))) === "guru", csrf = await csrfDari(token);
+    html = html.replace(AKUN_TAMU, () => akunMasuk(guru, app)).replace(MENU_AKUN, () => menuAkun(guru, csrf)).replace(AJAKAN_TAMU[0], AJAKAN_MASUK[0]).replace(AJAKAN_TAMU[1], AJAKAN_MASUK[1]);
+    if (app) html = pakaiKulit(html, ruang, c.req.path);
+  }
   if (buka) html = html.replace(/<body[^>]*>/, (m) => m + PEMBUKA);
   c.res = new Response(html, c.res);
   if (buka) setCookie(c, "buka", "1", { path: "/", sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });
@@ -122,6 +124,7 @@ async function progres(c: Context<{ Bindings: Env }>): Promise<{ p: Progres; nam
     nama = (await daftarAnak(db, user.id)).find((a) => a.id === id)?.nama_panggilan; sejak = Number(t) || 0;
     for (const m of await progresAnak(db, id)) p.set(m.misi, { selesai: m.langkah === "selesai", skor: m.skor_cek });
   }
+  if (!user) for (const x of bacaMis(getCookie(c, COOKIE_MIS))) p.set(kunciMisi(x.materi, x.set), { selesai: true, skor: x.skor });
   for (const e of bacaBuku(getCookie(c, COOKIE_BUKU)).filter((x) => x.t >= sejak).reverse()) {
     const l = p.get(e.k); p.set(e.k, e.j === "C" ? { selesai: true, skor: e.v } : l ?? { selesai: false, skor: null });
   }
@@ -130,30 +133,20 @@ async function progres(c: Context<{ Bindings: Env }>): Promise<{ p: Progres; nam
 // Setelah masuk ulang, pilihan profil anak hilang: pilih otomatis profil pertama milik wali ini, lalu muat ulang halaman.
 app.use("/app/*", async (c, next) => {
   const db = c.env?.DB;
-  if (c.req.method === "GET" && /^\/app(\/(peta|latihan|tryout|misi|kelas|buku)(\/|$)|$)/.test(c.req.path) && db && getCookie(c, "sesi") && !getCookie(c, "anak")) {
+  if (c.req.method === "GET" && /^\/app\/(peta|tempat|latihan|tryout|misi|kelas|buku)(\/|$)/.test(c.req.path) && db && getCookie(c, "sesi") && !getCookie(c, "anak")) {
     const user = await bacaSesi(db, getCookie(c, "sesi"), Date.now()), a = user && (await daftarAnak(db, user.id))[0];
     if (a) { setCookie(c, "anak", `${a.id}.${Date.now()}`, { path: "/", secure: new URL(c.req.url).protocol === "https:", sameSite: "Lax", maxAge: 30 * 86400 }); return c.redirect(c.req.url, 302); }
   }
   await next();
 });
-// Ringkasan kemajuan di Dasbor: misi dan tryout dari akun anak yang dipakai, atau dari perangkat bagi tamu.
-app.use("/app", async (c, next) => {
-  await next();
-  if (c.req.path !== "/app" || c.req.method !== "GET" || !c.res.headers.get("content-type")?.includes("text/html")) return;
-  const h = await c.res.text(); if (!h.includes("<!--RINGKAS-->")) { c.res = new Response(h, c.res); return; }
-  const { p, nama } = await progres(c), kode = LOKASI.filter((l) => l.kode).map((l) => l.kode!);
-  const misi = kode.filter((k) => p.get(k)?.selesai).length;
-  let r: Percobaan[] = [];
-  const db = c.env?.DB, user = db && await bacaSesi(db, getCookie(c, "sesi"), Date.now()), id = (getCookie(c, "anak") ?? "").split(".")[0];
-  if (db && user && id && await bolehBaca(db, user.id, id)) r = await riwayat(db, id); else if (!user) r = await riwayatTamu(c);
-  const sel = r.filter((x) => x.skor !== null), maks = sel.length ? Math.max(...sel.map((x) => x.skor!)) : null, akhir = sel[0]?.skor ?? null;
-  const ub = (n: string | number, l: string, w: string) => `<li style="--w:${w}"><b>${n}</b><span>${l}</span></li>`;
-  const html = `<style>.ringkas{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.ringkas li{padding:14px;border-radius:18px;background:var(--w);color:#1F3B36}.ringkas b{display:block;font-size:28px;line-height:1.1;font-weight:900}.ringkas span{font-size:14px;font-weight:700}@media(min-width:640px){.ringkas{grid-template-columns:repeat(4,1fr)}}</style><h2>Kemajuan${nama ? ` ${esc(nama)}` : user ? "" : " di perangkat ini"}</h2><ul class="ringkas">${ub(`${misi}/${kode.length}`, "Misi selesai", "#CFEFE0")}${ub(sel.length, "Tryout selesai", "#FFE9A8")}${ub(maks ?? "–", "Skor tryout tertinggi", "#BFE0FF")}${ub(akhir ?? "–", "Skor tryout terakhir", "#FFC9D9")}</ul>${user && !nama ? `<p class="small muted" style="margin-top:-8px">Pilih profil anak untuk melihat kemajuannya.</p>` : ""}`;
-  c.res = new Response(h.replace("<!--RINGKAS-->", html), c.res);
+// Beranda: satu untuk keluarga (sudah masuk), atau ringkasan di perangkat ini bagi tamu.
+app.get("/app", async (c) => {
+  const k = await berandaKeluarga(c); if (k) return c.html(k);
+  const { p } = await progres(c), sel = c.env?.DB ? (await riwayatTamu(c)).filter((x) => x.skor !== null) : [];
+  return c.html(beranda(p, { misi: misiSelesai(p), tryout: sel.length, tinggi: sel.length ? Math.max(...sel.map((x) => x.skor!)) : null }));
 });
-app.get("/app", async (c) => { const { p, nama } = await progres(c); return c.html(beranda(p, nama)); });
 app.get("/app/peta", async (c) => c.html(peta((await progres(c)).p, c.req.query("lihat") === "daftar" ? "daftar" : c.req.query("mapel") === "bi" ? "bi" : "mtk")));
-pasangLatihanSoal(app);
+pasangLatihanSoal(app, progres);
 pasangMateri(app);
 pasangGuru(app);
 pasangKomunitas(app);

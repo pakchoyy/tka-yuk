@@ -73,3 +73,7 @@ export async function catatanAnak(db: D1Database, learnerId: string, batas = 30)
 export async function progresAnak(db: D1Database, learnerId: string) {
   return (await db.prepare("SELECT misi, langkah, skor_cek, diperbarui FROM mission_progress WHERE learner_id = ?").bind(learnerId).all()).results as Array<{ misi: string; langkah: string; skor_cek: number | null; diperbarui: number }>;
 }
+// Nilai misi latihan: yang tersimpan selalu yang terbaik.
+export const simpanMisi = async (db: D1Database, learnerId: string, misi: string, skor: number, now: number) => {
+  await db.prepare("INSERT INTO mission_progress (learner_id, misi, langkah, skor_cek, diperbarui) VALUES (?,?,'selesai',?,?) ON CONFLICT(learner_id, misi) DO UPDATE SET langkah = 'selesai', skor_cek = max(COALESCE(mission_progress.skor_cek, 0), excluded.skor_cek), diperbarui = excluded.diperbarui").bind(learnerId, misi, skor, now).all();
+};

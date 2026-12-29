@@ -71,10 +71,10 @@ ${bagian("Isi dan layanan", [
 ${bagian("Kontak", ["Pertanyaan tentang ketentuan ini: WhatsApp 0815701005745."])}<p class="small muted"><a href="/privasi">Kebijakan privasi</a></p>` });
 
 // Traktir kopi: dukungan sukarela lewat QRIS pemilik. Tidak membuka fitur apa pun dan tidak dicatat aplikasi.
-export const traktir = () => appPage({ title: "Traktir kopi", active: "profil", nav: false, body: `${BALIK}<style>
+export const traktir = () => appPage({ title: "Traktir kopi", active: "traktir", body: `<style>
 .qris{display:block;width:100%;max-width:360px;height:auto;margin:14px auto 0;border-radius:18px;background:#fff;box-shadow:var(--sh)}
 .qaksi{display:grid;gap:10px;max-width:360px;margin:14px auto 0}.langkah-q{margin:0;padding-left:22px}.langkah-q li+li{margin-top:6px}
-</style><h1>Traktir kopi</h1>
+</style><h1>Traktir kopi pengembang</h1>
 <p>TKA Yuk gratis untuk semua anak, orang tua, dan guru. Kalau terbantu, boleh traktir kopi seikhlasnya untuk Pak Choy, pembuatnya.</p>
 <img class="qris" src="/img/qris.jpg" width="1135" height="1600" alt="Kode QRIS atas nama PAK CHOY KREACY, DIGITAL &amp; KREATIF">
 <div class="qaksi"><a class="btn pri block" href="/img/qris.jpg" download="qris-tka-yuk.jpg">Simpan gambar QRIS</a></div>

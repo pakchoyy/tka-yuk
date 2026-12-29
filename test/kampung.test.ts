@@ -23,7 +23,7 @@ test("kampung: kunci di server, percobaan pertama terpisah, progres tersimpan", 
   await get(`${d}/periksa?s=1&pilih=0&ke=1`); await get(`${d}/periksa?s=2&pilih=2&ke=1`);
   assert.deepEqual(await (await get(`${d}/selesai`)).json(), { benar: 2, total: 3, akun: false });
   const peta = await (await get("/app/peta")).text();
-  assert.ok(peta.includes("1 misi selesai") && peta.includes('class="tmp node selesai"'));
+  assert.ok(/Kampung Bilangan<\/b><small>1 dari \d+ misi/.test(peta) && peta.includes('class="tmp node berjalan"'));
   for (const u of [`${d}/periksa?s=9&pilih=0`, `${d}/periksa?s=0&pilih=7`]) assert.equal((await get(u)).status, 400);
   assert.equal((await get(`${d}/materi`)).status, 302);
 });

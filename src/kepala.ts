@@ -8,35 +8,40 @@ export const merek = (href: string, label: string) => `<a class="brand" href="${
 const garis = (d: string) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
 // Diganti inisial pengguna oleh perantara di index.ts bila sesi masih berlaku.
 export const AKUN_TAMU = `<a class="hk" href="/masuk" aria-label="Masuk">${garis("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0")}<span>Masuk</span></a>`;
-// Satu tombol untuk "siapa yang sedang memakai": tertulis perannya, ditekan untuk berganti.
-export const akunMasuk = (peran: string) => `<a class="siapa" href="/app/ruang" aria-label="${peran}. Ganti pemakai">${peran}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>`;
+// Sudah masuk: di aplikasi hanya ruang guru yang diberi label; di halaman depan ada tombol menuju beranda.
+export const akunMasuk = (guru: boolean, app: boolean) => (app ? (guru ? `<b class="lencana">Guru</b>` : "") : `<a class="siapa" href="${guru ? "/app/guru" : "/app"}">Beranda</a>`);
+// Isi menu yang hanya ada setelah masuk: pindah halaman dan keluar.
+export const MENU_AKUN = "<!--AKUN-->";
+export const menuAkun = (guru: boolean, csrf: string) => `<li><a class="mi" href="${guru ? "/app" : "/app/guru"}">${baris("M4 8h14l-4-4M20 16H6l4 4", guru ? "Halaman orang tua" : "Halaman guru", "")}</a></li><li><form method="post" action="/keluar"><input type="hidden" name="csrf" value="${csrf}"><button class="mi mi-k" type="submit">${baris("M10 4H5v16h5M14 8l4 4-4 4M18 12H9", "Keluar", "")}</button></form></li>`;
 export const KONTROL = `<div class="kontrol">${AKUN_TAMU}<button class="hk burger" type="button" aria-label="Buka menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">${garis("M4 7h16M4 12h16M4 17h16")}</button></div><noscript><style>.burger{display:none!important}</style></noscript>`;
 
 const baris = (ic: string, judul: string, ket: string, id = "") => `${garis(ic)}<span class="mt"><b>${judul}</b><small${id ? ` id="${id}"` : ""}>${ket}</small></span>`;
 export const PANEL = `<dialog id="menu" class="menu-panel" aria-labelledby="menu-j"><div class="mp"><div class="mp-a"><h2 id="menu-j">Menu</h2><button class="hk" type="button" data-tutup aria-label="Tutup menu">${garis("M6 6l12 12M18 6L6 18")}</button></div>
-<ul><li><a class="mi" href="/">${baris("M4 11l8-7 8 7v9h-5v-6H9v6H4z", "Beranda", "")}</a></li>
+<ul><li><a class="mi" href="/">${baris("M4 11l8-7 8 7v9h-5v-6H9v6H4z", "Halaman depan", "")}</a></li>
 <li><button type="button" class="mi" role="switch" aria-checked="false" id="m-gelap" aria-labelledby="m-gelap-j">${garis("M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z")}<span class="mt"><b id="m-gelap-j">Mode gelap</b><small id="m-gelap-k" role="status"></small></span><i class="saklar" aria-hidden="true"></i></button></li>
+<li><a class="mi" href="/app/profil#warna">${baris("M12 3a9 9 0 1 0 0 18c2 0 2-1.5 1.5-2.5S13 16 15 16h2.5a3.5 3.5 0 0 0 3.5-3.5C21 7 17 3 12 3zM7.5 12h.01M9.5 7.5h.01M14.5 7.5h.01", "Warna aplikasi", "")}</a></li>
 <li><a class="mi" href="/app/diskusi">${baris("M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5", "Diskusi &amp; Bantuan", "")}</a></li>
 <li><a class="mi" href="${GROUP}" target="_blank" rel="noopener">${baris("M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.4zM9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2z", "Grup WA dukungan", "")}</a></li>
 <li><button type="button" class="mi" id="m-instal" aria-describedby="m-instal-k">${baris("M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14", "Instal aplikasi", "", "m-instal-k")}</button><div id="m-cara" class="cara-instal" role="status"></div></li>
-<li><a class="mi" href="/traktir">${baris("M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3c-1 1.5 1 2.5 0 4M11.5 3c-1 1.5 1 2.5 0 4", "Traktir kopi pengembang", "")}</a></li></ul></div></dialog><script src="/js/menu.js" defer></script>`;
+<li><a class="mi mi-t" href="/traktir">${baris("M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3c-1 1.5 1 2.5 0 4M11.5 3c-1 1.5 1 2.5 0 4", "Traktir kopi pengembang", "")}</a></li>${MENU_AKUN}</ul></div></dialog><script src="/js/menu.js" defer></script>`;
 
 export const KEPALA_CSS = `
 .brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;flex:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.mark{width:36px;height:36px}.tulisan{display:block;height:30px;width:auto}
 .kontrol{display:flex;align-items:center;gap:2px;margin-left:auto;margin-right:-11px}
 .hk{display:flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:0 6px;border:0;border-radius:12px;background:none;color:var(--fg);font:inherit;font-size:15px;line-height:1.2;font-weight:700;text-decoration:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.hk svg{display:block}.hk:active,.mi:active{opacity:.6}
 .hk:focus-visible,.mi:focus-visible,.brand:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:12px}
-.siapa{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px 0 16px;border-radius:999px;background:var(--pri);color:var(--pri-ink);font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap;text-decoration:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.siapa:active{opacity:.75}.siapa:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
-.menu-panel{position:fixed;inset:calc(60px + env(safe-area-inset-top,0px)) 10px auto auto;width:min(250px,calc(100vw - 20px));max-width:none;height:auto;max-height:calc(100dvh - 80px);margin:0;padding:0;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(8,20,18,.22);background:var(--surface);color:var(--fg);overflow-y:auto;overscroll-behavior:contain}
+.siapa{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--pri);color:var(--pri-ink);font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap;text-decoration:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.siapa:active{opacity:.75}.siapa:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+.menu-panel{position:fixed;inset:calc(60px + env(safe-area-inset-top,0px)) 10px auto auto;width:min(276px,calc(100vw - 20px));max-width:none;height:auto;max-height:calc(100dvh - 80px);margin:0;padding:0;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(8,20,18,.22);background:var(--surface);color:var(--fg);overflow-y:auto;overscroll-behavior:contain}
 .menu-panel[open]{animation:masuk .14s ease-out;transform-origin:top right}.menu-panel::backdrop{background:rgba(8,20,18,.25)}@keyframes masuk{from{opacity:0;transform:scale(.96)}}
 html.terkunci{overflow:hidden}
 .mp{padding:2px 6px 6px}.mp-a{display:flex;align-items:center;justify-content:space-between;padding-left:10px}.mp-a h2{margin:0;font-size:15px;font-weight:700;color:var(--mut)}
 .mp ul{list-style:none;margin:0;padding:0}.mp li+li{border-top:0}
 .mi{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:4px 10px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.mi>svg:first-child{flex:none;color:var(--pri)}.mt{flex:1;min-width:0}.mt b{display:block;font-size:16px;line-height:1.3;font-weight:700}.mi>svg:first-child{width:22px;height:22px}.panah{width:16px;height:16px}.mt small{display:block;font-size:14px;line-height:1.35;color:var(--mut)}.mt small:empty{display:none}.panah{flex:none;color:var(--mut)}
+.mp form{margin:0}.mi-t{margin:4px 0;background:#FFE7A8;color:#3B2A05}.mi.mi-t>svg:first-child{color:#A34A00}.mi-k,.mi.mi-k>svg:first-child{color:var(--bad)}.lencana{margin-right:4px;padding:5px 12px;border-radius:999px;background:var(--surface);color:var(--pri);font-size:14px;font-weight:800}
 .mi[aria-disabled=true]{cursor:default}.mi[aria-disabled=true]:active{opacity:1}
 .saklar{flex:none;position:relative;width:52px;height:30px;border-radius:15px;background:var(--mut);transition:background .15s}.saklar::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--surface);transition:transform .15s}[aria-checked=true] .saklar{background:var(--pri)}[aria-checked=true] .saklar::after{transform:translateX(22px)}
 .cara-instal:not(:empty){margin:0 10px 14px;padding:12px 14px;border-radius:12px;background:var(--pri-soft);font-size:15px;line-height:1.5}.cara-instal ol{margin:6px 0 0;padding-left:20px}
-@media(max-width:420px){.kontrol:has(.siapa){gap:0}.siapa{padding:0 8px 0 13px;gap:2px;min-height:40px;font-size:14.5px}:has(>.kontrol .siapa) .tulisan{height:23px}:has(>.kontrol .siapa) .mark{width:32px;height:32px}:has(>.kontrol .siapa) .brand{gap:7px}}
+@media(max-width:420px){.kontrol:has(.siapa){gap:0}:has(>.kontrol .siapa) .tulisan{height:23px}:has(>.kontrol .siapa) .mark{width:32px;height:32px}:has(>.kontrol .siapa) .brand{gap:7px}}
 @media(max-width:350px){:has(>.kontrol .siapa) .tulisan{height:18px}.hk span{display:none}.tulisan{height:26px}.mark{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.menu-panel[open]{animation:none}.saklar,.saklar::after{transition:none}}
 @media print{.kontrol,.menu-panel{display:none!important}}
@@ -44,6 +49,7 @@ html.terkunci{overflow:hidden}
 
 // Slide halaman depan: titik penunjuk. Tanpa skrip, slide tetap bisa digeser.
 export const MENU_JS = `(() => {
+  const d0 = (q) => [...document.querySelectorAll(q)];
   // Hitung klik Traktir kopi (jumlah saja, tanpa identitas).
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest('a[href="/traktir"],a[href="/img/qris.jpg"]');
@@ -52,8 +58,10 @@ export const MENU_JS = `(() => {
   // Tombol salin (kode kelas dan pesan untuk orang tua).
   document.addEventListener("click", async (e) => {
     const b = e.target.closest && e.target.closest("[data-salin]"); if (!b) return;
-    try { await navigator.clipboard.writeText(b.dataset.salin); b.textContent = "Tersalin"; } catch { b.textContent = "Belum bisa. Tekan lama teksnya untuk menyalin."; }
+    try { await navigator.clipboard.writeText(b.dataset.salin); const t = b.textContent; b.textContent = "Tersalin"; setTimeout(() => { b.textContent = t; }, 2000); } catch { b.textContent = "Belum bisa. Tekan lama teksnya untuk menyalin."; }
   });
+  // Tombol Bagikan membuka pilihan aplikasi di HP. Browser yang tidak mendukung: tombolnya disembunyikan, WhatsApp dan Salin tetap ada.
+  d0("[data-bagi]").forEach((b) => { if (!navigator.share) { b.hidden = true; return; } b.addEventListener("click", () => navigator.share({ title: "TKA Yuk", text: b.dataset.bagi }).catch(() => {})); });
   // Pintu admin tersembunyi: ketuk logo 5 kali berturut-turut. Server tetap memeriksa email admin.
   const logo = document.querySelector(".brand");
   if (logo) { let n = 0, jeda = 0; logo.addEventListener("click", (e) => {
@@ -164,4 +172,4 @@ export const MENU_JS = `(() => {
 })();`;
 
 // Layar pembuka: sekali tiap kali aplikasi dibuka (cookie sesi). Hilang sendiri lewat CSS, jadi tidak menahan halaman; tidak tampil bila gerak dikurangi.
-export const PEMBUKA = `<div class="buka" aria-hidden="true"><style>.buka{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px calc(28px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--fg);text-align:center;visibility:hidden;opacity:0;animation:buka 1.8s ease-out}.buka .bi{margin:auto 0;display:grid;justify-items:center;gap:16px;animation:bukai .45s cubic-bezier(.2,.8,.3,1)}.buka .mark{width:92px;height:92px}.buka .tulisan{height:52px}.buka p{margin:0;font-size:18px;font-weight:700;line-height:1.4}.buka .by{display:flex;align-items:center;gap:7px;font-size:15px;color:var(--mut)}@keyframes buka{0%,82%{visibility:visible;opacity:1}100%{visibility:hidden;opacity:0}}@keyframes bukai{from{transform:scale(.9);opacity:0}}@media(prefers-reduced-motion:reduce){.buka{animation:none}}@media print{.buka{display:none}}</style><div class="bi">${MARK}${TULISAN}<p>Bantu Persiapan TKA</p></div><p class="by">TKA Yuk by <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.5 2h-3.4v13.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6z"/></svg> TikTok pak.choyy</p></div>`;
+export const PEMBUKA = `<div class="buka" aria-hidden="true"><style>.buka{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px calc(28px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--fg);text-align:center;visibility:hidden;opacity:0;animation:buka 1.8s ease-out}.buka .bi{margin:auto 0;display:grid;justify-items:center;gap:16px;animation:bukai .45s cubic-bezier(.2,.8,.3,1)}.buka .mark{width:92px;height:92px}.buka .tulisan{height:52px}.buka p{margin:0;font-size:18px;font-weight:700;line-height:1.4}.buka .by{display:flex;align-items:center;gap:7px;font-size:15px;color:var(--mut)}@keyframes buka{0%,82%{visibility:visible;opacity:1}100%{visibility:hidden;opacity:0}}@keyframes bukai{from{transform:scale(.9);opacity:0}}@media(prefers-reduced-motion:reduce){.buka{animation:none}}@media print{.buka{display:none}}</style><div class="bi">${MARK}${TULISAN}<p>Bantu Persiapan TKA</p></div><p class="by">TKA Yuk by <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.5 2h-3.4v13.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6z"/></svg> pak.choyy</p></div>`;

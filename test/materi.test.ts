@@ -12,7 +12,7 @@ test("materi: semua halaman terbuka tanpa database, dan setiap soal punya penjel
   for (const m of MATERI) {
     const h = await (await app.request(`${HOST}/app/materi/${m.slug}`, {}, {})).text();
     assert.ok(h.includes("Ingat ini") && !h.includes("<video") && !/undefined|NaN/.test(h), m.slug);
-    if (m.latihan.includes("/latihan/")) assert.equal((await app.request(HOST + m.latihan, {}, {})).status, 200, m.latihan);
+    assert.equal((await app.request(`${HOST}/app/latihan/${m.slug}/1/1`, {}, {})).status, 200, m.slug);
   }
   for (const b of SEMUA.values()) assert.ok(materiUntuk(b), b.id);
 });

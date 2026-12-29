@@ -1,6 +1,7 @@
 // Layar Tahap 2: alur belajar satu misi (materi, contoh, latihan bertingkat petunjuk, cek mandiri, hasil dan tips) + Catatan latihan.
 // Server-render tanpa JavaScript. Kunci jawaban dipakai di server dan baru ditulis ke halaman setelah anak menjawab.
 import { esc } from "../util";
+import { LOKASI } from "./data";
 import { appPage, icon } from "./layout";
 import { MISI, type Butir, type Misi } from "./konten";
 import { JUDUL, KODE } from "../kampung/data";
@@ -88,10 +89,10 @@ export function misiHasil(m: Misi, h: HasilCek): string {
 <section class="card"><h2>Skor latihan</h2><div class="skor"><b>${h.skor}</b><span>dari 100</span></div>
 <p class="small muted">${h.benar} dari ${h.total} soal benar. Ini skor latihan, bukan skor TKA resmi.</p></section>
 <section class="card"><h2>Nilai per bagian</h2>${h.skills.map((s) => `<div class="mrow"><span>${esc(s.skill)}</span><b>${s.ok} dari ${s.total} benar</b><div class="meter" role="img" aria-label="${s.persen} persen"><i style="--v:${s.persen}%"></i></div></div>`).join("")}</section>
-<section class="card ${h.ulang.length ? "soft" : ""}"><h2>${h.ulang.length ? "Perlu dipelajari lagi" : "Sudah bagus"}</h2>${h.ulang.length ? `<ul>${h.ulang.map((s) => `<li>${esc(s)}</li>`).join("")}</ul><p class="small muted">Bagian dengan nilai di bawah ${AMBANG_ULANG}% disarankan diulang.</p><a class="btn block" href="${base(m)}/materi">Ulangi materi</a>` : `<p>Semua bagian di atas ${AMBANG_ULANG}%. Lanjutkan ke misi berikutnya saat sudah dibuka.</p>`}</section>
+<section class="card ${h.ulang.length ? "soft" : ""}"><h2>${h.ulang.length ? "Perlu dipelajari lagi" : "Sudah bagus"}</h2>${h.ulang.length ? `<ul>${h.ulang.map((s) => `<li>${esc(s)}</li>`).join("")}</ul><p class="small muted">Bagian dengan nilai di bawah ${AMBANG_ULANG}% disarankan diulang.</p><a class="btn block" href="${base(m)}/materi">Ulangi materi</a>` : `<p>Semua bagian di atas ${AMBANG_ULANG}%. Lanjutkan ke misi berikutnya.</p>`}</section>
 <section class="card"><h2>Pembahasan kuis akhir</h2>${h.butir.map((x, i) => `<div><p><b>${i + 1}.</b> ${esc(x.b.q)}</p><p>${x.ok ? `<span class="status ok">${icon("cek")} Benar</span>` : `<span class="status bad">${icon("salah")} Belum tepat</span>`} Kunci ${L[x.b.ans]}. ${esc(x.b.opts[x.b.ans])}</p><p class="small muted">${esc(x.b.why)}${!x.ok && x.b.salah[x.pilih] ? ` ${esc(x.b.salah[x.pilih])}` : ""}</p></div>`).join("")}</section>
 <section class="card"><h2>Tips</h2><ul>${m.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>
-<div class="row"><a class="btn pri" href="/app/buku">Catatan latihan</a><a class="btn" href="${base(m)}/cek">Ulangi kuis</a><a class="btn" href="/app/peta">Kembali ke peta</a></div>${draft}` });
+<div class="row"><a class="btn pri" href="/app/buku">Catatan latihan</a><a class="btn" href="${base(m)}/cek">Ulangi kuis</a><a class="btn" href="/app/tempat/${LOKASI.find((l) => l.kode === m.kode)!.id}">Kembali ke ${esc(m.lokasi)}</a></div>${draft}` });
 }
 
 const tgl = (t: number) => new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(t));

@@ -380,3 +380,12 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Pembahasan soal Benar/Salah kini menampilkan pernyataannya, untuk anak dan guru.
 - Layar pembuka "TKA Yuk, Bantu Persiapan TKA, by TikTok pak.choyy": sekali per kunjungan (cookie sesi `buka`), 1,8 detik, CSS saja, tidak tampil bila gerak dikurangi.
 - Bukti: 52 tes lulus, tsc bersih, diperiksa di lebar 320, 360, dan 1280.
+
+## Satu beranda keluarga, tempat berisi banyak misi (sudah tayang)
+- Ruang anak dan orang tua digabung jadi `keluarga` (`src/ruang/kulit.ts`). Menu: Beranda, Petualangan, Tryout, Traktir, Akun. Guru: Kelas, Soal, Tanya, Traktir, Akun. Halaman pilih ruang dihapus; `/app/ruang` dan `/app/ortu` dialihkan.
+- `/app/tempat/:id` untuk 8 tempat: misi pembuka (3 tempat), penjelasan bergambar, dan misi 5 soal dari bank tryout. `/app/latihan` dialihkan ke daftar materi. Tidak ada lagi "Segera hadir".
+- Skor misi dihitung ulang di server dari jawaban di alamat (dulu angka benar ikut di alamat). Disimpan di `mission_progress` sebagai `m-<materi>:<nomor>`; tamu di cookie `mis`, ikut pindah lewat impor tamu.
+- Menu garis tiga: Halaman depan, Warna aplikasi, pindah halaman guru/orang tua, Keluar; Traktir berwarna kuning.
+- Kelas guru: Salin tautan dan Bagikan (menu berbagi HP; disembunyikan bila browser tidak mendukung).
+- Pembuka memakai logo TikTok; nama di manifest "TKA Yuk | Bantu Persiapan TKA", ikon v=3.
+- Bukti: 52 tes lulus, tsc bersih; telusur tamu 360px, keluarga 320 dan 1280px, guru dan admin 320px tanpa luapan. Belum diuji di HP sungguhan.
