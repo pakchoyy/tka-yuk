@@ -372,3 +372,11 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Akun tidak lagi mengulang isi menu bawah; ditambah "Traktir kopi pengembang". Judul halaman orang tua: "Anak saya".
 - Garis bawah pada tautan dan tombol dihapus (termasuk coretan di judul halaman depan); label Kampung Bilangan tidak terpotong lagi di HP.
 - Bukti: 50 tes lulus, tsc bersih, semua halaman tiga peran, admin, dan tamu diperiksa di lebar 320 dan 360 tanpa meluber.
+
+## Halaman guru dan layar pembuka (sudah tayang)
+- Menu guru: Kelas saya, Soal, Tanya, Akun. `/app/guru/soal` menampilkan 20 paket beserta kunci dan pembahasan tanpa profil anak (wajib masuk). Panduan pindah ke Akun.
+- Membuat kelas langsung membuka kelasnya; nama yang tidak sah diberi pesan. Kelas berisi siswa menampilkan hasil dulu, kode di "Tambah siswa". Mengeluarkan siswa perlu dua langkah.
+- Laporan kelas dan halaman orang tua membaca perbaikan soal satu kueri untuk semua tryout (`pembaca`).
+- Pembahasan soal Benar/Salah kini menampilkan pernyataannya, untuk anak dan guru.
+- Layar pembuka "TKA Yuk, Bantu Persiapan TKA, by TikTok pak.choyy": sekali per kunjungan (cookie sesi `buka`), 1,8 detik, CSS saja, tidak tampil bila gerak dikurangi.
+- Bukti: 52 tes lulus, tsc bersih, diperiksa di lebar 320, 360, dan 1280.

@@ -26,7 +26,7 @@ import petaBi from "./img/peta-bi.webp";
 import dunia from "./img/dunia.webp"; // ikut Worker (aturan Data di wrangler.toml), turunan peta tanpa tulisan
 import { atur } from "./bayar/inti";
 import { SITE, esc } from "./util";
-import { AKUN_TAMU, MENU_JS, akunMasuk } from "./kepala";
+import { AKUN_TAMU, MENU_JS, PEMBUKA, akunMasuk } from "./kepala";
 import { bacaSesi } from "./auth/sesi";
 import { bolehBaca, bersihkanProfilTerhapus, daftarAnak, progresAnak } from "./akun/repo";
 import { beranda, peta } from "./app/screens";
@@ -51,7 +51,8 @@ app.use("*", async (c, next) => {
   const user = db && token ? await bacaSesi(db, token, Date.now()).catch(() => null) : null;
   const { ruang, tetap } = user ? ruangDari(c.req.path, getCookie(c, "ruang")) : { ruang: "anak" as const, tetap: false };
   const app = c.req.path === "/app" || (c.req.path.startsWith("/app/") && !c.req.path.startsWith("/app/admin"));
-  if (tema === "teal" && !gelap && !user) return;
+  const buka = c.req.method === "GET" && c.res.status === 200 && !getCookie(c, "buka") && (c.req.path === "/" || c.req.path === "/masuk" || app);
+  if (tema === "teal" && !gelap && !user && !buka) return;
   let html = await c.res.text();
   const warna = (app && user && c.req.path !== "/app/ruang" && temaRuang(ruang)) || tema;
   const atribut = (warna !== "teal" ? ` data-tema="${warna}"` : "") + (gelap ? ' data-mode="gelap"' : "");
@@ -59,7 +60,9 @@ app.use("*", async (c, next) => {
   if (gelap) html = html.replace('name="theme-color" content="#FBF3E1"', 'name="theme-color" content="#141F1D"');
   if (user) html = html.replace(AKUN_TAMU, () => akunMasuk(NAMA_RUANG[app ? ruang : adaRuang(getCookie(c, "ruang")) ?? "akun"])).replace(AJAKAN_TAMU[0], AJAKAN_MASUK[0]).replace(AJAKAN_TAMU[1], AJAKAN_MASUK[1]);
   if (app && user && c.req.path !== "/app/ruang") html = pakaiKulit(html, ruang, c.req.path);
+  if (buka) html = html.replace(/<body[^>]*>/, (m) => m + PEMBUKA);
   c.res = new Response(html, c.res);
+  if (buka) setCookie(c, "buka", "1", { path: "/", sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });
   if (app && user && tetap && getCookie(c, "ruang") !== ruang) setCookie(c, "ruang", ruang, { path: "/", maxAge: 31536000, sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });
 });
 app.get("/js/menu.js", (c) => c.body(MENU_JS, 200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-cache" }));

@@ -34,7 +34,7 @@ ${kartuWarna(s.tema)}
   return appPage({ title: "Akun", active: "profil", body: `${LIST}${AKUN_CSS}<h1>Akun</h1>${pesanKartu(s.pesan ?? "")}
 <section class="card akun"><div class="ats"><i aria-hidden="true">${esc(nama.trim().charAt(0).toUpperCase())}</i><div><h2>${esc(nama)}</h2><small>${esc(u.email ?? "")}</small></div></div></section>
 ${s.admin ? lis([["/app/admin", "Panel admin", "Soal, video, diskusi, dan akun"]]) : ""}
-<h2>Bantuan</h2>${lis([["/app/diskusi?ruang=kendala", "Lapor kendala", "Ada yang rusak atau soal yang keliru"], ["/traktir", "Traktir kopi pengembang", "Seikhlasnya, lewat QRIS"], ["/privasi", "Kebijakan privasi", "Data apa yang disimpan"]])}
+<h2>Bantuan</h2>${lis([...(s.ruang === "guru" ? [["/app/guru/panduan", "Panduan guru", "Cara siswa bergabung dan arti angkanya"] as [string, string, string]] : []), ["/app/diskusi?ruang=kendala", "Lapor kendala", "Ada yang rusak atau soal yang keliru"], ["/traktir", "Traktir kopi pengembang", "Seikhlasnya, lewat QRIS"], ["/privasi", "Kebijakan privasi", "Data apa yang disimpan"]])}
 <section class="card akun"><div class="isi"><form method="post" action="/keluar">${h}<button class="klr" type="submit">Keluar</button></form><form method="post" action="/keluar/semua">${h}<button class="smua" type="submit">Keluar dari semua perangkat</button></form></div></section>` });
 }
 

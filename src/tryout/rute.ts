@@ -39,7 +39,7 @@ const awal=d.querySelector("[data-ujian]");
 if(awal&&window.fetch&&window.DOMParser){const buka=async(url,opt)=>{if(bisaFs&&!fs())masukFs();try{const res=await fetch(url,opt),h=await res.text(),baru=new DOMParser().parseFromString(h,"text/html");if(!res.ok||!baru.getElementById("uj")){location.href=res.url||url;return}B.className=baru.body.className;B.innerHTML=baru.body.innerHTML;d.title=baru.title;history.replaceState(null,"",res.url);scrollTo(0,0);jam();pasang()}catch(e){location.href=url}};
 if(awal.tagName==="FORM")awal.addEventListener("submit",e=>{e.preventDefault();const b=awal.querySelector("button");if(b)b.disabled=true;buka(awal.action,{method:"POST",body:new FormData(awal),credentials:"same-origin"})});else awal.addEventListener("click",e=>{e.preventDefault();buka(awal.href,{credentials:"same-origin"})})}
 jam();pasang()})();`;
-const teks = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+const teks = (s: string) => esc(s).replace(/(\d) (?=\d+\/\d)/g, "$1\u00a0").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
 const tgl = (t: number) => new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(t));
 const info = (judul: string, isi: string, tautan: string, label: string) => layar("Tryout", `<h1>Tryout</h1><section class="card"><p class="status mut">${icon("info")} ${judul}</p><p>${isi}</p><a class="btn pri block" href="${tautan}">${label}</a></section>`);
 const L = "ABCDE";
@@ -47,9 +47,9 @@ const nm = (e: string) => e.replace(/^[A-Z]\.\d+\s+/, "");
 const ikk = (d: string) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const IK_LAMPU = ikk("M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3zM9.5 20h5"), IK_BINTANG = ikk("M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z");
 const HCSS = `<style>.ulang{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.ulang li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--bad-bg);color:var(--fg);font-size:15px;line-height:1.3}.ulang em{font-style:normal;font-weight:800;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--surface)}
-.pb summary{display:flex;align-items:center;gap:10px}.pb summary i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-weight:900;color:#fff;background:var(--ok)}.pb summary i.no{background:var(--bad)}.pb summary small{margin-left:auto;margin-right:28px;font-size:14px;color:var(--mut);font-weight:700}
+.pb summary{display:flex;align-items:center;gap:10px;white-space:nowrap}.pb summary::after{margin-left:0;flex:none}.pb .soal{padding:4px 14px 16px}.pb .soal p{padding:0;color:inherit}.pb .soal>p{margin:0 0 10px;color:var(--fg)}.pb summary i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-weight:900;color:#fff;background:var(--ok)}.pb summary i.no{background:var(--bad)}.pb summary small{margin-left:auto;min-width:0;white-space:normal;text-align:right;line-height:1.3;font-size:14px;color:var(--mut);font-weight:700}
 .lbl{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}.lbl small{text-transform:none;letter-spacing:0;font-weight:600}
-.pil{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}.pil li{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:14px;background:var(--bg)}.pil i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface);font-style:normal;font-weight:800}.pil span{flex:1;min-width:0}.pil em{flex:none;font-style:normal;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--surface)}.pil .kun{background:var(--ok-bg);box-shadow:inset 0 0 0 2px var(--ok)}.pil .kun i{background:var(--ok);color:#fff}.pil .sal{background:var(--bad-bg);box-shadow:inset 0 0 0 2px var(--bad)}.pil .sal i{background:var(--bad);color:#fff}
+.pil{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}.pil li{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:14px;background:var(--bg)}.pil i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface);font-style:normal;font-weight:800}.pil span{flex:1;min-width:0}.pil em{flex:none;font-style:normal;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--surface)}.kj{display:block;margin-top:4px;font-size:14px;line-height:1.45}.pil .kun{background:var(--ok-bg);box-shadow:inset 0 0 0 2px var(--ok)}.pil .kun i{background:var(--ok);color:#fff}.pil .sal{background:var(--bad-bg);box-shadow:inset 0 0 0 2px var(--bad)}.pil .sal i{background:var(--bad);color:#fff}
 .kotak-b{margin:12px 0;padding:12px 14px;border-radius:16px}.kotak-b p{margin:0}.kotak-b .lbl{margin-bottom:6px}.bahas{background:var(--pri-soft)}.bahas .lbl{color:var(--fg)}.trik{background:#FFF1C7;color:#2B2100;border:2px dashed #E0A72A}.trik .lbl{color:#7A5200}</style>`;
 const svg = (d: string) => `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const IK_MTK = svg("M4 4h16v16H4zM8 8v4M6 10h4M14 10h4M7 15l2 2M9 15l-2 2M14 15h4M14 18h4"), IK_BI = svg("M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"), IK_SURVEI = svg("M8 4h8v3H8zM6 5H5v15h14V5h-1M9 12l2 2 4-4");
@@ -71,6 +71,9 @@ const teksJawab = (b: Butir, j: Jawab | undefined) => {
   return ([] as number[]).concat(j as Jawab).map((i) => L[i]).join(", ");
 };
 
+// Pernyataan soal kategori beserta kuncinya; jawaban anak ditampilkan bila ada.
+const pernyataan = (b: Butir, j?: Jawab, anak = false) => `<ul class="pil">${b.pilihan.map((p, i) => { const k = (b.kunci as number[])[i], v = Array.isArray(j) ? j[i] : -1, ada = v >= 0; return `<li${anak ? ` class="${ada && v === k ? "kun" : "sal"}"` : ""}><i>${i + 1}</i><span>${teks(p)}<small class="kj">${anak ? `Jawabanmu: ${ada ? esc(b.label![v]) : "tidak dijawab"}<br>` : ""}Kunci: <b>${esc(b.label![k])}</b></small></span></li>`; }).join("")}</ul>`;
+
 export function pasangTryout(app: Hono<{ Bindings: Env }>) {
   // Semua rute tryout: wali masuk, anak dipakai dan miliknya.
   async function siapa(c: C) {
@@ -78,7 +81,7 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     const token = getCookie(c, "sesi"), user = await bacaSesi(c.env.DB, token, Date.now());
     if (!user || !token) return { db: c.env.DB, anak: "", uid: "", csrf: "tamu", tamu: true };
     const anak = (getCookie(c, "anak") ?? "").split(".")[0];
-    if (!(await bolehBaca(c.env.DB, user.id, anak))) return { gagal: info("Pilih profil anak", "Buat atau pilih dulu profil anak yang akan mengerjakan.", "/app/profil", "Buka Profil") };
+    if (!(await bolehBaca(c.env.DB, user.id, anak))) return { gagal: info("Pilih profil anak", "Tryout dikerjakan anak, jadi hasilnya disimpan ke profil anak. Buat atau pilih profilnya dulu.", "/app/ortu", "Buka halaman orang tua") };
     return { db: c.env.DB, anak, uid: user.id, csrf: await csrfDari(token), tamu: false };
   }
   type Siap = { db: D1Database; anak: string; uid: string; csrf: string; tamu: boolean };
@@ -96,8 +99,8 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     const s = await siapa(c); if ("gagal" in s) return c.html(s.gagal!);
     const r = s.tamu ? await riwayatTamu(c) : await riwayat(s.db, s.anak), now = Date.now();
     const jumlah = new Map<string, number>();
-    const isi = await pembaca(s.db, now);
-    for (const k of PAKET.keys()) jumlah.set(k, isi(k).length);
+    const isi = await pembaca(s.db);
+    for (const k of PAKET.keys()) jumlah.set(k, isi(k, now).length);
     const a = await atur(s.db), akses = !a.aktif || (await sampai(s.db, s.uid)) > now;
     const baris = (k: string, urut: number) => {
       const jalan = r.find((p) => p.paket === k && p.selesai === null && p.tenggat > now), kunci = !akses && !a.bebas.includes(k);
@@ -109,6 +112,21 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
     const kartu = mapel.map((m) => { const ks = [...PAKET.keys()].filter((k) => PAKET.get(k)![0].mapel === m); return `<section class="tmapel ${m === "Matematika" ? "mtk" : "bi"}"><div class="tkep">${m === "Matematika" ? IK_MTK : IK_BI}<div><h2>${esc(m)}</h2><p>${ks.length} paket</p></div></div><ul class="ptiles">${ks.map((k, i) => baris(k, i + 1)).join("")}</ul></section>`; }).join("");
     const lalu = r.filter((p) => p.selesai !== null || p.tenggat <= now);
     return c.html(layar("Tryout", `${TCSS}${s.tamu ? BALIK : ""}<h1>Tryout</h1><p class="tsub">Satu paket berisi 30 soal dengan waktu 75 menit, seperti ujian. Soal disusun mengacu pada kisi-kisi TKA SD dari Pusmendik.</p>${s.tamu ? `<p class="callout" style="margin:0 0 20px">Bisa langsung dikerjakan tanpa daftar. <a href="/masuk">Masuk</a> kalau ingin hasilnya tersimpan.</p>` : ""}${kartu}<section class="tmapel segera"><div class="tkep">${IK_SURVEI}<div><h2>Survei karakter dan lingkungan belajar</h2><p>Segera hadir</p></div></div></section>${lalu.length ? `<section class="card"><h2>Riwayat</h2><ul class="sw">${lalu.map((p) => `<li><div><b>${esc(namaPaket(p.paket))}</b><br><span class="muted small">${tgl(p.mulai)}${p.skor === null ? "" : ` · skor latihan ${p.skor}`}</span></div><a class="btn" href="/app/tryout/sesi/${p.id}/hasil">Lihat</a></li>`).join("")}</ul></section>` : ""}`, !s.tamu));
+  });
+
+  // Guru membaca soal, kunci, dan pembahasan tanpa mengerjakan dan tanpa profil anak.
+  async function guru(c: C) { const u = c.env.DB ? await bacaSesi(c.env.DB, getCookie(c, "sesi"), Date.now()) : null; return u ? c.env.DB! : null; }
+  app.get("/app/guru/soal", async (c) => {
+    if (!(await guru(c))) return c.redirect("/masuk?ke=guru", 302);
+    const mapel = [...new Set([...PAKET.values()].map((x) => x[0].mapel))];
+    return c.html(layar("Soal untuk guru", `<style>.nomor{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.nomor a{display:grid;place-items:center;min-height:56px;border-radius:16px;background:var(--pri-soft);color:var(--pri);font-size:19px;font-weight:900;text-decoration:none;touch-action:manipulation}.nomor a:active{opacity:.6}</style><h1>Soal</h1><p>Baca soal, kunci, dan pembahasannya di sini. Anda tidak perlu mengerjakan.</p>${mapel.map((m) => { const ks = [...PAKET.keys()].filter((k) => PAKET.get(k)![0].mapel === m); return `<section class="card"><h2>${esc(m)}</h2><p class="muted">${ks.length} paket, pilih nomornya</p><div class="nomor">${ks.map((k, i) => `<a href="/app/guru/soal/${k}" aria-label="${esc(namaPaket(k))}">${i + 1}</a>`).join("")}</div></section>`; }).join("")}<section class="card"><h2>Bahan mengajar</h2><p>Penjelasan bergambar untuk setiap materi.</p><a class="btn block" href="/app/materi">Buka penjelasan bergambar</a></section>`));
+  });
+  app.get("/app/guru/soal/:paket", async (c) => {
+    const db = await guru(c); if (!db) return c.redirect("/masuk?ke=guru", 302);
+    const paket = c.req.param("paket"); if (!PAKET.has(paket)) return c.redirect("/app/guru/soal", 302);
+    const butir = await butirUntuk(db, paket, Date.now());
+    return c.html(layar(namaPaket(paket), `${HCSS}<a class="kbl" href="/app/guru/soal">${icon("kembali")}Semua paket</a><h1>${esc(namaPaket(paket))}</h1><p class="muted">Tekan nomor soal untuk membukanya. Soal ini buatan TKA Yuk, bukan soal resmi TKA.</p><section class="card">${butir.map((b, i) => { const [bahas, trik] = b.pembahasan.split(/\*\*Trik:?\*\*\s*/), kunci = ([] as number[]).concat(b.kunci as number | number[]);
+      return `<details class="pb"><summary>Soal ${i + 1}<small>${esc(nm(b.elemen))}</small></summary><div class="soal">${soalHtml(b)}${b.tipe === "PGK_KATEGORI" ? pernyataan(b) : `<ul class="pil">${b.pilihan.map((o, k) => `<li class="${kunci.includes(k) ? "kun" : ""}"><i>${L[k]}</i><span>${teks(o)}</span>${kunci.includes(k) ? "<em>Kunci</em>" : ""}</li>`).join("")}</ul>`}<div class="kotak-b bahas"><p class="lbl">${IK_LAMPU}Pembahasan</p><p>${teks(bahas)}</p></div>${trik ? `<div class="kotak-b trik"><p class="lbl">${IK_BINTANG}Tips</p><p>${teks(trik)}</p></div>` : ""}<a class="btn" href="/app/lapor?butir=${b.id}">Laporkan soal ini</a></div></details>`; }).join("")}</section>`));
   });
 
   // Halaman sebelum mulai: tujuan tautan dari halaman depan. Waktu baru berjalan setelah tombol ditekan.
@@ -157,7 +175,7 @@ export function pasangTryout(app: Hono<{ Bindings: Env }>) {
 ${HCSS}<section class="card"><h2>Nilai per materi</h2><ul class="sw">${h.elemen.map((e) => `<li><div>${esc(nm(e.elemen))}</div><b>${e.benar} dari ${e.total}</b></li>`).join("")}</ul></section>
 <section class="card"><h2>${ulang.length ? "Perlu dipelajari lagi" : "Sudah bagus"}</h2>${ulang.length ? `<p class="small muted">${ulang.length} materi bernilai di bawah 60%. Mulai dari yang paling atas.</p><ul class="ulang">${[...ulang].sort((x, y) => x.benar / x.total - y.benar / y.total).map((e) => `<li><span>${esc(nm(e.elemen))}</span><em>${e.benar}/${e.total}</em></li>`).join("")}</ul>` : `<p>Semua materi bernilai 60% ke atas.</p>`}</section>
 <section class="card"><h2>Pembahasan</h2><p class="small muted">Tekan nomor soal untuk membuka pembahasannya.</p>${butir.map((b, i) => { const jw = j[`n${b.nomor}`], ok = benar(b, jw), [bahas, trik] = b.pembahasan.split(/\*\*Trik:?\*\*\s*/); const kunci = ([] as number[]).concat(b.kunci as number | number[]), pilih = terisi(b, jw) && b.tipe !== "PGK_KATEGORI" ? ([] as number[]).concat(jw as number | number[]) : [];
-  return `<details class="pb"><summary><i class="${ok ? "ok" : "no"}" aria-hidden="true">${ok ? "✓" : "✕"}</i>Soal ${i + 1}<span class="sr">: </span><small>${ok ? "Benar" : terisi(b, jw) ? "Belum tepat" : "Tidak dijawab"}</small></summary><div class="soal"><p class="lbl">Soal</p>${soalHtml(b)}${b.tipe === "PGK_KATEGORI" ? `<p><b>Jawabanmu:</b> ${esc(teksJawab(b, jw))}<br><b>Kunci:</b> ${esc(teksJawab(b, b.kunci))}</p>` : `<ul class="pil">${b.pilihan.map((o, k) => `<li class="${kunci.includes(k) ? "kun" : pilih.includes(k) ? "sal" : ""}"><i>${L[k]}</i><span>${teks(o)}</span>${kunci.includes(k) ? "<em>Kunci</em>" : pilih.includes(k) ? "<em>Jawabanmu</em>" : ""}</li>`).join("")}</ul>${terisi(b, jw) ? "" : `<p class="small muted">Soal ini tidak dijawab.</p>`}`}
+  return `<details class="pb"><summary><i class="${ok ? "ok" : "no"}" aria-hidden="true">${ok ? "✓" : "✕"}</i>Soal ${i + 1}<span class="sr">: </span><small>${ok ? "Benar" : terisi(b, jw) ? "Belum tepat" : "Tidak dijawab"}</small></summary><div class="soal"><p class="lbl">Soal</p>${soalHtml(b)}${b.tipe === "PGK_KATEGORI" ? pernyataan(b, jw, true) : `<ul class="pil">${b.pilihan.map((o, k) => `<li class="${kunci.includes(k) ? "kun" : pilih.includes(k) ? "sal" : ""}"><i>${L[k]}</i><span>${teks(o)}</span>${kunci.includes(k) ? "<em>Kunci</em>" : pilih.includes(k) ? "<em>Jawabanmu</em>" : ""}</li>`).join("")}</ul>${terisi(b, jw) ? "" : `<p class="small muted">Soal ini tidak dijawab.</p>`}`}
 <div class="kotak-b bahas"><p class="lbl">${IK_LAMPU}Pembahasan</p><p>${teks(bahas)}</p></div>${trik ? `<div class="kotak-b trik"><p class="lbl">${IK_BINTANG}Tips <small>(bukan soal)</small></p><p>${teks(trik)}</p></div>` : ""}${tautMateri(materiUntuk(b))}${s.tamu ? "" : `<a class="btn" href="/app/lapor?butir=${b.id}">Laporkan soal ini</a>`}</div></details>`; }).join("")}</section>
 ${s.tamu ? `<section class="card soft"><h2>Simpan hasil berikutnya</h2><p>Hasil ini hanya ada di perangkat ini. Dengan akun orang tua, hasil berikutnya tersimpan, bisa dicetak, dan dapat sertifikat.</p><a class="btn block" href="/masuk">Masuk</a></section>` : `<div class="row"><a class="btn" href="/app/sertifikat/${p.id}">Sertifikat</a><a class="btn" href="/app/cetak/${p.id}">Cetak PDF</a></div>`}<a class="btn pri block" href="/app/tryout">Kembali ke daftar tryout</a><p class="small muted" style="text-align:center">TKA Yuk gratis. Kalau terbantu, boleh <a href="/traktir">traktir kopi</a> seikhlasnya.</p>${KOPI}`, !s.tamu));
   });
@@ -232,8 +250,8 @@ export function pasangLatihanSoal(app: Hono<{ Bindings: Env }>) {
   const latih = (title: string, body: string) => appPage({ title, active: "latihan", body: CSS + HCSS + LCSS + body });
   async function bank(c: C) {
     const now = Date.now(), semua: Butir[] = [];
-    const isi = c.env.DB ? await pembaca(c.env.DB, now) : (k: string) => PAKET.get(k)!.filter((b) => !b.tersembunyi);
-    for (const k of PAKET.keys()) semua.push(...isi(k));
+    const isi = c.env.DB ? await pembaca(c.env.DB) : (k: string) => PAKET.get(k)!.filter((b) => !b.tersembunyi);
+    for (const k of PAKET.keys()) semua.push(...isi(k, now));
     const topik = new Map<string, Topik>();
     for (const b of semua) { const n = topikDari(b), k = slug(n); const t = topik.get(k) ?? { nama: n, mapel: b.mapel, bab: babDari(b), butir: [], set: [] }; t.butir.push(b); topik.set(k, t); }
     for (const t of topik.values()) t.set = bagiSet(t.butir);
@@ -244,9 +262,10 @@ export function pasangLatihanSoal(app: Hono<{ Bindings: Env }>) {
     const hasil = new Map<string, { b: number; t: number }>(); const db = c.env.DB; if (!db) return hasil;
     const user = await bacaSesi(db, getCookie(c, "sesi"), Date.now()), anak = (getCookie(c, "anak") ?? "").split(".")[0];
     const r = user ? (anak && (await bolehBaca(db, user.id, anak)) ? await riwayat(db, anak) : []) : await riwayatTamu(c);
-    for (const p of r.filter((x) => x.selesai !== null)) {
+    const baca = await pembaca(db);
+    for (const p of r.filter((x) => x.selesai !== null && PAKET.has(x.paket))) {
       const j = JSON.parse(p.jawaban) as Record<string, Jawab>;
-      for (const b of await butirUntuk(db, p.paket, p.mulai)) { const k = slug(topikDari(b)), x = hasil.get(k) ?? { b: 0, t: 0 }; x.t++; if (benar(b, j[`n${b.nomor}`])) x.b++; hasil.set(k, x); }
+      for (const b of baca(p.paket, p.mulai)) { const k = slug(topikDari(b)), x = hasil.get(k) ?? { b: 0, t: 0 }; x.t++; if (benar(b, j[`n${b.nomor}`])) x.b++; hasil.set(k, x); }
     }
     return hasil;
   }

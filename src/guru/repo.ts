@@ -7,14 +7,15 @@ const HURUF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // tanpa I, O, 0, 1
 const kodeAcak = () => [...crypto.getRandomValues(new Uint8Array(8))].map((x) => HURUF[x % 32]).join("");
 export const rapikanKode = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
 
-export async function buatKelas(db: D1Database, guruId: string, nama: string, now: number): Promise<boolean> {
+export async function buatKelas(db: D1Database, guruId: string, nama: string, now: number): Promise<string | null> {
   const n = nama.normalize("NFC").replace(/\s+/g, " ").trim();
-  if (n.length < 1 || n.length > 40 || /[<>&"]/.test(n)) return false;
+  if (n.length < 1 || n.length > 40 || /[<>]/.test(n)) return null;
+  const id = idBaru();
   const [a] = await db.batch([
-    db.prepare("INSERT INTO classes (id, guru_id, nama, kode, dibuat_pada) SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM classes WHERE guru_id = ?) < ?").bind(idBaru(), guruId, n, kodeAcak(), now, guruId, MAKS_KELAS),
+    db.prepare("INSERT INTO classes (id, guru_id, nama, kode, dibuat_pada) SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM classes WHERE guru_id = ?) < ?").bind(id, guruId, n, kodeAcak(), now, guruId, MAKS_KELAS),
     db.prepare("INSERT OR IGNORE INTO user_roles (user_id, peran) VALUES (?, 'guru')").bind(guruId),
   ]);
-  return !!(a.meta as { changes?: number }).changes;
+  return (a.meta as { changes?: number }).changes ? id : null;
 }
 const PILIH = "SELECT c.id, c.guru_id, c.nama, c.kode, u.nama AS guru FROM classes c JOIN users u ON u.id = c.guru_id AND u.status = 'aktif'";
 export const kelasGuru = async (db: D1Database, guruId: string) => (await db.prepare(`${PILIH} WHERE c.guru_id = ? ORDER BY c.dibuat_pada`).bind(guruId).all()).results as Kelas[];

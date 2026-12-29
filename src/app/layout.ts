@@ -21,6 +21,7 @@ export const ICON = {
   main: "M8 5.5v13l11-6.5z",
   kunci: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6zM12 15v2",
   salah: "M6 6l12 12M18 6L6 18",
+  soal: "M6 3h12v18H6zM9 8h6M9 12h6M9 16h3",
   info: "M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
   kembali: "M15 5l-7 7 7 7",
   lampu: "M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3zM9.5 20h5",
@@ -52,7 +53,7 @@ main{display:block;padding:6px 16px calc(100px + env(safe-area-inset-bottom));ma
 main.wide{max-width:1040px}main>*+*{margin-top:18px}
 body:not(.ujian) #isi>*+*{margin-top:18px}body:not(.ujian) #isi>h1+*{margin-top:14px}body:not(.ujian) #isi>h2{margin-top:30px}body:not(.ujian) #isi>h2+*{margin-top:12px}body:not(.ujian) #isi>style:first-child+*,body:not(.ujian) #isi>style:first-child+style+*,body:not(.ujian) #isi>style:first-child+style+style+*{margin-top:0}
 main label[for]{display:block;font-weight:700}main label[for]+input,main label[for]+textarea,main label[for]+select{margin-top:8px}.tform>*+*{margin-top:14px}
-.ujian legend{padding-top:14px}.stim p+p{margin-top:12px}.stim .lt-tt{font-weight:800}main p a:not([class]){color:var(--pri);font-weight:800;text-decoration:none}main p a:not([class]):active{opacity:.6}.kr{background:var(--pri-soft)}.kr+main{padding-top:20px}
+.ujian legend{padding-top:14px}.stim p+p{margin-top:12px}.stim .lt-tt{font-weight:800}main p a:not([class]){color:var(--pri);font-weight:800;text-decoration:none}main p a:not([class]):active{opacity:.6}.kbl{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-6px;color:var(--pri);font-weight:800;text-decoration:none}.kbl svg{width:20px;height:20px}.kbl:active{opacity:.6}body:not(.ujian) #isi>.kbl+h1{margin-top:2px}.kr{background:var(--pri-soft)}.kr+main{padding-top:20px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--surface);border-top:1px solid var(--rule);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 .tabs.t4{grid-template-columns:repeat(4,1fr)}.tabs a{touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 0;font-size:12px;font-weight:800;color:var(--mut);text-decoration:none;border-radius:var(--r1);position:relative}
 .tabs a[aria-current=page]{color:var(--pri)}.tabs a[aria-current=page]::after{content:"";position:absolute;bottom:2px;width:30px;height:4px;border-radius:4px;background:var(--pri)}
@@ -87,7 +88,7 @@ a.node:active{transform:translate(-50%,calc(-50% + 3px))}
 .opt.bad{background:var(--bad-bg);color:var(--on-fill);box-shadow:inset 0 0 0 2px var(--bad)}.opt.bad .k{background:var(--bad);color:#fff}
 @supports not selector(:has(*)){.opt input{position:static;opacity:1;inset:auto;width:22px;height:22px;flex:0 0 22px}.opt .k{display:none}}
 .opt.static{cursor:default}.opt .tag{margin-left:auto;font-size:13px;font-weight:900;white-space:nowrap;background:var(--on-fill);color:var(--surface);padding:2px 10px;border-radius:var(--rp)}
-details{border-radius:var(--r1);background:var(--surface);box-shadow:var(--sh)}summary{cursor:pointer;list-style:none;min-height:50px;display:flex;align-items:center;padding:0 16px;font-weight:800}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:900;color:var(--pri)}details[open] summary::after{content:"–"}details p{padding:0 16px 14px;color:var(--mut)}
+details{border-radius:var(--r1);background:var(--surface);box-shadow:var(--sh)}summary{cursor:pointer;list-style:none;min-height:50px;display:flex;align-items:center;padding:0 16px;font-weight:800}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:900;color:var(--pri)}details[open]>summary::after{content:"–"}details p{padding:0 16px 14px;color:var(--mut)}
 figure{margin:0}figure.pitaset{display:grid;gap:12px}figure.pitaset figcaption{font-size:14px;color:var(--mut);font-weight:600}
 .pbaris{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:10px}.plab{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
 svg.pita{display:block;width:100%;max-width:360px;height:auto}svg.pita .f{fill:var(--pri);stroke:var(--ink);stroke-width:2}svg.pita .e{fill:var(--surface);stroke:var(--ink);stroke-width:2}

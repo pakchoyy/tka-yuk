@@ -52,7 +52,7 @@ test("ruang: tiap peran punya menu sendiri, bisa diganti, dan kode kelas diingat
   const menu = (h: string) => [...h.match(/<nav class="tabs[\s\S]*?<\/nav>/)![0].matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]).join(",");
   const ck = kuki(await r("/auth/dev", "", { nama: "Bu Sari" }), "sesi"), t = async (p: string, c = ck) => (await r(p, c)).text();
   assert.equal(menu(await t("/app/ortu")), "Anak saya,Kelas,Tanya,Akun");
-  assert.equal(menu(await t("/app/guru")), "Kelas saya,Panduan,Tanya,Akun");
+  assert.equal(menu(await t("/app/guru")), "Kelas saya,Soal,Tanya,Akun");
   assert.equal(menu(await t("/app")), "Dasbor,Petualangan,Latihan,Tryout,Profil");
   assert.equal(kuki(await r("/app/guru", ck), "ruang"), "ruang=guru");
   assert.ok((await t("/app/profil", ck + "; ruang=guru")).includes('aria-label="Guru. Ganti pemakai"'));
@@ -69,4 +69,25 @@ test("ruang: tiap peran punya menu sendiri, bisa diganti, dan kode kelas diingat
   const y = await r("/app/anak", `${ck}; kode=${kode}`, { csrf, nama: "Dika" }); assert.equal(y.headers.get("location"), "/app/kelas");
   assert.ok((await t("/app/kelas", `${ck}; kode=${kode}; ${kuki(y, "anak")}`)).includes("Setuju dan gabung"));
   assert.ok((await t("/app/ortu")).includes("Dika mulai belajar"));
+});
+
+test("guru: kelas baru langsung dibuka, nama salah diberi tahu, soal dan kunci terbaca tanpa profil anak", async () => {
+  const { d1 } = fakeTkaDb();
+  const env = { DB: d1, DEV_LOGIN: "1", SITE_URL: "https://tka-yuk.web.id" };
+  const r = (path: string, cookie = "", form?: Record<string, string>) => app.request(HOST + path, { method: form ? "POST" : "GET", headers: { cookie, ...(form ? { origin: HOST, "content-type": "application/x-www-form-urlencoded" } : {}) }, body: form ? new URLSearchParams(form).toString() : undefined }, env as never);
+  assert.equal((await r("/app/guru/soal/matematika-1")).headers.get("location"), "/masuk?ke=guru");
+  const ck = (await r("/auth/dev", "", { nama: "Bu Guru" })).headers.getSetCookie().find((c) => c.startsWith("sesi="))!.split(";")[0];
+  const csrf = (await (await r("/app/guru", ck)).text()).match(/name="csrf" value="([0-9a-f]+)"/)![1];
+  assert.equal((await r("/app/guru/kelas", ck, { csrf, nama: "<b>" })).headers.get("location"), "/app/guru?p=nama");
+  const ke = (await r("/app/guru/kelas", ck, { csrf, nama: 'Kelas 6 "A" & B' })).headers.get("location")!;
+  assert.match(ke, /^\/app\/guru\/kelas\/./);
+  assert.ok((await (await r(ke, ck)).text()).includes("Kelas 6 &quot;A&quot; &amp; B"));
+  const soal = await (await r("/app/guru/soal/bahasa-indonesia-10", ck)).text();
+  assert.equal(soal.split('class="pb"').length, 31); assert.ok(soal.includes("Kunci") && soal.includes("Pembahasan"));
+});
+test("layar pembuka hanya sekali tiap kali dibuka", async () => {
+  const a = await app.request(HOST + "/", {}, {} as never), t = await a.text();
+  assert.ok(t.includes("Bantu Persiapan TKA") && t.includes("TikTok pak.choyy"));
+  assert.ok(a.headers.getSetCookie().some((c) => c.startsWith("buka=1") && !/max-age|expires/i.test(c)));
+  assert.ok(!(await (await app.request(HOST + "/", { headers: { cookie: "buka=1" } }, {} as never)).text()).includes('class="buka"'));
 });

@@ -60,9 +60,9 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
   app.get("/app/lapor", async (c) => {
     const s = await siapa(c); if (!s) return c.redirect("/masuk", 302);
     const id = c.req.query("butir") ?? "";
-    if (c.req.query("ok")) return c.html(layar("Laporan terkirim", `<h1>Terima kasih</h1><section class="card"><p>Laporanmu sudah dikirim ke admin.</p><a class="btn pri block" href="/app/tryout">Kembali ke tryout</a></section>`));
+    if (c.req.query("ok")) return c.html(layar("Laporan terkirim", `<h1>Terima kasih</h1><section class="card"><p>Laporanmu sudah dikirim ke admin.</p><a class="btn pri block" href="${getCookie(c, "ruang") === "guru" ? "/app/guru/soal" : "/app/tryout"}">Kembali ke daftar soal</a></section>`));
     if (!SEMUA.has(id)) return c.text("Tidak ditemukan", 404);
-    return c.html(layar("Laporkan soal", `<h1>Laporkan soal</h1><form method="post" action="/app/lapor" class="card">${hidden("csrf", s.csrf)}${hidden("butir", id)}<label for="ket"><b>Apa yang keliru?</b></label><textarea id="ket" name="isi" rows="4" minlength="5" maxlength="500" required ${gaya}></textarea><button class="btn pri block" type="submit">Kirim laporan</button></form>`));
+    return c.html(layar("Laporkan soal", `<h1>Laporkan soal</h1><p>${esc(namaPaket(SEMUA.get(id)!.paket))}, soal ${SEMUA.get(id)!.nomor}</p><form method="post" action="/app/lapor" class="card">${hidden("csrf", s.csrf)}${hidden("butir", id)}<label for="ket"><b>Apa yang keliru?</b></label><textarea id="ket" name="isi" rows="4" minlength="5" maxlength="500" required ${gaya}></textarea><button class="btn pri block" type="submit">Kirim laporan</button></form>`));
   });
   app.post("/app/lapor", async (c) => {
     const s = await tulis(c); if (!s) return c.text("Ditolak", 403);

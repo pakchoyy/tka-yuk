@@ -11,12 +11,14 @@ for (const b of seed.butir as Butir[]) PAKET.set(b.paket, [...(PAKET.get(b.paket
 for (const a of PAKET.values()) a.sort((x, y) => x.nomor - y.nomor);
 export const SEMUA = new Map([...PAKET.values()].flat().map((b) => [b.id, b]));
 // Soal paket dengan perbaikan admin yang sudah ada pada waktu "sampai" (percobaan lama memakai versi waktu dimulai).
-export const butirUntuk = async (db: D1Database, paket: string, sampai: number): Promise<Butir[]> => (await pembaca(db, sampai))(paket);
-// Untuk banyak paket sekaligus: perbaikan soal dibaca sekali saja.
-export async function pembaca(db: D1Database, sampai: number): Promise<(paket: string) => Butir[]> {
-  const v = (await db.prepare("SELECT butir, data FROM item_versions WHERE dibuat_pada <= ? ORDER BY dibuat_pada").bind(sampai).all()).results as Array<{ butir: string; data: string }>;
-  const ubah = new Map(v.map((x) => [x.butir, JSON.parse(x.data) as Partial<Butir>]));
-  return (paket) => PAKET.get(paket)!.map((b) => ({ ...b, ...ubah.get(b.id) })).filter((b) => !b.tersembunyi);
+export const butirUntuk = async (db: D1Database, paket: string, sampai: number): Promise<Butir[]> => (await pembaca(db))(paket, sampai);
+// Untuk banyak paket atau percobaan sekaligus: perbaikan soal dibaca satu kali, lalu dipilih menurut waktunya.
+export async function pembaca(db: D1Database): Promise<(paket: string, sampai: number) => Butir[]> {
+  const v = ((await db.prepare("SELECT butir, data, dibuat_pada FROM item_versions ORDER BY dibuat_pada").all()).results as Array<{ butir: string; data: string; dibuat_pada: number }>).map((x) => ({ ...x, isi: JSON.parse(x.data) as Partial<Butir> }));
+  return (paket, sampai) => {
+    const ubah = new Map(v.filter((x) => x.dibuat_pada <= sampai).map((x) => [x.butir, x.isi]));
+    return PAKET.get(paket)!.map((b) => ({ ...b, ...ubah.get(b.id) })).filter((b) => !b.tersembunyi);
+  };
 }
 export const namaPaket = (p: string) => `${PAKET.get(p)![0].mapel} ${p.split("-").pop()}`;
 

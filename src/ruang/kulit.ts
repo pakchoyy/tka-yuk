@@ -6,7 +6,7 @@ export type Ruang = "anak" | "ortu" | "guru";
 type Menu = [href: string, label: string, ic: keyof typeof ICON];
 const RUANG: Record<Exclude<Ruang, "anak">, { nama: string; tema: string; menu: Menu[] }> = {
   ortu: { nama: "Ruang orang tua", tema: "biru", menu: [["/app/ortu", "Anak saya", "dasbor"], ["/app/kelas", "Kelas", "latihan"], ["/app/diskusi", "Tanya", "obrol"], ["/app/profil", "Akun", "profil"]] },
-  guru: { nama: "Ruang guru", tema: "ungu", menu: [["/app/guru", "Kelas saya", "latihan"], ["/app/guru/panduan", "Panduan", "info"], ["/app/diskusi", "Tanya", "obrol"], ["/app/profil", "Akun", "profil"]] },
+  guru: { nama: "Ruang guru", tema: "ungu", menu: [["/app/guru", "Kelas saya", "latihan"], ["/app/guru/soal", "Soal", "soal"], ["/app/diskusi", "Tanya", "obrol"], ["/app/profil", "Akun", "profil"]] },
 };
 export const NAMA_RUANG = { anak: "Anak", ortu: "Orang tua", guru: "Guru", akun: "Akun" };
 export const adaRuang = (s: string | undefined): Ruang | undefined => (s === "anak" || s === "ortu" || s === "guru" ? s : undefined);
@@ -33,5 +33,5 @@ export const layarRuang = (kini: Ruang | undefined, admin: boolean, nama: string
 <h1>Siapa yang memakai sekarang?</h1><p>Masuk sebagai ${esc(nama)}. Bisa diganti kapan saja lewat tombol di kanan atas.</p><ul class="lruang">
 ${kartu("/app", "#CFEFE0", "main", "Anak belajar", "Petualangan, latihan, dan tryout.", kini === "anak")}
 ${kartu("/app/ortu", "#DBE6FD", "profil", "Orang tua", "Lihat hasil anak, atur profil anak, masukkan kode kelas.", kini === "ortu")}
-${kartu("/app/guru", "#E8E2FB", "latihan", "Guru", "Buat kelas, bagikan kode, pantau hasil siswa.", kini === "guru")}
+${kartu("/app/guru", "#E8E2FB", "latihan", "Guru", "Buat kelas, pantau hasil siswa, baca soal dan kunci.", kini === "guru")}
 ${admin ? kartu("/app/admin", "#E9DFC8", "kunci", "Admin", "Kelola soal, video, diskusi, dan akun.", false) : ""}</ul>` });
