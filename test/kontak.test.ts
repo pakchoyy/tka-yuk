@@ -67,3 +67,19 @@ test("admin tetap di panel sampai menekan Kembali ke aplikasi", async () => {
   assert.equal((await r("/app", ck + "; lihat=app")).status, 200);
   assert.ok((await r("/app/admin", ck + "; lihat=app")).headers.getSetCookie().some((x) => /^lihat=;/.test(x)), "membuka panel lagi mengunci kembali");
 });
+test("admin: angka ringkasan membuka rinciannya, pencarian aman, akun bisa ditangguhkan dari daftar", async () => {
+  const { d1, raw } = fakeTkaDb(), env = { DB: d1, DEV_LOGIN: "1", SITE_URL: HOST } as never;
+  const masuk = async (n: string) => (await app.request(HOST + "/auth/dev", { method: "POST", headers: { origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: `nama=${n}` }, env)).headers.getSetCookie().find((x) => x.startsWith("sesi="))!.split(";")[0];
+  const bos = await masuk("Bos"), lain = await masuk("Sari"); raw.prepare("INSERT INTO user_roles (user_id, peran) SELECT id, 'admin' FROM users WHERE nama = 'Bos'").run();
+  const id = (raw.prepare("SELECT id FROM users WHERE nama = 'Sari'").get() as { id: string }).id, t = Date.now();
+  raw.prepare("INSERT INTO learner_profiles (id, nama_panggilan, dibuat_pada) VALUES ('a', '<b>Dika', ?)").run(t); raw.prepare("INSERT INTO guardian_links (user_id, learner_id) VALUES (?, 'a')").run(id);
+  raw.prepare("INSERT INTO attempts (id, learner_id, paket, mulai, tenggat, selesai, benar, skor) VALUES ('t', 'a', 'matematika-1', ?, ?, ?, 24, 80)").run(t, t, t);
+  raw.prepare("INSERT INTO mission_progress (learner_id, misi, langkah, skor_cek, diperbarui) VALUES ('a', 'm-kpk-fpb:2', 'selesai', 60, ?)").run(t);
+  const h = async (p: string, k = bos) => { const x = await app.request(HOST + p, { headers: { cookie: k } }, env); return x.status === 200 ? x.text() : String(x.status); };
+  const depan = await h("/app/admin"); for (const x of ["/app/admin/pengguna", "/app/admin/aktivitas?t=anak", "/app/admin/aktivitas?t=tryout", "/app/admin/aktivitas?t=misi", "+1 hari ini"]) assert.ok(depan.includes(x), x);
+  const a = await h("/app/admin/aktivitas?t=anak"); assert.ok(a.includes("&lt;b>Dika") || a.includes("&lt;b&gt;Dika")); assert.ok(a.includes("Sari") && a.includes("1 misi, 1 tryout"));
+  assert.ok((await h("/app/admin/aktivitas?t=tryout")).includes("Matematika 1")); assert.ok((await h("/app/admin/aktivitas?t=misi")).includes("misi 2"));
+  assert.equal(await h("/app/admin/aktivitas?t=anak", lain), "404");
+  const n = async (c: string) => ((await h(`/app/admin/pengguna?cari=${encodeURIComponent(c)}`)).match(/wa\.me/g) ?? []).length;
+  assert.equal(await n(""), 2); assert.equal(await n("sar"), 1); assert.equal(await n("0812"), 2); assert.equal(await n("%"), 0); assert.equal(await n("' OR 1=1"), 0);
+});

@@ -8,6 +8,7 @@ import { esc } from "../util";
 import { PAKET, SEMUA, butirUntuk, namaPaket, type Butir } from "../tryout/inti";
 
 import { HAL, csvOrang, daftarOrang, hitungOrang, isiPengguna, type Tab } from "./pengguna";
+import { JUDUL_AKT, isiAktivitas } from "./aktivitas";
 import { rekapKlik } from "../klik";
 import { pasangVideoAdmin } from "../materi/video";
 import { pasangSlide } from "../slide/rute";
@@ -16,7 +17,7 @@ import { atur, beri, cabut, sampai, simpanAtur } from "../bayar/inti";
 type C = Context<{ Bindings: Env }>;
 const layar = (title: string, body: string) => appPage({ title, active: "profil", body });
 const ADM_CSS = `
-.adm-ring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}.adm-ring div{padding:12px 14px;border-radius:18px;background:var(--surface);box-shadow:var(--sh)}.adm-ring b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.adm-ring small{display:block;color:var(--mut);font-size:13px;font-weight:700}
+.adm-ring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}.adm-ring a{position:relative;color:var(--fg);text-decoration:none;touch-action:manipulation;padding:12px 14px;border-radius:18px;background:var(--surface);box-shadow:var(--sh)}.adm-ring a:active{background:var(--pri-soft)}.adm-ring a>svg{position:absolute;right:10px;top:14px;width:20px;height:20px;color:var(--mut)}.adm-ring em{display:block;margin-top:4px;font-style:normal;font-size:13px;font-weight:800;color:var(--ok)}.adm-ring em.nol{color:var(--mut);font-weight:600}.adm-ring b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.adm-ring small{display:block;color:var(--mut);font-size:13px;font-weight:700}
 @media(min-width:600px){.adm-ring{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .adm-g{margin:0 0 18px;border-radius:22px;background:var(--surface);box-shadow:var(--sh);overflow:hidden}.adm-g>h2{margin:0;padding:14px 16px 4px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 .adm-r{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px;color:var(--fg);text-decoration:none;border-top:1px solid var(--rule);touch-action:manipulation}.adm-g>h2+.adm-r{border-top:0}a.adm-r:active{background:var(--pri-soft)}
@@ -31,7 +32,7 @@ const gaya = 'style="min-height:48px;width:100%;border-radius:14px;border:2px so
 const hidden = (n: string, v: string) => `<input type="hidden" name="${n}" value="${esc(v)}">`;
 const area = (id: string, label: string, isi: string, baris = 4) => `<label for="${id}"><b>${label}</b></label><textarea id="${id}" name="${id}" rows="${baris}" required ${gaya}>${esc(isi)}</textarea>`;
 const L = "ABCDE";
-const tabDari = (t: string | undefined): Tab => (t === "guru" || t === "belum" ? t : "ortu");
+const tabDari = (t: string | undefined): Tab => (t === "guru" || t === "belum" || t === "ortu" ? t : "semua");
 // Untuk bukan admin: halaman biasa tanpa menyebut panel, supaya keberadaannya tidak ketahuan. Tombolnya menolong pemilik yang salah akun.
 const layarKosong = (email: string, csrf: string) => appPage({ title: "Halaman tidak ada", active: "profil", body: `<h1>Halaman tidak ada</h1><p>Sekarang masuk sebagai <b style="overflow-wrap:anywhere">${esc(email)}</b>.</p><a class="btn pri block" href="/app">Kembali ke Beranda</a><form method="post" action="/keluar">${hidden("csrf", csrf)}${hidden("ke", "info")}<button class="btn block" type="submit">Ganti akun</button></form>` });
 export const adalahAdmin = (env: Env, email: string) => (env.ADMIN_EMAILS ?? "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean).includes(email.toLowerCase());
@@ -97,9 +98,14 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
   });
   app.get("/app/admin/pengguna", async (c) => {
     const s = await siapa(c); if (!s?.admin) return bukanAdmin(c);
-    const t = tabDari(c.req.query("t")), hal = Math.max(1, Math.min(10000, Math.trunc(Number(c.req.query("hal"))) || 1));
-    const [o, n] = await Promise.all([daftarOrang(s.db, t, (hal - 1) * HAL, HAL), hitungOrang(s.db)]);
-    return c.html(adminPage("Pengguna", "pengguna", isiPengguna(t, o, n, hal)));
+    const t = tabDari(c.req.query("t")), cari = (c.req.query("cari") ?? "").trim().slice(0, 80), hal = Math.max(1, Math.min(10000, Math.trunc(Number(c.req.query("hal"))) || 1));
+    const [o, n] = await Promise.all([daftarOrang(s.db, t, (hal - 1) * HAL, HAL, cari), hitungOrang(s.db)]);
+    return c.html(adminPage("Pengguna", "pengguna", isiPengguna(t, o, n, hal, { cari, csrf: s.csrf, aku: s.user.id })));
+  });
+  app.get("/app/admin/aktivitas", async (c) => {
+    const s = await siapa(c); if (!s?.admin) return bukanAdmin(c);
+    const q = c.req.query("t"), t = q === "tryout" || q === "misi" ? q : "anak", hal = Math.max(1, Math.min(10000, Math.trunc(Number(c.req.query("hal"))) || 1));
+    return c.html(adminPage(JUDUL_AKT[t], "", await isiAktivitas(s.db, t, hal)));
   });
   app.get("/app/admin/pengguna.csv", async (c) => {
     const s = await siapa(c); if (!s?.admin) return bukanAdmin(c);
@@ -110,10 +116,10 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
     const s = await siapa(c); if (!s?.admin) return bukanAdmin(c);
     deleteCookie(c, "lihat", { path: "/" });
     const lap = (await s.db.prepare("SELECT id, butir, isi, dibuat_pada FROM reports WHERE selesai_pada IS NULL ORDER BY dibuat_pada DESC LIMIT 50").all()).results as Array<{ id: string; butir: string; isi: string }>;
-    const email = c.req.query("email")?.trim() ?? "";
-    const akun = email ? (await s.db.prepare("SELECT id, nama, email, status FROM users WHERE email = ? COLLATE NOCASE").bind(email).all()).results as Array<{ id: string; nama: string; email: string; status: string }> : [];
     const angka = async (sql: string) => Number(((await s.db.prepare(sql).all()).results[0] as { n: number } | undefined)?.n ?? 0);
     const seminggu = Date.now() - 7 * 86400000;
+    const hariIni = Math.floor((Date.now() + 7 * 3600_000) / 86400_000) * 86400_000 - 7 * 3600_000; // pukul 00.00 WIB
+    const [bUser, bAnak, bTryout, bMisi] = await Promise.all([angka(`SELECT COUNT(*) n FROM users WHERE dibuat_pada >= ${hariIni}`), angka(`SELECT COUNT(*) n FROM learner_profiles WHERE dihapus_pada IS NULL AND dibuat_pada >= ${hariIni}`), angka(`SELECT COUNT(*) n FROM attempts WHERE selesai >= ${hariIni}`), angka(`SELECT COUNT(*) n FROM mission_progress WHERE langkah = 'selesai' AND diperbarui >= ${hariIni}`)]);
     const [nOrtu, nAnak, nTryout, nMisi, nLaporPost, nKendala] = await Promise.all([
       angka("SELECT COUNT(*) n FROM users"), angka("SELECT COUNT(*) n FROM learner_profiles WHERE dihapus_pada IS NULL"),
       angka("SELECT COUNT(*) n FROM attempts WHERE selesai IS NOT NULL"), angka("SELECT COUNT(*) n FROM mission_progress WHERE langkah = 'selesai'"),
@@ -124,7 +130,7 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
     const org = await hitungOrang(s.db), IK = { orang: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 7M18 14a7 7 0 0 1 4 7", soal: "M6 4h12v16H6zM9 9h6M9 13h4", bendera: "M5 21V4M5 4h11l-2 4 2 4H5", obrol: "M4 5h16v11H9l-5 4z", panah: "M9 5l7 7-7 7" };
     const baris = (href: string, i: string, judul: string, ket: string, n?: number, sorot = true) => `<a class="adm-r" href="${href}"><span class="adm-i">${ik(i)}</span><span class="adm-t"><b>${judul}</b><small>${ket}</small></span>${n !== undefined ? `<span class="adm-n${n && sorot ? " ada" : ""}">${n}</span>` : ""}<span class="adm-p">${ik(IK.panah)}</span></a>`;
     return c.html(adminPage("Panel admin", "", `<style>${ADM_CSS}</style><h1>Panel admin</h1>
-<div class="adm-ring" role="list"><div role="listitem"><b>${nOrtu}</b><small>Akun terdaftar</small></div><div role="listitem"><b>${nAnak}</b><small>Profil anak</small></div><div role="listitem"><b>${nTryout}</b><small>Tryout selesai</small></div><div role="listitem"><b>${nMisi}</b><small>Misi selesai</small></div></div>
+<div class="adm-ring">${([["/app/admin/pengguna", nOrtu, "Akun terdaftar", bUser], ["/app/admin/aktivitas?t=anak", nAnak, "Profil anak", bAnak], ["/app/admin/aktivitas?t=tryout", nTryout, "Tryout selesai", bTryout], ["/app/admin/aktivitas?t=misi", nMisi, "Misi selesai", bMisi]] as const).map(([h, n, l, b]) => `<a href="${h}"><b>${n}</b><small>${l}</small><em${b ? "" : ' class="nol"'}>${b ? `+${b} hari ini` : "Belum ada hari ini"}</em>${ik(IK.panah)}</a>`).join("")}</div>
 <section class="adm-g" aria-labelledby="h-org"><h2 id="h-org">Pengguna</h2>
 ${baris("/app/admin/pengguna?t=ortu", IK.orang, "Orang tua", "Nama, email, dan WhatsApp", org.ortu, false)}
 ${baris("/app/admin/pengguna?t=guru", IK.orang, "Guru", "Nama, email, dan WhatsApp", org.guru, false)}
@@ -138,8 +144,7 @@ ${baris("/app/diskusi?ruang=kendala", IK.bendera, "Lapor kendala", "Kendala baru
 </section>
 ${lap.length ? `<section class="adm-g" id="laporan" aria-labelledby="h-lap"><h2 id="h-lap">Laporan soal</h2><ul class="adm-lap">${lap.map((l) => `<li><b>${esc(l.butir)}</b><br>${esc(l.isi)}<div class="row"><a class="btn" href="/app/admin/soal/${esc(l.butir)}">Perbaiki soal</a><form method="post" action="/app/admin/laporan/${l.id}">${hidden("csrf", s.csrf)}<button class="btn" type="submit">Tandai selesai</button></form></div></li>`).join("")}</ul></section>` : ""}
 <section class="adm-g" aria-labelledby="h-kopi"><h2 id="h-kopi">Traktir kopi</h2><table class="adm-kopi"><thead><tr><th scope="col">Klik</th><th scope="col">Hari ini</th><th scope="col">7 hari</th><th scope="col">Semua</th></tr></thead><tbody>${([["traktir", "Tombol Traktir kopi"], ["qris", "Simpan gambar QRIS"]] as const).map(([k, l]) => { const x = klik.find((y) => y.nama === k); return `<tr><th scope="row">${l}</th><td>${x?.ini ?? 0}</td><td>${x?.pekan ?? 0}</td><td>${x?.semua ?? 0}</td></tr>`; }).join("")}</tbody></table><p class="small muted" style="margin:0;padding:0 16px 14px">Ini jumlah klik, bukan jumlah yang membayar. Uang masuk dicek di aplikasi QRIS.</p></section>
-<section class="adm-g" aria-labelledby="h-akun"><h2 id="h-akun">Akun pengguna</h2><form method="get" action="/app/admin" class="adm-cari"><label for="em"><b>Cari dengan email</b></label><input id="em" name="email" type="email" required value="${esc(email)}" ${gaya}><button class="btn block" type="submit">Cari akun</button>${email && !akun.length ? `<p role="status">Akun dengan email itu tidak ditemukan.</p>` : ""}</form></section><form method="post" action="/keluar">${hidden("csrf", s.csrf)}<button class="btn block" type="submit">Keluar dari akun ini</button></form>
-${akun.map((a) => `<form method="post" action="/app/admin/akun/${a.id}" class="card"><p><b>${esc(a.nama)}</b><br>${esc(a.email)}<br>Status: ${a.status}</p>${hidden("csrf", s.csrf)}${a.id === s.user.id ? "<p>Ini akunmu sendiri.</p>" : `<button class="btn block" type="submit" name="status" value="${a.status === "aktif" ? "ditangguhkan" : "aktif"}">${a.status === "aktif" ? "Tangguhkan akun" : "Aktifkan lagi"}</button>`}</form>`).join("")}`));
+<form method="post" action="/keluar">${hidden("csrf", s.csrf)}<button class="btn block" type="submit">Keluar dari akun ini</button></form>`));
   });
   app.get("/app/admin/bayar", async (c) => {
     const s = await siapa(c); if (!s?.admin) return bukanAdmin(c);
@@ -212,6 +217,6 @@ ${u ? `<form method="post" action="/app/admin/akses/${u.id}" class="card"><p><b>
     await s.db.prepare("UPDATE users SET status = ? WHERE id = ? AND status != 'dihapus'").bind(status, id).all();
     if (status === "ditangguhkan") await cabutSemua(s.db, id);
     await catat(s.db, s.user.id, "status_akun", `${id} ${status}`);
-    return c.redirect("/app/admin", 302);
+    return c.redirect(s.f.cari ? `/app/admin/pengguna?t=semua&cari=${encodeURIComponent(s.f.cari)}` : "/app/admin/pengguna", 302);
   });
 }

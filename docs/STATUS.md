@@ -437,3 +437,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 
 ## Admin tetap di panel
 - Akun admin yang membuka `/app`, `/app/guru`, `/app/profil`, atau `/app/data` dibawa ke `/app/admin`. Keluar hanya lewat "Kembali ke aplikasi" (cookie `lihat`, berakhir saat panel dibuka lagi, masuk ulang, atau dibuka dari ikon).
+
+## Panel admin: angka bisa dibuka
+- Empat kartu ringkasan menjadi tautan (`/app/admin/pengguna`, `/app/admin/aktivitas?t=anak|tryout|misi`) dan menampilkan tambahan hari ini (WIB).
+- Pencarian akun pindah ke halaman Pengguna (nama, email, nomor WA), termasuk tangguhkan akun. Kotak centang kosong tidak lagi bertanda centang. Kebijakan privasi menyebut akses pengembang. 62 tes lulus.

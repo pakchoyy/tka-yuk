@@ -24,6 +24,7 @@ ${bagian("Data di perangkat", [
 ${bagian("Penggunaan dan pihak lain", [
     "Jumlah klik tombol Traktir kopi dihitung per hari, tanpa akun, alamat internet, atau data perangkat.",
   "Data belajar anak dipakai hanya untuk menyimpan progres. Data tidak dijual dan tidak diberikan ke pengiklan.",
+  "Pengembang bisa melihat nama panggilan anak, nama orang tuanya, dan hasil latihannya untuk mengelola aplikasi dan membantu kendala.",
   "Nomor WhatsApp hanya dilihat pengembang, untuk membantu kendala dan memberi kabar tentang TKA Yuk. Info aplikasi lain hanya dikirim kalau Anda mencentang izinnya, dan izin itu bisa dicabut di Akun, Data diri.",
   "Halaman guru memuat tautan ke aplikasi lain buatan pengembang. Tautan itu tidak membawa data Anda.",
   "Guru hanya melihat nama panggilan, progres misi, dan skor tryout anak yang orang tuanya memasukkan kode kelas dan menyetujui. Orang tua bisa keluar dari kelas kapan saja.",
