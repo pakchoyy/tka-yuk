@@ -25,6 +25,15 @@ import tempat from "./img/tempat.webp";
 import petaMtk from "./img/peta-mtk.webp";
 import petaBi from "./img/peta-bi.webp";
 import baloo from "./font/baloo.woff2";
+import pv1 from "./img/pv-1.webp";
+import pv2 from "./img/pv-2.webp";
+import pv3 from "./img/pv-3.webp";
+import pv4 from "./img/pv-4.webp";
+import pv5 from "./img/pv-5.webp";
+import pv6 from "./img/pv-6.webp";
+import pv7 from "./img/pv-7.webp";
+import pv8 from "./img/pv-8.webp";
+import pv9 from "./img/pv-9.webp";
 import dunia from "./img/dunia.webp"; // ikut Worker (aturan Data di wrangler.toml), turunan peta tanpa tulisan
 import { atur } from "./bayar/inti";
 import { SITE, esc } from "./util";
@@ -75,6 +84,8 @@ app.get("/font/baloo.woff2", (c) => c.body(baloo, 200, { "Content-Type": "font/w
 app.get("/img/tempat.webp", (c) => c.body(tempat, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/img/peta-mtk.webp", (c) => c.body(petaMtk, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/img/peta-bi.webp", (c) => c.body(petaBi, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
+const PV: Record<string, ArrayBuffer> = { "pv-1.webp": pv1, "pv-2.webp": pv2, "pv-3.webp": pv3, "pv-4.webp": pv4, "pv-5.webp": pv5, "pv-6.webp": pv6, "pv-7.webp": pv7, "pv-8.webp": pv8, "pv-9.webp": pv9 };
+app.get("/img/:pv{pv-[1-9]\\.webp}", (c) => c.body(PV[c.req.param("pv")], 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/img/dunia.webp", (c) => c.body(dunia, 200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=604800" }));
 app.get("/", async (c) => {
   const host = new URL(c.req.url).host;

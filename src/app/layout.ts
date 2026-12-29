@@ -19,6 +19,11 @@ export const ICON = {
   profil: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
   cek: "M5 12.5l4.5 4.5L19 7.5",
   main: "M8 5.5v13l11-6.5z",
+  bintang: "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z",
+  salin: "M9 9h11v11H9zM5 15H4V4h11v1",
+  tautan: "M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1",
+  bagi: "M12 15V3M8 7l4-4 4 4M5 12v8h14v-8",
+  wa: "M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.4zM9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2z",
   kunci: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6zM12 15v2",
   salah: "M6 6l12 12M18 6L6 18",
   rumah: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
@@ -90,7 +95,7 @@ a.node:active{transform:translate(-50%,calc(-50% + 3px))}
 .opt.bad{background:var(--bad-bg);color:var(--on-fill);box-shadow:inset 0 0 0 2px var(--bad)}.opt.bad .k{background:var(--bad);color:#fff}
 @supports not selector(:has(*)){.opt input{position:static;opacity:1;inset:auto;width:22px;height:22px;flex:0 0 22px}.opt .k{display:none}}
 .opt.static{cursor:default}.opt .tag{margin-left:auto;font-size:13px;font-weight:900;white-space:nowrap;background:var(--on-fill);color:var(--surface);padding:2px 10px;border-radius:var(--rp)}
-details{border-radius:var(--r1);background:var(--surface);box-shadow:var(--sh)}summary{cursor:pointer;list-style:none;min-height:50px;display:flex;align-items:center;padding:0 16px;font-weight:800}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:900;color:var(--pri)}details[open]>summary::after{content:"–"}details p{padding:0 16px 14px;color:var(--mut)}
+details{border-radius:var(--r1);background:var(--surface);box-shadow:var(--sh)}summary{cursor:pointer;list-style:none;min-height:50px;display:flex;align-items:center;padding:0 16px;font-weight:800}summary::-webkit-details-marker{display:none}summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;border-radius:1px;flex:none;margin:0 4px 0 auto;color:var(--pri);transform:translateY(-2px) rotate(45deg);transition:transform .18s}details[open]>summary::after{transform:translateY(3px) rotate(225deg)}details p{padding:0 16px 14px;color:var(--mut)}
 figure{margin:0}figure.pitaset{display:grid;gap:12px}figure.pitaset figcaption{font-size:14px;color:var(--mut);font-weight:600}
 .pbaris{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:10px}.plab{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
 svg.pita{display:block;width:100%;max-width:360px;height:auto}svg.pita .f{fill:var(--pri);stroke:var(--ink);stroke-width:2}svg.pita .e{fill:var(--surface);stroke:var(--ink);stroke-width:2}

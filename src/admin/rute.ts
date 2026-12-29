@@ -30,6 +30,7 @@ const gaya = 'style="min-height:48px;width:100%;border-radius:14px;border:2px so
 const hidden = (n: string, v: string) => `<input type="hidden" name="${n}" value="${esc(v)}">`;
 const area = (id: string, label: string, isi: string, baris = 4) => `<label for="${id}"><b>${label}</b></label><textarea id="${id}" name="${id}" rows="${baris}" required ${gaya}>${esc(isi)}</textarea>`;
 const L = "ABCDE";
+const layarSalahAkun = (email: string, csrf: string) => appPage({ title: "Khusus admin", active: "profil", body: `<h1>Akun ini bukan admin</h1><p>Sekarang masuk sebagai <b style="overflow-wrap:anywhere">${esc(email)}</b>. Panel admin hanya terbuka untuk email admin.</p><form method="post" action="/keluar"><input type="hidden" name="csrf" value="${esc(csrf)}"><input type="hidden" name="ke" value="admin"><button class="btn pri block" type="submit">Ganti akun</button></form><a class="btn block" href="/app">Kembali ke Beranda</a>` });
 export const adalahAdmin = (env: Env, email: string) => (env.ADMIN_EMAILS ?? "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean).includes(email.toLowerCase());
 
 // Kunci ditulis: PG "B"; pilihan ganda kompleks "A,C"; kategori satu label per pernyataan, mis. "Salah,Benar".
@@ -80,7 +81,9 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
   // Selain admin: halaman admin dianggap tidak ada.
   const bukanAdmin = (c: C) => c.text("Tidak ditemukan", 404);
   app.get("/app/admin", async (c) => {
-    const s = await siapa(c); if (!s && c.env.DB) return c.redirect("/masuk?ke=admin", 302); if (!s?.admin) return bukanAdmin(c);
+    const s = await siapa(c); if (!s && c.env.DB) return c.redirect("/masuk?ke=admin", 302); if (!s) return bukanAdmin(c);
+    // Hanya memberi tahu akun yang sedang dipakai, supaya pemilik tidak bingung saat salah akun.
+    if (!s.admin) return c.html(layarSalahAkun(s.user.email, s.csrf), 404);
     const lap = (await s.db.prepare("SELECT id, butir, isi, dibuat_pada FROM reports WHERE selesai_pada IS NULL ORDER BY dibuat_pada DESC LIMIT 50").all()).results as Array<{ id: string; butir: string; isi: string }>;
     const email = c.req.query("email")?.trim() ?? "";
     const akun = email ? (await s.db.prepare("SELECT id, nama, email, status FROM users WHERE email = ? COLLATE NOCASE").bind(email).all()).results as Array<{ id: string; nama: string; email: string; status: string }> : [];

@@ -56,7 +56,7 @@ export const MENU_JS = `(() => {
   // Tombol salin (kode kelas dan pesan untuk orang tua).
   document.addEventListener("click", async (e) => {
     const b = e.target.closest && e.target.closest("[data-salin]"); if (!b) return;
-    try { await navigator.clipboard.writeText(b.dataset.salin); const t = b.textContent; b.textContent = "Tersalin"; setTimeout(() => { b.textContent = t; }, 2000); } catch { b.textContent = "Belum bisa. Tekan lama teksnya untuk menyalin."; }
+    try { await navigator.clipboard.writeText(b.dataset.salin); if (b.textContent !== "Tersalin") { const t = b.innerHTML; b.textContent = "Tersalin"; setTimeout(() => { b.innerHTML = t; }, 2000); } } catch { b.textContent = "Belum bisa. Tekan lama teksnya untuk menyalin."; }
   });
   // Tombol Bagikan membuka pilihan aplikasi di HP. Browser yang tidak mendukung: tombolnya disembunyikan, WhatsApp dan Salin tetap ada.
   d0("[data-bagi]").forEach((b) => { if (!navigator.share) { b.hidden = true; return; } b.addEventListener("click", () => navigator.share({ title: "TKA Yuk", text: b.dataset.bagi }).catch(() => {})); });

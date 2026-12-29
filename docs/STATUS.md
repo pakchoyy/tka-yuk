@@ -397,3 +397,11 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Ulasan (`src/ulasan.ts`, migrasi 0011): satu per akun, langsung tampil, admin bisa menyembunyikan. Tidak ada ulasan contoh.
 - Menu garis tiga tanpa halaman guru dan warna aplikasi (keduanya ada di Akun). Video per materi terkunci sampai diunggah.
 - Bukti: 54/54 tes, tsc bersih, tidak ada halaman melebar di 320, 360, dan 1280. Suara belum diuji di HP sungguhan.
+
+## Pratinjau isi aplikasi, kartu anak baru, misi bertahap (sudah tayang)
+- Halaman depan: 10 gambar (1 peta, 9 tangkapan layar asli dengan data contoh, `src/img/pv-1..9.webp`). Catatan "data contoh" tertulis di halaman.
+- Beranda: sapaan memakai nama anak, kartu bergambar tempat yang sedang dikerjakan, kartu "Kelas dari guru" beserta penjelasan pemantauan. Yuki dihapus dari kartu jadwal.
+- Kemampuan per materi (`src/tryout/kemampuan.ts`) selalu menampilkan dua mapel; Bahasa Indonesia dikelompokkan menurut kompetensi A, B, C.
+- Misi tiap materi dibagi paling banyak 3 tahap. Kelas guru: tombol Salin kode terpisah, WhatsApp hijau.
+- Pintu admin dengan akun lain sekarang menampilkan email yang dipakai dan tombol Ganti akun.
+- Bukti: 55/55 tes, tsc bersih, tidak ada halaman melebar.

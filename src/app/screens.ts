@@ -1,6 +1,5 @@
 // Beranda tamu dan peta. Semua angka berasal dari progres sungguhan (akun atau catatan di perangkat).
 import { kartuJadwal } from "../jadwal";
-import { MASKOT_CSS } from "../maskot";
 import { KOPI } from "../materi/rute";
 import { esc } from "../util";
 import { appPage, icon } from "./layout";
@@ -10,7 +9,7 @@ import { PETA_CSS, PETA_MAPEL, lokasiMapel, petaMapel, type MapelPeta } from "..
 const chip = (m: Lokasi["mapel"]) => `<span class="chip ${m === "Matematika" ? "mtk" : "bi"}">${esc(m)}</span>`;
 const ikon: Record<Status, "main" | "lingkar" | "cek"> = { berjalan: "main", belum: "lingkar", selesai: "cek" };
 const pil = (s: Status, ket: string) => `<span class="status ${s === "belum" ? "mut" : "ok"}">${icon(ikon[s])}${ket}</span>`;
-const DCSS = `<style>${MASKOT_CSS}.petak{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:10px;border-radius:22px;background:var(--surface);box-shadow:var(--sh);color:var(--fg);text-decoration:none}.petak img{flex:none;width:112px;height:80px;object-fit:cover;object-position:50% 45%;border-radius:14px}.petak span{flex:1;min-width:0}.petak b{display:block;font-size:18px}.petak small{color:var(--mut);font-size:14px}.petak:active{transform:scale(.98)}
+const DCSS = `<style>.petak{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:10px;border-radius:22px;background:var(--surface);box-shadow:var(--sh);color:var(--fg);text-decoration:none}.petak img{flex:none;width:112px;height:80px;object-fit:cover;object-position:50% 45%;border-radius:14px}.petak span{flex:1;min-width:0}.petak b{display:block;font-size:18px}.petak small{color:var(--mut);font-size:14px}.petak:active{transform:scale(.98)}
 .ringkas{list-style:none;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}main .ringkas{padding:0}.ringkas li{padding:12px;border-radius:18px;background:var(--w);color:#1F3B36}.ringkas b{display:block;font-size:28px;line-height:1.1;font-weight:900}.ringkas span{display:block;font-size:14px;line-height:1.3;font-weight:700}</style>`;
 
 export function beranda(p: Progres, now: number, r: { misi: number; tryout: number; tinggi: number | null }): string {

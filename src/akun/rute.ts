@@ -16,6 +16,8 @@ import { tambahMateri, type PerMateri } from "../tryout/analisis";
 import { adaRuang, berandaRuang } from "../ruang/kulit";
 import { layarOrtu, type RingkasAnak } from "../ruang/ortu";
 import { sudahUlas } from "../ulasan";
+import { kelasAnak } from "../guru/repo";
+import { LOKASI, statusLokasi, type Progres } from "../app/data";
 
 const PESAN: Record<string, string> = { penuh: "Sudah 5 profil. Hapus satu untuk menambah.", nama: "Nama panggilan belum sesuai (1 sampai 30 huruf).", impor: "Hasil belajar berhasil dipindahkan." };
 
@@ -54,12 +56,13 @@ export async function berandaKeluarga(c: C): Promise<string | null> {
   const m = await muat(c); if (!m.user) return null;
   const baca = await pembaca(m.db);
   const anak: RingkasAnak[] = await Promise.all((await daftarAnak(m.db, m.user.id)).map(async (a) => {
-    const [misi, r] = await Promise.all([progresAnak(m.db, a.id), riwayat(m.db, a.id)]), sel = r.filter((x) => x.skor !== null), materi: PerMateri = new Map();
+    const [misi, r, kls] = await Promise.all([progresAnak(m.db, a.id), riwayat(m.db, a.id), kelasAnak(m.db, a.id)]), sel = r.filter((x) => x.skor !== null), materi: PerMateri = new Map();
     for (const t of sel.slice(0, 10)) tambahMateri(baca, t, materi);
-    return { ...a, misi: misi.filter((x) => x.langkah === "selesai").length, tryout: sel.length, akhir: sel[0]?.skor ?? null, akhirNama: sel[0] && PAKET.has(sel[0].paket) ? namaPaket(sel[0].paket) : "", tinggi: sel.length ? Math.max(...sel.map((x) => x.skor!)) : null, materi };
+    const p: Progres = new Map(misi.map((x) => [x.misi, { selesai: x.langkah === "selesai", skor: x.skor_cek }]));
+    return { ...a, kini: LOKASI.find((l) => statusLokasi(l, p) !== "selesai") ?? LOKASI[0], kelas: kls.map((k) => ({ nama: k.nama, guru: k.guru })), misi: misi.filter((x) => x.langkah === "selesai").length, tryout: sel.length, akhir: sel[0]?.skor ?? null, akhirNama: sel[0] && PAKET.has(sel[0].paket) ? namaPaket(sel[0].paket) : "", tinggi: sel.length ? Math.max(...sel.map((x) => x.skor!)) : null, materi };
   }));
   const p = c.req.query("p") ?? "";
-  return layarOrtu({ now: Date.now(), nama: (m.user.nama || "").trim().split(/\s+/)[0], ulas: anak.some((a) => a.misi || a.tryout) && !(await sudahUlas(m.db, m.user.id)), anak, csrf: m.csrf, tamu: bacaBuku(getCookie(c, COOKIE_BUKU)).length + bacaMis(getCookie(c, COOKIE_MIS)).length + (await tryoutTamuSelesai(c)).length, pesan: Object.hasOwn(PESAN, p) ? PESAN[p] : "" });
+  return layarOrtu({ now: Date.now(), pakai: (getCookie(c, COOKIE_ANAK) ?? "").split(".")[0], ulas: anak.some((a) => a.misi || a.tryout) && !(await sudahUlas(m.db, m.user.id)), anak, csrf: m.csrf, tamu: bacaBuku(getCookie(c, COOKIE_BUKU)).length + bacaMis(getCookie(c, COOKIE_MIS)).length + (await tryoutTamuSelesai(c)).length, pesan: Object.hasOwn(PESAN, p) ? PESAN[p] : "" });
 }
 
 export function pasangAkun(app: Hono<{ Bindings: Env }>) {
@@ -118,7 +121,7 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     if (semua) await cabutSemua(m.db, m.user.id); else await cabutSesi(m.db, m.token);
     deleteCookie(c, COOKIE_SESI, { path: "/" });
     deleteCookie(c, COOKIE_ANAK, { path: "/" });
-    return ke(c, "/app/profil");
+    return ke(c, f.ke === "admin" ? "/masuk?ke=admin" : "/app/profil");
   };
   app.post("/keluar", keluar(false));
   app.post("/keluar/semua", keluar(true));

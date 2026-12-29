@@ -4,6 +4,8 @@ import { app } from "../src/index.ts";
 import { fakeTkaDb } from "./fake-d1.ts";
 import { sisaHari, kartuJadwal } from "../src/jadwal.ts";
 import { TAMU_BEBAS } from "../src/tryout/tamu.ts";
+import { bagiTahap } from "../src/tempat/layar.ts";
+import { kemampuan } from "../src/tryout/kemampuan.ts";
 const HOST = "http://localhost";
 test("jadwal: hitung mundur menurut WIB, berganti saat ujian, hilang setelah hasil", () => {
   assert.equal(sisaHari(Date.parse("2026-12-29T10:00:00Z")), 97);
@@ -34,4 +36,16 @@ test("ulasan: hanya yang masuk, langsung tampil, aman dari HTML dan tautan, admi
   for (const p of TAMU_BEBAS) assert.equal((await r(`/app/tryout/${p}`)).status, 200);
   assert.equal((await r("/app/tryout/matematika-3")).headers.get("location"), "/masuk?ke=tryout");
   assert.equal((await r("/app/tryout/matematika-3/mulai", "", { csrf: "tamu" })).headers.get("location"), "/masuk?ke=tryout");
+});
+test("salah akun di pintu admin: diberi tahu emailnya sendiri, bisa ganti akun; misi dibagi tahap; dua mapel selalu tampil", async () => {
+  const { d1 } = fakeTkaDb(), env = { DB: d1, DEV_LOGIN: "1", SITE_URL: HOST, ADMIN_EMAILS: "lain@example.invalid" } as never;
+  const ck = (await app.request(HOST + "/auth/dev", { method: "POST", headers: { origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: "nama=Leo" }, env)).headers.getSetCookie().find((x) => x.startsWith("sesi="))!.split(";")[0];
+  const g = await app.request(HOST + "/app/admin", { headers: { cookie: ck } }, env), h = await g.text();
+  assert.equal(g.status, 404); assert.ok(h.includes("Akun ini bukan admin") && !h.includes("lain@example.invalid"));
+  const csrf = h.match(/name="csrf" value="([0-9a-f]+)"/)![1];
+  const k = await app.request(HOST + "/keluar", { method: "POST", headers: { cookie: ck, origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: `csrf=${csrf}&ke=admin` }, env);
+  assert.equal(k.headers.get("location"), "/masuk?ke=admin");
+  for (let n = 1; n <= 14; n++) { const t = bagiTahap(n); assert.ok(t.length <= 3 && t.every((x) => x.length >= 1 && x.length <= 5)); assert.deepEqual(t.flat(), Array.from({ length: n }, (_, i) => i + 1)); }
+  const m = kemampuan(new Map([["Data", { b: 1, t: 4 }]])); assert.ok(m.includes("25%") && m.includes("Belum ada tryout Bahasa Indonesia"));
+  for (let i = 1; i <= 9; i++) assert.equal((await app.request(`${HOST}/img/pv-${i}.webp`, {}, env)).headers.get("content-type"), "image/webp");
 });

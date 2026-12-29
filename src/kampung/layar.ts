@@ -58,7 +58,7 @@ ${MASKOT_CSS}
 @media(prefers-reduced-motion:reduce){.awan,.tmp .yuki,.sapa.jalan .sapa-b{animation:none}}
 </style>`;
 
-const KET = (l: Lokasi, p: Progres, pertama: boolean) => { const r = rinci(l, p); return r.selesai >= r.total ? "Selesai" : r.mulai ? `${r.selesai} dari ${r.total} misi` : pertama ? "Mulai di sini" : `${r.total} misi`; };
+const KET = (l: Lokasi, p: Progres, pertama: boolean) => { const r = rinci(l, p); return r.selesai >= r.total ? "Selesai" : r.mulai ? `${r.selesai} misi selesai` : pertama ? "Mulai di sini" : `${l.materi.length} materi`; };
 const AWAN = (atas: number, tunda: number, lebar: number) => `<svg class="awan" viewBox="0 0 150 60" style="top:${atas}%;width:${lebar}px;animation-delay:${tunda}s" aria-hidden="true"><path fill="#fff" d="M28 54a20 20 0 0 1 3-39.7A27 27 0 0 1 82 12a21 21 0 0 1 32 11 16 16 0 0 1 6 31Z"/></svg>`;
 export function petaMapel(p: Progres, m: MapelPeta, nama = ""): string {
   const lok = lokasiMapel(m), info = PETA_MAPEL[m], k = lok.find((l) => statusLokasi(l, p) !== "selesai") ?? lok[0];
