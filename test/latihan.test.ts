@@ -23,7 +23,7 @@ test("tka-yuk: beranda memuat semua paket, angka dihitung dari data, Gratis/Pro 
   // Bagian "Gratis dan Pro" dihapus atas permintaan pemilik; penanda Pro tetap di baris paket saat dijual.
   assert.ok(!landingPage(PROD, a).includes(" · Pro</small>") && !landingPage(PROD, a).includes("Gratis dan Pro"));
   const jual = landingPage(PROD, { ...a, aktif: true });
-  assert.ok(jual.split(" · Pro</small>").length === 5 && !jual.includes("tryout gratis<"));
+  assert.ok(jual.split(" · Pro</small>").length === 9 && !jual.includes("tryout gratis<"));
   const g = await get("/img/dunia.webp"); assert.equal(g.headers.get("content-type"), "image/webp"); assert.ok((await g.arrayBuffer()).byteLength > 50000);
   assert.ok(h.includes('<link rel="canonical" href="https://tka-yuk.web.id/">'));
   assert.equal(r.headers.get("x-robots-tag"), null);
@@ -90,7 +90,7 @@ test("tka-yuk: setiap layar tanpa data contoh, satu h1, landmark, tanpa skrip/fo
     assert.equal((h.match(/<h1[ >]/g) ?? []).length, 1, `h1: ${path}`);
     assert.ok(h.includes('<a class="skip" href="#isi">') && h.includes('<main id="isi"'), path);
     assert.ok(h.includes('name="robots" content="noindex,nofollow"'), path);
-    assert.ok(!/<script/i.test(h.replace('<script src="/js/menu.js" defer></script>', "").replace(path === "/app/peta" ? '<script src="/js/kampung.js" defer></script>' : "", "")), `hanya skrip menu: ${path}`);
+    assert.ok(!/<script/i.test(h.replace('<script src="/js/menu.js" defer></script>', "").replace('<script src="/js/kopi.js" defer></script>', "").replace(path === "/app/peta" ? '<script src="/js/kampung.js" defer></script>' : "", "")), `hanya skrip menu: ${path}`);
     assert.ok(!/https?:\/\/(?!www\.w3\.org)/i.test(h.replace(/href="https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+"/, "")), `tanpa sumber luar: ${path}`);
     assert.ok(!/gratis/i.test(h) && !/data:image/.test(h), path);
   }
@@ -307,7 +307,7 @@ test("tka-yuk: menu berisi empat hal, tema dan Pro jujur di semua halaman", asyn
   const js = await (await get("/js/menu.js")).text(); new Function(js);
   assert.ok(js.includes("n >= 5") && js.includes('location.assign("/app/admin")'), "ketuk logo 5x ke admin");
   for (const p of ["/", "/app", "/masuk", "/privasi"]) {
-    const h = await (await get(p)).text(), m = h.slice(h.indexOf('<dialog id="menu"'), h.indexOf("</dialog>"));
+    const h = await (await get(p)).text(), m = h.slice(h.indexOf('<dialog id="menu"')).split("</dialog>")[0];
     assert.equal((m.match(/<li>/g) ?? []).length, 6, p);
     for (const t of ["Beranda", "Mode gelap", "Diskusi &amp; Bantuan", "Grup WA dukungan", "Instal aplikasi", "Traktir kopi"]) assert.ok(m.includes(t), `${p} ${t}`);
     assert.ok(!m.includes("Akses Pro") && m.includes('href="/traktir"'), p);

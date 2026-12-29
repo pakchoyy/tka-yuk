@@ -86,7 +86,7 @@ test("tka akun: satu wali maksimal 5 profil anak (atomik), nama divalidasi, prof
   const id = (x.raw.prepare("SELECT id FROM learner_profiles LIMIT 1").get() as { id: string }).id;
   assert.equal((await x.r("POST", `/app/anak/${id}/hapus`, { cookie: x.cookie, form: { csrf: x.csrf } })).status, 302);
   assert.equal(jumlah(), 4);
-  assert.equal((await tambah(x, "Pengganti")).headers.get("location"), "/app/profil");
+  assert.equal((await tambah(x, "Pengganti")).headers.get("location"), "/app/ortu");
   assert.equal(jumlah(), 5);
   assert.ok((x.raw.prepare("SELECT COUNT(*) n FROM audit_logs WHERE aksi='hapus_profil'").get() as { n: number }).n === 1);
 });
@@ -174,7 +174,7 @@ test("tka akun: impor catatan tamu hanya setelah dikonfirmasi, sekali jalan, tid
   const id = (x.raw.prepare("SELECT id FROM learner_profiles").get() as { id: string }).id; const t = Date.now();
   const buku = encodeURIComponent(JSON.stringify([{ t, k: "MATH-FRAC-01", j: "L", i: "MATH-FRAC-01-L1", v: 1, m: "m" }, { t: t + 1, k: "MATH-FRAC-01", j: "C", i: "MATH-FRAC-01-C", v: 67, m: "m" }]));
   const ck = `${x.cookie}; buku=${buku}`;
-  assert.ok((await (await x.r("GET", "/app/profil", { cookie: ck })).text()).includes("Pindahkan hasil belajar"));
+  assert.ok((await (await x.r("GET", "/app/ortu", { cookie: ck })).text()).includes("Pindahkan hasil belajar"));
   assert.equal((x.raw.prepare("SELECT COUNT(*) n FROM notebook_entries").get() as { n: number }).n, 0, "tidak otomatis");
   assert.ok((await (await x.r("GET", "/app/impor-tamu", { cookie: ck })).text()).includes("Pindahkan"));
   assert.equal((await x.r("POST", "/app/impor-tamu", { cookie: ck, form: { csrf: "salah", anak: id, aksi: "pindahkan" } })).status, 403);
@@ -186,14 +186,14 @@ test("tka akun: impor catatan tamu hanya setelah dikonfirmasi, sekali jalan, tid
   assert.equal((x.raw.prepare("SELECT COUNT(*) n FROM notebook_entries").get() as { n: number }).n, 2, "impor ulang tidak menggandakan");
   assert.equal((x.raw.prepare("SELECT COUNT(*) n FROM audit_logs WHERE aksi='impor_tamu'").get() as { n: number }).n, 2);
   // anak orang lain tidak bisa dijadikan tujuan impor
-  assert.match((await x.r("POST", "/app/impor-tamu", { cookie: ck, form: { csrf: x.csrf, anak: "bukan-milikku", aksi: "pindahkan" } })).headers.get("location") ?? "", /\/app\/profil$/);
+  assert.match((await x.r("POST", "/app/impor-tamu", { cookie: ck, form: { csrf: x.csrf, anak: "bukan-milikku", aksi: "pindahkan" } })).headers.get("location") ?? "", /\/app\/ortu$/);
 });
 
 test("tka akun: hasil tryout tamu ikut dipindah ke profil anak, sekali saja, cookie dikosongkan", async () => {
   const x = await masuk(); await tambah(x, "Dika");
   const id = (x.raw.prepare("SELECT id FROM learner_profiles").get() as { id: string }).id; const m = Date.now() - 600000;
   const ck = `${x.cookie}; tamu-matematika-1=${encodeURIComponent(JSON.stringify({ m, s: m + 300000, j: { n1: 0, n2: 1 } }))}; tamu-matematika-2=${encodeURIComponent(JSON.stringify({ m, j: {} }))}`;
-  assert.ok((await (await x.r("GET", "/app/profil", { cookie: ck })).text()).includes("Pindahkan hasil belajar"));
+  assert.ok((await (await x.r("GET", "/app/ortu", { cookie: ck })).text()).includes("Pindahkan hasil belajar"));
   assert.ok((await (await x.r("GET", "/app/impor-tamu", { cookie: ck })).text()).includes("1</b> hasil tryout"), "yang belum selesai tidak dihitung");
   const r = await x.r("POST", "/app/impor-tamu", { cookie: ck, form: { csrf: x.csrf, anak: id, aksi: "pindahkan" } });
   assert.match(r.headers.get("location") ?? "", /p=impor/);
@@ -252,7 +252,7 @@ test("tka akun: login Google (state, PKCE, nonce, klaim diperiksa; sesi dibuat h
   for (const k of [{ nonce: "lain" }, { aud: "lain" }, { iss: "https://evil.example" }, { exp: 1 }, { email_verified: false }]) assert.equal((await jalan(k)).status, 400, JSON.stringify(k));
   assert.equal(sesi(), 0);
   const ok = await jalan({});
-  assert.equal(ok.headers.get("location"), "/app/profil");
+  assert.equal(ok.headers.get("location"), "/app/ruang");
   assert.ok(cookieDari(ok, "sesi"));
   assert.equal(sesi(), 1);
   assert.equal((await r("GET", "/auth/google/callback?code=k&state=x")).status, 400, "tanpa cookie oauth");

@@ -1,4 +1,5 @@
 // Beranda, peta, dan daftar latihan. Semua angka berasal dari progres sungguhan (akun atau catatan di perangkat).
+import { KOPI } from "../materi/rute";
 import { esc } from "../util";
 import { appPage, icon } from "./layout";
 import { LOKASI, STATUS_TEKS, statusLokasi, type Lokasi, type Progres, type Status } from "./data";
@@ -24,7 +25,7 @@ export function beranda(p: Progres, nama?: string): string {
 ${lanjut ? `<section class="card soft" aria-labelledby="misi"><p class="kode">${st(lanjut) === "berjalan" ? "Sedang dikerjakan" : "Misi berikutnya"}</p><h2 id="misi">${esc(lanjut.nama)}</h2><p>${chip(lanjut.mapel)} <span class="muted">${esc(lanjut.fokus)}</span></p><a class="btn pri block" href="/app/misi/${lanjut.kode}">${ajakan[st(lanjut)]} misi</a></section>` : ""}
 <a class="petak" href="/app/peta"><img src="/img/dunia.webp" alt="" width="640" height="616" loading="lazy"><span><b>Peta petualangan</b><small>${selesai} dari ${terbuka.length} misi selesai</small></span>${icon("panah")}</a>
 ${ulang.length ? `<section class="card" aria-labelledby="ulang"><h2 id="ulang">Misi yang perlu diulang</h2><ul class="sw">${ulang.map((l) => `<li><div><b>${esc(l.nama)}</b><br><span class="muted small">Skor latihan ${p.get(l.kode!)!.skor}</span></div><a class="btn" href="/app/misi/${l.kode}">Ulangi</a></li>`).join("")}</ul></section>` : ""}
-<div class="pintas"><a href="/app/tryout" style="--w:#FFE9A8">${icon("tryout")}<b>Tryout</b><small>30 soal, pakai waktu</small></a><a href="/app/latihan" style="--w:#CFEFE0">${icon("latihan")}<b>Latihan</b><small>Pilih topik</small></a><a href="/app/buku" style="--w:#BFE0FF">${icon("cek")}<b>Catatan latihan</b><small>Riwayat jawaban</small></a><a href="/app/diskusi" style="--w:#FFC9D9">${icon("obrol")}<b>Tanya jawab</b><small>Kalau bingung</small></a></div>` });
+<div class="pintas"><a href="/app/tryout" style="--w:#FFE9A8">${icon("tryout")}<b>Tryout</b><small>30 soal, pakai waktu</small></a><a href="/app/latihan" style="--w:#CFEFE0">${icon("latihan")}<b>Latihan</b><small>Pilih topik</small></a><a href="/app/materi" style="--w:#BFE0FF">${icon("cek")}<b>Penjelasan</b><small>Bergambar dan singkat</small></a><a href="/app/diskusi" style="--w:#FFC9D9">${icon("obrol")}<b>Tanya jawab</b><small>Kalau bingung</small></a></div><p class="small" style="text-align:center"><a href="/app/buku">Buka catatan latihan</a></p>${KOPI}` });
 }
 
 export function peta(p: Progres, lihat: MapelPeta | "daftar"): string {

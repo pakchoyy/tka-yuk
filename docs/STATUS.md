@@ -350,3 +350,12 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Catatan terbuka: angka/konteks mirip antar paket (piktogram MTK 1 no. 27-28 = MTK 2 no. 25-26; FPB 42/56 MTK 2 no. 6 = MTK 3 no. 6). Fiksi BI memakai sudut pandang orang ketiga, kerangka menyebut orang pertama.
 - Admin: `adminPage` dengan menu Ringkasan, Soal, Diskusi, Gambar, Bayar, dan tombol Kembali ke aplikasi. Halaman baru /app/admin/soal.
 - Klik: tabel `klik` (migrasi 0009), POST /klik/traktir dan /klik/qris; hanya jumlah per hari, tanpa identitas.
+
+## Ruang per peran, paket 4–5, penjelasan bergambar, video, ajakan traktir (sudah tayang)
+- Tiga ruang dengan menu, warna, dan pita nama sendiri (`src/ruang/`): anak (teal), orang tua `/app/ortu` (biru), guru `/app/guru` (ungu). Admin tetap terpisah. Pindah lewat `/app/ruang` (huruf di kanan atas). Ruang hanya urusan tampilan; hak akses tetap diperiksa server.
+- Guru: pesan undangan siap kirim, angka ringkas, daftar siswa bisa dibuka-tutup, halaman Panduan. Kode dari tautan guru diingat 1 jam walau orang tua belum masuk atau belum membuat profil anak.
+- Jarak antarbagian diseragamkan di `src/app/layout.ts`.
+- Soal: paket 4 dan 5 per mapel (120 butir, dibuat dengan `scripts/paket/buat.py`), 4 butir lama yang mirip diganti. Total 300. Status tetap DRAFT, belum ditelaah guru.
+- 16 penjelasan bergambar `/app/materi`; admin bisa mengunggah satu video per materi (MP4/WebM, 15 MB, disimpan di D1 karena R2 belum aktif). Migrasi `0010` sudah diterapkan.
+- Ajakan traktir: Dasbor, ruang orang tua, hasil tryout, akhir latihan; paling sering sekali per 3 hari, 30 hari setelah menekan Traktir.
+- Bukti: 50 tes lulus; uji browser 360/390/1280, terang dan gelap; unggah dan putar video di lokal. Situs asli dicek sebagai tamu saja. Belum diuji di HP sungguhan.

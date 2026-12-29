@@ -1,0 +1,16 @@
+"""Membuat seed/butir-baru.json. Jalankan: python3 scripts/paket/buat.py (dari akar repo)"""
+import json,re,collections,sys
+sys.dont_write_bytecode=True
+import mtk,bi
+out=[]
+for p in (mtk.m4,mtk.m5,bi.b4,bi.b5):
+    t=collections.Counter(x["tipe"] for x in p.b); assert t=={"PG":18,"PGK_MCMA":6,"PGK_KATEGORI":6},(p.id,t); assert len(p.b)==30
+    k=collections.Counter(x["kunci"] for x in p.b if x["tipe"]=="PG"); assert min(k.values())>=4 and len(k)==4,(p.id,k)
+    out+=p.b
+for (pk,j),(par,puisi) in bi.TEKS.items():
+    if puisi: continue
+    s=" ".join(par); w=len(s.split()); kal=[x for x in re.split(r'(?<=[.!?])["”]?\s+',s) if x]
+    r=w/len(kal); mx=max(kal,key=lambda x:len(x.split()))
+    print(pk,j,"kata",w,"kalimat",len(kal),"rata",round(r,1),"terpanjang",len(mx.split()),mx)
+for pk in ("bahasa-indonesia-4","bahasa-indonesia-5"): print(pk,sorted(collections.Counter(x["elemen"][:3] for x in out if x["paket"]==pk).items()))
+json.dump({"versi":1,"butir":out},open("seed/butir-baru.json","w"),ensure_ascii=False,indent=1); print(len(out))

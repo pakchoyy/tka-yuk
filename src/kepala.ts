@@ -8,7 +8,7 @@ export const merek = (href: string, label: string) => `<a class="brand" href="${
 const garis = (d: string) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
 // Diganti inisial pengguna oleh perantara di index.ts bila sesi masih berlaku.
 export const AKUN_TAMU = `<a class="hk" href="/masuk" aria-label="Masuk">${garis("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0")}<span>Masuk</span></a>`;
-export const akunMasuk = (nama: string, esc: (s: string) => string) => `<a class="hk" href="/app/profil" aria-label="Akun ${esc(nama)}"><b class="inisial" aria-hidden="true">${esc([...nama.trim()][0]?.toUpperCase() ?? "A")}</b></a>`;
+export const akunMasuk = (nama: string, esc: (s: string) => string) => `<a class="hk" href="/app/ruang" aria-label="Akun ${esc(nama)}, ganti ruang"><b class="inisial" aria-hidden="true">${esc([...nama.trim()][0]?.toUpperCase() ?? "A")}</b></a>`;
 export const KONTROL = `<div class="kontrol">${AKUN_TAMU}<button class="hk burger" type="button" aria-label="Buka menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">${garis("M4 7h16M4 12h16M4 17h16")}</button></div><noscript><style>.burger{display:none!important}</style></noscript>`;
 
 const baris = (ic: string, judul: string, ket: string, id = "") => `${garis(ic)}<span class="mt"><b>${judul}</b><small${id ? ` id="${id}"` : ""}>${ket}</small></span>`;
@@ -46,6 +46,11 @@ export const MENU_JS = `(() => {
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest('a[href="/traktir"],a[href="/img/qris.jpg"]');
     if (a && navigator.sendBeacon) navigator.sendBeacon("/klik/" + (a.hasAttribute("download") ? "qris" : "traktir"));
+  });
+  // Tombol salin (kode kelas dan pesan untuk orang tua).
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest && e.target.closest("[data-salin]"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.salin); b.textContent = "Tersalin"; } catch { b.textContent = "Belum bisa. Tekan lama teksnya untuk menyalin."; }
   });
   // Pintu admin tersembunyi: ketuk logo 5 kali berturut-turut. Server tetap memeriksa email admin.
   const logo = document.querySelector(".brand");

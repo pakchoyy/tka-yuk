@@ -7,7 +7,7 @@ import { PAKET, MAPEL } from "../src/latihan-paket.ts";
 
 export function bangunSeed() {
   const mapelDari = (id: string) => MAPEL.find((m) => m.pakets.some((p) => p.id === id))!.name;
-  return PAKET.flatMap((p) =>
+  return PAKET.filter((p) => /-[123]$/.test(p.id)).flatMap((p) =>
     p.qs.map((q, i) => {
       const [elemen, lvl] = q.tag.split("·").map((x) => x.trim());
       return {

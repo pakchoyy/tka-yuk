@@ -1,14 +1,15 @@
 // Rute guru dan penautan anak ke kelas.
 import type { Context, Hono } from "hono";
-import { getCookie } from "hono/cookie";
+import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { Env } from "../env";
 import { bacaSesi, csrfDari } from "../auth/sesi";
 import { bolehBaca, daftarAnak } from "../akun/repo";
-import { appPage } from "../app/layout";
+import { appPage, icon } from "../app/layout";
 import { MISI } from "../app/konten";
 import { JUDUL, KODE } from "../kampung/data";
 import { esc } from "../util";
-import { PAKET, butirUntuk, namaPaket, nilai } from "../tryout/inti";
+import { PAKET, namaPaket } from "../tryout/inti";
+import { lemah, tambahMateri, type PerMateri } from "../tryout/analisis";
 import { MAKS_ANGGOTA, MAKS_KELAS, buatKelas, gabung, hapusKelas, kelasAnak, kelasByKode, kelasGuru, kelasMilik, keluarKelas, laporan, rapikanKode } from "./repo";
 
 type C = Context<{ Bindings: Env }>;
@@ -34,10 +35,21 @@ export function pasangGuru(app: Hono<{ Bindings: Env }>) {
     if (!c.env.DB) return c.redirect("/app/profil", 302);
     const s = await siapa(c); if (!s) return c.redirect("/masuk?ke=guru", 302);
     const k = await kelasGuru(s.db, s.user.id);
+    const jumlah = new Map(((await s.db.prepare("SELECT m.class_id id, COUNT(*) n FROM memberships m JOIN classes c ON c.id = m.class_id JOIN learner_profiles l ON l.id = m.learner_id AND l.dihapus_pada IS NULL WHERE c.guru_id = ? GROUP BY m.class_id").bind(s.user.id).all()).results as Array<{ id: string; n: number }>).map((x) => [x.id, x.n]));
+    const buat = `<form method="post" action="/app/guru/kelas" class="${k.length ? "tform" : "card"}">${k.length ? "" : "<h2>1. Buat kelas</h2>"}<label for="nk">Nama kelas</label><input id="nk" name="nama" maxlength="40" required placeholder="Contoh: Kelas 6A" enterkeyhint="done" ${isian}>${hidden("csrf", s.csrf)}<button class="btn pri block" type="submit">Buat kelas</button></form>`;
     return c.html(layar("Kelas guru", `<h1>Kelas saya</h1>
-${k.length ? `<section class="card"><ul class="sw">${k.map((x) => `<li><div><b>${esc(x.nama)}</b><br><span class="muted small">Kode ${x.kode}</span></div><a class="btn" href="/app/guru/kelas/${x.id}">Buka</a></li>`).join("")}</ul></section>` : ""}
-${k.length < MAKS_KELAS ? `<form method="post" action="/app/guru/kelas" class="card"><h2>Buat kelas</h2><label for="nk"><b>Nama kelas</b></label><input id="nk" name="nama" maxlength="40" required ${isian}>${hidden("csrf", s.csrf)}<button class="btn pri block" type="submit">Buat kelas</button></form>` : `<p class="callout">Sudah ${MAKS_KELAS} kelas.</p>`}
-<a class="btn block" href="/app/profil">Kembali ke Profil</a>`));
+${k.length ? `<style>.dkelas{list-style:none;margin:0;display:grid;gap:12px}main .dkelas{padding:0}.dkelas a{display:flex;align-items:center;gap:12px;min-height:84px;padding:14px 16px;border-radius:22px;background:var(--surface);box-shadow:var(--sh);text-decoration:none}.dkelas a:active{transform:scale(.98)}.dkelas span{flex:1;min-width:0}.dkelas b{display:block;font-size:19px;line-height:1.3}.dkelas small{display:block;margin-top:2px;color:var(--mut);font-size:14.5px}</style><ul class="dkelas">${k.map((x) => `<li><a href="/app/guru/kelas/${x.id}"><span><b>${esc(x.nama)}</b><small>${jumlah.get(x.id) ?? 0} siswa · kode ${x.kode}</small></span>${icon("panah")}</a></li>`).join("")}</ul>${k.length < MAKS_KELAS ? `<details><summary>Buat kelas lain</summary><div style="padding:4px 16px 16px">${buat}</div></details>` : `<p class="callout">Sudah ${MAKS_KELAS} kelas.</p>`}`
+  : `<p>Tiga langkah untuk mulai:</p>${buat}<section class="card"><h2>2. Kirim kodenya ke orang tua</h2><p>Setelah kelas jadi, ada tombol untuk mengirim pesan lewat WhatsApp.</p></section><section class="card"><h2>3. Pantau hasil siswa</h2><p>Lihat skor tryout dan materi yang perlu diperdalam, per siswa dan sekelas.</p></section>`}`));
+  });
+  app.get("/app/guru/panduan", async (c) => {
+    if (!c.env.DB) return c.redirect("/app/profil", 302);
+    if (!(await siapa(c))) return c.redirect("/masuk?ke=guru", 302);
+    return c.html(layar("Panduan guru", `<h1>Panduan guru</h1>
+<section class="card"><h2>Siswa bergabung lewat orang tua</h2><p>Siswa tidak punya akun sendiri. Orang tua masuk, menulis nama panggilan anak, memasukkan kode kelas, lalu menyetujui.</p></section>
+<section class="card"><h2>Yang bisa Anda lihat</h2><p>Nama panggilan, misi yang selesai, dan skor tryout. Email dan data orang tua tidak terlihat.</p></section>
+<section class="card"><h2>Arti angkanya</h2><p>Skor memakai soal latihan buatan TKA Yuk, bukan soal resmi TKA. Materi dengan jawaban benar di bawah 60% masuk daftar yang perlu diperdalam.</p></section>
+<section class="card"><h2>Mau melihat soalnya?</h2><p>Buka ruang belajar. Tampilannya sama dengan yang dilihat siswa.</p><a class="btn block" href="/app/tryout">Lihat paket tryout</a><a class="btn block" href="/app/materi">Lihat penjelasan bergambar</a></section>
+<section class="card"><h2>Ada soal yang keliru?</h2><p>Laporkan supaya bisa diperbaiki.</p><a class="btn block" href="/app/diskusi?ruang=kendala">Lapor kendala</a></section>`));
   });
   app.post("/app/guru/kelas", async (c) => {
     const s = await tulis(c); if (!s) return tolak(c);
@@ -50,23 +62,25 @@ ${k.length < MAKS_KELAS ? `<form method="post" action="/app/guru/kelas" class="c
     const k = await kelasMilik(s.db, c.req.param("id"), s.user.id); if (!k) return c.text("Tidak ditemukan", 404);
     const l = await laporan(s.db, k.id);
     // Analisis materi: jumlahkan benar/total per materi dari semua tryout selesai; per anak dan sekelas.
-    const nm = (e: string) => e.replace(/^[A-Z]\.\d+\s+/, ""), kelas = new Map<string, { b: number; t: number }>(), perAnak = new Map<string, Map<string, { b: number; t: number }>>();
-    for (const t of l.tryout) {
-      let h; try { h = nilai(await butirUntuk(s.db, t.paket, t.mulai), JSON.parse(t.jawaban)); } catch { continue; }
-      const pa = perAnak.get(t.learner_id) ?? new Map(); perAnak.set(t.learner_id, pa);
-      for (const e of h.elemen) for (const m of [kelas, pa]) { const x = m.get(nm(e.elemen)) ?? { b: 0, t: 0 }; x.b += e.benar; x.t += e.total; m.set(nm(e.elemen), x); }
-    }
-    const lemah = (m: Map<string, { b: number; t: number }> | undefined, n: number) => [...(m ?? [])].filter(([, v]) => v.t && v.b / v.t < 0.6).sort((a, b) => a[1].b / a[1].t - b[1].b / b[1].t).slice(0, n);
+    const kelas: PerMateri = new Map(), perAnak = new Map<string, PerMateri>();
+    for (const t of l.tryout) { const pa = perAnak.get(t.learner_id) ?? new Map(); perAnak.set(t.learner_id, pa); await tambahMateri(s.db, t, kelas, pa); }
     const chip = ([e, v]: [string, { b: number; t: number }]) => `<li><span>${esc(e)}</span><em>${Math.round((100 * v.b) / v.t)}%</em></li>`;
-    const ANALISIS = `<style>.ulang{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.ulang li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--bad-bg);font-size:15px;line-height:1.3}.ulang em{font-style:normal;font-weight:800;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--surface)}</style><section class="card"><h2>Materi yang perlu diperdalam</h2>${lemah(kelas, 10).length ? `<p class="small muted">Gabungan tryout semua siswa. Persentase jawaban benar, mulai dari yang paling rendah.</p><ul class="ulang">${lemah(kelas, 10).map(chip).join("")}</ul>` : `<p class="muted">${l.tryout.length ? "Semua materi rata-rata 60% ke atas." : "Muncul setelah siswa menyelesaikan tryout."}</p>`}</section>`;
+    const GAYA_ULANG = `<style>.ulang{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.ulang li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--bad-bg);font-size:15px;line-height:1.3}.ulang em{font-style:normal;font-weight:800;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--surface)}main .ulang{padding:0}
+.kodek{text-align:center}.kodek .kd{margin-top:2px;font-size:clamp(28px,9vw,38px);line-height:1.2;font-weight:900;letter-spacing:.08em;color:var(--pri);user-select:all;-webkit-user-select:all}.gangka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gangka div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:14px 8px;border-radius:18px;background:var(--surface);box-shadow:var(--sh);text-align:center}.gangka dt{font-size:13px;line-height:1.3;font-weight:700;color:var(--mut)}.gangka dd{margin:0 0 2px;font-size:26px;line-height:1.15;font-weight:900}
+.dsiswa{display:grid;gap:10px}.siswa summary{min-height:66px;padding:10px 16px;gap:12px}.siswa summary b{display:block;font-size:17px;line-height:1.3}.siswa summary small{display:block;color:var(--mut);font-weight:600;font-size:14px}.sisi{display:grid;gap:14px;padding:4px 16px 16px}.sisi p{padding:0;margin:0 0 8px;color:inherit}</style>`, ANALISIS = `${GAYA_ULANG}<section class="card"><h2>Materi yang perlu diperdalam</h2>${lemah(kelas, 10).length ? `<p class="small muted">Gabungan tryout semua siswa. Persentase jawaban benar, mulai dari yang paling rendah.</p><ul class="ulang">${lemah(kelas, 10).map(chip).join("")}</ul>` : `<p class="muted">${l.tryout.length ? "Semua materi rata-rata 60% ke atas." : "Muncul setelah siswa menyelesaikan tryout."}</p>`}</section>`;
     const anak = l.anak.map((a) => {
-      const misi = l.misi.filter((m) => m.learner_id === a.id).map((m) => `<li>${esc(MISI.find((x) => x.kode === m.misi)?.judul ?? (m.misi === KODE ? JUDUL : m.misi))}: ${m.langkah === "selesai" ? `selesai${m.skor_cek === null ? "" : `, skor latihan ${m.skor_cek}`}` : "sedang dikerjakan"}</li>`);
-      const tryout = l.tryout.filter((t) => t.learner_id === a.id).slice(0, 6).map((t) => `<li>Tryout ${esc(PAKET.has(t.paket) ? namaPaket(t.paket) : t.paket)}: skor latihan ${t.skor}</li>`);
-      const lm = lemah(perAnak.get(a.id), 4);
-      return `<section class="card"><h2>${esc(a.nama_panggilan)}</h2>${misi.length || tryout.length ? `<ul>${misi.join("")}${tryout.join("")}</ul>` : `<p class="muted">Belum ada hasil.</p>`}${lm.length ? `<p class="small" style="margin:10px 0 0"><b>Perlu diperdalam</b></p><ul class="ulang">${lm.map(chip).join("")}</ul>` : ""}<form method="post" action="/app/guru/kelas/${k.id}/keluarkan">${hidden("csrf", s.csrf)}${hidden("anak", a.id)}<button class="btn" type="submit" aria-label="Keluarkan ${esc(a.nama_panggilan)}">Keluarkan</button></form></section>`;
+      const misi = l.misi.filter((m) => m.learner_id === a.id), ty = l.tryout.filter((t) => t.learner_id === a.id), lm = lemah(perAnak.get(a.id), 4);
+      const barisMisi = misi.map((m) => `<li>${esc(MISI.find((x) => x.kode === m.misi)?.judul ?? (m.misi === KODE ? JUDUL : m.misi))}: ${m.langkah === "selesai" ? `selesai${m.skor_cek === null ? "" : `, skor latihan ${m.skor_cek}`}` : "sedang dikerjakan"}</li>`);
+      const barisTy = ty.slice(0, 6).map((t) => `<li>Tryout ${esc(PAKET.has(t.paket) ? namaPaket(t.paket) : t.paket)}: skor latihan ${t.skor}</li>`);
+      return `<details class="siswa"><summary><span><b>${esc(a.nama_panggilan)}</b><small>${ty.length ? `${ty.length} tryout, skor terakhir ${ty[0].skor}` : misi.length ? `${misi.length} misi, belum tryout` : "Belum ada hasil"}</small></span></summary><div class="sisi">${barisMisi.length || barisTy.length ? `<ul>${barisTy.join("")}${barisMisi.join("")}</ul>` : `<p class="muted">Belum ada hasil.</p>`}${lm.length ? `<div><p><b>Perlu diperdalam</b></p><ul class="ulang">${lm.map(chip).join("")}</ul></div>` : ""}<form method="post" action="/app/guru/kelas/${k.id}/keluarkan">${hidden("csrf", s.csrf)}${hidden("anak", a.id)}<button class="btn block" type="submit" aria-label="Keluarkan ${esc(a.nama_panggilan)}">Keluarkan dari kelas</button></form></div></details>`;
     }).join("");
-    return c.html(layar(k.nama, `<h1>${esc(k.nama)}</h1><p class="callout">Kode kelas <b>${k.kode}</b>. Berikan ke orang tua; mereka memasukkannya lewat Profil → Masukkan kode kelas dari guru.</p><p>${l.anak.length} dari ${MAKS_ANGGOTA} anak.</p>${ANALISIS}${anak}
-<form method="post" action="/app/guru/kelas/${k.id}/hapus" class="card"><p>Menghapus kelas tidak menghapus profil atau hasil anak.</p>${hidden("csrf", s.csrf)}<button class="btn" type="submit">Hapus kelas</button></form><a class="btn block" href="/app/guru">Semua kelas</a>`));
+    const pesan = `Bapak/Ibu, silakan gabung kelas ${k.nama} di TKA Yuk.\n1. Buka ${new URL(c.req.url).origin}/app/kelas?kode=${k.kode}\n2. Masuk sebagai orang tua pakai akun Google\n3. Tulis nama panggilan anak, lalu setujui\nKode kelas: ${k.kode}`;
+    const skor = l.tryout.map((t) => t.skor), aktif = new Set([...l.tryout, ...l.misi].map((x) => x.learner_id)).size;
+    return c.html(layar(k.nama, `<h1>${esc(k.nama)}</h1>
+<section class="card kodek"><p>Kode kelas</p><p class="kd">${k.kode}</p><p class="small muted">Kirim ke orang tua siswa. Pesannya sudah berisi tautan dan langkahnya.</p><a class="btn pri block" href="https://wa.me/?text=${encodeURIComponent(pesan)}" target="_blank" rel="noopener">Kirim lewat WhatsApp</a><button class="btn block" type="button" data-salin="${esc(pesan)}">Salin pesan</button></section>
+<dl class="gangka"><div><dt>siswa bergabung</dt><dd>${l.anak.length}</dd></div><div><dt>sudah mengerjakan</dt><dd>${aktif}</dd></div><div><dt>rata-rata tryout</dt><dd>${skor.length ? Math.round(skor.reduce((x, y) => x + y, 0) / skor.length) : "–"}</dd></div></dl>
+${l.anak.length ? `${ANALISIS}<h2>Siswa</h2><div class="dsiswa">${anak}</div>` : `${GAYA_ULANG}<section class="card"><h2>Belum ada siswa</h2><p>Siswa muncul di sini setelah orang tuanya memasukkan kode dan setuju. Kelas ini menampung paling banyak ${MAKS_ANGGOTA} anak.</p></section>`}
+<details><summary>Hapus kelas ini</summary><form method="post" action="/app/guru/kelas/${k.id}/hapus" class="sisi"><p>Profil dan hasil belajar anak tidak ikut terhapus.</p>${hidden("csrf", s.csrf)}<button class="btn block" type="submit">Ya, hapus kelas</button></form></details><a class="btn block" href="/app/guru">Semua kelas</a>`));
   });
   app.post("/app/guru/kelas/:id/:aksi", async (c) => {
     const s = await tulis(c); if (!s) return tolak(c);
@@ -85,18 +99,22 @@ ${k.length < MAKS_KELAS ? `<form method="post" action="/app/guru/kelas" class="c
     return anak ? { ...s, anak } : null;
   }
   app.get("/app/kelas", async (c) => {
-    // Belum masuk: ke halaman masuk lalu kembali ke sini. Sudah masuk tapi belum memilih anak: ke Profil.
-    const s = await pilihan(c); if (!s) return c.redirect(c.env.DB && !(await siapa(c)) ? "/masuk?ke=kelas" : "/app/profil", 302);
-    const kode = rapikanKode(c.req.query("kode") ?? "");
+    // Belum masuk: ke halaman masuk lalu kembali ke sini. Sudah masuk tapi belum punya anak: ke ruang orang tua. Kode dari tautan guru diingat selama satu jam.
+    const s = await pilihan(c), kode = rapikanKode(c.req.query("kode") ?? getCookie(c, "kode") ?? "");
+    if (!s) {
+      if (kode) setCookie(c, "kode", kode, { path: "/app", maxAge: 3600, sameSite: "Lax", httpOnly: true, secure: new URL(c.req.url).protocol === "https:" });
+      return c.redirect(c.env.DB && !(await siapa(c)) ? "/masuk?ke=kelas" : "/app/ortu", 302);
+    }
+    if (getCookie(c, "kode")) deleteCookie(c, "kode", { path: "/app" });
     // Percobaan menebak kode dibatasi.
     const b = c.env.BATAS_MASUK;
     if (kode && b && !(await b.limit({ key: "kode:" + s.user.id })).success) return c.text("Terlalu banyak percobaan. Tunggu sebentar.", 429);
+    const lain = (await daftarAnak(s.db, s.user.id)).filter((a) => a.id !== s.anak.id);
     const calon = kode ? await kelasByKode(s.db, kode) : undefined;
     const ikut = await kelasAnak(s.db, s.anak.id), nama = esc(s.anak.nama_panggilan), sudah = calon && ikut.some((k) => k.id === calon.id);
-    return c.html(layar("Gabung kelas", `<h1>Kelas ${nama}</h1>
-${sudah ? `<p class="callout" role="status">${nama} sudah bergabung di kelas ${esc(calon!.nama)}.</p>` : ""}${calon && !sudah ? `<form method="post" action="/app/kelas/gabung" class="card"><h2>${esc(calon.nama)}</h2><p>Guru: ${esc(calon.guru)}</p><p>Guru kelas ini akan bisa melihat <b>nama panggilan, progres misi, dan skor tryout</b> ${nama}. Email dan data orang tua tidak terlihat.</p>${hidden("csrf", s.csrf)}${hidden("kode", calon.kode)}<button class="btn pri block" type="submit">Setuju dan gabung</button><a class="btn block" href="/app/kelas">Batal</a></form>` : `<form method="get" action="/app/kelas" class="card">${kode ? `<p class="callout" role="alert">Kode tidak ditemukan.</p>` : ""}<label for="kd"><b>Kode kelas dari guru</b></label><input id="kd" name="kode" maxlength="12" required autocomplete="off" autocapitalize="characters" ${isian}><button class="btn pri block" type="submit">Cari kelas</button></form>`}
-${ikut.length ? `<section class="card"><h2>Sudah bergabung</h2><ul class="sw">${ikut.map((k) => `<li><div><b>${esc(k.nama)}</b><br><span class="muted small">Guru: ${esc(k.guru)}</span></div><form method="post" action="/app/kelas/keluar">${hidden("csrf", s.csrf)}${hidden("kelas", k.id)}<button class="btn" type="submit" aria-label="Keluar dari ${esc(k.nama)}">Keluar</button></form></li>`).join("")}</ul></section>` : ""}
-<a class="btn block" href="/app/profil">Kembali ke Profil</a>`));
+    return c.html(layar("Gabung kelas", `<h1>Kelas ${nama}</h1>${lain.length ? `<div class="row">${lain.map((a) => `<form method="post" action="/app/anak/${esc(a.id)}/pakai">${hidden("csrf", s.csrf)}${hidden("ke", "kelas")}<button class="btn" type="submit">Ganti ke ${esc(a.nama_panggilan)}</button></form>`).join("")}</div>` : ""}<p>Dapat kode dari guru? Masukkan di sini supaya guru bisa memantau hasil belajar ${nama}.</p>
+${sudah ? `<p class="callout" role="status">${nama} sudah bergabung di kelas ${esc(calon!.nama)}.</p>` : ""}${calon && !sudah ? `<form method="post" action="/app/kelas/gabung" class="card"><h2>${esc(calon.nama)}</h2><p>Guru: ${esc(calon.guru)}</p><p>Guru kelas ini akan bisa melihat <b>nama panggilan, progres misi, dan skor tryout</b> ${nama}. Email dan data orang tua tidak terlihat.</p>${hidden("csrf", s.csrf)}${hidden("kode", calon.kode)}<button class="btn pri block" type="submit">Setuju dan gabung</button><a class="btn block" href="/app/ortu">Batal</a></form>` : `<form method="get" action="/app/kelas" class="card">${kode ? `<p class="callout" role="alert">Kode tidak ditemukan.</p>` : ""}<label for="kd"><b>Kode kelas dari guru</b></label><input id="kd" name="kode" maxlength="12" required autocomplete="off" autocapitalize="characters" ${isian}><button class="btn pri block" type="submit">Cari kelas</button></form>`}
+${ikut.length ? `<section class="card"><h2>Sudah bergabung</h2><ul class="sw">${ikut.map((k) => `<li><div><b>${esc(k.nama)}</b><br><span class="muted small">Guru: ${esc(k.guru)}</span></div><form method="post" action="/app/kelas/keluar">${hidden("csrf", s.csrf)}${hidden("kelas", k.id)}<button class="btn" type="submit" aria-label="Keluar dari ${esc(k.nama)}">Keluar</button></form></li>`).join("")}</ul></section>` : ""}`));
   });
   app.post("/app/kelas/:aksi", async (c) => {
     const s = await tulis(c); if (!s) return tolak(c);

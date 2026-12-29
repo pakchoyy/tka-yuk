@@ -687,17 +687,17 @@
    "tipe": "PG",
    "elemen": "Data",
    "level": 1,
-   "stimulus": "<p>Piktogram berikut menunjukkan banyak roti yang terjual di toko Bu Sari selama lima hari.</p><figure class=\"lt-fig\"><figcaption>Roti terjual di toko Bu Sari</figcaption><svg viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Piktogram: Senin 4 simbol, Selasa 2 setengah simbol, Rabu 5 simbol, Kamis 3 setengah simbol, Jumat 3 simbol; 1 simbol = 10 roti\"><line x1=\"0\" y1=\"37\" x2=\"360\" y2=\"37\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"26\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Senin</text><circle cx=\"98\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"128\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"158\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"188\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><line x1=\"0\" y1=\"69\" x2=\"360\" y2=\"69\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"58\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Selasa</text><circle cx=\"98\" cy=\"54\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"128\" cy=\"54\" r=\"11\" fill=\"#F59E0B\"/><path d=\"M 158 43 A 11 11 0 0 0 158 65 Z\" fill=\"#F59E0B\"/><line x1=\"0\" y1=\"101\" x2=\"360\" y2=\"101\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"90\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Rabu</text><circle cx=\"98\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"128\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"158\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"188\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"218\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><line x1=\"0\" y1=\"133\" x2=\"360\" y2=\"133\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"122\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Kamis</text><circle cx=\"98\" cy=\"118\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"128\" cy=\"118\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"158\" cy=\"118\" r=\"11\" fill=\"#F59E0B\"/><path d=\"M 188 107 A 11 11 0 0 0 188 129 Z\" fill=\"#F59E0B\"/><line x1=\"0\" y1=\"165\" x2=\"360\" y2=\"165\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"154\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Jumat</text><circle cx=\"98\" cy=\"150\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"128\" cy=\"150\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"158\" cy=\"150\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"20\" cy=\"186\" r=\"8\" fill=\"#F59E0B\"/><text x=\"34\" y=\"190\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">= 10 roti</text><path d=\"M 150 178 A 8 8 0 0 0 150 194 Z\" fill=\"#F59E0B\"/><text x=\"160\" y=\"190\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">= 5 roti</text></svg></figure>",
-   "pertanyaan": "Banyak roti yang terjual pada hari Selasa adalah … roti.",
+   "stimulus": "<p>Piktogram berikut menunjukkan banyak balon yang terjual di kios Pak Surya selama lima hari.</p><figure class=\"lt-fig\"><figcaption>Balon yang terjual di kios Pak Surya</figcaption><svg viewBox=\"0 0 360 202\" role=\"img\" aria-label=\"Piktogram: Senin 4 setengah simbol, Selasa 3 simbol, Rabu 5 simbol, Kamis 2 simbol, Jumat 3 setengah simbol; 1 simbol = 6 balon\"><text x=\"8\" y=\"26\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Senin</text><circle cx=\"108\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"138\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"168\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"198\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><path d=\"M 228 11 A 11 11 0 0 0 228 33 Z\" fill=\"#F59E0B\"/><line x1=\"0\" x2=\"360\" y1=\"37\" y2=\"37\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"58\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Selasa</text><circle cx=\"108\" cy=\"54\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"138\" cy=\"54\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"168\" cy=\"54\" r=\"11\" fill=\"#F59E0B\"/><line x1=\"0\" x2=\"360\" y1=\"69\" y2=\"69\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"90\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Rabu</text><circle cx=\"108\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"138\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"168\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"198\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"228\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><line x1=\"0\" x2=\"360\" y1=\"101\" y2=\"101\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"122\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Kamis</text><circle cx=\"108\" cy=\"118\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"138\" cy=\"118\" r=\"11\" fill=\"#F59E0B\"/><line x1=\"0\" x2=\"360\" y1=\"133\" y2=\"133\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"154\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Jumat</text><circle cx=\"108\" cy=\"150\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"138\" cy=\"150\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"168\" cy=\"150\" r=\"11\" fill=\"#F59E0B\"/><path d=\"M 198 139 A 11 11 0 0 0 198 161 Z\" fill=\"#F59E0B\"/><line x1=\"0\" x2=\"360\" y1=\"165\" y2=\"165\" stroke=\"currentColor\" stroke-opacity=\".15\"/><circle cx=\"20\" cy=\"186\" r=\"8\" fill=\"#F59E0B\"/><text x=\"34\" y=\"190\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">= 6 balon</text><path d=\"M 190 178 A 8 8 0 0 0 190 194 Z\" fill=\"#F59E0B\"/><text x=\"200\" y=\"190\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">= 3 balon</text></svg></figure>",
+   "pertanyaan": "Banyak balon yang terjual pada hari Senin adalah … balon.",
    "pilihan": [
-    "25",
-    "20",
+    "27",
+    "24",
     "30",
-    "35"
+    "4,5"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Selasa ada 2 simbol utuh dan 1 setengah simbol. 2 × 10 + 5 = 25 roti.\n20 salah karena setengah simbol tidak dihitung; 30 salah karena setengah simbol dihitung utuh.\n**Trik:** baca keterangan dulu: ½ simbol = ½ nilai.",
+   "pembahasan": "Hari Senin mempunyai 4 simbol utuh dan 1 setengah simbol: 4 × 6 + 3 = 27 balon.\n24 salah karena setengah simbol tidak dihitung. 4,5 adalah banyak simbolnya.\n**Trik:** baca nilai satu simbol dulu; setengah simbol berarti setengah nilainya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -711,14 +711,14 @@
    "tipe": "PGK_MCMA",
    "elemen": "Data",
    "level": 2,
-   "stimulus": "<p>Piktogram berikut menunjukkan banyak roti yang terjual di toko Bu Sari selama lima hari.</p><figure class=\"lt-fig\"><figcaption>Roti terjual di toko Bu Sari</figcaption><svg viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Piktogram: Senin 4 simbol, Selasa 2 setengah simbol, Rabu 5 simbol, Kamis 3 setengah simbol, Jumat 3 simbol; 1 simbol = 10 roti\"><line x1=\"0\" y1=\"37\" x2=\"360\" y2=\"37\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"26\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Senin</text><circle cx=\"98\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"128\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"158\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"188\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><line x1=\"0\" y1=\"69\" x2=\"360\" y2=\"69\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"58\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Selasa</text><circle cx=\"98\" cy=\"54\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"128\" cy=\"54\" r=\"11\" fill=\"#F59E0B\"/><path d=\"M 158 43 A 11 11 0 0 0 158 65 Z\" fill=\"#F59E0B\"/><line x1=\"0\" y1=\"101\" x2=\"360\" y2=\"101\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"90\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Rabu</text><circle cx=\"98\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"128\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"158\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"188\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"218\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><line x1=\"0\" y1=\"133\" x2=\"360\" y2=\"133\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"122\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Kamis</text><circle cx=\"98\" cy=\"118\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"128\" cy=\"118\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"158\" cy=\"118\" r=\"11\" fill=\"#F59E0B\"/><path d=\"M 188 107 A 11 11 0 0 0 188 129 Z\" fill=\"#F59E0B\"/><line x1=\"0\" y1=\"165\" x2=\"360\" y2=\"165\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"154\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Jumat</text><circle cx=\"98\" cy=\"150\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"128\" cy=\"150\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"158\" cy=\"150\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"20\" cy=\"186\" r=\"8\" fill=\"#F59E0B\"/><text x=\"34\" y=\"190\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">= 10 roti</text><path d=\"M 150 178 A 8 8 0 0 0 150 194 Z\" fill=\"#F59E0B\"/><text x=\"160\" y=\"190\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">= 5 roti</text></svg></figure>",
+   "stimulus": "<p>Piktogram berikut menunjukkan banyak balon yang terjual di kios Pak Surya selama lima hari.</p><figure class=\"lt-fig\"><figcaption>Balon yang terjual di kios Pak Surya</figcaption><svg viewBox=\"0 0 360 202\" role=\"img\" aria-label=\"Piktogram: Senin 4 setengah simbol, Selasa 3 simbol, Rabu 5 simbol, Kamis 2 simbol, Jumat 3 setengah simbol; 1 simbol = 6 balon\"><text x=\"8\" y=\"26\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Senin</text><circle cx=\"108\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"138\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"168\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"198\" cy=\"22\" r=\"11\" fill=\"#F59E0B\"/><path d=\"M 228 11 A 11 11 0 0 0 228 33 Z\" fill=\"#F59E0B\"/><line x1=\"0\" x2=\"360\" y1=\"37\" y2=\"37\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"58\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Selasa</text><circle cx=\"108\" cy=\"54\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"138\" cy=\"54\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"168\" cy=\"54\" r=\"11\" fill=\"#F59E0B\"/><line x1=\"0\" x2=\"360\" y1=\"69\" y2=\"69\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"90\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Rabu</text><circle cx=\"108\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"138\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"168\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"198\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"228\" cy=\"86\" r=\"11\" fill=\"#F59E0B\"/><line x1=\"0\" x2=\"360\" y1=\"101\" y2=\"101\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"122\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Kamis</text><circle cx=\"108\" cy=\"118\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"138\" cy=\"118\" r=\"11\" fill=\"#F59E0B\"/><line x1=\"0\" x2=\"360\" y1=\"133\" y2=\"133\" stroke=\"currentColor\" stroke-opacity=\".15\"/><text x=\"8\" y=\"154\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">Jumat</text><circle cx=\"108\" cy=\"150\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"138\" cy=\"150\" r=\"11\" fill=\"#F59E0B\"/><circle cx=\"168\" cy=\"150\" r=\"11\" fill=\"#F59E0B\"/><path d=\"M 198 139 A 11 11 0 0 0 198 161 Z\" fill=\"#F59E0B\"/><line x1=\"0\" x2=\"360\" y1=\"165\" y2=\"165\" stroke=\"currentColor\" stroke-opacity=\".15\"/><circle cx=\"20\" cy=\"186\" r=\"8\" fill=\"#F59E0B\"/><text x=\"34\" y=\"190\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">= 6 balon</text><path d=\"M 190 178 A 8 8 0 0 0 190 194 Z\" fill=\"#F59E0B\"/><text x=\"200\" y=\"190\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\">= 3 balon</text></svg></figure>",
    "pertanyaan": "Pilih **semua** pernyataan yang benar berdasarkan piktogram!",
    "pilihan": [
-    "Jumlah roti yang terjual selama lima hari 180 roti.",
-    "Roti terjual hari Rabu dua kali roti terjual hari Selasa.",
-    "Roti terjual Senin dan Selasa sama banyak dengan roti terjual Rabu dan Jumat.",
-    "Jika harga satu roti Rp3.000, uang hasil penjualan hari Jumat Rp90.000.",
-    "Roti terjual hari Kamis digambarkan dengan 3 simbol utuh."
+    "Jumlah balon yang terjual selama lima hari 108 balon.",
+    "Balon terjual paling sedikit pada hari Kamis.",
+    "Balon terjual hari Rabu dua kali balon terjual hari Selasa.",
+    "Selisih balon terjual hari Senin dan Jumat 6 balon.",
+    "Jika harga satu balon Rp5.000, uang penjualan hari Selasa Rp80.000."
    ],
    "label": null,
    "kunci": [
@@ -726,7 +726,7 @@
     1,
     3
    ],
-   "pembahasan": "Senin 40, Selasa 25, Rabu 50, Kamis 35, Jumat 30. Jumlah = 180 (benar). 50 = 2 × 25 (benar). Senin + Selasa = 65, Rabu + Jumat = 80, tidak sama (salah). 30 × Rp3.000 = Rp90.000 (benar). Kamis 3 simbol utuh dan setengah simbol (salah).\n**Trik:** ubah setiap baris piktogram menjadi angka sekali saja, lalu cek semua pilihan.",
+   "pembahasan": "Senin 27, Selasa 18, Rabu 30, Kamis 12, Jumat 21. Jumlahnya 108 (benar). Paling sedikit Kamis, 12 balon (benar). Dua kali 18 adalah 36, bukan 30 (salah). 27 − 21 = 6 (benar). 18 × Rp5.000 = Rp90.000, bukan Rp80.000 (salah).\n**Trik:** ubah semua simbol menjadi angka dulu.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1702,21 +1702,21 @@
    "elemen": "Bilangan",
    "level": 2,
    "stimulus": null,
-   "pertanyaan": "Petugas kebun binatang membagikan 42 pisang dan 56 wortel ke beberapa kandang sama banyak, sebanyak-banyaknya, tanpa sisa.\nPilih **semua** pernyataan yang benar!",
+   "pertanyaan": "Penjaga kebun binatang akan menata 36 bangku menjadi beberapa baris. Setiap baris berisi bangku sama banyak dan tidak ada sisa.\nPilih **semua** banyak baris yang mungkin!",
    "pilihan": [
-    "Banyak kandang paling banyak 14.",
-    "Setiap kandang mendapat 3 pisang.",
-    "Setiap kandang mendapat 5 wortel.",
-    "Jika hanya 7 kandang, setiap kandang mendapat 8 wortel.",
-    "Jika hanya 7 kandang, setiap kandang mendapat 7 pisang."
+    "4 baris",
+    "8 baris",
+    "9 baris",
+    "12 baris",
+    "10 baris"
    ],
    "label": null,
    "kunci": [
     0,
-    1,
+    2,
     3
    ],
-   "pembahasan": "\"Sama banyak, sebanyak-banyaknya\" = FPB. FPB(42, 56) = 14 kandang (benar).\n42 : 14 = 3 pisang (benar). 56 : 14 = 4 wortel, bukan 5 (salah).\n56 : 7 = 8 wortel (benar). 42 : 7 = 6 pisang, bukan 7 (salah).\n**Trik:** nilai setiap pilihan sebagai soal benar/salah sendiri.",
+   "pembahasan": "Banyak baris harus faktor dari 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. Jadi 4, 9, dan 12 mungkin. 36 : 8 dan 36 : 10 masih bersisa.\n**Trik:** faktor selalu berpasangan, misalnya 4 × 9 = 36.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2058,16 +2058,16 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 1,
    "stimulus": null,
-   "pertanyaan": "Ibu membeli 2,5 kg tepung dan 750 g gula. Berat belanjaan Ibu seluruhnya … g.",
+   "pertanyaan": "Berat seekor gajah 3,2 ton dan berat seekor badak 18 kuintal. Selisih berat keduanya adalah … kg.",
    "pilihan": [
-    "1.000",
-    "2.575",
-    "32.500",
-    "3.250"
+    "140",
+    "302",
+    "3.182",
+    "1.400"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "2,5 kg = 2.500 g. 2.500 + 750 = 3.250 g.\n2.575 terjadi jika 2,5 kg dianggap 2.500 lalu 75 g (salah baca).\n**Trik:** samakan satuan dulu; kg → g dikali 1.000.",
+   "pembahasan": "3,2 ton = 3.200 kg dan 18 kuintal = 1.800 kg. Selisihnya 3.200 − 1.800 = 1.400 kg.\n3.182 salah karena 18 kuintal dianggap 18 kg.\n**Trik:** 1 ton = 1.000 kg dan 1 kuintal = 100 kg.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,

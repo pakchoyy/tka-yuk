@@ -3,13 +3,20 @@ import type { Context, Hono } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { Env } from "../env";
 import { bacaSesi, buatSesi, cabutSemua, cabutSesi, csrfDari, idBaru, upsertPengguna, type Pengguna } from "../auth/sesi";
-import { bersihkanProfilTerhapus, buatAnak, bolehBaca, daftarAnak, hapusAnak, periksaKiriman, simpanKiriman } from "./repo";
+import { bersihkanProfilTerhapus, buatAnak, bolehBaca, daftarAnak, hapusAnak, periksaKiriman, progresAnak, simpanKiriman } from "./repo";
 import { adalahAdmin } from "../admin/rute";
 import { mulaiGoogle, selesaiGoogle } from "../auth/google";
 import { layarGoogleGagal, layarGoogleBelum, layarImpor, layarMasuk, layarProfil } from "./layar";
 import { COOKIE_BUKU, bacaBuku } from "../app/buku";
 import { hapusTamu, tryoutTamuSelesai } from "../tryout/tamu";
 import { MASA_SESI } from "../auth/sesi";
+import { LOKASI } from "../app/data";
+import { PAKET, namaPaket, riwayat } from "../tryout/inti";
+import { tambahMateri, type PerMateri } from "../tryout/analisis";
+import { adaRuang, layarRuang } from "../ruang/kulit";
+import { layarOrtu, type RingkasAnak } from "../ruang/ortu";
+
+const PESAN: Record<string, string> = { penuh: "Sudah 5 profil. Hapus satu untuk menambah.", nama: "Nama panggilan belum sesuai (1 sampai 30 huruf).", impor: "Hasil belajar berhasil dipindahkan." };
 
 type C = Context<{ Bindings: Env }>;
 const COOKIE_SESI = "sesi";
@@ -32,8 +39,8 @@ const tanpaDb = (c: C) => c.text("Akun belum diaktifkan", 503);
 const ke = (c: C, url: string) => c.redirect(url, 302);
 
 // Tujuan setelah masuk: daftar tetap, jadi tidak bisa dipakai mengalihkan ke situs lain.
-const TUJUAN: Record<string, string> = { ortu: "/app/profil", guru: "/app/guru", kelas: "/app/kelas", admin: "/app/admin", diskusi: "/app/diskusi", kendala: "/app/diskusi?ruang=kendala", paket: "/app/paket", peta: "/app/peta" };
-const tujuan = (k: string | undefined) => (k && Object.hasOwn(TUJUAN, k) ? TUJUAN[k] : "/app/profil");
+const TUJUAN: Record<string, string> = { ortu: "/app/ortu", guru: "/app/guru", kelas: "/app/kelas", admin: "/app/admin", diskusi: "/app/diskusi", kendala: "/app/diskusi?ruang=kendala", paket: "/app/paket", peta: "/app/peta" };
+const tujuan = (k: string | undefined) => (k && Object.hasOwn(TUJUAN, k) ? TUJUAN[k] : "/app/ruang");
 const setelahMasuk = (c: C) => { const t = tujuan(getCookie(c, "ke")); deleteCookie(c, "ke", { path: "/" }); return t; };
 async function masukkan(c: C, userId: string, now: number) {
   const token = await buatSesi(c.env.DB!, userId, c.req.header("user-agent") ?? "", now);
@@ -105,7 +112,24 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     const tema = temaCookie(c), gelap = getCookie(c, "mode") === "gelap"; const tamu = bacaBuku(getCookie(c, COOKIE_BUKU)).length + (c.env.DB ? (await tryoutTamuSelesai(c)).length : 0);
     if (!c.env.DB) return c.html(layarProfil({ dbAktif: false, devLogin: false, pengguna: null, anak: [], csrf: "", tema, gelap, adaCatatanTamu: tamu }));
     const m = await muat(c);
-    return c.html(layarProfil({ dbAktif: true, devLogin: c.env.DEV_LOGIN === "1", pengguna: m.user, anak: m.user ? await daftarAnak(m.db, m.user.id) : [], csrf: m.csrf, dipakai: anakDipakai(c), admin: !!m.user && adalahAdmin(c.env, m.user.email), tema, gelap, adaCatatanTamu: tamu, pesan: c.req.query("p") === "penuh" ? "Sudah 5 profil. Hapus satu untuk menambah." : c.req.query("p") === "nama" ? "Nama panggilan belum sesuai (1 sampai 30 huruf)." : c.req.query("p") === "impor" ? "Hasil belajar berhasil dipindahkan." : undefined }));
+    return c.html(layarProfil({ dbAktif: true, devLogin: c.env.DEV_LOGIN === "1", pengguna: m.user, anak: m.user ? await daftarAnak(m.db, m.user.id) : [], csrf: m.csrf, ruang: adaRuang(getCookie(c, "ruang")) ?? "ortu", dipakai: anakDipakai(c), admin: !!m.user && adalahAdmin(c.env, m.user.email), tema, gelap, adaCatatanTamu: tamu }));
+  });
+  app.get("/app/ruang", async (c) => {
+    if (!c.env.DB) return ke(c, "/app");
+    const m = await muat(c); if (!m.user) return ke(c, "/masuk");
+    return c.html(layarRuang(adaRuang(getCookie(c, "ruang")), adalahAdmin(c.env, m.user.email), m.user.nama));
+  });
+  app.get("/app/ortu", async (c) => {
+    if (!c.env.DB) return ke(c, "/app/profil");
+    const m = await muat(c); if (!m.user) return ke(c, "/masuk?ke=ortu");
+    const kode = LOKASI.filter((l) => l.kode).map((l) => l.kode!);
+    const anak: RingkasAnak[] = await Promise.all((await daftarAnak(m.db, m.user.id)).map(async (a) => {
+      const [misi, r] = await Promise.all([progresAnak(m.db, a.id), riwayat(m.db, a.id)]), sel = r.filter((x) => x.skor !== null), materi: PerMateri = new Map();
+      for (const t of sel.slice(0, 10)) await tambahMateri(m.db, t, materi);
+      return { ...a, misi: misi.filter((x) => x.langkah === "selesai" && kode.includes(x.misi)).length, totalMisi: kode.length, tryout: sel.length, akhir: sel[0]?.skor ?? null, akhirNama: sel[0] && PAKET.has(sel[0].paket) ? namaPaket(sel[0].paket) : "", tinggi: sel.length ? Math.max(...sel.map((x) => x.skor!)) : null, materi };
+    }));
+    const p = c.req.query("p") ?? "";
+    return c.html(layarOrtu({ nama: m.user.nama, anak, csrf: m.csrf, tamu: bacaBuku(getCookie(c, COOKIE_BUKU)).length + (await tryoutTamuSelesai(c)).length, pesan: Object.hasOwn(PESAN, p) ? PESAN[p] : "" }));
   });
   app.post("/app/anak", async (c) => {
     if (!c.env.DB) return tanpaDb(c);
@@ -113,7 +137,7 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     if (!asalSama(c) || !m.user || f.csrf !== m.csrf) return c.text("Ditolak", 403);
     const r = await buatAnak(m.db, m.user.id, String(f.nama ?? ""), String(f.avatar ?? "a1"), Date.now());
     if (r.ok && !(await bolehBaca(m.db, m.user.id, anakDipakai(c)))) pakaiAnak(c, r.id);
-    return ke(c, r.ok ? "/app/profil" : `/app/profil?p=${r.alasan}`);
+    return ke(c, r.ok ? (getCookie(c, "kode") ? "/app/kelas" : "/app/ortu") : `/app/ortu?p=${r.alasan}`);
   });
   app.post("/app/anak/:id/hapus", async (c) => {
     if (!c.env.DB) return tanpaDb(c);
@@ -122,7 +146,7 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     const id = c.req.param("id") ?? "";
     if (!(await hapusAnak(m.db, m.user.id, id, Date.now()))) return c.text("Tidak ditemukan", 404);
     if (anakDipakai(c) === id) deleteCookie(c, COOKIE_ANAK, { path: "/" });
-    return ke(c, "/app/profil");
+    return ke(c, "/app/ortu");
   });
   app.post("/app/anak/:id/pakai", async (c) => {
     if (!c.env.DB) return tanpaDb(c);
@@ -131,7 +155,7 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     const id = c.req.param("id") ?? "";
     if (!(await bolehBaca(m.db, m.user.id, id))) return c.text("Tidak ditemukan", 404);
     pakaiAnak(c, id);
-    return ke(c, "/app/profil");
+    return ke(c, f.ke === "belajar" ? "/app" : f.ke === "kelas" ? "/app/kelas" : "/app/profil");
   });
   // Data yang dibutuhkan skrip sinkron sebelum mengirim.
   app.get("/app/sinkron", async (c) => {
@@ -157,13 +181,13 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
     if (!c.env.DB) return tanpaDb(c);
     const m = await muat(c); const n = bacaBuku(getCookie(c, COOKIE_BUKU)).length, t = (await tryoutTamuSelesai(c)).length;
     if (!m.user) return ke(c, "/masuk"); const anak = await daftarAnak(m.db, m.user.id);
-    return (n || t) && anak.length ? c.html(layarImpor(anak, n, t, m.csrf)) : ke(c, "/app/profil");
+    return (n || t) && anak.length ? c.html(layarImpor(anak, n, t, m.csrf)) : ke(c, "/app/ortu");
   });
   app.post("/app/impor-tamu", async (c) => {
     if (!c.env.DB) return tanpaDb(c);
     const m = await muat(c); const f = await c.req.parseBody();
     if (!asalSama(c) || !m.user || f.csrf !== m.csrf) return c.text("Ditolak", 403);
-    const anak = String(f.anak ?? ""); if (f.aksi !== "pindahkan" || !(await bolehBaca(m.db, m.user.id, anak))) return ke(c, "/app/profil");
+    const anak = String(f.anak ?? ""); if (f.aksi !== "pindahkan" || !(await bolehBaca(m.db, m.user.id, anak))) return ke(c, "/app/ortu");
     const buku = bacaBuku(getCookie(c, COOKIE_BUKU)), tryout = await tryoutTamuSelesai(c);
     if (buku.length) {
       const p = periksaKiriman({ catatan: buku.map((e) => ({ k: e.k, j: e.j, i: e.i, v: e.v, m: e.m, t: e.t })) }, Date.now());
@@ -177,7 +201,7 @@ export function pasangAkun(app: Hono<{ Bindings: Env }>) {
       hapusTamu(c, t.paket);
     }
     await m.db.prepare("INSERT INTO audit_logs (id, user_id, aksi, detail, waktu) VALUES (?, ?, 'impor_tamu', ?, ?)").bind(idBaru(), m.user.id, `${buku.length} catatan, ${masuk} tryout`, Date.now()).all();
-    return ke(c, "/app/profil?p=impor");
+    return ke(c, "/app/ortu?p=impor");
   });
 }
 export { bersihkanProfilTerhapus };

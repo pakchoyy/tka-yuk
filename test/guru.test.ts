@@ -16,7 +16,7 @@ test("guru: kelas, gabung dengan persetujuan wali, laporan tanpa data wali, akse
     return { ck, csrf };
   };
   assert.equal((await r("/app/guru")).headers.get("location"), "/masuk?ke=guru");
-  for (const [k, u] of [["diskusi", "/app/diskusi"], ["paket", "/app/paket"], ["https://jahat.example", "/app/profil"], ["constructor", "/app/profil"]]) {
+  for (const [k, u] of [["diskusi", "/app/diskusi"], ["paket", "/app/paket"], ["ortu", "/app/ortu"], ["https://jahat.example", "/app/ruang"], ["constructor", "/app/ruang"]]) {
     const x = await r(`/masuk?ke=${k}`), ck = x.headers.getSetCookie().find((c) => c.startsWith("ke="))!.split(";")[0];
     const y = await app.request(HOST + "/auth/dev", { method: "POST", headers: { cookie: ck, origin: HOST, "content-type": "application/x-www-form-urlencoded" }, body: "nama=Uji" }, env);
     assert.equal(y.headers.get("location"), u, k);
@@ -25,7 +25,7 @@ test("guru: kelas, gabung dengan persetujuan wali, laporan tanpa data wali, akse
   const ke = kuki(await r("/masuk?ke=guru"), "ke");
   const dev = await r("/auth/dev", ke, { nama: "Pak Guru" });
   assert.equal(dev.headers.get("location"), "/app/guru", "guru kembali ke halaman kelas");
-  assert.equal((await r("/masuk", kuki(dev, "sesi"))).headers.get("location"), "/app/profil", "sudah masuk tidak ditanya lagi");
+  assert.equal((await r("/masuk", kuki(dev, "sesi"))).headers.get("location"), "/app/ruang", "sudah masuk tidak ditanya lagi");
   const guru = await masuk("Pak Guru"), lain = await masuk("Guru Lain"), wali = await masuk("Wali Rahasia", "Dika");
   await r("/app/guru/kelas", guru.ck, { csrf: guru.csrf, nama: "6A" });
   const k = { ...(raw.prepare("SELECT id, kode FROM classes").get() as { id: string; kode: string }) };
@@ -42,4 +42,31 @@ test("guru: kelas, gabung dengan persetujuan wali, laporan tanpa data wali, akse
   assert.equal((await r("/app/kelas/gabung", wali.ck, { csrf: "salah", kode: k.kode })).status, 403);
   await r("/app/kelas/keluar", wali.ck, { csrf: wali.csrf, kelas: k.id });
   assert.ok(!(await isi()).includes("Dika"), "wali bisa keluar");
+});
+
+test("ruang: tiap peran punya menu sendiri, bisa diganti, dan kode kelas diingat sampai anak dibuat", async () => {
+  const { d1, raw } = fakeTkaDb();
+  const env = { DB: d1, DEV_LOGIN: "1", SITE_URL: "https://tka-yuk.web.id", ADMIN_EMAILS: "lain@example.invalid" };
+  const r = (path: string, cookie = "", form?: Record<string, string>) => app.request(HOST + path, { method: form ? "POST" : "GET", headers: { cookie, ...(form ? { origin: HOST, "content-type": "application/x-www-form-urlencoded" } : {}) }, body: form && new URLSearchParams(form).toString() }, env);
+  const kuki = (x: Response, n: string) => x.headers.getSetCookie().find((c) => c.startsWith(n + "="))?.split(";")[0] ?? "";
+  const menu = (h: string) => [...h.match(/<nav class="tabs[\s\S]*?<\/nav>/)![0].matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]).join(",");
+  const ck = kuki(await r("/auth/dev", "", { nama: "Bu Sari" }), "sesi"), t = async (p: string, c = ck) => (await r(p, c)).text();
+  assert.equal(menu(await t("/app/ortu")), "Anak saya,Kelas,Tanya,Akun");
+  assert.equal(menu(await t("/app/guru")), "Kelas saya,Panduan,Tanya,Akun");
+  assert.equal(menu(await t("/app")), "Dasbor,Petualangan,Latihan,Tryout,Profil");
+  assert.equal(kuki(await r("/app/guru", ck), "ruang"), "ruang=guru");
+  assert.ok((await t("/app/profil", ck + "; ruang=guru")).includes("<b>Ruang guru</b>"));
+  assert.ok((await t("/app/profil", ck + "; ruang=ortu")).includes("<b>Ruang orang tua</b>"));
+  const anak = await t("/app/profil", ck + "; ruang=anak"); assert.ok(!anak.includes('action="/keluar"') && anak.includes("Ruang orang tua"), "keluar akun tidak di ruang anak");
+  const pilih = await t("/app/ruang"); assert.ok(pilih.includes('href="/app/guru"') && !pilih.includes('href="/app/admin"'), "admin hanya untuk admin");
+  assert.equal((await r("/app/ruang")).headers.get("location"), "/masuk");
+  assert.equal((await r("/app/ortu")).headers.get("location"), "/masuk?ke=ortu");
+  assert.equal(menu(await (await r("/app/profil")).text()), "Dasbor,Petualangan,Latihan,Tryout,Profil", "tamu melihat menu belajar");
+  // Tautan guru: kode tidak hilang walau belum punya profil anak.
+  const csrf = (await t("/app/ortu")).match(/name="csrf" value="([0-9a-f]+)"/)![1];
+  await r("/app/guru/kelas", ck, { csrf, nama: "6B" }); const kode = (raw.prepare("SELECT kode FROM classes").get() as { kode: string }).kode;
+  const x = await r(`/app/kelas?kode=${kode}`, ck); assert.equal(x.headers.get("location"), "/app/ortu"); assert.equal(kuki(x, "kode"), `kode=${kode}`);
+  const y = await r("/app/anak", `${ck}; kode=${kode}`, { csrf, nama: "Dika" }); assert.equal(y.headers.get("location"), "/app/kelas");
+  assert.ok((await t("/app/kelas", `${ck}; kode=${kode}; ${kuki(y, "anak")}`)).includes("Setuju dan gabung"));
+  assert.ok((await t("/app/ortu")).includes("Dika mulai belajar"));
 });

@@ -1,5 +1,7 @@
 // Tryout: daftar paket, penilaian, dan akses data. Kunci jawaban hanya dipakai di server.
-import seed from "../../seed/butir-lama.json";
+import lama from "../../seed/butir-lama.json";
+import baru from "../../seed/butir-baru.json";
+const seed = { butir: [...lama.butir, ...baru.butir] };
 import { idBaru } from "../auth/sesi";
 
 export const DURASI = 75 * 60_000, KELONGGARAN = 5_000;

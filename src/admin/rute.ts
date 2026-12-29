@@ -8,6 +8,7 @@ import { esc } from "../util";
 import { PAKET, SEMUA, butirUntuk, namaPaket, type Butir } from "../tryout/inti";
 
 import { rekapKlik } from "../klik";
+import { pasangVideoAdmin } from "../materi/video";
 import { pasangSlide } from "../slide/rute";
 import { atur, beri, cabut, sampai, simpanAtur } from "../bayar/inti";
 
@@ -73,6 +74,7 @@ export function pasangAdmin(app: Hono<{ Bindings: Env }>) {
     return c.redirect("/app/lapor?ok=1", 302);
   });
 
+  pasangVideoAdmin(app, { siapa, layar: (t, b) => adminPage(t, "video", b), catat });
   pasangSlide(app, { siapa, tulis, layar: (t, b) => adminPage(t, "slide", b), gaya, catat });
 
   // Selain admin: halaman admin dianggap tidak ada.

@@ -9,6 +9,7 @@ export type Tab = "dasbor" | "petualangan" | "latihan" | "tryout" | "profil" | "
 export const ICON = {
   panah: "M9 5l7 7-7 7",
   obrol: "M4 5h16v11H9l-5 4z",
+  video: "M4 6h11v12H4zM15 11l5-3v8l-5-3z",
   gambar: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01",
   koin: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9.5c0-1.4 1.3-2 3-2s3 .7 3 2-1.3 1.8-3 2.3-3 1-3 2.4 1.3 2.3 3 2.3 3-.8 3-2M12 6v1.5M12 16.5V18",
   dasbor: "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z",
@@ -49,12 +50,15 @@ a:focus-visible,summary:focus-visible,button:focus-visible,.opt:has(input:focus-
 ${KEPALA_CSS}
 main{display:block;padding:6px 16px calc(100px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;outline:none}
 main.wide{max-width:1040px}main>*+*{margin-top:18px}
+body:not(.ujian) #isi>*+*{margin-top:18px}body:not(.ujian) #isi>h1+*{margin-top:14px}body:not(.ujian) #isi>h2{margin-top:30px}body:not(.ujian) #isi>h2+*{margin-top:12px}body:not(.ujian) #isi>style:first-child+*,body:not(.ujian) #isi>style:first-child+style+*,body:not(.ujian) #isi>style:first-child+style+style+*{margin-top:0}
+main label[for]{display:block;font-weight:700}main label[for]+input,main label[for]+textarea,main label[for]+select{margin-top:8px}.tform>*+*{margin-top:14px}
+.ujian legend{padding-top:14px}.stim p+p{margin-top:12px}.stim .lt-tt{font-weight:800}.pitar{background:var(--pri);color:var(--pri-ink)}.pitar>div{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;min-height:44px;margin:0 auto;padding:0 16px}.pitar b{font-size:16px}.pitar a{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:800}.pitar+main,header:has(.pitar)+main{padding-top:20px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--surface);border-top:1px solid var(--rule);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 0;font-size:12px;font-weight:800;color:var(--mut);text-decoration:none;border-radius:var(--r1);position:relative}
+.tabs.t4{grid-template-columns:repeat(4,1fr)}.tabs a{touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 0;font-size:12px;font-weight:800;color:var(--mut);text-decoration:none;border-radius:var(--r1);position:relative}
 .tabs a[aria-current=page]{color:var(--pri)}.tabs a[aria-current=page]::after{content:"";position:absolute;bottom:2px;width:30px;height:4px;border-radius:4px;background:var(--pri)}
 .card{background:var(--surface);border-radius:var(--r2);padding:18px;box-shadow:var(--sh)}.card.soft{background:var(--mint);color:var(--on-fill)}.card.soft .muted,.card.soft .kode{color:var(--on-fill);opacity:.8}
 main .card>*+*{margin-top:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:var(--rp);font:inherit;font-weight:800;text-decoration:none;border:0;background:var(--surface);color:var(--fg);cursor:pointer;box-shadow:var(--sh);transition:transform .1s,box-shadow .1s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 20px;border-radius:var(--rp);font:inherit;font-weight:800;line-height:1.3;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;text-decoration:none;border:0;background:var(--surface);color:var(--fg);cursor:pointer;box-shadow:var(--sh);transition:transform .1s,box-shadow .1s}
 .btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--shd)}.btn.pri{background:var(--pri);color:var(--pri-ink);box-shadow:0 4px 0 var(--pri-shd),0 10px 16px rgba(8,90,84,.25)}.btn.pri:active{box-shadow:0 1px 0 var(--pri-shd)}.btn.block{display:flex;width:100%}
 .card.soft .btn{color:var(--fg)}.card.soft .btn.pri{color:var(--pri-ink)}
 .row{display:flex;flex-wrap:wrap;gap:14px}.row>.btn{flex:1 1 150px}
@@ -103,10 +107,10 @@ hr{border:0;border-top:1px solid var(--rule);margin:18px 0}
 main ul{margin:0;padding-left:22px}main .sw{padding-left:0}
 .warna{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;list-style:none;margin:0;padding:0}.warna a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 8px;border-radius:var(--rp);background:var(--surface);box-shadow:var(--sh);text-decoration:none;font-weight:800}.warna i{display:block;width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 3px var(--surface),0 0 0 2px var(--c)}.warna a[aria-current=true]{box-shadow:inset 0 0 0 3px var(--pri),var(--sh)}
 @media(min-width:900px){
- .ah{padding:16px 32px}main{padding:10px 32px 48px}body:not(.nonav){padding-left:232px}
+ .ah{padding:16px 32px}.pitar>div{padding:0 32px}main{padding:10px 32px 48px}body:not(.nonav){padding-left:232px}
  body:not(.nonav) .ah .brand{position:fixed;left:20px;top:48px;z-index:31}
  .tabs{top:0;right:auto;bottom:0;width:232px;grid-template-columns:1fr;align-content:start;gap:8px;padding:116px 14px 14px;border-top:0;border-right:1px solid var(--rule)}
- .tabs a{flex-direction:row;justify-content:flex-start;gap:12px;min-height:52px;padding:0 14px;font-size:15.5px}.tabs a[aria-current=page]{background:var(--pri-soft)}.tabs a[aria-current=page]::after{display:none}
+ .tabs,.tabs.t4{grid-template-columns:1fr}.tabs a{flex-direction:row;justify-content:flex-start;gap:12px;min-height:52px;padding:0 14px;font-size:15.5px}.tabs a[aria-current=page]{background:var(--pri-soft)}.tabs a[aria-current=page]::after{display:none}
  .only-desk{display:block}.tbl.only-desk{display:table}.only-mob{display:none}.kpi{grid-template-columns:repeat(4,1fr)}
  .twocol{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}.twocol>*+*{margin-top:0}
 }
@@ -116,7 +120,7 @@ main ul{margin:0;padding-left:22px}main .sw{padding-left:0}
 
 export type PageOpts = { title: string; active: Tab; body: string; wide?: boolean; nav?: boolean; ujian?: boolean };
 
-const NAV_ADMIN = [["", "Ringkasan", "dasbor"], ["soal", "Soal", "latihan"], ["diskusi", "Diskusi", "obrol"], ["slide", "Gambar", "gambar"], ["bayar", "Bayar", "koin"]] as const;
+const NAV_ADMIN = [["", "Ringkasan", "dasbor"], ["soal", "Soal", "latihan"], ["diskusi", "Diskusi", "obrol"], ["slide", "Gambar", "gambar"], ["video", "Video", "video"], ["bayar", "Bayar", "koin"]] as const;
 // Halaman admin: menu sendiri, tanpa menu anak, dengan tombol kembali ke aplikasi.
 export function adminPage(title: string, aktif: (typeof NAV_ADMIN)[number][0], body: string): string {
   const tabs = NAV_ADMIN.map(([k, l, ic]) => `<a href="/app/admin${k && `/${k}`}"${k === aktif ? ' aria-current="page"' : ""}>${icon(ic)}<span>${l}</span></a>`).join("");
@@ -124,10 +128,11 @@ export function adminPage(title: string, aktif: (typeof NAV_ADMIN)[number][0], b
 <title>${esc(title)} · Admin TKA Yuk</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FBF3E1">
 ${HEAD_IKON}<style>${APP_CSS}
 @media(max-width:380px){.adm-b{font-size:16px!important;gap:6px!important}.adm-k{font-size:13px!important;padding-right:10px!important}}.adm-b{white-space:nowrap;display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;color:var(--fg);text-decoration:none;min-height:44px}.adm-b b{padding:3px 10px;border-radius:10px;background:var(--fg);color:var(--bg);font-size:13px}
+.admin .tabs{grid-template-columns:repeat(6,1fr)}.admin .tabs a{min-width:0}@media(max-width:400px){.admin .tabs a{font-size:11.5px;padding-left:0;padding-right:0}}
 .adm-k{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;background:var(--pri-soft);color:var(--fg);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}.adm-k svg{width:20px;height:20px}
-@media(min-width:900px){.adm-b{position:fixed;left:20px;top:48px;z-index:31}.ah{justify-content:flex-end}}</style></head><body class="admin">
+@media(min-width:900px){.admin .tabs{grid-template-columns:1fr}.admin .tabs a{font-size:15.5px;padding:0 14px}.adm-b{position:fixed;left:20px;top:48px;z-index:31}.ah{justify-content:flex-end}}</style></head><body class="admin">
 <a class="skip" href="#isi">Lewati ke isi</a>
-<header><div class="ah"><a class="adm-b" href="/app/admin">TKA Yuk <b>Admin</b></a><a class="adm-k" href="/app">${icon("kembali")}Kembali ke aplikasi</a></div></header>
+<header><div class="ah"><a class="adm-b" href="/app/admin">TKA Yuk <b>Admin</b></a><a class="adm-k" href="/app/ruang">${icon("kembali")}Kembali ke aplikasi</a></div></header>
 <main id="isi" tabindex="-1">${body}</main>
 <nav class="tabs" aria-label="Menu admin">${tabs}</nav></body></html>`;
 }
