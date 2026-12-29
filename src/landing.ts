@@ -22,10 +22,6 @@ const sample = (() => {
 })();
 
 // Potongan gambar dunia: satu berkas dipakai ulang lewat viewBox.
-const potong = (berkas: string, w: number, h: number, kotak: string) => `<svg viewBox="${kotak}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="/img/${berkas}.webp" width="${w}" height="${h}"/></svg>`;
-const GAMBAR: Record<string, number> = { kampung: 0, gunung: 160, danau: 320 };
-// Menara Cerita belum ada di gambar dunia, jadi digambar sederhana.
-const MENARA = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#BFE0FF" d="M0 0h64v64H0z"/><path fill="#5FA777" d="M0 50Q32 42 64 50V64H0z"/><path fill="#FFE9A8" d="M23 26h18l3 28H20z"/><path fill="#C2552D" d="M19 27 32 9l13 18z"/><path fill="#8A4B2A" d="M29 43h6v11h-6zM29 31h6v6h-6z"/></svg>';
 const ikon = (isi: string) => `<svg viewBox="0 0 48 48" aria-hidden="true">${isi}</svg>`;
 const IKON = {
   mtk: ikon('<rect width="48" height="48" rx="14" fill="#FFFDF5"/><path stroke="#087570" stroke-width="4" stroke-linecap="round" d="M10 16h11M15.5 10.5v11M28 16h11M11 29l9 9M20 29l-9 9M28 31h11M28 37h11"/>'),
@@ -33,8 +29,8 @@ const IKON = {
   ortu: ikon('<rect x="11" y="3" width="26" height="42" rx="6" fill="currentColor"/><rect x="14" y="8" width="20" height="31" rx="2" fill="#FFFDF5"/><path fill="#087570" d="M17 27h4v8h-4z"/><path fill="#FFC94D" d="M22 22h4v13h-4z"/><path fill="#C2552D" d="M27 15h4v20h-4z"/>'),
   guru: ikon('<rect x="3" y="6" width="42" height="27" rx="4" fill="#8A4B2A"/><rect x="6" y="9" width="36" height="21" rx="2" fill="#087570"/><path stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" d="m12 20 4 4 7-8M29 17h8M29 23h8"/><g fill="currentColor"><circle cx="12" cy="39" r="4"/><circle cx="24" cy="39" r="4"/><circle cx="36" cy="39" r="4"/><path d="M5 48a7 5 0 0 1 14 0zM17 48a7 5 0 0 1 14 0zM29 48a7 5 0 0 1 14 0z"/></g>'),
 };
-// Kampung Bilangan masih pratinjau dan Pasar Ukur belum bergambar di halaman depan.
-const buka = LOKASI.filter((l) => l.kode && l.id !== "kampung"), nanti = LOKASI.filter((l) => (!l.kode || l.id === "kampung") && l.id !== "pasar"), pertama = buka[0];
+// Misi pertama = lokasi pertama yang sudah punya misi (Kampung Bilangan); penandanya di atas kampung pada gambar.
+const pertama = LOKASI.find((l) => l.kode)!;
 const KERANGKA = "https://pusmendik.kemendikdasmen.go.id/tka/kerangka/sd/";
 const num = (p: { title: string }) => p.title.split(" · ").pop()!;
 const FAQ: Array<[string, string]> = [
@@ -68,7 +64,7 @@ nav.menu{display:flex;align-items:center;gap:6px;margin-left:auto}header.top .ko
 .cap{position:absolute;left:20px;bottom:66px;max-width:calc(100% - 40px);display:flex;align-items:center;gap:6px;min-height:48px;padding:6px 16px;border-radius:14px;background:var(--acc);color:var(--on-acc);font-size:17px;line-height:1.3;font-weight:800;text-decoration:none}
 .titik{position:absolute;left:50%;bottom:16px;padding:0 4px;transform:translateX(-50%);display:flex;border-radius:22px;background:rgba(8,20,18,.6)}.titik[hidden]{display:none}.geser{position:absolute;top:calc(50% - 22px);display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,253,245,.85);color:#0B4A46;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 8px rgba(8,20,18,.2)}.geser.kiri{left:12px}.geser.kanan{right:12px}.geser:active{opacity:.6}.titik button{display:grid;place-items:center;width:22px;height:26px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}.titik button::before{content:"";width:7px;height:7px;border-radius:4px;background:#fff;opacity:.65;transition:width .15s}.titik button[aria-current=true]::before{width:16px;opacity:1;background:#FFC94D}
 .ombak{display:none;position:absolute;left:0;width:100%;height:16px;fill:var(--bg)}
-.pin{position:absolute;left:75%;top:55.5%;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;min-height:50px;padding:5px 16px;border-radius:12px;background:var(--acc);color:var(--on-acc);box-shadow:0 0 0 3px var(--surface);text-decoration:none;text-align:center;white-space:nowrap;font-size:15px;font-weight:800;line-height:1.3;animation:ajak 1.6s ease-in-out 3}.pin small{font-size:13px;font-weight:600}
+.pin{position:absolute;left:78%;top:72%;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;min-height:50px;padding:5px 16px;border-radius:12px;background:var(--acc);color:var(--on-acc);box-shadow:0 0 0 3px var(--surface);text-decoration:none;text-align:center;white-space:nowrap;font-size:15px;font-weight:800;line-height:1.3;animation:ajak 1.6s ease-in-out 3}.pin small{font-size:13px;font-weight:600}
 @keyframes ajak{50%{transform:translate(-50%,-62%)}}
 .pita{position:relative;isolation:isolate;padding:60px 0 64px}.pita::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:var(--oa) top/100% 18px no-repeat,var(--ob) bottom/100% 18px no-repeat,var(--pita)}
 #misi::before{background-size:100% 18px,0 0}#misi{--pita:#CDEBD3}#cara{--pita:var(--pri);--oa:var(--oc)}
@@ -136,8 +132,7 @@ export function landingPage(siteUrl: string, akses: Atur | null = null, slide: T
   const nBuka = PAKET.filter((p) => terbuka(p.id)).length;
   // Slide bawaan: gambaran misi, dipotong dari gambar dunia. Admin bisa menambah slide sendiri.
   const MISI_SLIDE = slide.bawaan ? [
-    { kotak: "300 60 340 327", judul: "Pulau Pecahan: pecahan senilai", ke: "/app/misi/MATH-FRAC-01", alt: "Pulau Pecahan dengan kebun bundar yang terbagi rata" },
-    { kotak: "0 290 340 327", judul: "Kampung Bilangan: Tiga Keranjang Apel", ke: "/app/peta", alt: "Kampung Bilangan dengan papan angka dan sempoa" },
+    { kotak: "250 0 360 346", judul: "Pulau Pecahan: pecahan senilai", ke: "/app/misi/MATH-FRAC-01", alt: "Pulau Pecahan dengan kebun bundar yang terbagi rata" },
   ] : [];
   const gambar = slide.slides.length + (slide.bawaan ? 1 : 0) + MISI_SLIDE.length;
   const canon = siteUrl.replace(/\/$/, "") + "/";
@@ -164,7 +159,7 @@ ${HEAD_IKON}
 <section class="hero" style="margin-bottom:0"><div class="hero-t"><p class="label">Persiapan TKA SD · Kelas 6</p>
 <h1><span><span class="coret">Jelajahi</span> materinya.</span> <span>Pahami cara menjawabnya.</span></h1>
 <p class="lead">Belajar Matematika dan Bahasa Indonesia lewat misi, latihan, dan pembahasan bertahap.</p></div>
-<div class="dunia"><ul class="rel"${gambar > 1 ? ' tabindex="0" aria-label="Gambar halaman depan, geser untuk melihat lainnya"' : ""}>${slide.bawaan ? `<li><img src="/img/dunia.webp" width="640" height="616" alt="Dunia petualangan TKA Yuk: kampung, pulau, gunung, dan danau yang dihubungkan jalan setapak" fetchpriority="high"><a class="pin" href="/app/misi/${pertama.kode}">${esc(pertama.nama)}<small>Misi pertama</small></a></li>` : ""}${MISI_SLIDE.map((x) => `<li><svg class="potong" viewBox="${x.kotak}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(x.alt)}"><image href="/img/dunia.webp" width="640" height="616"/></svg><a class="cap" href="${x.ke}">${esc(x.judul)}${PANAH}</a></li>`).join("")}${slide.slides.map((x, i) => `<li><img src="/img/slide/${esc(x.id)}" width="640" height="616" alt="${esc(x.alt)}"${i || slide.bawaan ? ' loading="lazy"' : ' fetchpriority="high"'}>${x.tujuan ? `<a class="cap" href="${esc(x.tujuan)}">${esc(x.judul)}${PANAH}</a>` : `<p class="cap">${esc(x.judul)}</p>`}</li>`).join("")}</ul>
+<div class="dunia"><ul class="rel"${gambar > 1 ? ' tabindex="0" aria-label="Gambar halaman depan, geser untuk melihat lainnya"' : ""}>${slide.bawaan ? `<li><img src="/img/dunia.webp" width="640" height="616" alt="Peta petualangan TKA Yuk: Kampung Bilangan dan Pulau Pecahan, dihubungkan jalan setapak dan jembatan" fetchpriority="high"><a class="pin" href="/app/misi/${pertama.kode}">${esc(pertama.nama)}<small>Misi pertama</small></a></li>` : ""}${MISI_SLIDE.map((x) => `<li><svg class="potong" viewBox="${x.kotak}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(x.alt)}"><image href="/img/dunia.webp" width="640" height="616"/></svg><a class="cap" href="${x.ke}">${esc(x.judul)}${PANAH}</a></li>`).join("")}${slide.slides.map((x, i) => `<li><img src="/img/slide/${esc(x.id)}" width="640" height="616" alt="${esc(x.alt)}"${i || slide.bawaan ? ' loading="lazy"' : ' fetchpriority="high"'}>${x.tujuan ? `<a class="cap" href="${esc(x.tujuan)}">${esc(x.judul)}${PANAH}</a>` : `<p class="cap">${esc(x.judul)}</p>`}</li>`).join("")}</ul>
 <svg class="ombak a" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V6C340 18 290 2 210 8S70 18 0 7Z"/></svg><svg class="ombak b" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16H400V7C330 -2 280 14 200 8S60 0 0 10Z"/></svg>${gambar > 1 ? '<div class="titik" hidden></div>' : ""}</div>
 <div class="aksi"><div class="cta"><a class="aj satu" ${AJAKAN_TAMU[0]}><i>${IKON_AKSI.peta}</i><span><b>Mulai petualangan</b><small>${AJAKAN_TAMU[1]}</small></span>${PANAH}</a><a class="aj dua" href="#paket"><i>${IKON_AKSI.tryout}</i><span><b>Langsung tryout</b><small>${nBuka} paket soal, tanpa daftar</small></span>${PANAH}</a></div>
 <p class="note">Soal latihan buatan TKA Yuk, mengacu pada <a href="${KERANGKA}" target="_blank" rel="noopener">kerangka TKA SD/MI dari Pusmendik</a>. Bukan soal resmi TKA.</p></div></section>

@@ -316,3 +316,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Diperbaiki: hasil tryout yang dikerjakan sebelum masuk sekarang ikut dipindah ke profil anak lewat "Pindahkan hasil belajar" (sekali saja, tidak dobel, cookie tamu dihapus; skor tetap dihitung server). Tes baru di test/akun.test.ts.
 - Diperbaiki: tamu yang membuka /app/kelas diarahkan ke halaman masuk lalu kembali ke kelas (sebelumnya ke Profil). Mencari kode kelas yang sudah diikuti menampilkan "sudah bergabung", bukan tombol gabung lagi.
 - 47 tes lulus, sudah tayang di tka-yuk.web.id.
+
+## Gambar peta lama diganti (halaman depan dan Dasbor)
+- `src/img/dunia.webp` diganti potongan gambar peta Matematika final (pulau, jembatan, kampung), ukuran tetap 640×616, dilayani lewat Worker.
+- Halaman depan: penanda "Misi pertama" sekarang Kampung Bilangan → /app/misi/MATH-BIL-01 (dulu Pulau Pecahan, padahal letaknya di kampung). Slide bawaan tinggal 2 (gambar utama dan Pulau Pecahan); kode gambar lama yang tidak terpakai dihapus.
+- Dasbor: gambar kecil peta memakai potongan baru yang sama.
+- 47 tes lulus, sudah tayang, dicek langsung di tka-yuk.web.id (390 px).
