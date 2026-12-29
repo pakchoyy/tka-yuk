@@ -13,7 +13,7 @@ import { pasangKampung } from "./kampung/rute";
 import { pasangAdmin } from "./admin/rute";
 import { pasangKomunitas } from "./komunitas/rute";
 import { pasangKlik } from "./klik";
-import { pakaiKulit, ruangDari, temaRuang } from "./ruang/kulit";
+import { NAMA_RUANG, adaRuang, pakaiKulit, ruangDari, temaRuang } from "./ruang/kulit";
 import { pasangMateri } from "./materi/rute";
 import { ketentuan, privasi, tentang, traktir } from "./privasi";
 import qris from "./img/qris.jpg";
@@ -57,7 +57,7 @@ app.use("*", async (c, next) => {
   const atribut = (warna !== "teal" ? ` data-tema="${warna}"` : "") + (gelap ? ' data-mode="gelap"' : "");
   if (atribut) html = html.replace('<html lang="id">', `<html lang="id"${atribut}>`);
   if (gelap) html = html.replace('name="theme-color" content="#FBF3E1"', 'name="theme-color" content="#141F1D"');
-  if (user) html = html.replace(AKUN_TAMU, () => akunMasuk(user.nama, esc)).replace(AJAKAN_TAMU[0], AJAKAN_MASUK[0]).replace(AJAKAN_TAMU[1], AJAKAN_MASUK[1]);
+  if (user) html = html.replace(AKUN_TAMU, () => akunMasuk(NAMA_RUANG[app ? ruang : adaRuang(getCookie(c, "ruang")) ?? "akun"])).replace(AJAKAN_TAMU[0], AJAKAN_MASUK[0]).replace(AJAKAN_TAMU[1], AJAKAN_MASUK[1]);
   if (app && user && c.req.path !== "/app/ruang") html = pakaiKulit(html, ruang, c.req.path);
   c.res = new Response(html, c.res);
   if (app && user && tetap && getCookie(c, "ruang") !== ruang) setCookie(c, "ruang", ruang, { path: "/", maxAge: 31536000, sameSite: "Lax", secure: new URL(c.req.url).protocol === "https:" });

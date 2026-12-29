@@ -17,7 +17,7 @@ export function layarProfil(s: StateProfil): string {
   return appPage({ title: "Profil", active: "profil", body: `<h1>Profil</h1>${pesanKartu(s.pesan ?? "")}${akun}<a class="btn block" href="/app/buku">Catatan latihan</a>${kartuWarna(s.tema)}<p class="small muted"><a href="/privasi">Kebijakan privasi</a></p>` });
 }
 
-const LIST = `<style>.lis{list-style:none;margin:0}main .lis{padding:6px 0}.lis a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:8px 18px;text-decoration:none;font-weight:700}.lis li+li{border-top:1px solid var(--rule)}.lis a:active{background:var(--pri-soft)}.lis svg{flex:none;width:20px;height:20px;color:var(--mut)}.lis small{display:block;font-weight:500;font-size:14px;line-height:1.4;color:var(--mut)}</style>`;
+const LIST = `<style>.lis{list-style:none;margin:0}main .lis{padding:6px 0}.lis a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:8px 18px;text-decoration:none;font-weight:700}main .lis>li+li{margin-top:0;border-top:1px solid var(--rule)}.lis a:active{background:var(--pri-soft)}.lis svg{flex:none;width:20px;height:20px;color:var(--mut)}.lis small{display:block;font-weight:500;font-size:14px;line-height:1.4;color:var(--mut)}</style>`;
 const lis = (x: Array<[string, string, string]>) => `<ul class="card lis">${x.map(([h, j, k]) => `<li><a href="${h}"><span>${j}${k ? `<small>${k}</small>` : ""}</span>${icon("panah")}</a></li>`).join("")}</ul>`;
 const AKUN_CSS = `<style>.akun{padding:0;overflow:hidden}main .akun>*+*{margin-top:0}.akun .ats{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--pri-soft)}.akun .ats i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pri);color:var(--pri-ink);font-style:normal;font-weight:900;font-size:20px}.akun .ats h2{font-size:19px;line-height:1.3}.akun .ats small{color:var(--mut);overflow-wrap:anywhere}.akun form{margin:0}.akun .isi{display:grid;gap:12px;padding:18px}.akun button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:999px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}.akun .klr{border:0;background:var(--bad);color:#fff;box-shadow:0 3px 0 #7F1D1D}.akun .klr:active{transform:translateY(2px);box-shadow:0 1px 0 #7F1D1D}.akun .smua{border:2px solid var(--rule);background:transparent;color:var(--fg)}.akun .smua:active{opacity:.7}</style>`;
 // Sudah masuk. Ruang anak: hanya hal milik anak. Ruang orang tua dan guru: akun Google dan bantuan.
@@ -29,13 +29,12 @@ function layarAkun(s: StateProfil, u: Pengguna): string {
 ${kini ? "" : `<p>Pilih siapa yang belajar.</p>`}${lain.length ? `<section class="card"><h2>${kini ? "Ganti anak" : "Siapa yang belajar?"}</h2><div class="row">${lain.map((a) => `<form method="post" action="/app/anak/${esc(a.id)}/pakai">${h}<button class="btn" type="submit" aria-label="Pakai profil ${esc(a.nama_panggilan)}">${esc(a.nama_panggilan)}</button></form>`).join("")}</div></section>` : ""}
 ${lis([["/app/buku", "Catatan latihan", "Hasil latihan yang pernah dikerjakan"], ["/app/materi", "Penjelasan bergambar", "Kalau ada materi yang belum paham"]])}
 ${kartuWarna(s.tema)}
-<h2>Untuk orang tua</h2>${lis([["/app/ortu", "Ruang orang tua", "Lihat hasil anak, kelas, dan akun"]])}` });
+<h2>Untuk orang tua</h2>${lis([["/app/ortu", "Halaman orang tua", "Lihat hasil anak, kelas, dan akun"]])}` });
   }
-  const guru = s.ruang === "guru";
   return appPage({ title: "Akun", active: "profil", body: `${LIST}${AKUN_CSS}<h1>Akun</h1>${pesanKartu(s.pesan ?? "")}
-<section class="card akun"><div class="ats"><i aria-hidden="true">${esc(nama.trim().charAt(0).toUpperCase())}</i><div><h2>Halo, ${esc(nama)}</h2><small>${esc(u.email ?? "")}</small></div></div></section>
-${lis([[guru ? "/app/guru" : "/app/ortu", guru ? "Kelas saya" : "Anak saya", guru ? "Kode kelas dan hasil siswa" : "Hasil belajar dan profil anak"], ["/app/ruang", "Ganti ruang", "Anak belajar, orang tua, atau guru"], ...(s.admin ? [["/app/admin", "Panel admin", "Soal, video, diskusi, dan akun"] as [string, string, string]] : [])])}
-<h2>Bantuan</h2>${lis([["/app/diskusi", "Tanya jawab", "Bertanya kepada pengguna lain"], ["/app/diskusi?ruang=kendala", "Lapor kendala", "Ada yang rusak atau soal yang keliru"], ["/privasi", "Kebijakan privasi", ""]])}
+<section class="card akun"><div class="ats"><i aria-hidden="true">${esc(nama.trim().charAt(0).toUpperCase())}</i><div><h2>${esc(nama)}</h2><small>${esc(u.email ?? "")}</small></div></div></section>
+${s.admin ? lis([["/app/admin", "Panel admin", "Soal, video, diskusi, dan akun"]]) : ""}
+<h2>Bantuan</h2>${lis([["/app/diskusi?ruang=kendala", "Lapor kendala", "Ada yang rusak atau soal yang keliru"], ["/traktir", "Traktir kopi pengembang", "Seikhlasnya, lewat QRIS"], ["/privasi", "Kebijakan privasi", "Data apa yang disimpan"]])}
 <section class="card akun"><div class="isi"><form method="post" action="/keluar">${h}<button class="klr" type="submit">Keluar</button></form><form method="post" action="/keluar/semua">${h}<button class="smua" type="submit">Keluar dari semua perangkat</button></form></div></section>` });
 }
 

@@ -60,8 +60,8 @@ test("tka akun: masuk uji coba hanya bila DEV_LOGIN=1; cookie HttpOnly; yang dis
   assert.ok(/HttpOnly/i.test(sc) && /SameSite=Lax/i.test(sc) && /Path=\//.test(sc));
   const baris = x.raw.prepare("SELECT token_hash FROM sessions").all() as Array<{ token_hash: string }>;
   assert.equal(baris.length, 1); assert.equal(baris[0].token_hash, await sha256(x.sesi)); assert.notEqual(baris[0].token_hash, x.sesi);
-  assert.ok((await (await x.r("GET", "/app/profil", { cookie: x.cookie })).text()).includes("Halo, Bu Ani"));
-  assert.ok(!(await (await x.r("GET", "/app/profil")).text()).includes("Halo, Bu Ani"), "tanpa cookie tidak dikenali");
+  assert.ok((await (await x.r("GET", "/app/profil", { cookie: x.cookie })).text()).includes("<h2>Bu Ani</h2>"));
+  assert.ok(!(await (await x.r("GET", "/app/profil")).text()).includes("<h2>Bu Ani</h2>"), "tanpa cookie tidak dikenali");
 });
 
 test("tka akun: CSRF dan asal permintaan diperiksa di semua POST", async () => {

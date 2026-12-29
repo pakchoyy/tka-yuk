@@ -55,9 +55,9 @@ test("ruang: tiap peran punya menu sendiri, bisa diganti, dan kode kelas diingat
   assert.equal(menu(await t("/app/guru")), "Kelas saya,Panduan,Tanya,Akun");
   assert.equal(menu(await t("/app")), "Dasbor,Petualangan,Latihan,Tryout,Profil");
   assert.equal(kuki(await r("/app/guru", ck), "ruang"), "ruang=guru");
-  assert.ok((await t("/app/profil", ck + "; ruang=guru")).includes("<b>Ruang guru</b>"));
-  assert.ok((await t("/app/profil", ck + "; ruang=ortu")).includes("<b>Ruang orang tua</b>"));
-  const anak = await t("/app/profil", ck + "; ruang=anak"); assert.ok(!anak.includes('action="/keluar"') && anak.includes("Ruang orang tua"), "keluar akun tidak di ruang anak");
+  assert.ok((await t("/app/profil", ck + "; ruang=guru")).includes('aria-label="Guru. Ganti pemakai"'));
+  assert.ok((await t("/app/profil", ck + "; ruang=ortu")).includes('aria-label="Orang tua. Ganti pemakai"'));
+  const anak = await t("/app/profil", ck + "; ruang=anak"); assert.ok(!anak.includes('action="/keluar"') && anak.includes("Halaman orang tua"), "keluar akun tidak di ruang anak");
   const pilih = await t("/app/ruang"); assert.ok(pilih.includes('href="/app/guru"') && !pilih.includes('href="/app/admin"'), "admin hanya untuk admin");
   assert.equal((await r("/app/ruang")).headers.get("location"), "/masuk");
   assert.equal((await r("/app/ortu")).headers.get("location"), "/masuk?ke=ortu");

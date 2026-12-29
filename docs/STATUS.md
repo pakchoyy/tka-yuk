@@ -366,3 +366,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Video admin dikecilkan di browser sebelum diunggah (Mediabunny, MPL-2.0; sumber `scripts/kompres/kompres.js`, buat ulang `npm run kompres`). Batas server tetap 15 MB.
 - Bukti: 50 tes lulus, tsc bersih, 300 soal baru dibuka satu per satu di lebar 360 tanpa meluber. Video uji 18,3 MB menjadi 3,9 MB dan bisa diputar (jalur WebM). Jalur MP4/H.264 belum diuji karena Chromium uji tidak punya pengubahnya: perlu dicoba di HP sungguhan.
 - Pilihan paket di halaman depan diringkas menjadi kotak nomor; daftar tryout 2 kolom di HP, 5 di laptop.
+
+## Halaman orang tua dan guru disederhanakan (sudah tayang)
+- Pita "Ruang …/Ganti ruang" dan huruf inisial di kepala diganti satu tombol berisi peran (Anak / Orang tua / Guru) menuju `/app/ruang`.
+- Akun tidak lagi mengulang isi menu bawah; ditambah "Traktir kopi pengembang". Judul halaman orang tua: "Anak saya".
+- Garis bawah pada tautan dan tombol dihapus (termasuk coretan di judul halaman depan); label Kampung Bilangan tidak terpotong lagi di HP.
+- Bukti: 50 tes lulus, tsc bersih, semua halaman tiga peran, admin, dan tamu diperiksa di lebar 320 dan 360 tanpa meluber.
