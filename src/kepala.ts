@@ -64,12 +64,17 @@ export const MENU_JS = `(() => {
   d0("[data-bagi]").forEach((b) => { if (!navigator.share) { b.hidden = true; return; } b.addEventListener("click", () => navigator.share({ title: "TKA Yuk", text: b.dataset.bagi }).catch(() => {})); });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
   const logo = document.querySelector(".brand");
-  if (logo) { let n = 0, jeda = 0; logo.addEventListener("click", (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault(); n++; clearTimeout(jeda);
-    if (n >= 5) { n = 0; location.assign("/app/info"); return; }
-    jeda = setTimeout(() => { n = 0; location.assign(logo.href); }, 650);
-  }); }
+  if (logo) {
+    // Ketukan dihitung sejak jari menyentuh dan tetap diingat walau halaman sempat berpindah: 5 kali dalam 8 detik.
+    let jeda = 0, pindah = false;
+    const ketuk = () => { let a = []; try { a = JSON.parse(sessionStorage.getItem("kt") || "[]"); } catch {} const t = Date.now(); a = a.filter((x) => t - x < 8000).concat(t); try { sessionStorage.setItem("kt", JSON.stringify(a)); } catch {} return a.length; };
+    logo.addEventListener("pointerdown", (e) => { if (e.button !== 0) return; clearTimeout(jeda); if (ketuk() >= 5) { pindah = true; try { sessionStorage.removeItem("kt"); } catch {} location.assign("/app/info"); } });
+    logo.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault(); if (pindah) return; clearTimeout(jeda); jeda = setTimeout(() => location.assign(logo.href), 900);
+    });
+    addEventListener("pageshow", () => { pindah = false; });
+  }
   const rel = document.querySelector(".rel"), titik = document.querySelector(".titik");
   if (rel && titik) {
     const isi = [...rel.children], diam = matchMedia("(prefers-reduced-motion:reduce)").matches;
