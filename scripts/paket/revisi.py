@@ -3,7 +3,8 @@ import json,re,sys
 sys.dont_write_bytecode=True
 from revisi_mtk import M,K,MC,BAHAS
 from revisi_gambar import MTK,BI
-F=("seed/butir-lama.json","seed/butir-baru.json"); D=[json.load(open(f)) for f in F]; S={b["id"]:b for d in D for b in d["butir"]}
+F=("seed/butir-lama.json","seed/butir-baru.json"); D=[json.load(open(f)) for f in F]; assert not any("tingkat" in d for d in D),"soal sudah dibagi per tingkat; ubah langsung di seed"
+S={b["id"]:b for d in D for b in d["butir"]}
 def pasang(b,benar,salah):
     assert b["tipe"]=="PG" and len(salah)==3 and len({benar,*salah})==4,b["id"]
     b["pilihan"]=[*salah[:b["kunci"]],benar,*salah[b["kunci"]:]]

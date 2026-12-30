@@ -10,6 +10,7 @@ import type { Tampilan } from "./slide/inti";
 import { kartuJadwal } from "./jadwal";
 import { MASKOT_CSS, maskot } from "./maskot";
 import { TAMU_BEBAS } from "./tryout/tamu";
+import { TINGKAT, tingkatPaket } from "./tryout/inti";
 import { MISI_TAMU } from "./app/data";
 import { ULASAN_CSS, kartuUlasan, type Ulasan } from "./ulasan";
 import { KEPALA_CSS, KONTROL, PANEL, merek } from "./kepala";
@@ -129,7 +130,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-left:auto}footer .bot{f
 @media(max-width:350px){.hero h1{font-size:31px!important}.nanti svg{width:58px;height:58px}.misi .isi{padding:14px}.misi .ayo{padding:0 16px}.mapel{padding:14px}.grid{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.skip,nav.menu,.cta{display:none}.btn,.batu{box-shadow:none}}
-.biaya{padding:22px 20px;border-radius:24px;background:var(--surface,#FFFDF6);border:2px solid var(--acc)}.biaya h2{margin:0}.biaya .rp0{margin:6px 0 8px;font-family:"Baloo TKA",system-ui,sans-serif;font-size:52px;font-weight:800;line-height:1;color:var(--pri)}.biaya p{margin:0 0 8px}.biaya p:last-child{margin:0}.biaya a{font-weight:800;color:var(--pri);text-decoration:none}
+.mapel .tkt{margin:14px 0 8px;font-size:14px;line-height:1.35}.mapel .tkt b{display:block;font-size:17px}.biaya{padding:22px 20px;border-radius:24px;background:var(--surface,#FFFDF6);border:2px solid var(--acc)}.biaya h2{margin:0}.biaya .rp0{margin:6px 0 8px;font-family:"Baloo TKA",system-ui,sans-serif;font-size:52px;font-weight:800;line-height:1;color:var(--pri)}.biaya p{margin:0 0 8px}.biaya p:last-child{margin:0}.biaya a{font-weight:800;color:var(--pri);text-decoration:none}
 `;
 
 const PANAH = '<svg class="ph" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
@@ -191,8 +192,8 @@ ${kartuJadwal(d.now, maskot(62))}<p class="note">Soal latihan buatan TKA Yuk, me
 <ul class="opts">${s.opts.map((o, i) => `<li${i === s.ans ? ' class="ok"' : ""}><i>${L[i]}</i><span>${esc(o)}</span>${i === s.ans ? '<span class="k">Kunci</span>' : ""}</li>`).join("")}</ul>
 <div class="why"><b>Pembahasan</b>${fmt(sample.why)}</div></div></details></section>
 <section id="paket" aria-labelledby="hp"><div class="sh"><h2 id="hp">${jual ? "Pilih tryout" : "Pilih tryout gratis"}</h2><p>Setiap paket berisi ${perPaket} soal untuk ${menit} menit. ${d.masuk ? "Anda sudah masuk, jadi semua paket terbuka." : "Paket bergembok terbuka setelah masuk."}</p></div>
-<div class="pilih">${MAPEL.map((m, mi) => `<div class="mapel" style="--c:${mi === 0 ? "var(--acc)" : "#A9DDD3"}"><h3>${mi === 0 ? IKON.mtk : IKON.indo}<span>${esc(m.name)}<small>${m.pakets.length} paket, pilih nomornya</small></span></h3>
-<div class="grid">${m.pakets.map((p, pi) => `<a class="batu" href="/app/tryout/${esc(p.id)}"><i aria-hidden="true">${pi + 1}</i><b class="sr">${esc(m.name)} ${esc(num(p))}</b><small class="sr">${p.qs.length} soal · ${p.minutes} menit${jual ? ` · ${terbuka(p.id) ? "Gratis" : "Pro"}` : ""}</small>${jual && !terbuka(p.id) ? `<em aria-hidden="true">Pro</em>` : !d.masuk && !TAMU_BEBAS.includes(p.id) ? `<em class="gmb"><span class="sr">Masuk untuk membuka</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"/></svg></em>` : ""}</a>`).join("")}</div></div>`).join("")}</div>
+<div class="pilih">${MAPEL.map((m, mi) => `<div class="mapel" style="--c:${mi === 0 ? "var(--acc)" : "#A9DDD3"}"><h3>${mi === 0 ? IKON.mtk : IKON.indo}<span>${esc(m.name)}<small>${m.pakets.length} paket, tiga tingkat</small></span></h3>
+${TINGKAT.map((t) => `<p class="tkt"><b>${t.nama}</b> ${t.ket}</p><div class="grid">${m.pakets.map((p, pi) => tingkatPaket(p.id) !== t ? "" : `<a class="batu" href="/app/tryout/${esc(p.id)}"><i aria-hidden="true">${pi + 1}</i><b class="sr">${esc(m.name)} ${esc(num(p))}</b><small class="sr">${p.qs.length} soal · ${p.minutes} menit${jual ? ` · ${terbuka(p.id) ? "Gratis" : "Pro"}` : ""}</small>${jual && !terbuka(p.id) ? `<em aria-hidden="true">Pro</em>` : !d.masuk && !TAMU_BEBAS.includes(p.id) ? `<em class="gmb"><span class="sr">Masuk untuk membuka</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"/></svg></em>` : ""}</a>`).join("")}</div>`).join("")}</div>`).join("")}</div>
 </section>
 ${jual ? "" : `<section id="biaya" aria-labelledby="hb"><div class="biaya"><h2 id="hb">Biaya</h2><p class="rp0">Rp0</p><p>Semua misi, ${MAPEL.reduce((n, m) => n + m.pakets.length, 0)} paket tryout, pembahasan, dan kelas guru bisa dipakai tanpa bayar. Tidak ada langganan.</p><p>Kalau terbantu, boleh <a href="/traktir">traktir kopi</a> seikhlasnya. Traktir tidak membuka fitur tambahan.</p></div></section>`}
 ${d.ulasan.length ? `<section id="ulasan" aria-labelledby="hu"><div class="sh"><h2 id="hu">Kata orang tua dan guru</h2></div><ul class="uls">${d.ulasan.map((u) => `<li>${kartuUlasan(u)}</li>`).join("")}</ul><a class="btn" href="/app/ulasan">Tulis ulasan</a></section>` : ""}

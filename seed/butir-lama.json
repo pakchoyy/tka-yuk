@@ -11,20 +11,20 @@
    "elemen": "Bilangan",
    "level": 1,
    "stimulus": null,
-   "pertanyaan": "Urutan bilangan berikut dari yang **terkecil** adalah ….\n0,7; 3/5; 65%; 3/4",
+   "pertanyaan": "Titik R pada garis bilangan menunjukkan bilangan ….",
    "pilihan": [
-    "3/5; 65%; 0,7; 3/4",
-    "0,7; 3/5; 65%; 3/4",
-    "3/5; 0,7; 65%; 3/4",
-    "65%; 3/5; 3/4; 0,7"
+    "0,7",
+    "0,07",
+    "7/11",
+    "0,8"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Samakan dulu ke desimal: 3/5 = 0,6; 65% = 0,65; 0,7; 3/4 = 0,75. Dari terkecil: 0,6 → 0,65 → 0,7 → 0,75.\n**Trik:** ubah semua ke bentuk yang sama (desimal atau persen) sebelum membandingkan.",
-   "gambar": null,
+   "pembahasan": "Dari 0 sampai 1 ada 10 ruas, jadi setiap ruas 1/10. Titik R berada di akhir ruas ke-7, yaitu 7/10 = 0,7.\n7/11 salah karena yang dihitung garisnya, bukan ruasnya.\n**Trik:** 1/10 = 0,1.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Garis bilangan</figcaption><svg viewBox=\"10 2.8 355 74.5\" role=\"img\" aria-label=\"Garis bilangan 0 sampai 1 dibagi 10 ruas sama besar; titik R di garis bagi ke-7\" class=\"bg\"><line x1=\"15\" y1=\"40\" x2=\"360\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"25.0\" y1=\"33\" x2=\"25.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"57.0\" y1=\"33\" x2=\"57.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"89.0\" y1=\"33\" x2=\"89.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"121.0\" y1=\"33\" x2=\"121.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"153.0\" y1=\"33\" x2=\"153.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"185.0\" y1=\"33\" x2=\"185.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"217.0\" y1=\"33\" x2=\"217.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"249.0\" y1=\"33\" x2=\"249.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"281.0\" y1=\"33\" x2=\"281.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"313.0\" y1=\"33\" x2=\"313.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"345.0\" y1=\"33\" x2=\"345.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"25\" y=\"68.8\" text-anchor=\"middle\" font-size=\"18.4\" fill=\"currentColor\">0</text><text x=\"345\" y=\"68.8\" text-anchor=\"middle\" font-size=\"18.4\" fill=\"currentColor\">1</text><circle cx=\"249.0\" cy=\"40\" r=\"6\" fill=\"#DC2626\"/><text x=\"249.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"18.4\" fill=\"currentColor\" font-weight=\"700\">R</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-02",
@@ -35,20 +35,20 @@
    "elemen": "Bilangan",
    "level": 1,
    "stimulus": null,
-   "pertanyaan": "Perhatikan garis bilangan berikut. Jarak 0 sampai 1 dibagi menjadi bagian yang sama besar.\nTitik P menunjukkan bilangan ….",
+   "pertanyaan": "Kotak berwarna menunjukkan halaman buku yang sudah dibaca Tari. Pecahan yang senilai dengan bagian yang sudah dibaca adalah ….",
    "pilihan": [
-    "0,6",
-    "0,4",
-    "0,3",
-    "3/4"
+    "10/16",
+    "5/3",
+    "3/8",
+    "6/16"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Dari 0 sampai 1 ada 5 bagian sama besar, jadi setiap bagian = 1/5. Titik P ada di garis bagi ke-3, jadi P = 3/5 = 0,6.\n0,3 salah karena menganggap ada 10 bagian; 3/4 salah karena menganggap ada 4 bagian.\n**Trik:** hitung **bagian** (ruas), bukan banyak garis tegaknya.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Garis bilangan</figcaption><svg viewBox=\"15 2 330 73.9\" role=\"img\" aria-label=\"Garis bilangan dari 0 sampai 1 dibagi 5 bagian sama besar; titik P berada pada garis bagi ke-3\" class=\"bg\"><line x1=\"20\" y1=\"40\" x2=\"340\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"30\" y1=\"33\" x2=\"30\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"90\" y1=\"33\" x2=\"90\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"150\" y1=\"33\" x2=\"150\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"210\" y1=\"33\" x2=\"210\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"270\" y1=\"33\" x2=\"270\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"330\" y1=\"33\" x2=\"330\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"30\" y=\"67.8\" text-anchor=\"middle\" font-size=\"17.1\" fill=\"currentColor\">0</text><text x=\"330\" y=\"67.8\" text-anchor=\"middle\" font-size=\"17.1\" fill=\"currentColor\">1</text><circle cx=\"210\" cy=\"40\" r=\"6\" fill=\"#F59E0B\"/><text x=\"210\" y=\"22.0\" text-anchor=\"middle\" font-size=\"17.1\" fill=\"currentColor\" font-weight=\"700\">P</text></svg></figure>",
+   "pembahasan": "Ada 8 kotak dan 5 kotak berwarna: 5/8. Kalikan pembilang dan penyebut dengan 2 menjadi 10/16.\n3/8 dan 6/16 menunjukkan bagian yang belum dibaca.\n**Trik:** pecahan senilai didapat dengan mengalikan atas dan bawah dengan bilangan yang sama.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Bagian buku yang sudah dibaca</figcaption><svg viewBox=\"15.5 5.5 169 89\" role=\"img\" aria-label=\"Delapan kotak sama besar, lima kotak berwarna\" class=\"bg\"><rect x=\"20\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"60\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"100\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"140\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"20\" y=\"50\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"60\" y=\"50\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"100\" y=\"50\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"140\" y=\"50\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-03",
@@ -57,22 +57,22 @@
    "nomor": 3,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 3,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Bu Sari mempunyai 2 1/4 liter santan. Ia memakai 3/4 liter untuk sayur dan 1/2 liter untuk kolak. Sore harinya, Bu Sari membeli lagi 1 1/4 liter santan. Untuk membuat rendang, ia memerlukan 3 liter santan.\nBerapa liter santan yang masih kurang?",
+   "pertanyaan": "Pernyataan yang benar tentang 7/12 dan 3/5 adalah ….",
    "pilihan": [
-    "1 liter",
-    "3/4 liter",
-    "2 liter",
-    "2 1/4 liter"
+    "7/12 lebih dari 3/5",
+    "7/12 kurang dari 3/5",
+    "7/12 sama dengan 3/5",
+    "selisih keduanya 4/7"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Sisa setelah memasak: 2 1/4 − 3/4 − 1/2 = 1 liter. Setelah membeli: 1 + 1 1/4 = 2 1/4 liter. Kekurangannya 3 − 2 1/4 = 3/4 liter.\n**Trik:** catat isi santan setiap kali berubah.",
+   "pembahasan": "Samakan penyebut menjadi 60: 7/12 = 35/60 dan 3/5 = 36/60. Jadi 7/12 kurang dari 3/5. Selisihnya 1/60.\n**Trik:** kali silang: 7 × 5 = 35 dan 3 × 12 = 36.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-04",
@@ -81,22 +81,22 @@
    "nomor": 4,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 3,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Perpustakaan menerima 90 buku baru. Sebanyak 2/3 dari buku itu adalah buku cerita. Dari semua buku cerita, 1/4 bagian adalah cerita rakyat. Buku cerita yang lain adalah cerita anak.\nBerapa banyak buku cerita anak?",
+   "pertanyaan": "Empat botol berisi jus: botol A 3/4 liter, botol B 7/10 liter, botol C 0,8 liter, dan botol D 5/8 liter. Botol yang isinya **paling banyak** adalah botol ….",
    "pilihan": [
-    "15 buku",
-    "30 buku",
-    "60 buku",
-    "45 buku"
+    "A",
+    "B",
+    "C",
+    "D"
    ],
    "label": null,
-   "kunci": 3,
-   "pembahasan": "Buku cerita 2/3 × 90 = 60. Cerita rakyat 1/4 × 60 = 15. Cerita anak 60 − 15 = 45 buku.\n**Trik:** 1/4 bagian dihitung dari buku cerita, bukan dari 90 buku.",
+   "kunci": 2,
+   "pembahasan": "Ubah ke desimal: 3/4 = 0,75; 7/10 = 0,7; 5/8 = 0,625. Yang terbesar 0,8, yaitu botol C.\n**Trik:** 7/10 = 0,70 dan 3/4 = 0,75, jadi keduanya kurang dari 0,8.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-05",
@@ -107,20 +107,20 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Panitia lomba menyiapkan jus jeruk untuk 48 peserta. Setiap peserta mendapat 1/4 liter jus. Jus dijual dalam botol besar berisi 1 1/2 liter. Harga satu botol Rp18.000.\nBerapa uang yang diperlukan untuk membeli jus?",
+   "pertanyaan": "Perahu nelayan membawa 64 kg ikan dan udang. Sebanyak 3/8 bagian adalah ikan tongkol. Dari sisanya, 1/5 bagian adalah udang.\nBerapa berat udang yang dibawa perahu itu?",
    "pilihan": [
-    "Rp108.000",
-    "Rp144.000",
-    "Rp216.000",
-    "Rp864.000"
+    "12 kg",
+    "8 kg",
+    "24 kg",
+    "32 kg"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Jus yang diperlukan 48 × 1/4 = 12 liter. Banyak botol 12 : 1 1/2 = 8. Uangnya 8 × Rp18.000 = Rp144.000.\n**Trik:** cari liternya dulu, lalu botolnya, baru harganya.",
+   "pembahasan": "Berat tongkol 3/8 × 64 = 24 kg. Sisanya 40 kg. Berat udang 1/5 × 40 = 8 kg.\n**Trik:** 1/5 dihitung dari sisa, bukan dari 64 kg.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-06",
@@ -131,20 +131,20 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Ibu membeli 2 1/4 kg keju. Sebanyak 3/4 kg dipakai untuk membuat kue. Sisanya dibagi sama rata ke dalam 6 wadah. Ibu memberikan 2 wadah kepada Nenek.\nBerapa berat keju yang diterima Nenek?",
+   "pertanyaan": "Pada pagi hari, tandon air terisi 5/6 bagian. Siang harinya, air dipakai 1/4 bagian tandon. Sore harinya, hujan menambah air 1/6 bagian tandon. Malam harinya, air dipakai lagi 1/3 bagian tandon.\nBerapa bagian tandon yang masih berisi air?",
    "pilihan": [
-    "1/4 kg",
-    "3/4 kg",
-    "1 1/2 kg",
-    "1/2 kg"
+    "1/4",
+    "7/12",
+    "3/4",
+    "5/12"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Sisa keju 2 1/4 − 3/4 = 1 1/2 kg. Isi satu wadah 1 1/2 : 6 = 1/4 kg. Dua wadah berisi 2 × 1/4 = 1/2 kg.\n**Trik:** 2 dari 6 wadah sama dengan 1/3 dari sisa keju.",
+   "pembahasan": "Samakan penyebut menjadi 12: 10/12 − 3/12 + 2/12 − 4/12 = 5/12.\n**Trik:** air dipakai berarti dikurangi, hujan berarti ditambah.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-07",
@@ -153,22 +153,22 @@
    "nomor": 7,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 3,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Toko Cerdas memberi diskon 25% untuk semua buku. Harga komik sebelum diskon Rp24.000. Harga kamus sebelum diskon 2 1/2 kali harga komik. Rafi membeli satu komik dan satu kamus. Ia membayar dengan selembar uang Rp100.000.\nBerapa uang kembalian Rafi?",
+   "pertanyaan": "Bagian berwarna pada gambar menunjukkan sawah yang sudah dipanen. Semua kotak sama besar. Persentase sawah yang **belum** dipanen adalah ….",
    "pilihan": [
-    "Rp37.000",
-    "Rp16.000",
-    "Rp63.000",
-    "Rp79.000"
+    "60%",
+    "40%",
+    "8%",
+    "12%"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Harga kamus 2 1/2 × Rp24.000 = Rp60.000. Jumlahnya Rp84.000. Diskon 25% dari Rp84.000 = Rp21.000, jadi Rafi membayar Rp63.000. Kembaliannya Rp100.000 − Rp63.000 = Rp37.000.\n**Trik:** diskon sama untuk semua barang, jadi jumlahkan dulu harganya.",
-   "gambar": null,
+   "pembahasan": "Ada 20 kotak dan 8 kotak berwarna. Yang belum dipanen 12 dari 20 = 60/100 = 60%.\n40% adalah bagian yang sudah dipanen. 12% salah karena banyak kotak langsung diberi tanda persen.\n**Trik:** satu dari 20 kotak bernilai 5%.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Petak sawah</figcaption><svg viewBox=\"15.5 5.5 209 169\" role=\"img\" aria-label=\"Sawah dibagi 20 kotak sama besar, 8 kotak berwarna\" class=\"bg\"><rect x=\"20\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"60\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"100\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"140\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"180\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"20\" y=\"50\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"60\" y=\"50\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"100\" y=\"50\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"140\" y=\"50\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"180\" y=\"50\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"20\" y=\"90\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"60\" y=\"90\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"100\" y=\"90\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"140\" y=\"90\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"180\" y=\"90\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"20\" y=\"130\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"60\" y=\"130\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"100\" y=\"130\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"140\" y=\"130\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"180\" y=\"130\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-08",
@@ -177,28 +177,27 @@
    "nomor": 8,
    "tipe": "PGK_MCMA",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Di perpustakaan, 3/4 rak buku sudah terisi.\nPilih **semua** bilangan yang senilai dengan 3/4!",
+   "pertanyaan": "Pilih **semua** bilangan yang nilainya **kurang dari** 1/2!",
    "pilihan": [
-    "0,75",
-    "75%",
-    "6/8",
-    "7/5",
-    "15/20"
+    "3/8",
+    "0,6",
+    "45%",
+    "5/9",
+    "2/5"
    ],
    "label": null,
    "kunci": [
     0,
-    1,
     2,
     4
    ],
-   "pembahasan": "3/4 = 75 : 100 = 0,75 = 75% (benar). 6/8 = 3/4 (pembilang & penyebut dikali 2, benar). 15/20 = 3/4 (dikali 5, benar). 7/5 lebih dari 1, jadi tidak senilai (salah).\n**Trik:** pecahan senilai didapat dengan mengalikan/membagi pembilang dan penyebut dengan bilangan yang **sama**.",
+   "pembahasan": "3/8 kurang dari 4/8 (benar). 45% kurang dari 50% (benar). 2/5 = 0,4 (benar). 0,6 dan 5/9 lebih dari setengah (salah).\n**Trik:** pecahan kurang dari 1/2 jika pembilangnya kurang dari setengah penyebut.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-09",
@@ -207,26 +206,27 @@
    "nomor": 9,
    "tipe": "PGK_MCMA",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Bu Rina mempunyai 24 apel dan 40 jeruk. Buah itu dimasukkan ke beberapa keranjang sama banyak, sebanyak-banyaknya, tanpa sisa.\nPilih **semua** pernyataan yang benar!",
+   "pertanyaan": "Pilih **semua** bilangan yang merupakan faktor dari 48 **dan** faktor dari 72!",
    "pilihan": [
-    "Banyak keranjang paling banyak 8.",
-    "Setiap keranjang berisi 3 apel.",
-    "Setiap keranjang berisi 4 jeruk.",
-    "Jika hanya ada 4 keranjang, setiap keranjang berisi 10 jeruk."
+    "6",
+    "8",
+    "9",
+    "16",
+    "24"
    ],
    "label": null,
    "kunci": [
     0,
     1,
-    3
+    4
    ],
-   "pembahasan": "\"Sama banyak, sebanyak-banyaknya\" = FPB. FPB(24, 40) = 8 keranjang (benar). 24 : 8 = 3 apel (benar). 40 : 8 = 5 jeruk, bukan 4 (salah). 40 : 4 = 10 jeruk (benar).\n**Trik:** nilai setiap pilihan seperti soal benar/salah sendiri.",
+   "pembahasan": "48 = 6 × 8 dan 72 = 6 × 12, jadi 6 memenuhi. 48 : 8 = 6 dan 72 : 8 = 9, jadi 8 memenuhi. 24 juga membagi keduanya. 9 tidak membagi 48, dan 16 tidak membagi 72.\n**Trik:** faktor persekutuan selalu membagi FPB-nya, yaitu 24.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-10",
@@ -235,19 +235,19 @@
    "nomor": 10,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 3,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Bus A berangkat dari terminal setiap 15 menit. Bus B berangkat setiap 20 menit. Keduanya berangkat bersamaan pukul 06.00. Dewi akan naik bus A dan adiknya naik bus B. Mereka ingin berangkat pada waktu yang sama. Dewi tiba di terminal pukul 07.05. Adiknya tiba 10 menit kemudian.\nPaling cepat mereka dapat berangkat bersamaan pukul ….",
+   "pertanyaan": "Ibu memotong kue di loyang menjadi bagian sama besar. Bagian yang diarsir sudah dimakan.\nPecahan **paling sederhana** untuk bagian yang sudah dimakan adalah ….",
    "pilihan": [
-    "07.15",
-    "07.20",
-    "08.00",
-    "07.30"
+    "2/3",
+    "5/8",
+    "3/4",
+    "4/6"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "KPK dari 15 dan 20 adalah 60, jadi kedua bus berangkat bersama setiap 60 menit: 06.00, 07.00, 08.00. Adik tiba pukul 07.15, sehingga waktu bersama yang paling cepat pukul 08.00.\n**Trik:** daftar dulu waktu berangkat bersama, lalu pilih yang sesudah keduanya tiba.",
-   "gambar": null,
+   "pembahasan": "Ada 8 bagian, 6 diarsir: 6/8. Sederhanakan dengan membagi 2: 6/8 = 3/4.\n2/3 dan 4/6 senilai satu sama lain, tetapi tidak senilai 6/8.\n**Trik:** hitung bagian diarsir dan seluruh bagian, lalu bagi keduanya dengan FPB-nya.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Loyang kue dipotong sama besar</figcaption><svg viewBox=\"15.5 5.5 249 109\" role=\"img\" aria-label=\"Persegi panjang dibagi 8 bagian sama besar, 6 bagian diarsir.\" class=\"bg\"><rect x=\"20\" y=\"10\" width=\"60\" height=\"50\" fill=\"#93C5FD\" stroke=\"currentColor\"/><rect x=\"80\" y=\"10\" width=\"60\" height=\"50\" fill=\"#93C5FD\" stroke=\"currentColor\"/><rect x=\"140\" y=\"10\" width=\"60\" height=\"50\" fill=\"#93C5FD\" stroke=\"currentColor\"/><rect x=\"200\" y=\"10\" width=\"60\" height=\"50\" fill=\"#93C5FD\" stroke=\"currentColor\"/><rect x=\"20\" y=\"60\" width=\"60\" height=\"50\" fill=\"#93C5FD\" stroke=\"currentColor\"/><rect x=\"80\" y=\"60\" width=\"60\" height=\"50\" fill=\"#93C5FD\" stroke=\"currentColor\"/><rect x=\"140\" y=\"60\" width=\"60\" height=\"50\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"200\" y=\"60\" width=\"60\" height=\"50\" fill=\"none\" stroke=\"currentColor\"/></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
@@ -259,28 +259,28 @@
    "nomor": 11,
    "tipe": "PGK_KATEGORI",
    "elemen": "Bilangan",
-   "level": 3,
+   "level": 2,
    "stimulus": null,
-   "pertanyaan": "Tiga siswa menghitung 1/2 + 1/4.\nRani: \"Hasilnya 2/6, karena pembilang dijumlah dan penyebut dijumlah.\"\nDoni: \"Hasilnya 3/4, karena 1/2 sama dengan 2/4.\"\nSinta: \"Hasilnya pasti lebih dari 1/2.\"\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Fani, Gita, dan Hana mengecat pagar yang sama panjang. Fani selesai 0,65 bagian, Gita 3/5 bagian, dan Hana 62%.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Cara Rani benar.",
-    "Cara Doni benar.",
-    "Pernyataan Sinta benar."
+    "Fani mengecat paling banyak.",
+    "Gita mengecat lebih banyak daripada Hana.",
+    "Bagian pagar yang belum dicat Gita adalah 40%."
    ],
    "label": [
     "Benar",
     "Salah"
    ],
    "kunci": [
-    1,
     0,
+    1,
     0
    ],
-   "pembahasan": "Penyebut harus disamakan dulu, tidak boleh dijumlah: cara Rani salah. 1/2 = 2/4, jadi 2/4 + 1/4 = 3/4: cara Doni benar. 3/4 lebih dari 1/2 (= 2/4): Sinta benar.\n**Trik:** uji setiap alasan dengan menghitung sendiri.",
+   "pembahasan": "Fani 65%, Gita 60%, Hana 62%. Fani terbanyak (benar). 60% kurang dari 62% (salah). 100% − 60% = 40% (benar).\n**Trik:** ubah semuanya ke persen.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-12",
@@ -291,11 +291,11 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Di dapur rumah, Ibu mempunyai 3/4 kg gula. Ibu memakai 1/3 kg untuk membuat kue.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Tangki air berisi 5 1/2 liter. Pagi hari dipakai 1 3/4 liter. Sore hari dipakai 2 1/4 liter.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Sisa gula Ibu 5/12 kg.",
-    "Sisa gula Ibu lebih dari 1/2 kg.",
-    "Jika Ibu memakai lagi 1/4 kg, gulanya habis."
+    "Air yang dipakai pagi dan sore 4 liter.",
+    "Sisa air di tangki 1 1/2 liter.",
+    "Air yang dipakai pagi hari lebih banyak daripada sore hari."
    ],
    "label": [
     "Benar",
@@ -303,14 +303,14 @@
    ],
    "kunci": [
     0,
-    1,
+    0,
     1
    ],
-   "pembahasan": "3/4 − 1/3 = 9/12 − 4/12 = 5/12 kg (benar). 1/2 = 6/12, sedangkan 5/12 < 6/12, jadi sisa **kurang** dari 1/2 kg (salah). 5/12 − 1/4 = 5/12 − 3/12 = 2/12 = 1/6 kg, masih ada sisa (salah).\n**Trik:** ubah semua pecahan ke penyebut 12 sekali saja, lalu pakai untuk setiap pernyataan.",
+   "pembahasan": "1 3/4 + 2 1/4 = 4 liter (benar). Sisanya 5 1/2 − 4 = 1 1/2 liter (benar). 1 3/4 kurang dari 2 1/4 (salah).\n**Trik:** 3/4 dan 1/4 berpasangan menjadi 1.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-13",
@@ -321,20 +321,20 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 1,
    "stimulus": null,
-   "pertanyaan": "Sebuah bangun datar mempunyai ciri: dua pasang sisi sejajar, sisi yang berhadapan sama panjang, keempat sudutnya siku-siku, tetapi sisi yang bersebelahan tidak sama panjang. Bangun tersebut adalah ….",
+   "pertanyaan": "Sudut 135° termasuk sudut ….",
    "pilihan": [
-    "persegi",
-    "persegi panjang",
-    "jajargenjang",
-    "trapesium"
+    "lancip",
+    "tumpul",
+    "siku-siku",
+    "lurus"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Empat sudut siku-siku: persegi atau persegi panjang. Sisi bersebelahan tidak sama panjang: bukan persegi. Jadi persegi panjang.\n**Trik:** cocokkan ciri satu per satu lalu coret pilihan yang tidak sesuai.",
+   "pembahasan": "Sudut tumpul besarnya lebih dari 90° dan kurang dari 180°.\n**Trik:** bandingkan dengan pojok buku (90°). Jika lebih lebar, sudutnya tumpul.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-14",
@@ -345,20 +345,20 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 1,
    "stimulus": null,
-   "pertanyaan": "Perhatikan gambar busur derajat berikut. Besar sudut AOB dan jenis sudutnya adalah ….",
+   "pertanyaan": "Pernyataan yang benar tentang **trapesium** adalah ….",
    "pilihan": [
-    "60°, lancip",
-    "120°, siku-siku",
-    "120°, tumpul",
-    "150°, tumpul"
+    "keempat sisinya selalu sama panjang",
+    "keempat sudutnya selalu siku-siku",
+    "mempunyai tepat sepasang sisi sejajar",
+    "mempunyai dua pasang sisi sejajar"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Kaki OA tepat di angka 0, kaki OB tepat di angka 120, jadi sudut AOB = 120°. Sudut antara 90° dan 180° disebut sudut tumpul.\n60° adalah pelurusnya (180° − 120°), bukan sudut yang ditanya.\n**Trik:** mulai membaca skala dari angka 0 yang berimpit dengan salah satu kaki sudut.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Sudut AOB diukur dengan busur derajat</figcaption><svg viewBox=\"35.5 22.6 315 177.7\" role=\"img\" aria-label=\"Busur derajat dengan skala 0 sampai 180. Kaki OA pada angka 0, kaki OB pada angka 120\" class=\"bg\"><path d=\"M 40 175 A 140 140 0 0 1 320 175 Z\" fill=\"#93C5FD\" fill-opacity=\".25\" stroke=\"currentColor\"/><line x1=\"320\" y1=\"175\" x2=\"308\" y2=\"175\" stroke=\"currentColor\"/><text x=\"296\" y=\"167.5\" text-anchor=\"middle\" font-size=\"16.3\" fill=\"currentColor\">0</text><line x1=\"317.9\" y1=\"150.7\" x2=\"312\" y2=\"151.7\" stroke=\"currentColor\"/><line x1=\"311.6\" y1=\"127.1\" x2=\"305.9\" y2=\"129.2\" stroke=\"currentColor\"/><line x1=\"301.2\" y1=\"105\" x2=\"290.9\" y2=\"111\" stroke=\"currentColor\"/><text x=\"278.7\" y=\"123.5\" text-anchor=\"middle\" font-size=\"16.3\" fill=\"currentColor\">30</text><line x1=\"287.2\" y1=\"85\" x2=\"282.6\" y2=\"88.9\" stroke=\"currentColor\"/><line x1=\"270\" y1=\"67.8\" x2=\"266.1\" y2=\"72.4\" stroke=\"currentColor\"/><line x1=\"250\" y1=\"53.8\" x2=\"244\" y2=\"64.1\" stroke=\"currentColor\"/><text x=\"237\" y=\"81.8\" text-anchor=\"middle\" font-size=\"16.3\" fill=\"currentColor\">60</text><line x1=\"227.9\" y1=\"43.4\" x2=\"225.8\" y2=\"49.1\" stroke=\"currentColor\"/><line x1=\"204.3\" y1=\"37.1\" x2=\"203.3\" y2=\"43\" stroke=\"currentColor\"/><line x1=\"180\" y1=\"35\" x2=\"180\" y2=\"47\" stroke=\"currentColor\"/><text x=\"180\" y=\"66.5\" text-anchor=\"middle\" font-size=\"16.3\" fill=\"currentColor\">90</text><line x1=\"155.7\" y1=\"37.1\" x2=\"156.7\" y2=\"43\" stroke=\"currentColor\"/><line x1=\"132.1\" y1=\"43.4\" x2=\"134.2\" y2=\"49.1\" stroke=\"currentColor\"/><line x1=\"110\" y1=\"53.8\" x2=\"116\" y2=\"64.1\" stroke=\"currentColor\"/><text x=\"102\" y=\"93.5\" text-anchor=\"middle\" font-size=\"16.3\" fill=\"currentColor\">120</text><line x1=\"90\" y1=\"67.8\" x2=\"93.9\" y2=\"72.4\" stroke=\"currentColor\"/><line x1=\"72.8\" y1=\"85\" x2=\"77.4\" y2=\"88.9\" stroke=\"currentColor\"/><line x1=\"58.8\" y1=\"105\" x2=\"69.1\" y2=\"111\" stroke=\"currentColor\"/><text x=\"81.3\" y=\"123.5\" text-anchor=\"middle\" font-size=\"16.3\" fill=\"currentColor\">150</text><line x1=\"48.4\" y1=\"127.1\" x2=\"54.1\" y2=\"129.2\" stroke=\"currentColor\"/><line x1=\"42.1\" y1=\"150.7\" x2=\"48\" y2=\"151.7\" stroke=\"currentColor\"/><line x1=\"40\" y1=\"175\" x2=\"52\" y2=\"175\" stroke=\"currentColor\"/><text x=\"70\" y=\"167.5\" text-anchor=\"middle\" font-size=\"16.3\" fill=\"currentColor\">180</text><line x1=\"180\" y1=\"175\" x2=\"345\" y2=\"175\" stroke=\"#2563EB\" stroke-width=\"3\"/><text x=\"340\" y=\"165.5\" text-anchor=\"middle\" font-size=\"16.3\" fill=\"currentColor\">A</text><line x1=\"180\" y1=\"175\" x2=\"100\" y2=\"36.4\" stroke=\"#2563EB\" stroke-width=\"3\"/><text x=\"92\" y=\"41.9\" text-anchor=\"middle\" font-size=\"16.3\" fill=\"currentColor\">B</text><circle cx=\"180\" cy=\"175\" r=\"3\" fill=\"currentColor\"/><text x=\"180\" y=\"192.2\" text-anchor=\"middle\" font-size=\"16.3\" fill=\"currentColor\">O</text></svg></figure>",
+   "pembahasan": "Trapesium hanya mempunyai satu pasang sisi yang sejajar. Dua pasang sisi sejajar adalah ciri jajargenjang.\n**Trik:** bayangkan atap rumah: sisi atas dan bawah sejajar, sisi miringnya tidak.",
+   "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-15",
@@ -369,20 +369,20 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 2,
    "stimulus": null,
-   "pertanyaan": "Kakak menjahit taplak meja berbentuk trapesium seperti gambar. Luas taplak tersebut adalah … dm².",
+   "pertanyaan": "Halaman rumah Beni berbentuk seperti gambar. Semua sudutnya siku-siku. Luas halaman itu adalah … m².",
    "pilihan": [
-    "24",
-    "30",
-    "32",
-    "40"
+    "240",
+    "120",
+    "180",
+    "48"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Luas trapesium = (jumlah sisi sejajar) × tinggi : 2 = (6 + 10) × 4 : 2 = 16 × 4 : 2 = 32 dm².\n40 salah karena hanya 10 × 4; 64 (tidak ada di pilihan) karena lupa dibagi 2.\n**Trik:** sisi sejajar dijumlah dulu, baru kali tinggi, lalu bagi 2.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Taplak meja berbentuk trapesium</figcaption><svg viewBox=\"25 3.1 310 175.6\" role=\"img\" aria-label=\"Trapesium dengan sisi atas 6 dm, sisi bawah 10 dm, tinggi 4 dm\" class=\"bg\"><polygon points=\"90,30 270,30 330,150 30,150\" fill=\"#93C5FD\" fill-opacity=\".45\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"90\" y1=\"30\" x2=\"90\" y2=\"150\" stroke=\"currentColor\" stroke-dasharray=\"5 4\"/><rect x=\"90\" y=\"140\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"currentColor\"/><text x=\"180\" y=\"22.0\" text-anchor=\"middle\" font-size=\"16.0\" fill=\"currentColor\">6 dm</text><text x=\"180\" y=\"171.0\" text-anchor=\"middle\" font-size=\"16.0\" fill=\"currentColor\">10 dm</text><text x=\"98\" y=\"96.4\" text-anchor=\"start\" font-size=\"16.0\" fill=\"currentColor\">4 dm</text></svg></figure>",
+   "pembahasan": "Potong menjadi dua: 20 × 6 = 120 m² dan 10 × (12 − 6) = 60 m². Jumlahnya 180 m².\n240 adalah luas persegi panjang penuh 20 × 12.\n**Trik:** atau hitung 240 dikurangi bagian yang hilang: 10 × 6 = 60.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Halaman rumah (tidak berskala)</figcaption><svg viewBox=\"-2.3 -3.6 276.6 169.6\" role=\"img\" aria-label=\"Bangun berbentuk huruf L dengan panjang 20 m, tinggi 12 m, sisi kanan 6 m, dan sisi bawah 10 m\" class=\"bg\"><polygon points=\"40,20 240,20 240,80 140,80 140,140 40,140\" fill=\"#93C5FD\" fill-opacity=\".45\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"140\" y=\"14.0\" text-anchor=\"middle\" font-size=\"14.3\" fill=\"currentColor\">20 m</text><text x=\"34\" y=\"84.8\" text-anchor=\"end\" font-size=\"14.3\" fill=\"currentColor\">12 m</text><text x=\"246\" y=\"54.8\" text-anchor=\"start\" font-size=\"14.3\" fill=\"currentColor\">6 m</text><text x=\"90\" y=\"158.7\" text-anchor=\"middle\" font-size=\"14.3\" fill=\"currentColor\">10 m</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-16",
@@ -393,11 +393,11 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Rina membuat papan nama pintu kamar berbentuk segitiga seperti gambar.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Sebuah segi enam mempunyai enam sisi yang sama panjang. Panjang setiap sisinya 7 cm.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Luas papan nama 48 cm².",
-    "Keliling papan nama 32 cm.",
-    "Jika alas dan tinggi segitiga masing-masing dibuat dua kali lipat, luasnya menjadi dua kali lipat."
+    "Keliling segi enam 42 cm.",
+    "Persegi dengan panjang sisi 11 cm mempunyai keliling yang lebih panjang.",
+    "Jika setiap sisi ditambah 1 cm, kelilingnya bertambah 1 cm."
    ],
    "label": [
     "Benar",
@@ -408,11 +408,11 @@
     0,
     1
    ],
-   "pembahasan": "Luas = alas × tinggi : 2 = 12 × 8 : 2 = 48 cm² (benar). Keliling = 12 + 10 + 10 = 32 cm (benar; tinggi 8 cm bukan sisi, jadi tidak dihitung). Alas 24 dan tinggi 16 → luas 24 × 16 : 2 = 192 cm² = 4 × 48, jadi empat kali lipat, bukan dua kali (salah).\n**Trik:** keliling memakai sisi-sisi tepi; luas memakai alas dan tinggi.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Papan nama berbentuk segitiga</figcaption><svg viewBox=\"55 15 250 189.1\" role=\"img\" aria-label=\"Segitiga sama kaki dengan alas 12 cm, dua sisi miring masing-masing 10 cm, tinggi 8 cm\" class=\"bg\"><polygon points=\"60,180 300,180 180,20\" fill=\"#F472B6\" fill-opacity=\".3\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"20\" x2=\"180\" y2=\"180\" stroke=\"currentColor\" stroke-dasharray=\"5 4\"/><rect x=\"180\" y=\"170\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"currentColor\"/><text x=\"180\" y=\"196.7\" text-anchor=\"middle\" font-size=\"12.9\" fill=\"currentColor\">12 cm</text><text x=\"108\" y=\"96.3\" text-anchor=\"end\" font-size=\"12.9\" fill=\"currentColor\">10 cm</text><text x=\"252\" y=\"96.3\" text-anchor=\"start\" font-size=\"12.9\" fill=\"currentColor\">10 cm</text><text x=\"186\" y=\"120.3\" text-anchor=\"start\" font-size=\"12.9\" fill=\"currentColor\">8 cm</text></svg></figure>",
+   "pembahasan": "6 × 7 = 42 cm (benar). Keliling persegi 4 × 11 = 44 cm (benar). Enam sisi masing-masing bertambah 1 cm, jadi kelilingnya bertambah 6 cm (salah).\n**Trik:** keliling adalah jumlah semua sisi.",
+   "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-17",
@@ -421,18 +421,18 @@
    "nomor": 17,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 3,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Nina masuk bioskop pukul 13.45. Iklan diputar selama 10 menit. Setelah itu, film diputar selama 1 jam 50 menit. Begitu film selesai, Nina makan selama 35 menit. Perjalanan pulangnya 25 menit.\nPukul berapa Nina tiba di rumah?",
+   "pertanyaan": "Tinggi seekor jerapah dewasa di kebun binatang paling tepat ditaksir sekitar ….",
    "pilihan": [
-    "15.45",
-    "16.20",
-    "16.45",
-    "16.35"
+    "50 cm",
+    "50 m",
+    "5 m",
+    "500 m"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "13.45 + 10 menit = 13.55. Ditambah 1 jam 50 menit = 15.45. Ditambah 35 menit = 16.20. Ditambah 25 menit = 16.45.\n**Trik:** jumlahkan semua lama waktunya: 180 menit = 3 jam.",
+   "pembahasan": "Pintu rumah tingginya sekitar 2 m; jerapah dewasa kira-kira dua setengah kali tinggi pintu, yaitu sekitar 5 m.\n50 cm setinggi lutut orang dewasa; 50 m setinggi gedung 15 lantai.\n**Trik:** taksir dengan benda acuan yang kamu kenal, misalnya pintu ± 2 m.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -447,20 +447,20 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 1,
    "stimulus": null,
-   "pertanyaan": "Jam dinding di ruang tamu menunjukkan pukul 04.00 seperti gambar. Sudut terkecil yang dibentuk kedua jarum jam adalah ….",
+   "pertanyaan": "Segi banyak yang mempunyai 5 sisi dan 5 sudut disebut ….",
    "pilihan": [
-    "60°",
-    "90°",
-    "100°",
-    "120°"
+    "segi empat",
+    "segi enam",
+    "lingkaran",
+    "segi lima"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Satu putaran 360° dibagi 12 angka, jadi antara dua angka berdekatan ada 30°. Pukul 04.00, jarum pendek di angka 4 dan jarum panjang di angka 12, berjarak 4 angka: 4 × 30° = 120°.\n**Trik:** 30° per angka.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Jam dinding di ruang tamu</figcaption><svg viewBox=\"14.5 14.5 171 171\" role=\"img\" aria-label=\"Jam menunjukkan pukul 04.00: jarum pendek di angka 4, jarum panjang di angka 12\" class=\"bg\"><circle cx=\"100\" cy=\"100\" r=\"80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"136\" y1=\"37.6\" x2=\"139.5\" y2=\"31.6\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"130\" y=\"52.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">1</text><line x1=\"162.4\" y1=\"64\" x2=\"168.4\" y2=\"60.5\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"152\" y=\"74.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">2</text><line x1=\"172\" y1=\"100\" x2=\"179\" y2=\"100\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"160\" y=\"104.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">3</text><line x1=\"162.4\" y1=\"136\" x2=\"168.4\" y2=\"139.5\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"152\" y=\"134.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">4</text><line x1=\"136\" y1=\"162.4\" x2=\"139.5\" y2=\"168.4\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"130\" y=\"156.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">5</text><line x1=\"100\" y1=\"172\" x2=\"100\" y2=\"179\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"100\" y=\"164.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">6</text><line x1=\"64\" y1=\"162.4\" x2=\"60.5\" y2=\"168.4\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"70\" y=\"156.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">7</text><line x1=\"37.6\" y1=\"136\" x2=\"31.6\" y2=\"139.5\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"48\" y=\"134.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">8</text><line x1=\"28\" y1=\"100\" x2=\"21\" y2=\"100\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"40\" y=\"104.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">9</text><line x1=\"37.6\" y1=\"64\" x2=\"31.6\" y2=\"60.5\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"48\" y=\"74.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">10</text><line x1=\"64\" y1=\"37.6\" x2=\"60.5\" y2=\"31.6\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"70\" y=\"52.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">11</text><line x1=\"100\" y1=\"28\" x2=\"100\" y2=\"21\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"100\" y=\"44.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">12</text><line x1=\"100\" y1=\"100\" x2=\"136.4\" y2=\"121\" stroke=\"#2563EB\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"50\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"100\" r=\"4\" fill=\"currentColor\"/></svg></figure>",
+   "pembahasan": "Nama segi banyak mengikuti banyak sisinya. Lima sisi berarti segi lima.\n**Trik:** hitung sisinya sambil memberi tanda agar tidak terhitung dua kali.",
+   "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-19",
@@ -469,22 +469,22 @@
    "nomor": 19,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 3,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Paman naik sepeda motor ke rumah Nenek yang jaraknya 100 km. Ia berangkat pukul 07.15. Di perjalanan, Paman berhenti 30 menit untuk sarapan. Ia tiba pukul 10.15.\nBerapa kecepatan rata-rata Paman selama motornya berjalan?",
+   "pertanyaan": "Taksiran yang paling masuk akal untuk isi sebuah **gelas minum** adalah ….",
    "pilihan": [
-    "25 km/jam",
-    "40 km/jam",
-    "30 km/jam",
-    "50 km/jam"
+    "25 liter",
+    "250 ml",
+    "2 ml",
+    "250 liter"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Dari 07.15 sampai 10.15 = 3 jam. Dikurangi berhenti 30 menit, motor berjalan 2 1/2 jam. Kecepatannya 100 : 2 1/2 = 40 km/jam.\n**Trik:** waktu berhenti tidak ikut dihitung.",
+   "pembahasan": "Gelas minum biasanya berisi sekitar seperempat liter, yaitu 250 ml. 25 liter seperti isi ember besar. 2 ml hanya beberapa tetes.\n**Trik:** bandingkan dengan botol air 600 ml.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-20",
@@ -495,20 +495,20 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 2,
    "stimulus": null,
-   "pertanyaan": "Denah lantai ruang keluarga di rumah Dina berbentuk seperti gambar. Luas lantai ruang keluarga itu adalah … m².",
+   "pertanyaan": "Taman desa berbentuk jajargenjang seperti gambar. Luas taman itu adalah … m².",
    "pilihan": [
-    "68",
-    "56",
-    "80",
-    "92"
+    "120",
+    "135",
+    "60",
+    "48"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Anggap utuh dulu sebagai persegi panjang 10 m × 8 m = 80 m². Bagian yang terpotong (garis putus-putus) berukuran (10 − 6) m × 3 m = 4 × 3 = 12 m². Luas = 80 − 12 = 68 m².\n80 salah karena lupa mengurangi bagian yang terpotong.\n**Trik:** bangun gabungan → lengkapi menjadi persegi panjang besar, lalu kurangi bagian yang kosong.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Denah lantai ruang keluarga</figcaption><svg viewBox=\"27 -1.7 238 206.9\" role=\"img\" aria-label=\"Bangun gabungan berbentuk huruf L: sisi bawah 10 m, sisi kiri 8 m, sisi atas 6 m, lekukan di pojok kanan atas setinggi 3 m\" class=\"bg\"><polygon points=\"60,20 180,20 180,80 260,80 260,180 60,180\" fill=\"#10B981\" fill-opacity=\".3\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"180\" y=\"20\" width=\"80\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-dasharray=\"5 4\" stroke-opacity=\".5\"/><text x=\"160\" y=\"198.2\" text-anchor=\"middle\" font-size=\"12.3\" fill=\"currentColor\">10 m</text><text x=\"52\" y=\"104.1\" text-anchor=\"end\" font-size=\"12.3\" fill=\"currentColor\">8 m</text><text x=\"120\" y=\"14.0\" text-anchor=\"middle\" font-size=\"12.3\" fill=\"currentColor\">6 m</text><text x=\"174\" y=\"54.1\" text-anchor=\"end\" font-size=\"12.3\" fill=\"currentColor\">3 m</text></svg></figure>",
+   "pembahasan": "Luas jajargenjang = alas × tinggi = 15 × 8 = 120 m².\n135 salah karena memakai sisi miring 9 m. 60 salah karena dibagi 2 seperti segitiga.\n**Trik:** tinggi selalu tegak lurus dengan alas.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Taman desa</figcaption><svg viewBox=\"18.2 25 316.8 156.4\" role=\"img\" aria-label=\"Jajargenjang dengan alas 15 m, tinggi 8 m, dan sisi miring 9 m\" class=\"bg\"><polygon points=\"90,30 330,30 270,150 30,150\" fill=\"#93C5FD\" fill-opacity=\".45\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"90\" y1=\"30\" x2=\"90\" y2=\"150\" stroke=\"currentColor\" stroke-dasharray=\"5 4\"/><rect x=\"90\" y=\"140\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"currentColor\"/><text x=\"150\" y=\"173.3\" text-anchor=\"middle\" font-size=\"16.4\" fill=\"currentColor\">15 m</text><text x=\"98\" y=\"96.5\" text-anchor=\"start\" font-size=\"16.4\" fill=\"currentColor\">8 m</text><text x=\"50\" y=\"87.5\" text-anchor=\"end\" font-size=\"16.4\" fill=\"currentColor\">9 m</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-21",
@@ -517,27 +517,27 @@
    "nomor": 21,
    "tipe": "PGK_MCMA",
    "elemen": "Geometri dan Pengukuran",
-   "level": 3,
+   "level": 2,
    "stimulus": null,
-   "pertanyaan": "Pak Hadi berdiri tepat di depan papan petunjuk di taman wisata. Arah papan menunjukkan arah jalan. Jalannya lurus.\nPilih **semua** pernyataan yang benar!",
+   "pertanyaan": "Seekor anak kambing beratnya 3 kg 5 hg.\nPilih **semua** ukuran yang sama!",
    "pilihan": [
-    "Air terjun adalah tempat yang paling jauh dari papan.",
-    "Danau lebih jauh daripada menara.",
-    "Jarak kebun teh ke air terjun 2.050 m.",
-    "Jarak danau ke air terjun 15 m.",
-    "Kebun teh lebih jauh daripada menara."
+    "3,5 kg",
+    "3.500 g",
+    "350 g",
+    "35 hg",
+    "3.050 g"
    ],
    "label": null,
    "kunci": [
     0,
     1,
-    2
+    3
    ],
-   "pembahasan": "Samakan ke meter: air terjun 1,2 km = 1.200 m, kebun teh 850 m, danau 1.050 m, menara 900 m. Kebun teh dan air terjun berlawanan arah, jadi jaraknya 850 + 1.200 = 2.050 m. Danau dan air terjun searah, jadi jaraknya 1.200 − 1.050 = 150 m.\n**Trik:** berlawanan arah dijumlahkan, searah dikurangkan.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Papan petunjuk taman wisata</figcaption><svg class=\"dg\" viewBox=\"0 0 340 290\" role=\"img\" aria-label=\"Papan petunjuk. Ke kanan: Air Terjun 1,2 km dan Danau 1 km 50 m. Ke kiri: Kebun Teh 850 m dan Menara 9 hm\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"290\" rx=\"14\" fill=\"#EAF6F4\"/><rect x=\"0\" y=\"264\" width=\"340\" height=\"26\" fill=\"#8CCB9B\"/><rect x=\"163\" y=\"14\" width=\"14\" height=\"264\" fill=\"#8A5A33\"/><path d=\"M40 24h176l24 23-24 23h-176z\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"132\" y=\"44\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Air Terjun</text><text x=\"132\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">1,2 km</text><path d=\"M300 82h-176l-24 23 24 23h176z\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"208\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Kebun Teh</text><text x=\"208\" y=\"120\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">850 m</text><path d=\"M40 140h176l24 23-24 23h-176z\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"132\" y=\"160\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Danau</text><text x=\"132\" y=\"178\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">1 km 50 m</text><path d=\"M300 198h-176l-24 23 24 23h176z\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"208\" y=\"218\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Menara</text><text x=\"208\" y=\"236\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">9 hm</text></svg></figure>",
+   "pembahasan": "5 hg = 500 g = 0,5 kg. Jadi beratnya 3,5 kg = 3.500 g = 35 hg (benar). 350 g terlalu ringan (salah). 3.050 g = 3 kg 50 g (salah).\n**Trik:** 1 hg = 100 g, bukan 10 g.",
+   "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-22",
@@ -576,11 +576,11 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Lantai kelas berukuran 8 m × 6 m akan dipasang ubin berbentuk persegi dengan sisi 40 cm.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Pak Rahmat membuat dua kandang yang berdampingan. Di sekeliling kandang dipasang pagar. Di antara kedua kandang juga dipasang satu pagar sebagai sekat.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Luas lantai kelas 48 m².",
-    "Ubin yang diperlukan 300 buah.",
-    "Jika sisi ubin 80 cm, banyak ubin yang diperlukan menjadi setengahnya."
+    "Luas kedua kandang seluruhnya 90 m².",
+    "Panjang pagar yang diperlukan, termasuk sekat, 54 m.",
+    "Kandang kelinci 18 m² lebih luas daripada kandang ayam."
    ],
    "label": [
     "Benar",
@@ -588,14 +588,14 @@
    ],
    "kunci": [
     0,
-    0,
-    1
+    1,
+    0
    ],
-   "pembahasan": "Luas lantai 8 × 6 = 48 m² (benar). Luas satu ubin 40 × 40 = 1.600 cm² = 0,16 m², jadi 48 : 0,16 = 300 ubin (benar). Ubin 80 cm luasnya 0,64 m², jadi 48 : 0,64 = 75 ubin, yaitu seperempatnya, bukan setengah (salah).\n**Trik:** sisi dua kali lebih panjang → luas empat kali lebih besar.",
-   "gambar": null,
+   "pembahasan": "Kandang kelinci 9 × 6 = 54 m² dan kandang ayam 6 × 6 = 36 m². Jumlahnya 90 m² (benar) dan selisihnya 18 m² (benar). Pagar keliling 2 × (15 + 6) = 42 m, ditambah sekat 6 m menjadi 48 m (salah).\n**Trik:** sekat hanya dihitung satu kali.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Denah dua kandang</figcaption><svg class=\"dg\" viewBox=\"0 0 340 176\" role=\"img\" aria-label=\"Kandang kelinci 9 m kali 6 m menempel dengan kandang ayam 6 m kali 6 m\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"176\" rx=\"14\" fill=\"#FDF6E3\"/><rect x=\"48\" y=\"18\" width=\"153\" height=\"102\" fill=\"#F6DDA8\" stroke=\"#8A5A33\" stroke-width=\"4\"/><rect x=\"201\" y=\"18\" width=\"102\" height=\"102\" fill=\"#A8D8AE\" stroke=\"#8A5A33\" stroke-width=\"4\"/><text x=\"124.5\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Kandang</text><text x=\"124.5\" y=\"80\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">kelinci</text><text x=\"252\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Kandang</text><text x=\"252\" y=\"80\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">ayam</text><path d=\"M48 134L201 134M48 130v8M201 130v8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"124.5\" y=\"153\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">9 m</text><path d=\"M201 134L303 134M201 130v8M303 130v8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"252\" y=\"153\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">6 m</text><path d=\"M32 18L32 120M28 18h8M28 120h8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"32\" y=\"69\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\"></text><text x=\"16\" y=\"74\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">6 m</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-1-24",
@@ -793,22 +793,22 @@
    "nomor": 1,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 3,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Empat gelas yang sama besar diisi jus jeruk. Angka pada gelas menunjukkan bagian gelas yang **terisi**. Kakak menuang jus lagi sampai semua gelas penuh.\nUrutan gelas dari yang mendapat tambahan jus **paling sedikit** adalah ….",
+   "pertanyaan": "Titik S pada garis bilangan menunjukkan bilangan yang senilai dengan ….",
    "pilihan": [
-    "A; B; C; D",
-    "B; A; C; D",
-    "A; C; B; D",
-    "D; C; B; A"
+    "2/3",
+    "4/7",
+    "1/2",
+    "3/4"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Ubah ke desimal: A 4/5 = 0,80, B 0,78, C 76% = 0,76, D 3/4 = 0,75. Gelas yang paling penuh mendapat tambahan paling sedikit. Urutannya A; B; C; D.\n**Trik:** paling penuh berarti paling sedikit tambahannya.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Empat gelas jus</figcaption><svg class=\"dg\" viewBox=\"0 0 340 128\" role=\"img\" aria-label=\"Empat gelas. A terisi 4/5, B terisi 0,78, C terisi 76%, D terisi 3/4\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"128\" rx=\"14\" fill=\"#FDF6E3\"/><path d=\"M21 30h48l-6 62h-36z\" fill=\"#FFD98A\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M53 34l8-26h8\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"45\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">4/5</text><text x=\"45\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">A</text><path d=\"M104 30h48l-6 62h-36z\" fill=\"#FFD98A\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136 34l8-26h8\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"128\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">0,78</text><text x=\"128\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">B</text><path d=\"M187 30h48l-6 62h-36z\" fill=\"#FFD98A\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M219 34l8-26h8\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"211\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">76%</text><text x=\"211\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">C</text><path d=\"M270 30h48l-6 62h-36z\" fill=\"#FFD98A\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M302 34l8-26h8\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"294\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">3/4</text><text x=\"294\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">D</text></svg></figure>",
+   "pembahasan": "Ada 6 ruas, jadi setiap ruas 1/6. Titik S di akhir ruas ke-4, yaitu 4/6 = 2/3.\n4/7 salah karena yang dihitung garisnya.\n**Trik:** setelah menemukan 4/6, sederhanakan dengan membagi 2.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Garis bilangan</figcaption><svg viewBox=\"10 2.8 355 74.5\" role=\"img\" aria-label=\"Garis bilangan 0 sampai 1 dibagi 6 ruas sama besar; titik S di garis bagi ke-4\" class=\"bg\"><line x1=\"15\" y1=\"40\" x2=\"360\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"25.0\" y1=\"33\" x2=\"25.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"78.3\" y1=\"33\" x2=\"78.3\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"131.7\" y1=\"33\" x2=\"131.7\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"185.0\" y1=\"33\" x2=\"185.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"238.3\" y1=\"33\" x2=\"238.3\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"291.7\" y1=\"33\" x2=\"291.7\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"345.0\" y1=\"33\" x2=\"345.0\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"25\" y=\"68.8\" text-anchor=\"middle\" font-size=\"18.4\" fill=\"currentColor\">0</text><text x=\"345\" y=\"68.8\" text-anchor=\"middle\" font-size=\"18.4\" fill=\"currentColor\">1</text><circle cx=\"238.3\" cy=\"40\" r=\"6\" fill=\"#DC2626\"/><text x=\"238.3\" y=\"24.0\" text-anchor=\"middle\" font-size=\"18.4\" fill=\"currentColor\" font-weight=\"700\">S</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-2-02",
@@ -817,22 +817,22 @@
    "nomor": 2,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 3,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Pak Darto membawa 48 ikat bayam dan 32 ikat kangkung ke pasar. Sampai siang, bayam terjual 30 ikat dan kangkung terjual 18 ikat. Sisa sayurnya dibagikan kepada tetangga.\nPecahan paling sederhana yang menyatakan bagian sayur yang **terjual** adalah ….",
+   "pertanyaan": "Petak kebun Bu Marni dibagi menjadi kotak yang sama besar. Kotak berwarna sudah ditanami bayam. Pecahan paling sederhana untuk bagian yang sudah ditanami adalah ….",
    "pilihan": [
-    "2/5",
-    "3/5",
-    "5/8",
-    "9/16"
+    "9/3",
+    "3/4",
+    "2/3",
+    "1/4"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Sayur seluruhnya 48 + 32 = 80 ikat. Yang terjual 30 + 18 = 48 ikat. Bagiannya 48/80 = 3/5.\n**Trik:** 5/8 hanya bagian bayam dan 9/16 hanya bagian kangkung. Gabungkan dulu.",
-   "gambar": null,
+   "pembahasan": "Ada 12 kotak dan 9 kotak berwarna: 9/12. Bagi pembilang dan penyebut dengan 3, hasilnya 3/4.\n1/4 adalah bagian yang belum ditanami.\n**Trik:** cek dari bagian kosongnya: 3 dari 12 = 1/4, jadi sisanya 3/4.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Petak kebun</figcaption><svg viewBox=\"15.5 5.5 169 129\" role=\"img\" aria-label=\"Kebun dibagi 12 kotak sama besar, 9 kotak berwarna\" class=\"bg\"><rect x=\"20\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"60\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"100\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"140\" y=\"10\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"20\" y=\"50\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"60\" y=\"50\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"100\" y=\"50\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"140\" y=\"50\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"20\" y=\"90\" width=\"40\" height=\"40\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"60\" y=\"90\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"100\" y=\"90\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/><rect x=\"140\" y=\"90\" width=\"40\" height=\"40\" fill=\"none\" fill-opacity=\".7\" stroke=\"currentColor\"/></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-2-03",
@@ -843,20 +843,20 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Ibu membeli 3 1/2 kg bawang merah. Pada hari Senin, Ibu memakai 1 1/4 kg. Pada hari Selasa, Ibu memakai 3/4 kg **lebih sedikit** daripada hari Senin.\nBerapa sisa bawang merah Ibu?",
+   "pertanyaan": "Nelayan menangkap 2 1/2 kg udang dan 1 2/5 kg cumi. Ia juga menangkap kepiting yang beratnya 3/10 kg **lebih ringan** daripada cumi.\nBerapa berat seluruh tangkapan nelayan itu?",
    "pilihan": [
-    "1/4 kg",
-    "1 1/2 kg",
-    "1 3/4 kg",
-    "2 1/4 kg"
+    "3 3/5 kg",
+    "4 1/5 kg",
+    "5 kg",
+    "5 3/5 kg"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Hari Selasa dipakai 1 1/4 − 3/4 = 1/2 kg. Sisanya 3 1/2 − 1 1/4 − 1/2 = 1 3/4 kg.\n**Trik:** \"3/4 kg lebih sedikit\" bukan berarti dipakai 3/4 kg.",
+   "pembahasan": "Berat kepiting 1 4/10 − 3/10 = 1 1/10 kg. Jumlahnya 2 5/10 + 1 4/10 + 1 1/10 = 5 kg.\n**Trik:** 3/10 kg adalah selisihnya, bukan berat kepiting.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-2-04",
@@ -865,18 +865,18 @@
    "nomor": 4,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 3,
+   "level": 2,
    "stimulus": null,
-   "pertanyaan": "Di koperasi, harga pensil Rp2.500, buku tulis Rp4.000, dan penghapus Rp1.500. Siti membawa 3 lembar uang sepuluh ribuan. Ia membeli 3 pensil dan 2 buku tulis. Sisa uangnya dipakai membeli penghapus sebanyak mungkin.\nBerapa penghapus yang dapat dibeli Siti?",
+   "pertanyaan": "Panitia festival mempunyai 4 dus susu dan 9 kaleng susu lepas. Setiap dus berisi 24 kaleng. Semua kaleng disusun pada 5 rak sama banyak. Banyak kaleng pada setiap rak adalah ….",
    "pilihan": [
-    "8",
-    "10",
-    "20",
-    "9"
+    "19",
+    "33",
+    "24",
+    "21"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Belanja pertama 3 × Rp2.500 + 2 × Rp4.000 = Rp15.500. Sisa uang Rp30.000 − Rp15.500 = Rp14.500. Rp14.500 : Rp1.500 = 9 sisa Rp1.000, jadi 9 penghapus.\n**Trik:** uang yang tersisa tidak cukup untuk penghapus ke-10.",
+   "pembahasan": "Jumlah kaleng = 4 × 24 + 9 = 96 + 9 = 105. Setiap rak berisi 105 : 5 = 21 kaleng.\n19 salah karena 9 kaleng lepas tidak dihitung (96 : 5 = 19, sisa 1).\n**Trik:** hitung jumlah semua benda dulu, baru dibagi rata.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -891,20 +891,20 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Dimas berlatih renang setiap 4 hari sekali. Eko berlatih setiap 6 hari sekali. Fajar berlatih setiap 9 hari sekali. Hari ini ketiganya berlatih bersama.\nSebelum ketiganya berlatih bersama lagi, berapa kali Dimas dan Eko berlatih bersama **tanpa** Fajar?",
+   "pertanyaan": "Kakak mempunyai lebih dari 30 kelereng, tetapi kurang dari 45. Jika kelereng itu dibagi rata kepada 4 anak, tersisa 1. Jika dibagi rata kepada 6 anak, juga tersisa 1.\nBerapa banyak kelereng Kakak?",
    "pilihan": [
-    "1 kali",
-    "3 kali",
-    "2 kali",
-    "6 kali"
+    "31 kelereng",
+    "33 kelereng",
+    "37 kelereng",
+    "41 kelereng"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "KPK dari 4, 6, dan 9 adalah 36. KPK dari 4 dan 6 adalah 12. Dimas dan Eko bertemu pada hari ke-12, ke-24, dan ke-36. Pada hari ke-36 Fajar ikut, jadi tanpa Fajar 2 kali.\n**Trik:** cari KPK tiga orang dulu, lalu KPK dua orang.",
+   "pembahasan": "KPK dari 4 dan 6 adalah 12. Bilangannya selalu 1 lebih dari kelipatan 12: 13, 25, 37, 49. Yang berada di antara 30 dan 45 adalah 37.\n**Trik:** cari kelipatan KPK, lalu tambah 1.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-2-06",
@@ -915,13 +915,12 @@
    "elemen": "Bilangan",
    "level": 2,
    "stimulus": null,
-   "pertanyaan": "Pak Harun akan menanam 42 bibit cabai dan 56 bibit tomat di kebun. Semua bibit ditanam pada beberapa bedengan dengan isi sama banyak, bedengan sebanyak-banyaknya, tanpa sisa.\nPilih **semua** pernyataan yang benar!",
+   "pertanyaan": "Bilangan 60 dan 90 diuraikan faktornya.\nPilih **semua** pernyataan yang benar!",
    "pilihan": [
-    "Banyak bedengan paling banyak 14.",
-    "Setiap bedengan berisi 3 bibit cabai.",
-    "Setiap bedengan berisi 5 bibit tomat.",
-    "Jika hanya dibuat 7 bedengan, setiap bedengan berisi 8 bibit tomat.",
-    "Setiap bedengan berisi 6 bibit seluruhnya."
+    "FPB dari 60 dan 90 adalah 30.",
+    "KPK dari 60 dan 90 adalah 180.",
+    "45 adalah faktor dari 60 dan 90.",
+    "60 mempunyai 12 faktor."
    ],
    "label": null,
    "kunci": [
@@ -929,11 +928,11 @@
     1,
     3
    ],
-   "pembahasan": "\"Sama banyak, sebanyak-banyaknya\" = FPB. FPB(42, 56) = 14 bedengan (benar).\n42 : 14 = 3 cabai (benar). 56 : 14 = 4 tomat, bukan 5 (salah).\n56 : 7 = 8 tomat (benar). Seluruhnya 3 + 4 = 7 bibit, bukan 6 (salah).\n**Trik:** cari FPB sekali, lalu uji setiap pilihan sebagai benar/salah sendiri.",
+   "pembahasan": "FPB 30 (benar). KPK 180 (benar). 45 membagi 90, tetapi tidak membagi 60 (salah). Faktor 60: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60, ada 12 (benar).\n**Trik:** tulis faktor berpasangan: 1 × 60, 2 × 30, 3 × 20, dan seterusnya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-2-07",
@@ -944,25 +943,25 @@
    "elemen": "Bilangan",
    "level": 1,
    "stimulus": null,
-   "pertanyaan": "Pilih **semua** bilangan yang nilainya sama dengan 0,4!",
+   "pertanyaan": "Pilih **semua** bilangan yang senilai dengan 0,35!",
    "pilihan": [
-    "2/5",
-    "4%",
-    "40%",
-    "8/20",
-    "1/4"
+    "35%",
+    "7/20",
+    "3/5",
+    "35/100",
+    "0,035"
    ],
    "label": null,
    "kunci": [
     0,
-    2,
+    1,
     3
    ],
-   "pembahasan": "2/5 = 4/10 = 0,4 (benar). 4% = 0,04 (salah). 40% = 40/100 = 0,4 (benar). 8/20 = 2/5 = 0,4 (benar). 1/4 = 0,25 (salah).\n**Trik:** 0,4 = 40/100 = 40%. Persen ke desimal: geser koma dua langkah ke kiri.",
+   "pembahasan": "0,35 = 35/100 = 35% (benar). 35/100 disederhanakan dengan 5 menjadi 7/20 (benar). 3/5 = 0,6 (salah). 0,035 sepuluh kali lebih kecil (salah).\n**Trik:** dua angka di belakang koma berarti per seratus.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-2-08",
@@ -973,65 +972,11 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Koperasi sekolah menjual tas seharga Rp80.000 dengan diskon 25%.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Sebuah tas berharga Rp200.000. Toko A memberi diskon 20%. Toko B memberi potongan harga Rp35.000.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Besar potongan harga tas adalah Rp20.000.",
-    "Harga tas yang harus dibayar Rp60.000.",
-    "Jika setelah diskon 25% masih diberi diskon 25% lagi, hasilnya sama dengan diskon 50% (harga menjadi Rp40.000)."
-   ],
-   "label": [
-    "Benar",
-    "Salah"
-   ],
-   "kunci": [
-    0,
-    0,
-    1
-   ],
-   "pembahasan": "10% dari 80.000 = 8.000, jadi 25% = 8.000 × 2,5 = Rp20.000 (benar). Harga bayar 80.000 − 20.000 = Rp60.000 (benar).\nDiskon kedua dihitung dari Rp60.000: 25% × 60.000 = 15.000, harga menjadi Rp45.000, bukan Rp40.000 (salah).\n**Trik:** diskon bertingkat selalu dihitung dari harga terakhir, jadi tidak sama dengan menjumlah persennya.",
-   "gambar": null,
-   "status": "DRAFT",
-   "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
-  },
-  {
-   "id": "matematika-2-09",
-   "mapel": "Matematika",
-   "paket": "matematika-2",
-   "nomor": 9,
-   "tipe": "PG",
-   "elemen": "Bilangan",
-   "level": 3,
-   "stimulus": null,
-   "pertanyaan": "Pak Rudi mempunyai 15 pohon jeruk dan 10 pohon mangga. Setiap pohon jeruk diberi 2/5 kg pupuk. Setiap pohon mangga diberi 3/4 kg pupuk. Pupuk dijual dalam karung berisi 5 kg.\nPaling sedikit berapa karung pupuk yang harus dibeli?",
-   "pilihan": [
-    "2 karung",
-    "3 karung",
-    "4 karung",
-    "14 karung"
-   ],
-   "label": null,
-   "kunci": 1,
-   "pembahasan": "Pupuk jeruk 15 × 2/5 = 6 kg. Pupuk mangga 10 × 3/4 = 7 1/2 kg. Jumlahnya 13 1/2 kg. Dua karung hanya 10 kg, jadi perlu 3 karung.\n**Trik:** jika tidak pas, jumlah karung dibulatkan ke atas.",
-   "gambar": null,
-   "status": "DRAFT",
-   "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
-  },
-  {
-   "id": "matematika-2-10",
-   "mapel": "Matematika",
-   "paket": "matematika-2",
-   "nomor": 10,
-   "tipe": "PGK_KATEGORI",
-   "elemen": "Bilangan",
-   "level": 3,
-   "stimulus": null,
-   "pertanyaan": "Sebanyak 3/4 liter jus mangga dibagi sama rata ke dalam 3 gelas.\nRina: \"Setiap gelas berisi 1/4 liter.\"\nBayu: \"3/4 : 3 = 9/4, jadi setiap gelas berisi 9/4 liter.\"\nCitra: \"Isi setiap gelas kurang dari 1/2 liter.\"\nTentukan Benar atau Salah setiap pernyataan!",
-   "pilihan": [
-    "Pendapat Rina benar.",
-    "Cara Bayu benar.",
-    "Pendapat Citra benar."
+    "Harga tas di Toko A Rp160.000.",
+    "Toko B lebih murah daripada Toko A.",
+    "Selisih harga di kedua toko Rp5.000."
    ],
    "label": [
     "Benar",
@@ -1042,7 +987,61 @@
     1,
     0
    ],
-   "pembahasan": "3/4 : 3 = 3/(4 × 3) = 3/12 = 1/4 liter (Rina benar).\nBayu malah mengalikan dengan 3. Hasil pembagian tidak mungkin lebih besar dari jusnya (9/4 > 3/4), jadi Bayu salah.\n1/4 < 1/2 (Citra benar).\n**Trik:** periksa kewajaran: membagi ke beberapa gelas pasti menghasilkan bagian yang lebih kecil.",
+   "pembahasan": "Diskon Toko A 20% × 200.000 = 40.000, jadi harganya 160.000 (benar). Toko B 200.000 − 35.000 = 165.000, lebih mahal (salah). Selisihnya 5.000 (benar).\n**Trik:** bandingkan besar potongannya: 40.000 dan 35.000.",
+   "gambar": null,
+   "status": "DRAFT",
+   "telaah": null,
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
+  },
+  {
+   "id": "matematika-2-09",
+   "mapel": "Matematika",
+   "paket": "matematika-2",
+   "nomor": 9,
+   "tipe": "PG",
+   "elemen": "Bilangan",
+   "level": 3,
+   "stimulus": null,
+   "pertanyaan": "Ibu membeli kain sepanjang 4 1/2 m. Harga kain itu Rp40.000 per meter. Kain dipotong menjadi 6 taplak yang sama panjang tanpa sisa.\nBerapa harga kain untuk satu taplak?",
+   "pilihan": [
+    "Rp24.000",
+    "Rp30.000",
+    "Rp180.000",
+    "Rp45.000"
+   ],
+   "label": null,
+   "kunci": 1,
+   "pembahasan": "Harga seluruh kain 4 1/2 × Rp40.000 = Rp180.000. Untuk satu taplak Rp180.000 : 6 = Rp30.000.\n**Trik:** dapat juga dicari panjang satu taplak dulu, yaitu 3/4 m.",
+   "gambar": null,
+   "status": "DRAFT",
+   "telaah": null,
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
+  },
+  {
+   "id": "matematika-2-10",
+   "mapel": "Matematika",
+   "paket": "matematika-2",
+   "nomor": 10,
+   "tipe": "PGK_KATEGORI",
+   "elemen": "Bilangan",
+   "level": 3,
+   "stimulus": null,
+   "pertanyaan": "Tiga siswa menghitung 1/2 + 1/4.\nRani: \"Hasilnya 2/6, karena pembilang dijumlah dan penyebut dijumlah.\"\nDoni: \"Hasilnya 3/4, karena 1/2 sama dengan 2/4.\"\nSinta: \"Hasilnya pasti lebih dari 1/2.\"\nTentukan Benar atau Salah setiap pernyataan!",
+   "pilihan": [
+    "Cara Rani benar.",
+    "Cara Doni benar.",
+    "Pernyataan Sinta benar."
+   ],
+   "label": [
+    "Benar",
+    "Salah"
+   ],
+   "kunci": [
+    1,
+    0,
+    0
+   ],
+   "pembahasan": "Penyebut harus disamakan dulu, tidak boleh dijumlah: cara Rani salah. 1/2 = 2/4, jadi 2/4 + 1/4 = 3/4: cara Doni benar. 3/4 lebih dari 1/2 (= 2/4): Sinta benar.\n**Trik:** uji setiap alasan dengan menghitung sendiri.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1057,20 +1056,20 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pabrik roti membuat 1.250 roti pada pagi hari. Pada siang hari, 4 mesin masing-masing membuat 375 roti. Sebanyak 110 roti rusak dan tidak dijual. Roti yang baik dimasukkan ke dalam kotak berisi 24 roti.\nBerapa kotak yang terisi?",
+   "pertanyaan": "Koperasi tani mempunyai 2.400 kg gabah. Sebanyak 950 kg sudah dijual. Sisanya akan disimpan di dalam karung. Satu karung dapat memuat paling banyak 60 kg gabah.\nPaling sedikit berapa karung yang diperlukan?",
    "pilihan": [
-    "110 kotak",
-    "63 kotak",
-    "106 kotak",
-    "114 kotak"
+    "25 karung",
+    "24 karung",
+    "29 karung",
+    "40 karung"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Roti siang 4 × 375 = 1.500. Seluruhnya 1.250 + 1.500 = 2.750. Roti yang baik 2.750 − 110 = 2.640. Banyak kotak 2.640 : 24 = 110.\n**Trik:** kurangi roti rusak dulu, baru dibagi.",
+   "pembahasan": "Sisa gabah 2.400 − 950 = 1.450 kg. 1.450 : 60 = 24 sisa 10. Sisa 10 kg tetap memerlukan karung, jadi 25 karung.\n**Trik:** dalam soal wadah, sisa berarti tambah satu wadah.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-2-12",
@@ -1214,20 +1213,20 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 1,
    "stimulus": null,
-   "pertanyaan": "Dimas membeli sebuah pensil di koperasi sekolah, lalu mengukurnya seperti gambar. Panjang pensil tersebut adalah ….",
+   "pertanyaan": "Sebuah segitiga mempunyai dua sisi yang sama panjang, yaitu 8 cm, dan sisi ketiga 5 cm. Segitiga itu disebut segitiga ….",
    "pilihan": [
-    "7 cm",
-    "7,5 cm",
-    "9,5 cm",
-    "11,5 cm"
+    "sama sisi",
+    "sama kaki",
+    "siku-siku",
+    "sembarang"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Pangkal pensil tidak di angka 0, tetapi di angka 2. Ujungnya di 9,5.\nPanjang = 9,5 − 2 = 7,5 cm. Jawaban 9,5 cm muncul jika langsung membaca angka di ujung.\n**Trik:** panjang = angka ujung − angka pangkal.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Panjang pensil diukur dengan penggaris</figcaption><svg viewBox=\"7.5 17.5 326.4 103.1\" role=\"img\" aria-label=\"Pensil diletakkan di atas penggaris, pangkalnya di angka 2 dan ujungnya di angka 9,5\" class=\"bg\"><rect x=\"12\" y=\"52\" width=\"316\" height=\"44\" rx=\"4\" fill=\"#F59E0B\" fill-opacity=\".25\" stroke=\"currentColor\"/><line x1=\"20\" y1=\"52\" x2=\"20\" y2=\"70\" stroke=\"currentColor\"/><text x=\"20\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">0</text><line x1=\"35\" y1=\"52\" x2=\"35\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"50\" y1=\"52\" x2=\"50\" y2=\"70\" stroke=\"currentColor\"/><text x=\"50\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">1</text><line x1=\"65\" y1=\"52\" x2=\"65\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"80\" y1=\"52\" x2=\"80\" y2=\"70\" stroke=\"currentColor\"/><text x=\"80\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">2</text><line x1=\"95\" y1=\"52\" x2=\"95\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"110\" y1=\"52\" x2=\"110\" y2=\"70\" stroke=\"currentColor\"/><text x=\"110\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">3</text><line x1=\"125\" y1=\"52\" x2=\"125\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"140\" y1=\"52\" x2=\"140\" y2=\"70\" stroke=\"currentColor\"/><text x=\"140\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">4</text><line x1=\"155\" y1=\"52\" x2=\"155\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"170\" y1=\"52\" x2=\"170\" y2=\"70\" stroke=\"currentColor\"/><text x=\"170\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">5</text><line x1=\"185\" y1=\"52\" x2=\"185\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"200\" y1=\"52\" x2=\"200\" y2=\"70\" stroke=\"currentColor\"/><text x=\"200\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">6</text><line x1=\"215\" y1=\"52\" x2=\"215\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"230\" y1=\"52\" x2=\"230\" y2=\"70\" stroke=\"currentColor\"/><text x=\"230\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">7</text><line x1=\"245\" y1=\"52\" x2=\"245\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"260\" y1=\"52\" x2=\"260\" y2=\"70\" stroke=\"currentColor\"/><text x=\"260\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">8</text><line x1=\"275\" y1=\"52\" x2=\"275\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"290\" y1=\"52\" x2=\"290\" y2=\"70\" stroke=\"currentColor\"/><text x=\"290\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">9</text><line x1=\"305\" y1=\"52\" x2=\"305\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"320\" y1=\"52\" x2=\"320\" y2=\"70\" stroke=\"currentColor\"/><text x=\"320\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">10</text><rect x=\"80\" y=\"22\" width=\"203\" height=\"16\" fill=\"#10B981\" stroke=\"currentColor\"/><polygon points=\"283,22 305,30 283,38\" fill=\"#FDE68A\" stroke=\"currentColor\"/><line x1=\"80\" y1=\"38\" x2=\"80\" y2=\"52\" stroke=\"currentColor\" stroke-dasharray=\"3 2\"/><line x1=\"305\" y1=\"30\" x2=\"305\" y2=\"52\" stroke=\"currentColor\" stroke-dasharray=\"3 2\"/><text x=\"324\" y=\"112.4\" text-anchor=\"end\" font-size=\"16.9\" fill=\"currentColor\">cm</text></svg></figure>",
+   "pembahasan": "Segitiga dengan tepat dua sisi sama panjang disebut segitiga sama kaki. Segitiga sama sisi memiliki tiga sisi sama panjang.\n**Trik:** hitung ada berapa sisi yang sama panjang.",
+   "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-2-18",
@@ -1290,22 +1289,22 @@
    "nomor": 20,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 3,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Andi berlari 3 km dalam waktu 20 menit. Beni berlari 5 km dalam waktu 30 menit. Keduanya berlari dengan kecepatan tetap. Mereka mulai bersama dari tempat yang sama dan berlari ke arah yang sama selama 1 jam.\nBerapa jarak antara Andi dan Beni setelah 1 jam?",
+   "pertanyaan": "Dimas berjalan sejauh 1,2 km, lalu berlari sejauh 35 dam. Jarak seluruhnya adalah … m.",
    "pilihan": [
-    "2 km",
-    "4 km",
-    "10 km",
-    "1 km"
+    "1.235",
+    "470",
+    "4.700",
+    "1.550"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Dalam 60 menit, Andi berlari 3 × 3 km = 9 km. Beni berlari 2 × 5 km = 10 km. Jarak keduanya 10 − 9 = 1 km.\n**Trik:** samakan waktunya menjadi 1 jam.",
+   "pembahasan": "1,2 km = 1.200 m. 35 dam = 350 m. Jumlahnya 1.550 m.\n1.235 salah karena 35 dam dianggap 35 m. 4.700 salah karena 35 dam dianggap 3.500 m.\n**Trik:** 1 dam = 10 m.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-2-21",
@@ -1314,19 +1313,19 @@
    "nomor": 21,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 3,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Koperasi sekolah membeli 2,5 kg tepung, 750 g gula, dan 15 ons garam. Semua barang dimasukkan ke dalam kardus yang beratnya 250 g. Kardus itu hanya kuat menahan berat sampai 6 kg, termasuk berat kardusnya.\nBerapa gram barang yang masih dapat ditambahkan?",
+   "pertanyaan": "Dimas membeli sebuah pensil di koperasi sekolah, lalu mengukurnya seperti gambar. Panjang pensil tersebut adalah ….",
    "pilihan": [
-    "1.000 g",
-    "500 g",
-    "1.250 g",
-    "2.350 g"
+    "7,5 cm",
+    "7 cm",
+    "9,5 cm",
+    "11,5 cm"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Dalam gram: 2.500 + 750 + 1.500 + 250 = 5.000 g. Batasnya 6.000 g. Masih dapat ditambah 1.000 g.\n**Trik:** 1 ons = 100 g, dan berat kardus ikut dihitung.",
-   "gambar": null,
+   "pembahasan": "Pangkal pensil tidak di angka 0, tetapi di angka 2. Ujungnya di 9,5.\nPanjang = 9,5 − 2 = 7,5 cm. Jawaban 9,5 cm muncul jika langsung membaca angka di ujung.\n**Trik:** panjang = angka ujung − angka pangkal.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Panjang pensil diukur dengan penggaris</figcaption><svg viewBox=\"7.5 17.5 326.4 103.1\" role=\"img\" aria-label=\"Pensil diletakkan di atas penggaris, pangkalnya di angka 2 dan ujungnya di angka 9,5\" class=\"bg\"><rect x=\"12\" y=\"52\" width=\"316\" height=\"44\" rx=\"4\" fill=\"#F59E0B\" fill-opacity=\".25\" stroke=\"currentColor\"/><line x1=\"20\" y1=\"52\" x2=\"20\" y2=\"70\" stroke=\"currentColor\"/><text x=\"20\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">0</text><line x1=\"35\" y1=\"52\" x2=\"35\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"50\" y1=\"52\" x2=\"50\" y2=\"70\" stroke=\"currentColor\"/><text x=\"50\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">1</text><line x1=\"65\" y1=\"52\" x2=\"65\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"80\" y1=\"52\" x2=\"80\" y2=\"70\" stroke=\"currentColor\"/><text x=\"80\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">2</text><line x1=\"95\" y1=\"52\" x2=\"95\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"110\" y1=\"52\" x2=\"110\" y2=\"70\" stroke=\"currentColor\"/><text x=\"110\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">3</text><line x1=\"125\" y1=\"52\" x2=\"125\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"140\" y1=\"52\" x2=\"140\" y2=\"70\" stroke=\"currentColor\"/><text x=\"140\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">4</text><line x1=\"155\" y1=\"52\" x2=\"155\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"170\" y1=\"52\" x2=\"170\" y2=\"70\" stroke=\"currentColor\"/><text x=\"170\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">5</text><line x1=\"185\" y1=\"52\" x2=\"185\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"200\" y1=\"52\" x2=\"200\" y2=\"70\" stroke=\"currentColor\"/><text x=\"200\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">6</text><line x1=\"215\" y1=\"52\" x2=\"215\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"230\" y1=\"52\" x2=\"230\" y2=\"70\" stroke=\"currentColor\"/><text x=\"230\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">7</text><line x1=\"245\" y1=\"52\" x2=\"245\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"260\" y1=\"52\" x2=\"260\" y2=\"70\" stroke=\"currentColor\"/><text x=\"260\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">8</text><line x1=\"275\" y1=\"52\" x2=\"275\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"290\" y1=\"52\" x2=\"290\" y2=\"70\" stroke=\"currentColor\"/><text x=\"290\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">9</text><line x1=\"305\" y1=\"52\" x2=\"305\" y2=\"62\" stroke=\"currentColor\"/><line x1=\"320\" y1=\"52\" x2=\"320\" y2=\"70\" stroke=\"currentColor\"/><text x=\"320\" y=\"88.1\" text-anchor=\"middle\" font-size=\"16.9\" fill=\"currentColor\">10</text><rect x=\"80\" y=\"22\" width=\"203\" height=\"16\" fill=\"#10B981\" stroke=\"currentColor\"/><polygon points=\"283,22 305,30 283,38\" fill=\"#FDE68A\" stroke=\"currentColor\"/><line x1=\"80\" y1=\"38\" x2=\"80\" y2=\"52\" stroke=\"currentColor\" stroke-dasharray=\"3 2\"/><line x1=\"305\" y1=\"30\" x2=\"305\" y2=\"52\" stroke=\"currentColor\" stroke-dasharray=\"3 2\"/><text x=\"324\" y=\"112.4\" text-anchor=\"end\" font-size=\"16.9\" fill=\"currentColor\">cm</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
@@ -1340,20 +1339,20 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 1,
    "stimulus": null,
-   "pertanyaan": "Bendera segitiga di lapangan olahraga memiliki dua sudut 65° dan 50°. Besar sudut yang bertanda tanya adalah ….",
+   "pertanyaan": "Taksiran yang paling masuk akal untuk panjang sebuah **bus wisata** adalah ….",
    "pilihan": [
-    "55°",
-    "75°",
-    "115°",
-    "65°"
+    "12 cm",
+    "12 km",
+    "120 m",
+    "12 m"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Jumlah sudut segitiga 180°. Sudut ? = 180° − 65° − 50° = 65°.\nJawaban 115° adalah 65° + 50° (belum dikurangkan dari 180°).\n**Trik:** jumlah ketiga sudut segitiga selalu 180°.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Bendera segitiga di lapangan</figcaption><svg viewBox=\"35 17 210 163\" role=\"img\" aria-label=\"Segitiga dengan sudut 65 derajat dan 50 derajat di alas, sudut puncak ditanya\" class=\"bg\"><polygon points=\"40,175 240,175 111,22\" fill=\"#F472B6\" fill-opacity=\".35\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"68\" y=\"168.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">65°</text><text x=\"212\" y=\"168.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">50°</text><text x=\"112\" y=\"52.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">?</text></svg></figure>",
+   "pembahasan": "Bus wisata panjangnya sekitar 12 m, kira-kira sama dengan panjang dua ruang kecil. 120 m lebih panjang daripada lapangan bola.\n**Trik:** bandingkan dengan tinggi orang dewasa, kira-kira 1,7 m.",
+   "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-2-23",
@@ -1362,27 +1361,26 @@
    "nomor": 23,
    "tipe": "PGK_MCMA",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kebun sayur Pak Rudi berbentuk persegi panjang berukuran 12 m × 8 m. Sekeliling kebun akan dipagari dengan biaya Rp25.000 per meter.\nPilih **semua** pernyataan yang benar!",
+   "pertanyaan": "Denah gudang terdiri atas dua persegi panjang seperti gambar.\nPilih **semua** pernyataan yang benar!",
    "pilihan": [
-    "Keliling kebun 40 m.",
-    "Luas kebun 96 m².",
-    "Biaya pemagaran seluruhnya Rp1.000.000.",
-    "Biaya pemagaran seluruhnya Rp2.400.000.",
-    "Jika setengah kebun ditanami sawi, luas tanaman sawi 46 m²."
+    "Luas bagian kiri 30 m².",
+    "Luas bagian kanan 18 m².",
+    "Luas seluruh gudang 66 m².",
+    "Keliling seluruh gudang 34 m."
    ],
    "label": null,
    "kunci": [
     0,
     1,
-    2
+    3
    ],
-   "pembahasan": "Keliling = 2 × (12 + 8) = 40 m (benar). Luas = 12 × 8 = 96 m² (benar).\nBiaya = 40 × Rp25.000 = Rp1.000.000 (benar). Rp2.400.000 = 96 × Rp25.000, salah karena memakai luas (salah).\nSetengah luas = 96 : 2 = 48 m², bukan 46 (salah).\n**Trik:** pagar/bingkai → keliling; menanami/mengecat permukaan → luas.",
-   "gambar": null,
+   "pembahasan": "Bagian kiri 5 × 6 = 30 m² (benar). Bagian kanan 6 × 3 = 18 m² (benar). Seluruhnya 48 m², bukan 66 (salah). Kelilingnya 11 + 3 + 6 + 3 + 5 + 6 = 34 m (benar).\n**Trik:** untuk keliling, telusuri tepi luarnya saja.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Denah gudang (tidak berskala)</figcaption><svg viewBox=\"4.3 15 291.3 151.9\" role=\"img\" aria-label=\"Persegi panjang 5 m kali 6 m di kiri dan persegi panjang 6 m kali 3 m di kanan, rata bawah\" class=\"bg\"><rect x=\"40\" y=\"20\" width=\"100\" height=\"120\" fill=\"#93C5FD\" fill-opacity=\".45\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"140\" y=\"80\" width=\"120\" height=\"60\" fill=\"#F59E0B\" fill-opacity=\".45\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"90\" y=\"159.3\" text-anchor=\"middle\" font-size=\"15.1\" fill=\"currentColor\">5 m</text><text x=\"200\" y=\"159.3\" text-anchor=\"middle\" font-size=\"15.1\" fill=\"currentColor\">6 m</text><text x=\"34\" y=\"85.1\" text-anchor=\"end\" font-size=\"15.1\" fill=\"currentColor\">6 m</text><text x=\"266\" y=\"115.1\" text-anchor=\"start\" font-size=\"15.1\" fill=\"currentColor\">3 m</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-2-24",
@@ -1582,20 +1580,20 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Empat anak menabung untuk membeli buku yang harganya sama. Tabungan Adi sudah 2/5 dari harga buku. Tabungan Bayu 38% dari harga buku. Tabungan Citra 0,35 dari harga buku. Tabungan Dewi masih **kurang** 9/16 dari harga buku.\nSiapa yang tabungannya paling banyak?",
+   "pertanyaan": "Perahu Pak Amir memakai 8/9 liter bensin untuk 4 kali perjalanan. Bensin yang dipakai setiap perjalanan sama banyak. Sekarang bensinnya tersisa 2 liter.\nBerapa kali perjalanan lagi yang dapat dilakukan?",
    "pilihan": [
-    "Dewi",
-    "Adi",
-    "Bayu",
-    "Citra"
+    "9 kali",
+    "8 kali",
+    "18 kali",
+    "4 kali"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Tabungan Dewi 1 − 9/16 = 7/16 = 0,4375. Adi 2/5 = 0,4. Bayu 38% = 0,38. Citra 0,35. Jadi, tabungan Dewi paling banyak.\n**Trik:** \"masih kurang 9/16\" berarti yang sudah terkumpul 7/16.",
+   "pembahasan": "Bensin untuk satu perjalanan 8/9 : 4 = 2/9 liter. Dengan 2 liter, perahu dapat berlayar 2 : 2/9 = 9 kali.\n**Trik:** 2 liter = 18/9 liter, lalu bagi dengan 2/9.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-02",
@@ -1604,19 +1602,19 @@
    "nomor": 2,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Ibu memotong kue di loyang menjadi bagian sama besar. Bagian yang diarsir sudah dimakan.\nPecahan **paling sederhana** untuk bagian yang sudah dimakan adalah ….",
+   "pertanyaan": "Dimas berlatih renang setiap 4 hari sekali. Eko berlatih setiap 6 hari sekali. Fajar berlatih setiap 9 hari sekali. Hari ini ketiganya berlatih bersama.\nSebelum ketiganya berlatih bersama lagi, berapa kali Dimas dan Eko berlatih bersama **tanpa** Fajar?",
    "pilihan": [
-    "2/3",
-    "3/4",
-    "5/8",
-    "4/6"
+    "1 kali",
+    "2 kali",
+    "3 kali",
+    "6 kali"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Ada 8 bagian, 6 diarsir: 6/8. Sederhanakan dengan membagi 2: 6/8 = 3/4.\n2/3 dan 4/6 senilai satu sama lain, tetapi tidak senilai 6/8.\n**Trik:** hitung bagian diarsir dan seluruh bagian, lalu bagi keduanya dengan FPB-nya.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Loyang kue dipotong sama besar</figcaption><svg viewBox=\"15.5 5.5 249 109\" role=\"img\" aria-label=\"Persegi panjang dibagi 8 bagian sama besar, 6 bagian diarsir.\" class=\"bg\"><rect x=\"20\" y=\"10\" width=\"60\" height=\"50\" fill=\"#93C5FD\" stroke=\"currentColor\"/><rect x=\"80\" y=\"10\" width=\"60\" height=\"50\" fill=\"#93C5FD\" stroke=\"currentColor\"/><rect x=\"140\" y=\"10\" width=\"60\" height=\"50\" fill=\"#93C5FD\" stroke=\"currentColor\"/><rect x=\"200\" y=\"10\" width=\"60\" height=\"50\" fill=\"#93C5FD\" stroke=\"currentColor\"/><rect x=\"20\" y=\"60\" width=\"60\" height=\"50\" fill=\"#93C5FD\" stroke=\"currentColor\"/><rect x=\"80\" y=\"60\" width=\"60\" height=\"50\" fill=\"#93C5FD\" stroke=\"currentColor\"/><rect x=\"140\" y=\"60\" width=\"60\" height=\"50\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"200\" y=\"60\" width=\"60\" height=\"50\" fill=\"none\" stroke=\"currentColor\"/></svg></figure>",
+   "pembahasan": "KPK dari 4, 6, dan 9 adalah 36. KPK dari 4 dan 6 adalah 12. Dimas dan Eko bertemu pada hari ke-12, ke-24, dan ke-36. Pada hari ke-36 Fajar ikut, jadi tanpa Fajar 2 kali.\n**Trik:** cari KPK tiga orang dulu, lalu KPK dua orang.",
+   "gambar": null,
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
@@ -1630,16 +1628,16 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Satu adonan roti memerlukan 2/3 cangkir gula dan 2 1/2 cangkir tepung. Ibu akan membuat 9 adonan untuk bazar. Di dapur sudah ada 4 cangkir gula dan 20 cangkir tepung.\nBahan yang masih harus dibeli Ibu adalah ….",
+   "pertanyaan": "Ibu membeli 3 1/2 kg bawang merah. Pada hari Senin, Ibu memakai 1 1/4 kg. Pada hari Selasa, Ibu memakai 3/4 kg **lebih sedikit** daripada hari Senin.\nBerapa sisa bawang merah Ibu?",
    "pilihan": [
-    "2 cangkir gula dan 1 1/2 cangkir tepung",
-    "4 cangkir gula dan 2 1/2 cangkir tepung",
-    "2 cangkir gula dan 2 1/2 cangkir tepung",
-    "6 cangkir gula dan 22 1/2 cangkir tepung"
+    "1/4 kg",
+    "1 1/2 kg",
+    "1 3/4 kg",
+    "2 1/4 kg"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Gula 9 × 2/3 = 6 cangkir, kurang 6 − 4 = 2 cangkir. Tepung 9 × 2 1/2 = 22 1/2 cangkir, kurang 22 1/2 − 20 = 2 1/2 cangkir.\n**Trik:** hitung kebutuhannya dulu, lalu kurangi dengan yang sudah ada.",
+   "pembahasan": "Hari Selasa dipakai 1 1/4 − 3/4 = 1/2 kg. Sisanya 3 1/2 − 1 1/4 − 1/2 = 1 3/4 kg.\n**Trik:** \"3/4 kg lebih sedikit\" bukan berarti dipakai 3/4 kg.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1654,20 +1652,20 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Di dapur ada 2 1/2 kg beras. Pada hari Senin dan Selasa, Ibu memasak masing-masing 3/4 kg. Pada hari Rabu, Ibu membeli 1 1/4 kg beras, lalu memasak 1/2 kg.\nBerapa beras di dapur sekarang?",
+   "pertanyaan": "Pak Rahmat mempunyai 4 1/2 kg pakan. Pakan itu dibagi sama rata untuk 3 kandang. Setiap kandang berisi 6 ekor ayam. Setiap ayam mendapat pakan sama banyak.\nBerapa kg pakan untuk setiap ayam?",
    "pilihan": [
-    "1 1/4 kg",
-    "2 1/4 kg",
-    "2 1/2 kg",
-    "1 3/4 kg"
+    "1/3 kg",
+    "3/4 kg",
+    "1 1/2 kg",
+    "1/4 kg"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Dua hari dimasak 2 × 3/4 = 1 1/2 kg, sisa 1 kg. Setelah membeli: 1 + 1 1/4 = 2 1/4 kg. Setelah dimasak 1/2 kg, sisa 1 3/4 kg.\n**Trik:** \"masing-masing\" berarti 3/4 kg dipakai dua kali.",
+   "pembahasan": "Pakan setiap kandang 4 1/2 : 3 = 1 1/2 kg. Pakan setiap ayam 1 1/2 : 6 = 1/4 kg.\n**Trik:** ada 3 × 6 = 18 ayam, jadi dapat juga dihitung 4 1/2 : 18.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-05",
@@ -1678,20 +1676,20 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pada pembukaan festival, drum dipukul setiap 8 detik. Gong dipukul setiap 12 detik. Lonceng berbunyi setiap 18 detik. Ketiganya berbunyi bersamaan pukul 19.00.00. Pertunjukan bunyi itu berlangsung selama 5 menit.\nSetelah pukul 19.00.00, berapa kali lagi ketiganya berbunyi bersamaan?",
+   "pertanyaan": "Lampu merah berkedip setiap 10 detik. Lampu biru berkedip setiap 12 detik. Lampu hijau berkedip setiap 15 detik. Ketiganya berkedip bersamaan pukul 19.00.00. Adi baru datang pukul 19.02.20.\nPaling cepat Adi melihat ketiga lampu berkedip bersamaan pukul ….",
    "pilihan": [
-    "3 kali",
-    "4 kali",
-    "5 kali",
-    "6 kali"
+    "19.02.30",
+    "19.03.00",
+    "19.03.20",
+    "19.04.00"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "KPK dari 8, 12, dan 18 adalah 72. Ketiganya berbunyi bersama setiap 72 detik. Lima menit = 300 detik. 300 : 72 = 4 sisa 12, jadi 4 kali lagi.\n**Trik:** ubah menit menjadi detik sebelum membagi.",
+   "pembahasan": "KPK dari 10, 12, dan 15 adalah 60. Ketiganya berkedip bersama setiap 1 menit: 19.01.00, 19.02.00, 19.03.00. Sesudah 19.02.20, yang paling cepat adalah 19.03.00.\n**Trik:** 60 detik = 1 menit.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-06",
@@ -1700,27 +1698,26 @@
    "nomor": 6,
    "tipe": "PGK_MCMA",
    "elemen": "Bilangan",
-   "level": 3,
+   "level": 2,
    "stimulus": null,
-   "pertanyaan": "Penjaga kebun binatang akan menata 36 bangku lama dan 24 bangku baru menjadi beberapa baris. Setiap baris berisi bangku lama sama banyak dan bangku baru sama banyak. Tidak ada bangku yang tersisa.\nPilih **semua** banyak baris yang mungkin!",
+   "pertanyaan": "Tiga lampu hias menyala bergantian. Lampu merah menyala setiap 4 detik, kuning setiap 5 detik, dan hijau setiap 10 detik. Mula-mula ketiganya menyala bersama.\nPilih **semua** pernyataan yang benar!",
    "pilihan": [
-    "4 baris",
-    "8 baris",
-    "9 baris",
-    "12 baris",
-    "6 baris"
+    "Ketiganya menyala bersama lagi setelah 20 detik.",
+    "Lampu kuning dan hijau menyala bersama setiap 10 detik.",
+    "Lampu merah dan kuning menyala bersama setiap 9 detik.",
+    "Dalam 1 menit pertama, ketiganya menyala bersama lagi 3 kali."
    ],
    "label": null,
    "kunci": [
     0,
-    3,
-    4
+    1,
+    3
    ],
-   "pembahasan": "Banyak baris harus faktor dari 36 **dan** faktor dari 24. Faktor persekutuannya 1, 2, 3, 4, 6, dan 12. Jadi 4, 6, dan 12 baris mungkin. 36 tidak habis dibagi 8, dan 24 tidak habis dibagi 9.\n**Trik:** periksa kedua jenis bangku, jangan hanya satu.",
+   "pembahasan": "KPK dari 4, 5, dan 10 adalah 20 (benar). KPK dari 5 dan 10 adalah 10 (benar). KPK dari 4 dan 5 adalah 20, bukan 9 (salah). Detik ke-20, 40, dan 60: 3 kali (benar).\n**Trik:** bersamaan lagi berarti KPK, bukan penjumlahan.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-07",
@@ -1790,11 +1787,11 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Lala membuat 3 loyang puding. Setiap loyang dipotong menjadi 8 bagian yang sama besar. Adik makan 6 potong, Ayah makan 1/4 loyang, dan Kakak makan 1/2 loyang. Sisa puding dibagikan sama banyak kepada 3 tetangga.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Sebanyak 3/4 liter jus mangga dibagi sama rata ke dalam 3 gelas.\nRina: \"Setiap gelas berisi 1/4 liter.\"\nBayu: \"3/4 : 3 = 9/4, jadi setiap gelas berisi 9/4 liter.\"\nCitra: \"Isi setiap gelas kurang dari 1/2 liter.\"\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Adik makan 3/4 loyang puding.",
-    "Sisa puding sebelum dibagikan 1 1/2 loyang.",
-    "Setiap tetangga menerima 1/4 loyang puding."
+    "Pendapat Rina benar.",
+    "Cara Bayu benar.",
+    "Pendapat Citra benar."
    ],
    "label": [
     "Benar",
@@ -1802,10 +1799,10 @@
    ],
    "kunci": [
     0,
-    0,
-    1
+    1,
+    0
    ],
-   "pembahasan": "6 potong dari 8 potong = 6/8 = 3/4 loyang (benar). Yang dimakan 3/4 + 1/4 + 1/2 = 1 1/2 loyang, jadi sisanya 3 − 1 1/2 = 1 1/2 loyang (benar). Setiap tetangga menerima 1 1/2 : 3 = 1/2 loyang, bukan 1/4 (salah).\n**Trik:** 1/2 loyang sama dengan 4 potong.",
+   "pembahasan": "3/4 : 3 = 3/(4 × 3) = 3/12 = 1/4 liter (Rina benar).\nBayu malah mengalikan dengan 3. Hasil pembagian tidak mungkin lebih besar dari jusnya (9/4 > 3/4), jadi Bayu salah.\n1/4 < 1/2 (Citra benar).\n**Trik:** periksa kewajaran: membagi ke beberapa gelas pasti menghasilkan bagian yang lebih kecil.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1820,25 +1817,26 @@
    "elemen": "Bilangan",
    "level": 1,
    "stimulus": null,
-   "pertanyaan": "Dari seluruh tiket wisata yang terjual, 0,6 bagian adalah tiket anak.\nPilih **semua** bentuk yang senilai dengan 0,6!",
+   "pertanyaan": "Pilih **semua** bilangan yang senilai dengan 1 1/4!",
    "pilihan": [
-    "3/5",
-    "60%",
-    "6/10",
-    "6%",
-    "2/3"
+    "5/4",
+    "1,4",
+    "1,25",
+    "125%",
+    "10/8"
    ],
    "label": null,
    "kunci": [
     0,
-    1,
-    2
+    2,
+    3,
+    4
    ],
-   "pembahasan": "0,6 = 6/10 = 3/5 = 60%.\n6% = 0,06 (salah). 2/3 ≈ 0,67 (salah).\n**Trik:** persen = desimal × 100; 0,6 → 60%, bukan 6%.",
+   "pembahasan": "1 1/4 = 5/4 = 1,25 = 125% (ketiganya benar). 10/8 disederhanakan menjadi 5/4 (benar). 1,4 = 1 4/10 = 1 2/5 (salah).\n**Trik:** 1/4 = 0,25, bukan 0,4.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-11",
@@ -1947,13 +1945,13 @@
    "nomor": 15,
    "tipe": "PGK_KATEGORI",
    "elemen": "Geometri dan Pengukuran",
-   "level": 3,
+   "level": 2,
    "stimulus": null,
-   "pertanyaan": "Perhatikan bendera segitiga ABC.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Jam dinding menunjukkan pukul 02.00 tepat.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Besar sudut C adalah 60°.",
-    "Segitiga ABC adalah segitiga lancip.",
-    "Segitiga ABC adalah segitiga sama kaki."
+    "Sudut terkecil antara jarum jam dan jarum menit 60°.",
+    "Sudut itu termasuk sudut tumpul.",
+    "Tiga puluh menit kemudian, jam menunjukkan pukul 02.30."
    ],
    "label": [
     "Benar",
@@ -1961,14 +1959,14 @@
    ],
    "kunci": [
     0,
-    0,
-    1
+    1,
+    0
    ],
-   "pembahasan": "Jumlah sudut segitiga 180°: C = 180° − 50° − 70° = 60° (benar).\nKetiga sudut (50°, 70°, 60°) kurang dari 90°, jadi lancip (benar).\nSegitiga sama kaki punya dua sudut sama besar; di sini ketiganya berbeda (salah).\n**Trik:** cari sudut ketiga dulu, baru nilai jenis segitiganya.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Bendera segitiga hiasan festival</figcaption><svg viewBox=\"21.5 6.6 217 195.5\" role=\"img\" aria-label=\"Segitiga ABC. Sudut A 50 derajat, sudut B 70 derajat, sudut C belum diketahui.\" class=\"bg\">\n<polygon points=\"40,180 220,180 165.5,30.4\" fill=\"#93C5FD\" fill-opacity=\".5\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n<text x=\"30\" y=\"195.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">A</text><text x=\"230\" y=\"195.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">B</text><text x=\"166\" y=\"22.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">C</text><text x=\"72\" y=\"172.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">50°</text><text x=\"192\" y=\"172.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">70°</text><text x=\"163\" y=\"58.0\" text-anchor=\"middle\" font-size=\"12.0\" fill=\"currentColor\">?</text></svg></figure>",
+   "pembahasan": "Jarak antarangka 30°, jadi 2 × 30° = 60° (benar). Sudut 60° kurang dari 90°, jadi lancip (salah). 02.00 + 30 menit = 02.30 (benar).\n**Trik:** 360° dibagi 12 angka = 30°.",
+   "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-16",
@@ -1977,22 +1975,22 @@
    "nomor": 16,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Papan penunjuk jalan di tempat wisata berbentuk segi empat ABCD. Nilai x adalah ….",
+   "pertanyaan": "Bangun datar yang mempunyai empat sudut siku-siku dan empat sisi sama panjang adalah ….",
    "pilihan": [
-    "70°",
-    "80°",
-    "90°",
-    "100°"
+    "belah ketupat",
+    "persegi",
+    "jajargenjang",
+    "persegi panjang"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Jumlah sudut segi empat 360°.\nx = 360° − (80° + 95° + 105°) = 360° − 280° = 80°.\n**Trik:** segitiga 180°, segi empat 360°; jumlahkan sudut yang diketahui lalu kurangkan.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Papan penunjuk jalan (tidak berskala)</figcaption><svg viewBox=\"21.2 5.6 252 188.3\" role=\"img\" aria-label=\"Segi empat ABCD. Sudut A 80 derajat, sudut B 95 derajat, sudut D 105 derajat, sudut C bernilai x.\" class=\"bg\">\n<polygon points=\"40,170 240,170 252.6,25.4 62.6,42\" fill=\"#F59E0B\" fill-opacity=\".3\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n<text x=\"30\" y=\"186.8\" text-anchor=\"middle\" font-size=\"13.0\" fill=\"currentColor\">A</text><text x=\"250\" y=\"186.8\" text-anchor=\"middle\" font-size=\"13.0\" fill=\"currentColor\">B</text><text x=\"264\" y=\"22.0\" text-anchor=\"middle\" font-size=\"13.0\" fill=\"currentColor\">C</text><text x=\"52\" y=\"36.4\" text-anchor=\"middle\" font-size=\"13.0\" fill=\"currentColor\">D</text><text x=\"66\" y=\"162.4\" text-anchor=\"middle\" font-size=\"13.0\" fill=\"currentColor\">80°</text><text x=\"222\" y=\"162.4\" text-anchor=\"middle\" font-size=\"13.0\" fill=\"currentColor\">95°</text><text x=\"82\" y=\"62.4\" text-anchor=\"middle\" font-size=\"13.0\" fill=\"currentColor\">105°</text><text x=\"234\" y=\"48.4\" text-anchor=\"middle\" font-size=\"13.0\" fill=\"currentColor\">x</text></svg></figure>",
+   "pembahasan": "Empat sudut siku-siku dan empat sisi sama panjang adalah ciri persegi. Belah ketupat tidak selalu siku-siku.\n**Trik:** kedua cirinya harus terpenuhi.",
+   "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-17",
@@ -2003,20 +2001,20 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 1,
    "stimulus": null,
-   "pertanyaan": "Rambu \"Dilarang Memberi Makan Satwa\" berbentuk bangun datar dengan 6 sisi sama panjang dan 6 sudut sama besar. Bangun itu adalah ….",
+   "pertanyaan": "Layar perahu berbentuk segitiga dengan sudut 90°, 45°, dan 45°. Jenis segitiga itu adalah ….",
    "pilihan": [
-    "segi lima beraturan",
-    "belah ketupat",
-    "segi enam beraturan",
-    "segi delapan beraturan"
+    "sama sisi",
+    "lancip sama kaki",
+    "siku-siku sama kaki",
+    "tumpul"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Banyak sisi menentukan nama segi banyak: 6 sisi = segi enam. Sisi dan sudutnya sama semua, jadi beraturan.\nBelah ketupat hanya punya 4 sisi.\n**Trik:** hitung sisinya; \"segi n\" berarti n sisi.",
+   "pembahasan": "Ada sudut 90°, jadi siku-siku. Dua sudutnya sama besar, jadi juga sama kaki.\n**Trik:** sudut yang sama besar berarti sisi yang sama panjang.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-18",
@@ -2027,25 +2025,24 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 2,
    "stimulus": null,
-   "pertanyaan": "Wadah air di dapur berbentuk balok berukuran 40 cm × 25 cm × 30 cm. Wadah itu berisi air setinggi 18 cm.\nPilih **semua** pernyataan yang benar!",
+   "pertanyaan": "Kardus susu berbentuk balok berukuran 10 cm × 6 cm × 20 cm.\nPilih **semua** pernyataan yang benar!",
    "pilihan": [
-    "Air di dalam wadah 18 liter.",
-    "Wadah penuh berisi 30 liter.",
-    "Agar penuh, perlu ditambah 10 liter air lagi.",
-    "Volume wadah penuh 3.000 cm³.",
-    "Air mengisi 3/5 bagian wadah."
+    "Volume kardus 1.200 cm³.",
+    "Kardus dapat memuat 1,2 liter susu.",
+    "Jika tingginya menjadi 40 cm, volumenya dua kali semula.",
+    "Luas alas kardus 120 cm²."
    ],
    "label": null,
    "kunci": [
     0,
     1,
-    4
+    2
    ],
-   "pembahasan": "Volume air = 40 × 25 × 18 = 18.000 cm³ = 18 liter (A benar).\nVolume penuh = 40 × 25 × 30 = 30.000 cm³ = 30 liter (B benar, D salah).\nKurang 30 − 18 = 12 liter, bukan 10 (C salah).\n18/30 = 3/5 (E benar).\n**Trik:** 1.000 cm³ = 1 liter. Untuk air, pakai tinggi air, bukan tinggi wadah.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Wadah air di dapur berbentuk balok</figcaption><svg viewBox=\"-23 25.5 301.9 181.1\" role=\"img\" aria-label=\"Balok panjang 40 cm, lebar 25 cm, tinggi 30 cm. Air setinggi 18 cm.\" class=\"bg\">\n<polygon points=\"30,180 190,180 190,108 30,108\" fill=\"#93C5FD\" fill-opacity=\".7\"/>\n<polygon points=\"30,108 190,108 240,78 80,78\" fill=\"#93C5FD\" fill-opacity=\".45\"/>\n<polygon points=\"190,180 240,150 240,78 190,108\" fill=\"#93C5FD\" fill-opacity=\".55\"/>\n<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"30\" y=\"60\" width=\"160\" height=\"120\"/><polyline points=\"30,60 80,30 240,30 240,150 190,180\"/><line x1=\"190\" y1=\"60\" x2=\"240\" y2=\"30\"/><polyline points=\"30,180 80,150 80,30\" stroke-dasharray=\"4 3\" stroke-opacity=\".6\"/><line x1=\"80\" y1=\"150\" x2=\"240\" y2=\"150\" stroke-dasharray=\"4 3\" stroke-opacity=\".6\"/></g>\n<text x=\"110\" y=\"198.7\" text-anchor=\"middle\" font-size=\"15.6\" fill=\"currentColor\">40 cm</text><text x=\"232\" y=\"177.6\" text-anchor=\"start\" font-size=\"15.6\" fill=\"currentColor\">25 cm</text><text x=\"24\" y=\"125.6\" text-anchor=\"end\" font-size=\"15.6\" fill=\"currentColor\">30 cm</text><line x1=\"190\" y1=\"108\" x2=\"190\" y2=\"180\" stroke=\"#2563EB\" stroke-width=\"1.5\"/><text x=\"180\" y=\"149.6\" text-anchor=\"end\" font-size=\"15.6\" fill=\"currentColor\">air 18 cm</text></svg></figure>",
+   "pembahasan": "10 × 6 × 20 = 1.200 cm³ (benar) = 1,2 liter (benar). Tinggi dua kali lipat membuat volume dua kali lipat (benar). Luas alas 10 × 6 = 60 cm² (salah).\n**Trik:** volume balok = luas alas × tinggi.",
+   "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-19",
@@ -2056,20 +2053,20 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Sebuah truk dapat mengangkut muatan paling berat 8 ton. Truk itu sudah memuat seekor gajah yang beratnya 3,2 ton dan seekor badak yang beratnya 18 kuintal. Petugas ingin menambahkan karung pakan. Berat setiap karung 50 kg.\nPaling banyak berapa karung yang dapat ditambahkan?",
+   "pertanyaan": "Bus wisata melaju dengan kecepatan rata-rata 72 km/jam selama 1 jam 15 menit. Setelah itu, bus berhenti 30 menit. Bus lalu melanjutkan perjalanan dengan kecepatan rata-rata 45 km/jam selama 1 jam.\nBerapa jarak yang ditempuh bus seluruhnya?",
    "pilihan": [
-    "96 karung",
-    "124 karung",
-    "160 karung",
-    "60 karung"
+    "117 km",
+    "126 km",
+    "171 km",
+    "135 km"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Dalam kg: gajah 3.200 kg dan badak 1.800 kg, jumlahnya 5.000 kg. Sisa muatan 8.000 − 5.000 = 3.000 kg. Banyak karung 3.000 : 50 = 60.\n**Trik:** ubah ton dan kuintal menjadi kg.",
+   "pembahasan": "Bagian pertama 72 × 1 1/4 = 90 km. Saat berhenti, jaraknya tidak bertambah. Bagian kedua 45 km. Jumlahnya 135 km.\n**Trik:** 15 menit = 1/4 jam.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-20",
@@ -2158,22 +2155,22 @@
    "nomor": 23,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 1,
    "stimulus": null,
-   "pertanyaan": "Jam dinding di aula festival menunjukkan pukul 05.00 tepat. Sudut terkecil yang dibentuk jarum jam dan jarum menit adalah ….",
+   "pertanyaan": "Kertas berbentuk persegi panjang dipotong lurus dari satu sudut ke sudut di hadapannya. Potongan yang diperoleh berbentuk dua ….",
    "pilihan": [
-    "90°",
-    "120°",
-    "135°",
-    "150°"
+    "segitiga sama sisi",
+    "persegi",
+    "trapesium",
+    "segitiga siku-siku"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Jarum menit di angka 12, jarum jam di angka 5: terpisah 5 angka.\nSetiap angka 30°, jadi 5 × 30° = 150°.\n**Trik:** 360° : 12 angka = 30° per angka.",
+   "pembahasan": "Setiap potongan memiliki satu sudut siku-siku dari persegi panjang. Jadi terbentuk dua segitiga siku-siku.\n**Trik:** buktikan dengan selembar kertas dan gunting.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-24",
@@ -2184,11 +2181,11 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Lapangan festival berbentuk trapesium seperti gambar.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Lapangan voli mini dikelilingi lintasan lari yang lebarnya sama di setiap sisi. Beni berlari mengikuti **tepi luar** lintasan sebanyak 5 putaran.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Luas lapangan 50 m².",
-    "Jika tingginya menjadi 10 m (sisi sejajar tetap), luasnya menjadi 100 m².",
-    "Jika kedua sisi sejajar masing-masing ditambah 2 m, luasnya bertambah 20 m²."
+    "Tepi luar lintasan berukuran 20 m × 12 m.",
+    "Panjang satu putaran Beni 48 m.",
+    "Beni berlari sejauh 320 m."
    ],
    "label": [
     "Benar",
@@ -2196,14 +2193,14 @@
    ],
    "kunci": [
     0,
-    0,
-    1
+    1,
+    0
    ],
-   "pembahasan": "L = ½ × (12 + 8) × 5 = ½ × 20 × 5 = 50 m² (benar).\nTinggi dua kali lipat → luas dua kali lipat: ½ × 20 × 10 = 100 m² (benar).\nSisi baru 14 m dan 10 m: ½ × 24 × 5 = 60 m², bertambah 10 m², bukan 20 m² (salah).\n**Trik:** hitung luas baru dulu, baru cari selisihnya.",
-   "gambar": "<figure class=\"lt-fig\"><figcaption>Lapangan festival berbentuk trapesium</figcaption><svg viewBox=\"25.3 25.8 249.5 152.1\" role=\"img\" aria-label=\"Trapesium dengan sisi sejajar 12 m dan 8 m serta tinggi 5 m.\" class=\"bg\">\n<polygon points=\"30,150 270,150 230,50 70,50\" fill=\"#10B981\" fill-opacity=\".3\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n<line x1=\"70\" y1=\"50\" x2=\"70\" y2=\"150\" stroke=\"currentColor\" stroke-dasharray=\"5 4\"/><polyline points=\"70,140 80,140 80,150\" fill=\"none\" stroke=\"currentColor\"/>\n<text x=\"150\" y=\"170.7\" text-anchor=\"middle\" font-size=\"12.9\" fill=\"currentColor\">12 m</text><text x=\"150\" y=\"42.0\" text-anchor=\"middle\" font-size=\"12.9\" fill=\"currentColor\">8 m</text><text x=\"76\" y=\"104.3\" text-anchor=\"start\" font-size=\"12.9\" fill=\"currentColor\">5 m</text></svg></figure>",
+   "pembahasan": "Lebar lintasan 2 m di setiap sisi, jadi panjang luarnya 16 + 2 + 2 = 20 m dan lebarnya 8 + 2 + 2 = 12 m (benar). Satu putaran 2 × (20 + 12) = 64 m. Angka 48 m adalah keliling lapangan (salah). Lima putaran 5 × 64 = 320 m (benar).\n**Trik:** lebar lintasan ditambahkan dua kali.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Lapangan voli dan lintasan lari</figcaption><svg class=\"dg\" viewBox=\"0 0 340 206\" role=\"img\" aria-label=\"Lapangan 16 m kali 8 m dikelilingi lintasan selebar 2 m\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"206\" rx=\"14\" fill=\"#FDF6E3\"/><rect x=\"66\" y=\"28\" width=\"220\" height=\"132\" fill=\"#E58A63\" stroke=\"#17322F\" stroke-width=\"2\"/><rect x=\"88\" y=\"50\" width=\"176\" height=\"88\" fill=\"#7CC6A4\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M176 50v88\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"220\" y=\"67.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">16 m</text><text x=\"107.8\" y=\"99.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">8 m</text><text x=\"176\" y=\"154.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#3A1408\">lintasan lari</text><path d=\"M264 172L286 172M264 168v8M286 168v8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"275\" y=\"193\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">2 m</text><path d=\"M52 28L52 50M48 28h8M48 50h8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"30\" y=\"44\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">2 m</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-25",
@@ -2212,22 +2209,22 @@
    "nomor": 25,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Tinggi seekor jerapah dewasa di kebun binatang paling tepat ditaksir sekitar ….",
+   "pertanyaan": "Kereta dijadwalkan berangkat pukul 09.35 dan tiba pukul 13.10. Hari ini kereta terlambat berangkat 25 menit. Karena hujan, perjalanannya juga 20 menit lebih lama daripada biasanya.\nPukul berapa kereta tiba hari ini?",
    "pilihan": [
-    "50 cm",
-    "5 m",
-    "50 m",
-    "500 m"
+    "13.30",
+    "13.55",
+    "13.35",
+    "14.10"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Pintu rumah tingginya sekitar 2 m; jerapah dewasa kira-kira dua setengah kali tinggi pintu, yaitu sekitar 5 m.\n50 cm setinggi lutut orang dewasa; 50 m setinggi gedung 15 lantai.\n**Trik:** taksir dengan benda acuan yang kamu kenal, misalnya pintu ± 2 m.",
+   "pembahasan": "Keterlambatan seluruhnya 25 + 20 = 45 menit. 13.10 + 45 menit = 13.55.\n**Trik:** lama perjalanan tidak perlu dihitung, cukup geser jam tibanya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-26",
@@ -2319,22 +2316,22 @@
    "nomor": 29,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Panitia festival mempunyai 4 dus susu dan 9 kaleng susu lepas. Setiap dus berisi 24 kaleng. Semua kaleng disusun pada 5 rak sama banyak. Banyak kaleng pada setiap rak adalah ….",
+   "pertanyaan": "Kapal wisata mengangkut 45 penumpang setiap perjalanan. Dalam sehari, kapal berlayar 8 kali dan selalu penuh. Sepertiga penumpangnya adalah anak-anak. Harga tiket orang dewasa Rp15.000 dan tiket anak-anak Rp10.000.\nBerapa uang penjualan tiket dalam sehari?",
    "pilihan": [
-    "19",
-    "21",
-    "24",
-    "33"
+    "Rp600.000",
+    "Rp4.800.000",
+    "Rp4.200.000",
+    "Rp5.400.000"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Jumlah kaleng = 4 × 24 + 9 = 96 + 9 = 105. Setiap rak berisi 105 : 5 = 21 kaleng.\n19 salah karena 9 kaleng lepas tidak dihitung (96 : 5 = 19, sisa 1).\n**Trik:** hitung jumlah semua benda dulu, baru dibagi rata.",
+   "pembahasan": "Penumpang sehari 8 × 45 = 360. Anak-anak 1/3 × 360 = 120, uangnya Rp1.200.000. Dewasa 240, uangnya Rp3.600.000. Jumlahnya Rp4.800.000.\n**Trik:** Rp600.000 baru uang satu kali perjalanan.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
-   "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
+   "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
   },
   {
    "id": "matematika-3-30",
@@ -4735,5 +4732,6 @@
    "telaah": null,
    "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
   }
- ]
+ ],
+ "tingkat": 1
 }

@@ -1,6 +1,7 @@
 // Tryout: daftar paket, penilaian, dan akses data. Kunci jawaban hanya dipakai di server.
 import lama from "../../seed/butir-lama.json";
 import baru from "../../seed/butir-baru.json";
+import arsip from "../../seed/arsip.json";
 const seed = { butir: [...lama.butir, ...baru.butir] };
 import { idBaru } from "../auth/sesi";
 
@@ -9,6 +10,17 @@ export type Butir = { id: string; tersembunyi?: boolean; paket: string; mapel: s
 export const PAKET = new Map<string, Butir[]>();
 for (const b of seed.butir as Butir[]) PAKET.set(b.paket, [...(PAKET.get(b.paket) ?? []), b]);
 for (const a of PAKET.values()) a.sort((x, y) => x.nomor - y.nomor);
+// Tingkat paket menurut nomornya. "Setara TKA" adalah perkiraan sendiri, mengacu pada contoh soal Pusmendik.
+export const TINGKAT = [
+  { nama: "Pemanasan", ket: "Untuk yang baru mulai", dari: 1, sampai: 3 },
+  { nama: "Setara TKA", ket: "Perkiraan kami, mengikuti contoh Pusmendik", dari: 4, sampai: 7 },
+  { nama: "Tantangan", ket: "Lebih banyak soal bertingkat", dari: 8, sampai: 10 },
+] as const;
+export const tingkatPaket = (p: string) => { const n = Number(p.split("-").pop()); return TINGKAT.find((t) => n >= t.dari && n <= t.sampai)!; };
+// Soal yang diganti di seed: percobaan yang dimulai sebelum "sampai" tetap memakai isi lamanya. Diurutkan dari versi terlama.
+const ARSIP = new Map<string, Array<{ sampai: number; isi: Partial<Butir> }>>();
+for (const a of arsip as Array<{ sampai: number; butir: string; isi: Partial<Butir> }>) ARSIP.set(a.butir, [...(ARSIP.get(a.butir) ?? []), a]);
+export const padaWaktu = (b: Butir, saat: number): Butir => (ARSIP.get(b.id) ?? []).filter((a) => saat < a.sampai).reduceRight((x, a) => ({ ...x, ...a.isi }), b);
 export const SEMUA = new Map([...PAKET.values()].flat().map((b) => [b.id, b]));
 // Soal paket dengan perbaikan admin yang sudah ada pada waktu "sampai" (percobaan lama memakai versi waktu dimulai).
 export const butirUntuk = async (db: D1Database, paket: string, sampai: number): Promise<Butir[]> => (await pembaca(db))(paket, sampai);
@@ -17,7 +29,7 @@ export async function pembaca(db: D1Database): Promise<(paket: string, sampai: n
   const v = ((await db.prepare("SELECT butir, data, dibuat_pada FROM item_versions ORDER BY dibuat_pada").all()).results as Array<{ butir: string; data: string; dibuat_pada: number }>).map((x) => ({ ...x, isi: JSON.parse(x.data) as Partial<Butir> }));
   return (paket, sampai) => {
     const ubah = new Map(v.filter((x) => x.dibuat_pada <= sampai).map((x) => [x.butir, x.isi]));
-    return PAKET.get(paket)!.map((b) => ({ ...b, ...ubah.get(b.id) })).filter((b) => !b.tersembunyi);
+    return PAKET.get(paket)!.map((b) => ({ ...padaWaktu(b, sampai), ...ubah.get(b.id) })).filter((b) => !b.tersembunyi);
   };
 }
 export const namaPaket = (p: string) => `${PAKET.get(p)![0].mapel} ${p.split("-").pop()}`;

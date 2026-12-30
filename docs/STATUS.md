@@ -451,3 +451,10 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 ## Soal bergambar (permintaan pemilik)
 - 21 soal Matematika (papan arah, denah, timbangan, wadah, jam, piza, dadu, tumpukan kubus, peta) dan 7 infografis Bahasa Indonesia. Gambar SVG buatan sendiri di `scripts/paket/revisi_gambar.py`; kunci dihitung di berkas yang sama.
 - Materi soal tetap, kecuali matematika-7-16 yang kini tercatat sebagai keliling dan luas. Belum ditelaah guru.
+
+## Tiga tingkat paket (disetujui pemilik)
+- Pemanasan (1-3), Setara TKA (4-7), Tantangan (8-10). "Setara TKA" adalah perkiraan sendiri, bukan pernyataan resmi; belum ditelaah guru.
+- Matematika: soal tanpa stimulus dipindah menurut skor kesulitan di dalam kelompok tipe dan materi yang sama (`scripts/paket/tingkat.py`, sekali jalan), lalu 28 soal baru. Soal tingkat tersulit: 34%, 63%, 93%.
+- Bahasa Indonesia: 27 soal baru di paket 8-10. Paket 1-7 tidak diubah.
+- `seed/arsip.json` menyimpan isi lama; percobaan yang dimulai sebelum penggantian tetap memakai soal lamanya.
+- Paket tanpa daftar sekarang nomor 1 dan 4 tiap mata pelajaran.

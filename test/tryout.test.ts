@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { app } from "../src/index.ts";
 import { fakeTkaDb } from "./fake-d1.ts";
-import { PAKET, benar, nilai, bacaJawab, type Jawab } from "../src/tryout/inti.ts";
+import { PAKET, benar, butirUntuk, nilai, bacaJawab, type Jawab } from "../src/tryout/inti.ts";
 
 import { LOKASI, tulisMis } from "../src/app/data.ts";
 import { MATERI, materiUntuk } from "../src/materi/isi.ts";
@@ -110,6 +110,13 @@ test("tryout: panjang pilihan tidak membocorkan kunci, dan setiap paket Matemati
     const pg = b.filter((x) => x.tipe === "PG");
     const bocor = pg.filter((x) => { const n = x.pilihan.map((y) => y.length), k = n[x.kunci as number]; return n.every((v, i) => i === x.kunci || v < k); });
     assert.ok(bocor.length <= 5, `${p}: kunci terpanjang pada ${bocor.length} soal`);
-    if (p.startsWith("matematika")) assert.ok(b.filter((x) => kata(x.pertanyaan) >= 30).length >= 7, `${p}: soal cerita kurang`);
+    if (/^matematika-([4-9]|10)$/.test(p)) assert.ok(b.filter((x) => kata(x.pertanyaan) >= 30).length >= 7, `${p}: soal cerita kurang`);
   }
+});
+test("tingkat: paket atas lebih sulit, dan percobaan lama memakai soal lamanya", async () => {
+  const lv = (a: number, z: number) => { const l = [...PAKET].filter(([p]) => p.startsWith("matematika") && Number(p.split("-")[1]) >= a && Number(p.split("-")[1]) <= z).flatMap(([, b]) => b) as unknown as Array<{ level: number }>; return l.filter((x) => x.level === 3).length / l.length; };
+  assert.ok(lv(1, 3) < 0.4 && lv(4, 7) > 0.55 && lv(8, 10) > 0.85);
+  const { d1 } = fakeTkaDb(), baruSaja = await butirUntuk(d1, "matematika-1", Date.now() + 1e9), dulu = await butirUntuk(d1, "matematika-1", 1797987762428);
+  assert.match(dulu[2].pertanyaan + dulu[20].pertanyaan, /rak buku/); assert.notDeepEqual(dulu, baruSaja); assert.equal(dulu.length, 30);
+  assert.equal(nilai(dulu, Object.fromEntries(dulu.map((x) => [`n${x.nomor}`, x.kunci])) as Record<string, Jawab>).skor, 100);
 });
