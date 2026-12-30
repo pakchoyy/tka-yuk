@@ -455,6 +455,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 ## Tiga tingkat paket (disetujui pemilik)
 - Pemanasan (1-3), Setara TKA (4-7), Tantangan (8-10). "Setara TKA" adalah perkiraan sendiri, bukan pernyataan resmi; belum ditelaah guru.
 - Matematika: soal tanpa stimulus dipindah menurut skor kesulitan di dalam kelompok tipe dan materi yang sama (`scripts/paket/tingkat.py`, sekali jalan), lalu 28 soal baru. Soal tingkat tersulit: 34%, 63%, 93%.
-- Bahasa Indonesia: 27 soal baru di paket 8-10. Paket 1-7 tidak diubah.
+- Bahasa Indonesia: 27 soal baru di paket 8-10. Paket 1-3 tidak diubah; paket 4-7 lihat bagian berikutnya.
 - `seed/arsip.json` menyimpan isi lama; percobaan yang dimulai sebelum penggantian tetap memakai soal lamanya.
 - Paket tanpa daftar sekarang nomor 1 dan 4 tiap mata pelajaran.
+
+## Bahasa Indonesia paket 4-7 dinaikkan (disetujui pemilik)
+- 41 dari 72 soal pilihan ganda ditulis ulang (`scripts/paket/naik_bi.py`): menyimpulkan, mengurutkan, menerapkan, dan menggabungkan teks dengan tabel. Bacaannya tetap. Belum ditelaah guru.
