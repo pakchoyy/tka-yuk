@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { kesiapan } from "../src/guru/kesiapan.ts";
+import { app } from "../src/index.ts";
+import { fakeTkaDb } from "./fake-d1.ts";
+import { bacaBatas, kesiapan } from "../src/guru/kesiapan.ts";
 const penuh = JSON.stringify(Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`n${i + 1}`, 0])));
 const t = (paket: string, skor: number, mulai = 1, jawaban = penuh) => ({ paket, skor, mulai, jawaban });
 const id = (...x: ReturnType<typeof t>[]) => kesiapan(x).id;
@@ -13,4 +15,20 @@ test("kesiapan: kelompok mengikuti mapel terendah dan butuh data cukup", () => {
   assert.equal(id(t("matematika-1", 100), t("bahasa-indonesia-4", 90)), "hampir", "Pemanasan saja belum cukup");
   assert.equal(kesiapan([t("matematika-4", 20, 1), t("matematika-4", 80, 2), t("bahasa-indonesia-4", 80)]).mtk, 80, "ulangan memakai yang terbaru");
   assert.equal(kesiapan([1, 2, 3, 4].map((n) => t(`matematika-${n}`, n === 1 ? 0 : 60, n))).mtk, 60, "tiga paket terakhir");
+});
+test("batas nilai: divalidasi, dipakai, dan hanya diubah guru pemilik kelas", async () => {
+  for (const [a, b] of [["75", "50"], ["50", "50"], ["0", "50"], ["50", "101"], ["5.5", "70"], ["", "70"], [undefined, "70"]]) assert.equal(bacaBatas(a, b), null, `${a}/${b}`);
+  const b = bacaBatas("60", "85")!, x = [t("matematika-4", 80), t("bahasa-indonesia-4", 80)];
+  assert.equal(kesiapan(x).id, "siap"); assert.equal(kesiapan(x, b).id, "hampir");
+  const { d1, raw } = fakeTkaDb(), H = "https://tka-yuk.abc.workers.dev", env = { DB: d1, DEV_LOGIN: "1", SITE_URL: "https://tka-yuk.web.id" };
+  const r = (p: string, cookie = "", form?: Record<string, string>) => app.request(H + p, { method: form ? "POST" : "GET", headers: { cookie, ...(form ? { origin: H, "content-type": "application/x-www-form-urlencoded" } : {}) }, body: form && new URLSearchParams(form).toString() }, env);
+  const masuk = async (nama: string) => { const ck = (await r("/auth/dev", "", { nama })).headers.getSetCookie().find((c) => c.startsWith("sesi="))!.split(";")[0]; return { ck, csrf: (await (await r("/app/guru", ck)).text()).match(/name="csrf" value="([0-9a-f]+)"/)?.[1] ?? "" }; };
+  const g = await masuk("Pak Guru"), l = await masuk("Guru Lain");
+  await r("/app/guru/kelas", g.ck, { csrf: g.csrf, nama: "6A" });
+  const kelas = () => ({ ...(raw.prepare("SELECT id, batas_hampir h, batas_siap s FROM classes").get() as { id: string; h: number; s: number }) }), u = `/app/guru/kelas/${kelas().id}/batas`;
+  await r(u, l.ck, { csrf: l.csrf, hampir: "10", siap: "20" }); await r(u, g.ck, { csrf: "salah", hampir: "10", siap: "20" }); await r(u, g.ck, { csrf: g.csrf, hampir: "90", siap: "20" });
+  assert.deepEqual([kelas().h, kelas().s], [50, 75]);
+  assert.match((await r(u, g.ck, { csrf: g.csrf, hampir: "60", siap: "85" })).headers.get("location")!, /tersimpan/); assert.deepEqual([kelas().h, kelas().s], [60, 85]);
+  raw.exec("INSERT INTO learner_profiles(id,nama_panggilan,dibuat_pada) VALUES('a','Dika',1); INSERT INTO memberships SELECT id,'a',1 FROM classes");
+  assert.ok((await (await r("/app/guru", g.ck)).text()).includes("1 Belum cukup data"));
 });
