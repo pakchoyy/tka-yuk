@@ -517,15 +517,15 @@
    "nomor": 21,
    "tipe": "PGK_MCMA",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Panjang sebuah rak buku di perpustakaan 2,5 m.\nPilih **semua** ukuran yang sama dengan 2,5 m!",
+   "pertanyaan": "Pak Hadi berdiri tepat di depan papan petunjuk di taman wisata. Arah papan menunjukkan arah jalan. Jalannya lurus.\nPilih **semua** pernyataan yang benar!",
    "pilihan": [
-    "250 cm",
-    "25 dm",
-    "2.500 mm",
-    "0,25 km",
-    "25 cm"
+    "Air terjun adalah tempat yang paling jauh dari papan.",
+    "Danau lebih jauh daripada menara.",
+    "Jarak kebun teh ke air terjun 2.050 m.",
+    "Jarak danau ke air terjun 15 m.",
+    "Kebun teh lebih jauh daripada menara."
    ],
    "label": null,
    "kunci": [
@@ -533,8 +533,8 @@
     1,
     2
    ],
-   "pembahasan": "1 m = 10 dm = 100 cm = 1.000 mm. Jadi 2,5 m = 25 dm = 250 cm = 2.500 mm (ketiganya benar). 1 km = 1.000 m, jadi 0,25 km = 250 m (salah). 25 cm = 0,25 m (salah).\n**Trik:** tangga satuan — turun satu anak tangga dikali 10, naik satu anak tangga dibagi 10.",
-   "gambar": null,
+   "pembahasan": "Samakan ke meter: air terjun 1,2 km = 1.200 m, kebun teh 850 m, danau 1.050 m, menara 900 m. Kebun teh dan air terjun berlawanan arah, jadi jaraknya 850 + 1.200 = 2.050 m. Danau dan air terjun searah, jadi jaraknya 1.200 − 1.050 = 150 m.\n**Trik:** berlawanan arah dijumlahkan, searah dikurangkan.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Papan petunjuk taman wisata</figcaption><svg class=\"dg\" viewBox=\"0 0 340 290\" role=\"img\" aria-label=\"Papan petunjuk. Ke kanan: Air Terjun 1,2 km dan Danau 1 km 50 m. Ke kiri: Kebun Teh 850 m dan Menara 9 hm\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"290\" rx=\"14\" fill=\"#EAF6F4\"/><rect x=\"0\" y=\"264\" width=\"340\" height=\"26\" fill=\"#8CCB9B\"/><rect x=\"163\" y=\"14\" width=\"14\" height=\"264\" fill=\"#8A5A33\"/><path d=\"M40 24h176l24 23-24 23h-176z\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"132\" y=\"44\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Air Terjun</text><text x=\"132\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">1,2 km</text><path d=\"M300 82h-176l-24 23 24 23h176z\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"208\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Kebun Teh</text><text x=\"208\" y=\"120\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">850 m</text><path d=\"M40 140h176l24 23-24 23h-176z\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"132\" y=\"160\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Danau</text><text x=\"132\" y=\"178\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">1 km 50 m</text><path d=\"M300 198h-176l-24 23 24 23h176z\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"208\" y=\"218\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Menara</text><text x=\"208\" y=\"236\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">9 hm</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"
@@ -793,19 +793,19 @@
    "nomor": 1,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Urutan bilangan berikut dari yang **terbesar** adalah ….\n0,78; 3/4; 76%; 4/5",
+   "pertanyaan": "Empat gelas yang sama besar diisi jus jeruk. Angka pada gelas menunjukkan bagian gelas yang **terisi**. Kakak menuang jus lagi sampai semua gelas penuh.\nUrutan gelas dari yang mendapat tambahan jus **paling sedikit** adalah ….",
    "pilihan": [
-    "4/5; 0,78; 76%; 3/4",
-    "0,78; 4/5; 76%; 3/4",
-    "4/5; 76%; 0,78; 3/4",
-    "3/4; 76%; 0,78; 4/5"
+    "A; B; C; D",
+    "B; A; C; D",
+    "A; C; B; D",
+    "D; C; B; A"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Ubah semua ke desimal: 4/5 = 0,80; 0,78; 76% = 0,76; 3/4 = 0,75. Dari terbesar: 0,80 → 0,78 → 0,76 → 0,75.\nPilihan D adalah urutan dari terkecil (pengecoh bagi yang tidak membaca kata \"terbesar\").\n**Trik:** samakan bentuknya dulu, lalu lingkari kata \"terbesar\" atau \"terkecil\" di soal.",
-   "gambar": null,
+   "pembahasan": "Ubah ke desimal: A 4/5 = 0,80, B 0,78, C 76% = 0,76, D 3/4 = 0,75. Gelas yang paling penuh mendapat tambahan paling sedikit. Urutannya A; B; C; D.\n**Trik:** paling penuh berarti paling sedikit tambahannya.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Empat gelas jus</figcaption><svg class=\"dg\" viewBox=\"0 0 340 128\" role=\"img\" aria-label=\"Empat gelas. A terisi 4/5, B terisi 0,78, C terisi 76%, D terisi 3/4\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"128\" rx=\"14\" fill=\"#FDF6E3\"/><path d=\"M21 30h48l-6 62h-36z\" fill=\"#FFD98A\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M53 34l8-26h8\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"45\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">4/5</text><text x=\"45\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">A</text><path d=\"M104 30h48l-6 62h-36z\" fill=\"#FFD98A\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136 34l8-26h8\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"128\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">0,78</text><text x=\"128\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">B</text><path d=\"M187 30h48l-6 62h-36z\" fill=\"#FFD98A\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M219 34l8-26h8\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"211\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">76%</text><text x=\"211\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">C</text><path d=\"M270 30h48l-6 62h-36z\" fill=\"#FFD98A\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M302 34l8-26h8\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"294\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">3/4</text><text x=\"294\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">D</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Latihan CBT Yuk, dibuat sendiri; bukan soal TKA resmi"

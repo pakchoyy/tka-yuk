@@ -447,3 +447,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - Temuan: kunci menjadi pilihan terpanjang pada 107 dari 180 soal PG Bahasa Indonesia. Sekarang 10. Pengecoh ditulis ulang pada sekitar 100 soal.
 - Matematika: 81 soal di 10 paket diganti soal cerita 2–4 langkah. Kunci dihitung di `scripts/paket/revisi_mtk.py`; penerapan lewat `scripts/paket/revisi.py`. Uji otomatis menjaga keduanya.
 - Halaman depan memuat bagian Biaya (Rp0). Belum ditelaah guru.
+
+## Soal bergambar (permintaan pemilik)
+- 21 soal Matematika (papan arah, denah, timbangan, wadah, jam, piza, dadu, tumpukan kubus, peta) dan 7 infografis Bahasa Indonesia. Gambar SVG buatan sendiri di `scripts/paket/revisi_gambar.py`; kunci dihitung di berkas yang sama.
+- Materi soal tetap, kecuali matematika-7-16 yang kini tercatat sebagai keliling dan luas. Belum ditelaah guru.

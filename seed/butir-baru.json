@@ -8,19 +8,19 @@
    "nomor": 1,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Urutan bilangan berikut dari yang **terkecil** adalah ….\n5/8; 0,6; 64%; 2/3",
+   "pertanyaan": "Empat anak membaca buku cerita yang sama. Gambar menunjukkan bagian buku yang **sudah dibaca** setiap anak.\nUrutan anak dari yang sisa halamannya **paling banyak** adalah ….",
    "pilihan": [
-    "5/8; 0,6; 64%; 2/3",
-    "0,6; 64%; 5/8; 2/3",
-    "0,6; 5/8; 64%; 2/3",
-    "2/3; 64%; 5/8; 0,6"
+    "Sari; Adi; Beni; Dewi",
+    "Adi; Beni; Sari; Dewi",
+    "Adi; Sari; Beni; Dewi",
+    "Dewi; Beni; Sari; Adi"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Ubah ke desimal: 5/8 = 0,625; 64% = 0,64; 2/3 ≈ 0,667. Dari terkecil: 0,6 → 0,625 → 0,64 → 0,667.\n**Trik:** samakan bentuknya dulu, lalu bandingkan angka di belakang koma satu per satu.",
-   "gambar": null,
+   "pembahasan": "Ubah ke desimal: Adi 0,6, Sari 5/8 = 0,625, Beni 64% = 0,64, Dewi 2/3 = 0,666… Anak yang paling sedikit membaca mempunyai sisa paling banyak. Urutannya Adi; Sari; Beni; Dewi.\n**Trik:** sisa paling banyak berarti bagian yang dibaca paling kecil.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Bagian buku yang sudah dibaca</figcaption><svg class=\"dg\" viewBox=\"0 0 340 132\" role=\"img\" aria-label=\"Sari sudah membaca 5/8, Adi 0,6, Beni 64%, dan Dewi 2/3 bagian buku\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"132\" rx=\"14\" fill=\"#FDF6E3\"/><text x=\"45\" y=\"22\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Sari</text><path d=\"M32 86v-14a13 13 0 0 1 26 0v14z\" fill=\"#FFC94D\"/><rect x=\"36\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><rect x=\"47\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><circle cx=\"45\" cy=\"45\" r=\"12\" fill=\"#E8B48A\"/><path d=\"M32.5 44a12.5 12.5 0 0 1 25 0q-12-8-25 0z\" fill=\"#33231A\"/><circle cx=\"41\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><circle cx=\"49\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><path d=\"M41.5 51q3.5 3 7 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"45\" y=\"123\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#7A2E12\">5/8</text><text x=\"128\" y=\"22\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Adi</text><path d=\"M115 86v-14a13 13 0 0 1 26 0v14z\" fill=\"#8CCB9B\"/><rect x=\"119\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><rect x=\"130\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><circle cx=\"128\" cy=\"45\" r=\"12\" fill=\"#E8B48A\"/><path d=\"M115.5 44a12.5 12.5 0 0 1 25 0q-12-8-25 0z\" fill=\"#33231A\"/><circle cx=\"124\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><circle cx=\"132\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><path d=\"M124.5 51q3.5 3 7 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"128\" y=\"123\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#7A2E12\">0,6</text><text x=\"211\" y=\"22\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Beni</text><path d=\"M198 86v-14a13 13 0 0 1 26 0v14z\" fill=\"#6FB7DE\"/><rect x=\"202\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><rect x=\"213\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><circle cx=\"211\" cy=\"45\" r=\"12\" fill=\"#E8B48A\"/><path d=\"M198.5 44a12.5 12.5 0 0 1 25 0q-12-8-25 0z\" fill=\"#33231A\"/><circle cx=\"207\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><circle cx=\"215\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><path d=\"M207.5 51q3.5 3 7 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"211\" y=\"123\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#7A2E12\">64%</text><text x=\"294\" y=\"22\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Dewi</text><path d=\"M281 86v-14a13 13 0 0 1 26 0v14z\" fill=\"#F29BB4\"/><rect x=\"285\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><rect x=\"296\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><circle cx=\"294\" cy=\"45\" r=\"12\" fill=\"#E8B48A\"/><path d=\"M281.5 44a12.5 12.5 0 0 1 25 0q-12-8-25 0z\" fill=\"#33231A\"/><circle cx=\"290\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><circle cx=\"298\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><path d=\"M290.5 51q3.5 3 7 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"294\" y=\"123\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#7A2E12\">2/3</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -342,19 +342,19 @@
    "nomor": 14,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pada sebuah dadu, jumlah titik pada dua sisi yang berhadapan selalu 7. Sisi atas dadu menunjukkan 2 titik dan sisi depannya 3 titik. Jumlah titik pada sisi bawah dan sisi belakang adalah ….",
+   "pertanyaan": "Pada setiap dadu, jumlah titik pada dua sisi yang berhadapan selalu 7. Dua dadu diletakkan di meja seperti pada gambar.\nBerapa jumlah semua titik pada sisi-sisi dadu yang **tidak terlihat** dalam gambar?",
    "pilihan": [
-    "9",
-    "5",
-    "7",
-    "12"
+    "16",
+    "26",
+    "21",
+    "42"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Sisi bawah berhadapan dengan sisi atas: 7 − 2 = 5. Sisi belakang berhadapan dengan sisi depan: 7 − 3 = 4. Jumlahnya 5 + 4 = 9.\n5 baru sisi atas dan depan, atau sisi bawah saja.\n**Trik:** pasangkan dulu sisi yang berhadapan: atas–bawah, depan–belakang.",
-   "gambar": null,
+   "pembahasan": "Jumlah titik satu dadu 3 × 7 = 21, jadi dua dadu 42. Titik yang terlihat 2 + 3 + 6 + 4 + 6 + 5 = 26. Yang tidak terlihat 42 − 26 = 16.\n**Trik:** hitung jumlah semuanya, lalu kurangi yang terlihat.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Dua dadu di atas meja</figcaption><svg class=\"dg\" viewBox=\"0 0 340 176\" role=\"img\" aria-label=\"Dua dadu. Dadu pertama memperlihatkan 2, 3, dan 6 titik. Dadu kedua memperlihatkan 4, 6, dan 5 titik\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"176\" rx=\"14\" fill=\"#FDF6E3\"/><ellipse cx=\"94\" cy=\"142\" rx=\"66\" ry=\"16\" fill=\"#E3D7B8\"/><ellipse cx=\"246\" cy=\"142\" rx=\"66\" ry=\"16\" fill=\"#E3D7B8\"/><g transform=\"matrix(.87 .5 -.87 .5 94 14)\"><rect x=\"0\" y=\"0\" width=\"66\" height=\"66\" rx=\"5\" fill=\"#fff\" stroke=\"#17322F\" stroke-width=\"1.6\"/><circle cx=\"15.2\" cy=\"15.2\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"50.8\" cy=\"50.8\" r=\"5.9\" fill=\"#17322F\"/></g><g transform=\"matrix(.87 .5 0 1 36.6 47)\"><rect x=\"0\" y=\"0\" width=\"66\" height=\"66\" rx=\"5\" fill=\"#E9F2F1\" stroke=\"#17322F\" stroke-width=\"1.6\"/><circle cx=\"15.2\" cy=\"15.2\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"33\" cy=\"33\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"50.8\" cy=\"50.8\" r=\"5.9\" fill=\"#17322F\"/></g><g transform=\"matrix(.87 -.5 0 1 94 80)\"><rect x=\"0\" y=\"0\" width=\"66\" height=\"66\" rx=\"5\" fill=\"#CFE0DE\" stroke=\"#17322F\" stroke-width=\"1.6\"/><circle cx=\"15.2\" cy=\"15.2\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"15.2\" cy=\"33\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"15.2\" cy=\"50.8\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"50.8\" cy=\"15.2\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"50.8\" cy=\"33\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"50.8\" cy=\"50.8\" r=\"5.9\" fill=\"#17322F\"/></g><g transform=\"matrix(.87 .5 -.87 .5 246 14)\"><rect x=\"0\" y=\"0\" width=\"66\" height=\"66\" rx=\"5\" fill=\"#fff\" stroke=\"#17322F\" stroke-width=\"1.6\"/><circle cx=\"15.2\" cy=\"15.2\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"50.8\" cy=\"15.2\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"15.2\" cy=\"50.8\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"50.8\" cy=\"50.8\" r=\"5.9\" fill=\"#17322F\"/></g><g transform=\"matrix(.87 .5 0 1 188.6 47)\"><rect x=\"0\" y=\"0\" width=\"66\" height=\"66\" rx=\"5\" fill=\"#E9F2F1\" stroke=\"#17322F\" stroke-width=\"1.6\"/><circle cx=\"15.2\" cy=\"15.2\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"15.2\" cy=\"33\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"15.2\" cy=\"50.8\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"50.8\" cy=\"15.2\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"50.8\" cy=\"33\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"50.8\" cy=\"50.8\" r=\"5.9\" fill=\"#17322F\"/></g><g transform=\"matrix(.87 -.5 0 1 246 80)\"><rect x=\"0\" y=\"0\" width=\"66\" height=\"66\" rx=\"5\" fill=\"#CFE0DE\" stroke=\"#17322F\" stroke-width=\"1.6\"/><circle cx=\"15.2\" cy=\"15.2\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"50.8\" cy=\"15.2\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"33\" cy=\"33\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"15.2\" cy=\"50.8\" r=\"5.9\" fill=\"#17322F\"/><circle cx=\"50.8\" cy=\"50.8\" r=\"5.9\" fill=\"#17322F\"/></g></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -392,11 +392,11 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kebun Pak Nyoman berbentuk persegi panjang berukuran 20 m × 12 m. Di dalamnya ada kolam berbentuk persegi dengan panjang sisi 5 m.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Gambar menunjukkan denah taman milik Pak Nyoman. Jalan setapak melintang dari sisi atas sampai sisi bawah taman. Kolamnya berbentuk persegi. Bagian lain ditanami rumput.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Luas seluruh kebun 240 m².",
-    "Luas kebun di luar kolam 215 m².",
-    "Keliling kebun 32 m."
+    "Luas jalan setapak 45 m².",
+    "Luas bagian yang ditanami rumput 290 m².",
+    "Keliling taman 39 m."
    ],
    "label": [
     "Benar",
@@ -407,8 +407,8 @@
     0,
     1
    ],
-   "pembahasan": "Luas kebun 20 × 12 = 240 m² (benar). Luas kolam 5 × 5 = 25 m², sisanya 240 − 25 = 215 m² (benar). Keliling 2 × (20 + 12) = 64 m, bukan 32 m (salah).\n**Trik:** keliling persegi panjang menghitung dua panjang dan dua lebar.",
-   "gambar": null,
+   "pembahasan": "Luas jalan 3 × 15 = 45 m² (benar). Luas taman 24 × 15 = 360 m². Luas kolam 5 × 5 = 25 m². Luas rumput 360 − 45 − 25 = 290 m² (benar). Keliling taman 2 × (24 + 15) = 78 m (salah).\n**Trik:** hitung luas seluruhnya, lalu kurangi yang bukan rumput.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Denah taman Pak Nyoman</figcaption><svg class=\"dg\" viewBox=\"0 0 340 238\" role=\"img\" aria-label=\"Denah taman berbentuk persegi panjang 24 m kali 15 m. Ada jalan setapak selebar 3 m dari atas ke bawah dan kolam persegi bersisi 5 m\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"238\" rx=\"14\" fill=\"#FDF6E3\"/><rect x=\"34\" y=\"34\" width=\"268.8\" height=\"168\" fill=\"#A8D8AE\" stroke=\"#17322F\" stroke-width=\"2\"/><rect x=\"134.8\" y=\"34\" width=\"33.6\" height=\"168\" fill=\"#EBCFA0\" stroke=\"#17322F\" stroke-width=\"1.5\"/><rect x=\"202\" y=\"90\" width=\"56\" height=\"56\" fill=\"#6FB7DE\" stroke=\"#17322F\" stroke-width=\"1.5\"/><text x=\"230\" y=\"116.9\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">kolam</text><text x=\"230\" y=\"134.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">5 m</text><path d=\"M134.8 22L168.4 22M134.8 18v8M168.4 18v8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"151.6\" y=\"15\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">3 m</text><path d=\"M34 214L302.8 214M34 210v8M302.8 210v8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"168.4\" y=\"232\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">24 m</text><path d=\"M20 34L20 202M16 34h8M16 202h8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"20\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\"></text><g transform=\"rotate(-90 14 118)\"><text x=\"14\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">15 m</text></g><rect x=\"55.5\" y=\"70\" width=\"5\" height=\"12\" fill=\"#8A5A33\"/><circle cx=\"58\" cy=\"64\" r=\"11\" fill=\"#4F9E67\"/><rect x=\"55.5\" y=\"170\" width=\"5\" height=\"12\" fill=\"#8A5A33\"/><circle cx=\"58\" cy=\"164\" r=\"11\" fill=\"#4F9E67\"/><rect x=\"105.5\" y=\"120\" width=\"5\" height=\"12\" fill=\"#8A5A33\"/><circle cx=\"108\" cy=\"114\" r=\"11\" fill=\"#4F9E67\"/><rect x=\"287.5\" y=\"60\" width=\"5\" height=\"12\" fill=\"#8A5A33\"/><circle cx=\"290\" cy=\"54\" r=\"11\" fill=\"#4F9E67\"/><rect x=\"197.5\" y=\"180\" width=\"5\" height=\"12\" fill=\"#8A5A33\"/><circle cx=\"200\" cy=\"174\" r=\"11\" fill=\"#4F9E67\"/><rect x=\"277.5\" y=\"184\" width=\"5\" height=\"12\" fill=\"#8A5A33\"/><circle cx=\"280\" cy=\"178\" r=\"11\" fill=\"#4F9E67\"/></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -516,24 +516,24 @@
    "nomor": 21,
    "tipe": "PGK_MCMA",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Berat sekarung kecil kopi adalah 2,4 kg.\nPilih **semua** ukuran yang sama dengan 2,4 kg!",
+   "pertanyaan": "Pak Wayan menimbang tiga karung kecil. Berat setiap karung terlihat pada timbangan.\nPilih **semua** pernyataan yang benar!",
    "pilihan": [
-    "2.400 g",
-    "24 hg",
-    "240 dag",
-    "24 g",
-    "2 kg 40 g"
+    "Berat ketiga karung seluruhnya 2,7 kg.",
+    "Karung gula lebih berat 150 g daripada karung teh.",
+    "Berat karung kopi dua kali berat karung teh.",
+    "Berat karung gula sama dengan 0,8 kg.",
+    "Berat karung kopi dan karung teh 2 kg."
    ],
    "label": null,
    "kunci": [
     0,
     1,
-    2
+    3
    ],
-   "pembahasan": "1 kg = 10 hg = 100 dag = 1.000 g. Jadi 2,4 kg = 24 hg = 240 dag = 2.400 g (benar). 24 g jauh lebih ringan (salah). 2 kg 40 g = 2.040 g (salah).\n**Trik:** turun satu tangga satuan berarti dikali 10.",
-   "gambar": null,
+   "pembahasan": "Samakan ke gram: kopi 1.250 g, gula 8 ons = 800 g, teh 650 g. Jumlahnya 2.700 g = 2,7 kg. Selisih gula dan teh 150 g. Dua kali berat teh 1.300 g, bukan 1.250 g. Kopi dan teh 1.900 g = 1,9 kg.\n**Trik:** 1 ons = 100 g.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Tiga karung di atas timbangan</figcaption><svg class=\"dg\" viewBox=\"0 0 340 146\" role=\"img\" aria-label=\"Karung kopi 1,25 kg, karung gula 8 ons, dan karung teh 650 g\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"146\" rx=\"14\" fill=\"#EAF6F4\"/><path d=\"M40 68q-8-26 6-40h28q14 14 6 40z\" fill=\"#B98A5E\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46 28l-4-9h36l-4 9\" fill=\"#B98A5E\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 68h80l-8 9h-64z\" fill=\"#B9CFCB\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 77h68l8 40h-84z\" fill=\"#0E8F88\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"29\" y=\"85\" width=\"62\" height=\"24\" rx=\"4\" fill=\"#E9FBE9\"/><text x=\"60\" y=\"103\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">1,25 kg</text><text x=\"60\" y=\"138\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Kopi</text><path d=\"M150 68q-8-26 6-40h28q14 14 6 40z\" fill=\"#fff\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M156 28l-4-9h36l-4 9\" fill=\"#fff\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M130 68h80l-8 9h-64z\" fill=\"#B9CFCB\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136 77h68l8 40h-84z\" fill=\"#0E8F88\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"139\" y=\"85\" width=\"62\" height=\"24\" rx=\"4\" fill=\"#E9FBE9\"/><text x=\"170\" y=\"103\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">8 ons</text><text x=\"170\" y=\"138\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Gula</text><path d=\"M260 68q-8-26 6-40h28q14 14 6 40z\" fill=\"#8CCB9B\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M266 28l-4-9h36l-4 9\" fill=\"#8CCB9B\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M240 68h80l-8 9h-64z\" fill=\"#B9CFCB\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M246 77h68l8 40h-84z\" fill=\"#0E8F88\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"249\" y=\"85\" width=\"62\" height=\"24\" rx=\"4\" fill=\"#E9FBE9\"/><text x=\"280\" y=\"103\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">650 g</text><text x=\"280\" y=\"138\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Teh</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -1124,19 +1124,19 @@
    "nomor": 14,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kotak-kotak kubus ditumpuk di gudang. Lapisan bawah terdiri atas 4 baris, setiap baris berisi 3 kubus. Lapisan atas terdiri atas 2 baris berisi 3 kubus, tepat di atas lapisan bawah. Jika dilihat dari **atas**, banyak persegi yang tampak adalah ….",
+   "pertanyaan": "Kotak berbentuk kubus disusun menjadi tangga tanpa rongga. Tangga itu mempunyai 3 tingkat dan lebarnya 3 kotak. Berat setiap kotak 4 kg.\nBerapa berat seluruh kotak?",
    "pilihan": [
-    "12",
-    "6",
-    "10",
-    "18"
+    "72 kg",
+    "36 kg",
+    "48 kg",
+    "108 kg"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Dari atas, kubus lapisan atas menutupi kubus di bawahnya. Yang tampak tetap 4 × 3 = 12 persegi.\n18 adalah banyak semua kubus (12 + 6).\n**Trik:** tampak atas hanya bergantung pada luas alas susunan.",
-   "gambar": null,
+   "pembahasan": "Baris depan 3 kotak, baris tengah 2 × 3 = 6 kotak, dan baris belakang 3 × 3 = 9 kotak. Jumlahnya 18 kotak (kubus). Beratnya 18 × 4 = 72 kg.\n**Trik:** kotak di bawah dan belakang yang tidak terlihat tetap dihitung.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Tangga dari kotak kubus</figcaption><svg class=\"dg\" viewBox=\"0 0 340 222\" role=\"img\" aria-label=\"Tangga dari kubus. Lebar 3 kubus, baris belakang setinggi 3, baris tengah setinggi 2, baris depan setinggi 1\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"222\" rx=\"14\" fill=\"#FDF6E3\"/><path d=\"M166 70L195.6 87L166 104L136.4 87z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136.4 87L166 104L166 138L136.4 121z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 87L166 104L166 138L195.6 121z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 36L195.6 53L166 70L136.4 53z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136.4 53L166 70L166 104L136.4 87z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 53L166 70L166 104L195.6 87z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 2L195.6 19L166 36L136.4 19z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136.4 19L166 36L166 70L136.4 53z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 19L166 36L166 70L195.6 53z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 87L225.2 104L195.6 121L166 104z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 104L195.6 121L195.6 155L166 138z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M225.2 104L195.6 121L195.6 155L225.2 138z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 53L225.2 70L195.6 87L166 70z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 70L195.6 87L195.6 121L166 104z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M225.2 70L195.6 87L195.6 121L225.2 104z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 19L225.2 36L195.6 53L166 36z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 36L195.6 53L195.6 87L166 70z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M225.2 36L195.6 53L195.6 87L225.2 70z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136.4 87L166 104L136.4 121L106.8 104z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M106.8 104L136.4 121L136.4 155L106.8 138z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 104L136.4 121L136.4 155L166 138z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136.4 53L166 70L136.4 87L106.8 70z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M106.8 70L136.4 87L136.4 121L106.8 104z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 70L136.4 87L136.4 121L166 104z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M225.2 104L254.7 121L225.2 138L195.6 121z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 121L225.2 138L225.2 172L195.6 155z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M254.7 121L225.2 138L225.2 172L254.7 155z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M225.2 70L254.7 87L225.2 104L195.6 87z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 87L225.2 104L225.2 138L195.6 121z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M254.7 87L225.2 104L225.2 138L254.7 121z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M225.2 36L254.7 53L225.2 70L195.6 53z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 53L225.2 70L225.2 104L195.6 87z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M254.7 53L225.2 70L225.2 104L254.7 87z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 104L195.6 121L166 138L136.4 121z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136.4 121L166 138L166 172L136.4 155z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 121L166 138L166 172L195.6 155z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 70L195.6 87L166 104L136.4 87z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136.4 87L166 104L166 138L136.4 121z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 87L166 104L166 138L195.6 121z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M106.8 104L136.4 121L106.8 138L77.3 121z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77.3 121L106.8 138L106.8 172L77.3 155z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136.4 121L106.8 138L106.8 172L136.4 155z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 121L225.2 138L195.6 155L166 138z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 138L195.6 155L195.6 189L166 172z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M225.2 138L195.6 155L195.6 189L225.2 172z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 87L225.2 104L195.6 121L166 104z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 104L195.6 121L195.6 155L166 138z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M225.2 104L195.6 121L195.6 155L225.2 138z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136.4 121L166 138L136.4 155L106.8 138z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M106.8 138L136.4 155L136.4 189L106.8 172z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 138L136.4 155L136.4 189L166 172z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 138L195.6 155L166 172L136.4 155z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136.4 155L166 172L166 206L136.4 189z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M195.6 155L166 172L166 206L195.6 189z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M95.6 200.5L113.6 188.5m-9 0l9 0-3 9\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"89.6\" y=\"216.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">depan</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -1174,11 +1174,11 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Perhatikan sudut terkecil yang dibentuk jarum jam dan jarum menit.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Perhatikan sudut terkecil yang dibentuk jarum jam dan jarum menit pada setiap jam.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Pada pukul 03.00, sudutnya 90°.",
-    "Pada pukul 06.00, sudutnya termasuk sudut lancip.",
-    "Pada pukul 09.00, sudutnya sama besar dengan sudut pada pukul 03.00."
+    "Sudut pada jam A adalah sudut siku-siku.",
+    "Sudut pada jam B adalah sudut tumpul.",
+    "Jumlah sudut pada jam A dan jam B sama dengan sudut pada jam C."
    ],
    "label": [
     "Benar",
@@ -1189,8 +1189,8 @@
     1,
     0
    ],
-   "pembahasan": "Jarak antarangka 30°. Pukul 03.00: 3 × 30° = 90° (benar). Pukul 06.00: 6 × 30° = 180°, yaitu sudut lurus (salah). Pukul 09.00: jarak terdekat ke angka 12 ada 3 angka, jadi 90° (benar).\n**Trik:** hitung jarak angka lewat sisi yang lebih dekat.",
-   "gambar": null,
+   "pembahasan": "Jarak antara dua angka yang berdekatan pada jam adalah 30°. Jam A menunjukkan 3 × 30° = 90° (siku-siku). Jam B menunjukkan 2 × 30° = 60° (lancip, bukan tumpul). Jam C menunjukkan 5 × 30° = 150°. Karena 90° + 60° = 150°, pernyataan terakhir benar.\n**Trik:** hitung jarak kedua jarum, lalu kalikan 30°.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Tiga jam dinding</figcaption><svg class=\"dg\" viewBox=\"0 0 340 146\" role=\"img\" aria-label=\"Jam A pukul 03.00, jam B pukul 10.00, dan jam C pukul 05.00\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"146\" rx=\"14\" fill=\"#EAF6F4\"/><circle cx=\"58\" cy=\"62\" r=\"50\" fill=\"#fff\" stroke=\"#0E8F88\" stroke-width=\"4\"/><path d=\"M77.5 28.2L80.5 23\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M91.8 42.5L97 39.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"94\" y=\"67.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">3</text><path d=\"M91.8 81.5L97 84.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M77.5 95.8L80.5 101\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"58\" y=\"103.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">6</text><path d=\"M38.5 95.8L35.5 101\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24.2 81.5L19 84.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"22\" y=\"67.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">9</text><path d=\"M24.2 42.5L19 39.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38.5 28.2L35.5 23\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"58\" y=\"31.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">12</text><path d=\"M58 62L79 62\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M58 62L58 34\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"58\" cy=\"62\" r=\"3.5\" fill=\"#17322F\"/><text x=\"58\" y=\"134\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Jam A</text><circle cx=\"170\" cy=\"62\" r=\"50\" fill=\"#fff\" stroke=\"#0E8F88\" stroke-width=\"4\"/><path d=\"M189.5 28.2L192.5 23\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M203.8 42.5L209 39.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"206\" y=\"67.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">3</text><path d=\"M203.8 81.5L209 84.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M189.5 95.8L192.5 101\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"170\" y=\"103.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">6</text><path d=\"M150.5 95.8L147.5 101\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M136.2 81.5L131 84.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"134\" y=\"67.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">9</text><path d=\"M136.2 42.5L131 39.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M150.5 28.2L147.5 23\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"170\" y=\"31.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">12</text><path d=\"M170 62L151.8 51.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M170 62L170 34\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"170\" cy=\"62\" r=\"3.5\" fill=\"#17322F\"/><text x=\"170\" y=\"134\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Jam B</text><circle cx=\"282\" cy=\"62\" r=\"50\" fill=\"#fff\" stroke=\"#0E8F88\" stroke-width=\"4\"/><path d=\"M301.5 28.2L304.5 23\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M315.8 42.5L321 39.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"318\" y=\"67.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">3</text><path d=\"M315.8 81.5L321 84.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M301.5 95.8L304.5 101\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"282\" y=\"103.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">6</text><path d=\"M262.5 95.8L259.5 101\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M248.2 81.5L243 84.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"246\" y=\"67.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">9</text><path d=\"M248.2 42.5L243 39.5\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M262.5 28.2L259.5 23\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"282\" y=\"31.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">12</text><path d=\"M282 62L292.5 80.2\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M282 62L282 34\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"282\" cy=\"62\" r=\"3.5\" fill=\"#17322F\"/><text x=\"282\" y=\"134\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Jam C</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -1298,14 +1298,15 @@
    "nomor": 21,
    "tipe": "PGK_MCMA",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Film anak diputar selama 2 jam 30 menit.\nPilih **semua** ukuran waktu yang sama!",
+   "pertanyaan": "Ayu menonton film anak pada siang hari. Jam pertama menunjukkan waktu film mulai. Jam kedua menunjukkan waktu film selesai pada sore harinya.\nPilih **semua** lama film yang benar!",
    "pilihan": [
     "150 menit",
     "230 menit",
     "2,5 jam",
-    "9.000 detik"
+    "9.000 detik",
+    "2 jam 45 menit"
    ],
    "label": null,
    "kunci": [
@@ -1313,8 +1314,8 @@
     2,
     3
    ],
-   "pembahasan": "2 jam 30 menit = 120 + 30 = 150 menit (benar), bukan 230 menit (salah). 30 menit = 0,5 jam, jadi 2,5 jam (benar). 150 × 60 = 9.000 detik (benar).\n**Trik:** 1 jam = 60 menit, jangan digabung seperti angka biasa.",
-   "gambar": null,
+   "pembahasan": "Film mulai pukul 13.15 dan selesai pukul 15.45. Lamanya 2 jam 30 menit = 2,5 jam = 150 menit = 9.000 detik.\n**Trik:** jarum pendek menunjukkan jam, jarum panjang menunjukkan menit.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Waktu film</figcaption><svg class=\"dg\" viewBox=\"0 0 340 166\" role=\"img\" aria-label=\"Dua jam dinding. Jam pertama pukul 13.15 dan jam kedua pukul 15.45\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"166\" rx=\"14\" fill=\"#EAF6F4\"/><circle cx=\"88\" cy=\"72\" r=\"58\" fill=\"#fff\" stroke=\"#0E8F88\" stroke-width=\"4\"/><text x=\"110\" y=\"39.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">1</text><text x=\"126.1\" y=\"55.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">2</text><text x=\"132\" y=\"77.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">3</text><text x=\"126.1\" y=\"99.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">4</text><text x=\"110\" y=\"115.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">5</text><text x=\"88\" y=\"121.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">6</text><text x=\"66\" y=\"115.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">7</text><text x=\"49.9\" y=\"99.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">8</text><text x=\"44\" y=\"77.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">9</text><text x=\"49.9\" y=\"55.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">10</text><text x=\"66\" y=\"39.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">11</text><text x=\"88\" y=\"33.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">12</text><path d=\"M88 72L102.8 52.7\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 72L120.5 72\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"88\" cy=\"72\" r=\"3.5\" fill=\"#17322F\"/><text x=\"88\" y=\"152\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Mulai</text><circle cx=\"252\" cy=\"72\" r=\"58\" fill=\"#fff\" stroke=\"#0E8F88\" stroke-width=\"4\"/><text x=\"274\" y=\"39.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">1</text><text x=\"290.1\" y=\"55.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">2</text><text x=\"296\" y=\"77.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">3</text><text x=\"290.1\" y=\"99.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">4</text><text x=\"274\" y=\"115.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">5</text><text x=\"252\" y=\"121.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">6</text><text x=\"230\" y=\"115.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">7</text><text x=\"213.9\" y=\"99.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">8</text><text x=\"208\" y=\"77.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">9</text><text x=\"213.9\" y=\"55.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">10</text><text x=\"230\" y=\"39.4\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">11</text><text x=\"252\" y=\"33.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">12</text><path d=\"M252 72L274.5 81.3\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M252 72L219.5 72\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"252\" cy=\"72\" r=\"3.5\" fill=\"#17322F\"/><text x=\"252\" y=\"152\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Selesai</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -1572,19 +1573,19 @@
    "nomor": 1,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Urutan bilangan berikut dari yang **terkecil** adalah ….\n0,3; 1/4; 28%; 2/5",
+   "pertanyaan": "Empat ember yang sama besar diisi dari keran yang airnya sama deras. Angka pada ember menunjukkan bagian yang **sudah terisi**. Keempat keran masih menyala.\nUrutan ember dari yang **paling dahulu penuh** adalah ….",
    "pilihan": [
-    "0,3; 28%; 1/4; 2/5",
-    "1/4; 0,3; 28%; 2/5",
-    "1/4; 28%; 0,3; 2/5",
-    "2/5; 0,3; 28%; 1/4"
+    "C; B; A; D",
+    "D; B; A; C",
+    "D; A; B; C",
+    "A; B; C; D"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Ubah ke persen: 0,3 = 30%; 1/4 = 25%; 2/5 = 40%. Dari terkecil: 25% → 28% → 30% → 40%.\n**Trik:** 0,3 sama dengan 0,30, jadi 30%, bukan 3%.",
-   "gambar": null,
+   "pembahasan": "Ubah ke desimal: A 0,3, B 28% = 0,28, C 1/4 = 0,25, D 2/5 = 0,4. Ember yang isinya paling banyak penuh lebih dahulu. Urutannya D; A; B; C.\n**Trik:** samakan bentuknya dulu, baru diurutkan.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Empat ember di bawah keran</figcaption><svg class=\"dg\" viewBox=\"0 0 340 136\" role=\"img\" aria-label=\"Empat ember. A terisi 0,3, B terisi 28%, C terisi 1/4, D terisi 2/5\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"136\" rx=\"14\" fill=\"#FDF6E3\"/><path d=\"M33 8h12v10\" fill=\"none\" stroke=\"#7A8F8C\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M45 22v18\" fill=\"none\" stroke=\"#6FB7DE\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 48h56l-7 50h-42z\" fill=\"#6FB7DE\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17 48a28 20 0 0 1 56 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"45\" y=\"79\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">0,3</text><text x=\"45\" y=\"120\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">A</text><path d=\"M116 8h12v10\" fill=\"none\" stroke=\"#7A8F8C\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M128 22v18\" fill=\"none\" stroke=\"#6FB7DE\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M100 48h56l-7 50h-42z\" fill=\"#6FB7DE\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M100 48a28 20 0 0 1 56 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"128\" y=\"79\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">28%</text><text x=\"128\" y=\"120\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">B</text><path d=\"M199 8h12v10\" fill=\"none\" stroke=\"#7A8F8C\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M211 22v18\" fill=\"none\" stroke=\"#6FB7DE\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M183 48h56l-7 50h-42z\" fill=\"#6FB7DE\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M183 48a28 20 0 0 1 56 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"211\" y=\"79\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">1/4</text><text x=\"211\" y=\"120\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">C</text><path d=\"M282 8h12v10\" fill=\"none\" stroke=\"#7A8F8C\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M294 22v18\" fill=\"none\" stroke=\"#6FB7DE\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M266 48h56l-7 50h-42z\" fill=\"#6FB7DE\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M266 48a28 20 0 0 1 56 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"294\" y=\"79\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">2/5</text><text x=\"294\" y=\"120\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">D</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -1905,19 +1906,19 @@
    "nomor": 14,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kubus-kubus kecil disusun menjadi balok. Susunannya 5 kubus ke kanan, 2 kubus ke belakang, dan 3 kubus ke atas. Jika dilihat dari **samping kanan**, banyak persegi yang tampak adalah ….",
+   "pertanyaan": "Dito menyusun kubus kecil di atas meja. Tidak ada kubus yang melayang. Ia menggambar bangun itu dari arah **depan**.\nBerapa banyak persegi pada gambar tampak depan bangun itu?",
    "pilihan": [
-    "6",
+    "7",
     "10",
-    "15",
-    "30"
+    "4",
+    "3"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Dari samping terlihat arah belakang dan atas: 2 × 3 = 6 persegi.\n15 adalah tampak depan (5 × 3). 10 adalah tampak atas (5 × 2). 30 adalah banyak semua kubus.\n**Trik:** tampak samping tidak dipengaruhi panjang ke kanan.",
-   "gambar": null,
+   "pembahasan": "Dari depan terlihat 4 kolom. Tinggi yang terlihat dari kiri ke kanan adalah 3, 2, 1, dan 1. Banyak persegi 3 + 2 + 1 + 1 = 7. Banyak kubusnya 10, tetapi sebagian tertutup atau sebaris.\n**Trik:** dari depan, setiap kolom hanya dilihat tinggi tertingginya.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Bangun dari kubus kecil</figcaption><svg class=\"dg\" viewBox=\"0 0 340 222\" role=\"img\" aria-label=\"Baris belakang setinggi 3, 2, 1, dan 1 kubus. Baris depan setinggi 1, 1, dan 1 kubus. Tanda panah menunjukkan arah depan\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"222\" rx=\"14\" fill=\"#FDF6E3\"/><path d=\"M140 76L169.6 93L140 110L110.4 93z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M110.4 93L140 110L140 144L110.4 127z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M169.6 93L140 110L140 144L169.6 127z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M140 42L169.6 59L140 76L110.4 59z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M110.4 59L140 76L140 110L110.4 93z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M169.6 59L140 76L140 110L169.6 93z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M140 8L169.6 25L140 42L110.4 25z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M110.4 25L140 42L140 76L110.4 59z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M169.6 25L140 42L140 76L169.6 59z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M169.6 93L199.2 110L169.6 127L140 110z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M140 110L169.6 127L169.6 161L140 144z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M199.2 110L169.6 127L169.6 161L199.2 144z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M169.6 59L199.2 76L169.6 93L140 76z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M140 76L169.6 93L169.6 127L140 110z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M199.2 76L169.6 93L169.6 127L199.2 110z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M110.4 93L140 110L110.4 127L80.8 110z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80.8 110L110.4 127L110.4 161L80.8 144z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M140 110L110.4 127L110.4 161L140 144z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M199.2 110L228.7 127L199.2 144L169.6 127z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M169.6 127L199.2 144L199.2 178L169.6 161z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M228.7 127L199.2 144L199.2 178L228.7 161z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M140 110L169.6 127L140 144L110.4 127z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M110.4 127L140 144L140 178L110.4 161z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M169.6 127L140 144L140 178L169.6 161z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M228.7 127L258.3 144L228.7 161L199.2 144z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M199.2 144L228.7 161L228.7 195L199.2 178z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M258.3 144L228.7 161L228.7 195L258.3 178z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M169.6 127L199.2 144L169.6 161L140 144z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M140 144L169.6 161L169.6 195L140 178z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M199.2 144L169.6 161L169.6 195L199.2 178z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M114 198L132 186m-9 0l9 0-3 9\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"108\" y=\"214\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">depan</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -1955,11 +1956,11 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kandang kelinci berbentuk persegi panjang berukuran 9 m × 6 m. Kandang ayam berbentuk persegi dengan panjang sisi 7 m.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Pak Rahmat membuat dua kandang yang berdampingan. Di sekeliling kandang dipasang pagar. Di antara kedua kandang juga dipasang satu pagar sebagai sekat.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Kandang kelinci lebih luas daripada kandang ayam.",
-    "Keliling kandang ayam lebih panjang daripada keliling kandang kelinci.",
-    "Selisih luas kedua kandang 5 m²."
+    "Luas kedua kandang seluruhnya 90 m².",
+    "Panjang pagar yang diperlukan, termasuk sekat, 54 m.",
+    "Kandang kelinci 18 m² lebih luas daripada kandang ayam."
    ],
    "label": [
     "Benar",
@@ -1970,8 +1971,8 @@
     1,
     0
    ],
-   "pembahasan": "Luas kandang kelinci 9 × 6 = 54 m². Luas kandang ayam 7 × 7 = 49 m² (benar), selisihnya 5 m² (benar). Keliling kandang ayam 28 m, sedangkan kandang kelinci 30 m (salah).\n**Trik:** tulis luas dan keliling keduanya dalam tabel kecil.",
-   "gambar": null,
+   "pembahasan": "Kandang kelinci 9 × 6 = 54 m² dan kandang ayam 6 × 6 = 36 m². Jumlahnya 90 m² (benar) dan selisihnya 18 m² (benar). Pagar keliling 2 × (15 + 6) = 42 m, ditambah sekat 6 m menjadi 48 m (salah).\n**Trik:** sekat hanya dihitung satu kali.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Denah dua kandang</figcaption><svg class=\"dg\" viewBox=\"0 0 340 176\" role=\"img\" aria-label=\"Kandang kelinci 9 m kali 6 m menempel dengan kandang ayam 6 m kali 6 m\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"176\" rx=\"14\" fill=\"#FDF6E3\"/><rect x=\"48\" y=\"18\" width=\"153\" height=\"102\" fill=\"#F6DDA8\" stroke=\"#8A5A33\" stroke-width=\"4\"/><rect x=\"201\" y=\"18\" width=\"102\" height=\"102\" fill=\"#A8D8AE\" stroke=\"#8A5A33\" stroke-width=\"4\"/><text x=\"124.5\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Kandang</text><text x=\"124.5\" y=\"80\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">kelinci</text><text x=\"252\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Kandang</text><text x=\"252\" y=\"80\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">ayam</text><path d=\"M48 134L201 134M48 130v8M201 130v8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"124.5\" y=\"153\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">9 m</text><path d=\"M201 134L303 134M201 130v8M303 130v8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"252\" y=\"153\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">6 m</text><path d=\"M32 18L32 120M28 18h8M28 120h8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"32\" y=\"69\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\"></text><text x=\"16\" y=\"74\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">6 m</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -2737,11 +2738,11 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Lapangan voli mini berbentuk persegi panjang berukuran 16 m × 8 m. Beni berlari mengelilingi lapangan itu 5 kali.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Lapangan voli mini dikelilingi lintasan lari yang lebarnya sama di setiap sisi. Beni berlari mengikuti **tepi luar** lintasan sebanyak 5 putaran.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Keliling lapangan 48 m.",
-    "Beni berlari sejauh 240 m.",
-    "Jarak lari Beni lebih dari seperempat kilometer."
+    "Tepi luar lintasan berukuran 20 m × 12 m.",
+    "Panjang satu putaran Beni 48 m.",
+    "Beni berlari sejauh 320 m."
    ],
    "label": [
     "Benar",
@@ -2749,11 +2750,11 @@
    ],
    "kunci": [
     0,
-    0,
-    1
+    1,
+    0
    ],
-   "pembahasan": "2 × (16 + 8) = 48 m (benar). 5 × 48 = 240 m (benar). Seperempat kilometer = 250 m, lebih jauh dari 240 m (salah).\n**Trik:** 1/4 × 1.000 m = 250 m.",
-   "gambar": null,
+   "pembahasan": "Lebar lintasan 2 m di setiap sisi, jadi panjang luarnya 16 + 2 + 2 = 20 m dan lebarnya 8 + 2 + 2 = 12 m (benar). Satu putaran 2 × (20 + 12) = 64 m. Angka 48 m adalah keliling lapangan (salah). Lima putaran 5 × 64 = 320 m (benar).\n**Trik:** lebar lintasan ditambahkan dua kali.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Lapangan voli dan lintasan lari</figcaption><svg class=\"dg\" viewBox=\"0 0 340 206\" role=\"img\" aria-label=\"Lapangan 16 m kali 8 m dikelilingi lintasan selebar 2 m\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"206\" rx=\"14\" fill=\"#FDF6E3\"/><rect x=\"66\" y=\"28\" width=\"220\" height=\"132\" fill=\"#E58A63\" stroke=\"#17322F\" stroke-width=\"2\"/><rect x=\"88\" y=\"50\" width=\"176\" height=\"88\" fill=\"#7CC6A4\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M176 50v88\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"220\" y=\"67.6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">16 m</text><text x=\"107.8\" y=\"99.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">8 m</text><text x=\"176\" y=\"154.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#3A1408\">lintasan lari</text><path d=\"M264 172L286 172M264 168v8M286 168v8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"275\" y=\"193\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">2 m</text><path d=\"M52 28L52 50M48 28h8M48 50h8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"30\" y=\"44\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">2 m</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -2861,15 +2862,15 @@
    "nomor": 21,
    "tipe": "PGK_MCMA",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pilih **semua** ukuran yang sama dengan 0,75 liter!",
+   "pertanyaan": "Bu Lilis mempunyai empat wadah. Tulisan di bawah wadah menunjukkan isinya jika penuh.\nPilih **semua** pernyataan yang benar!",
    "pilihan": [
-    "750 ml",
-    "75 cl",
-    "7,5 dl",
-    "75 ml",
-    "7.500 ml"
+    "Dua botol penuh sama dengan satu teko penuh.",
+    "Isi satu teko cukup untuk 6 gelas penuh.",
+    "Isi botol 250 ml lebih banyak daripada isi mangkuk.",
+    "Isi mangkuk sama dengan 50 ml.",
+    "Isi keempat wadah seluruhnya 2,5 liter."
    ],
    "label": null,
    "kunci": [
@@ -2877,8 +2878,8 @@
     1,
     2
    ],
-   "pembahasan": "1 liter = 10 dl = 100 cl = 1.000 ml. Jadi 0,75 liter = 7,5 dl = 75 cl = 750 ml (benar). 75 ml terlalu sedikit dan 7.500 ml terlalu banyak (salah).\n**Trik:** turun satu tangga berarti dikali 10.",
-   "gambar": null,
+   "pembahasan": "Samakan ke ml: teko 1.500 ml, botol 750 ml, gelas 2,5 dl = 250 ml, mangkuk 50 cl = 500 ml. 2 × 750 = 1.500 dan 6 × 250 = 1.500. Botol dan mangkuk berselisih 250 ml. Jumlah semuanya 3.000 ml = 3 liter.\n**Trik:** 1 dl = 100 ml dan 1 cl = 10 ml.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Empat wadah milik Bu Lilis</figcaption><svg class=\"dg\" viewBox=\"0 0 340 154\" role=\"img\" aria-label=\"Teko 1,5 liter, botol 750 ml, gelas 2,5 dl, dan mangkuk 50 cl\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"154\" rx=\"14\" fill=\"#FDF6E3\"/><path d=\"M22 40h52l7 62h-66z\" fill=\"#BFE0F2\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 50q22 0 14 34\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M120 26h22v18q12 8 12 20v38h-46v-38q0-12 12-20z\" fill=\"#BFE0F2\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"119\" y=\"18\" width=\"24\" height=\"10\" rx=\"3\" fill=\"#D9482B\"/><path d=\"M186 62h44l-6 40h-32z\" fill=\"#BFE0F2\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M262 66h62q-2 36-31 36t-31-36z\" fill=\"#BFE0F2\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"48\" y=\"122\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Teko</text><text x=\"48\" y=\"142\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">1,5 liter</text><text x=\"131\" y=\"122\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Botol</text><text x=\"131\" y=\"142\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">750 ml</text><text x=\"208\" y=\"122\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Gelas</text><text x=\"208\" y=\"142\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">2,5 dl</text><text x=\"293\" y=\"122\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Mangkuk</text><text x=\"293\" y=\"142\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">50 cl</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -3136,19 +3137,19 @@
    "nomor": 1,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Urutan bilangan berikut dari yang **terbesar** adalah ….\n5/6; 0,8; 78%; 3/4",
+   "pertanyaan": "Empat piza yang sama besar disajikan di piring. Setiap piza dipotong menjadi bagian yang sama besar. Gambar menunjukkan **sisa** piza di setiap piring.\nUrutan piring dari yang pizanya **paling banyak dimakan** adalah ….",
    "pilihan": [
-    "3/4; 78%; 0,8; 5/6",
-    "0,8; 5/6; 78%; 3/4",
-    "5/6; 0,8; 78%; 3/4",
-    "78%; 5/6; 0,8; 3/4"
+    "B; C; A; D",
+    "D; C; A; B",
+    "D; A; C; B",
+    "A; D; C; B"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Ubah ke desimal: 5/6 ≈ 0,833; 78% = 0,78; 3/4 = 0,75. Dari terbesar: 0,833 → 0,8 → 0,78 → 0,75.\n**Trik:** 5/6 kurang 1/6 dari satu, 3/4 kurang 1/4 dari satu. Yang kurangnya lebih kecil, nilainya lebih besar.",
-   "gambar": null,
+   "pembahasan": "Sisa piza: A 5/8 = 0,625, B 3/4 = 0,75, C 4/6 = 0,666…, D 2/4 = 0,5. Yang sisanya paling sedikit berarti paling banyak dimakan. Urutannya D; A; C; B.\n**Trik:** tulis pecahan sisa setiap piring dulu.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Sisa piza di setiap piring</figcaption><svg class=\"dg\" viewBox=\"0 0 340 236\" role=\"img\" aria-label=\"Sisa piza. A tersisa 5 dari 8 potong, B 3 dari 4 potong, C 4 dari 6 potong, D 2 dari 4 potong\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"236\" rx=\"14\" fill=\"#EAF6F4\"/><circle cx=\"90\" cy=\"52\" r=\"41\" fill=\"#fff\" stroke=\"#B9CFCB\" stroke-width=\"2\"/><path d=\"M90 52L90 18A34 34 0 0 1 114 28z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"97.7\" cy=\"33.5\" r=\"4\" fill=\"#D9482B\"/><path d=\"M90 52L114 28A34 34 0 0 1 124 52z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"108.5\" cy=\"44.3\" r=\"4\" fill=\"#D9482B\"/><path d=\"M90 52L124 52A34 34 0 0 1 114 76z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"108.5\" cy=\"59.7\" r=\"4\" fill=\"#D9482B\"/><path d=\"M90 52L114 76A34 34 0 0 1 90 86z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"97.7\" cy=\"70.5\" r=\"4\" fill=\"#D9482B\"/><path d=\"M90 52L90 86A34 34 0 0 1 66 76z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"82.3\" cy=\"70.5\" r=\"4\" fill=\"#D9482B\"/><path d=\"M90 52L66 76\" fill=\"none\" stroke=\"#C9D8D5\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 52L56 52\" fill=\"none\" stroke=\"#C9D8D5\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 52L66 28\" fill=\"none\" stroke=\"#C9D8D5\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"90\" y=\"112\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Piring A</text><circle cx=\"250\" cy=\"52\" r=\"41\" fill=\"#fff\" stroke=\"#B9CFCB\" stroke-width=\"2\"/><path d=\"M250 52L250 18A34 34 0 0 1 284 52z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"264.1\" cy=\"37.9\" r=\"4\" fill=\"#D9482B\"/><path d=\"M250 52L284 52A34 34 0 0 1 250 86z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"264.1\" cy=\"66.1\" r=\"4\" fill=\"#D9482B\"/><path d=\"M250 52L250 86A34 34 0 0 1 216 52z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"235.9\" cy=\"66.1\" r=\"4\" fill=\"#D9482B\"/><path d=\"M250 52L216 52\" fill=\"none\" stroke=\"#C9D8D5\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"250\" y=\"112\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Piring B</text><circle cx=\"90\" cy=\"166\" r=\"41\" fill=\"#fff\" stroke=\"#B9CFCB\" stroke-width=\"2\"/><path d=\"M90 166L90 132A34 34 0 0 1 119.4 149z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"148.7\" r=\"4\" fill=\"#D9482B\"/><path d=\"M90 166L119.4 149A34 34 0 0 1 119.4 183z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"110\" cy=\"166\" r=\"4\" fill=\"#D9482B\"/><path d=\"M90 166L119.4 183A34 34 0 0 1 90 200z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"183.3\" r=\"4\" fill=\"#D9482B\"/><path d=\"M90 166L90 200A34 34 0 0 1 60.6 183z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"183.3\" r=\"4\" fill=\"#D9482B\"/><path d=\"M90 166L60.6 183\" fill=\"none\" stroke=\"#C9D8D5\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 166L60.6 149\" fill=\"none\" stroke=\"#C9D8D5\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"90\" y=\"226\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Piring C</text><circle cx=\"250\" cy=\"166\" r=\"41\" fill=\"#fff\" stroke=\"#B9CFCB\" stroke-width=\"2\"/><path d=\"M250 166L250 132A34 34 0 0 1 284 166z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"264.1\" cy=\"151.9\" r=\"4\" fill=\"#D9482B\"/><path d=\"M250 166L284 166A34 34 0 0 1 250 200z\" fill=\"#FFCB57\" stroke=\"#A6521E\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"264.1\" cy=\"180.1\" r=\"4\" fill=\"#D9482B\"/><path d=\"M250 166L250 200\" fill=\"none\" stroke=\"#C9D8D5\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M250 166L216 166\" fill=\"none\" stroke=\"#C9D8D5\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"250\" y=\"226\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Piring D</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -3518,11 +3519,11 @@
    "elemen": "Geometri dan Pengukuran",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Dua petak sawah berbentuk persegi panjang. Sawah A berukuran 30 m × 20 m. Sawah B berukuran 40 m × 10 m.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Pak Tono mempunyai dua petak sawah seperti pada denah. Sawah A berbentuk persegi panjang. Sawah B berbentuk segitiga siku-siku. Setiap 100 m² sawah menghasilkan 60 kg padi.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Keliling kedua sawah sama panjang.",
-    "Luas kedua sawah sama besar.",
-    "Selisih luas kedua sawah 200 m²."
+    "Luas sawah A 200 m² lebih besar daripada luas sawah B.",
+    "Luas sawah B 800 m².",
+    "Kedua sawah menghasilkan 600 kg padi."
    ],
    "label": [
     "Benar",
@@ -3533,8 +3534,8 @@
     1,
     0
    ],
-   "pembahasan": "Keliling sawah A 2 × 50 = 100 m dan sawah B 2 × 50 = 100 m (benar). Luas A 600 m² dan luas B 400 m² (salah), selisihnya 200 m² (benar).\n**Trik:** keliling yang sama tidak berarti luasnya sama.",
-   "gambar": null,
+   "pembahasan": "Sawah A 30 × 20 = 600 m². Sawah B 1/2 × 40 × 20 = 400 m², bukan 800 m². Selisihnya 200 m². Jumlah luasnya 1.000 m² = 10 × 100 m², jadi hasilnya 10 × 60 kg = 600 kg.\n**Trik:** luas segitiga adalah setengah luas persegi panjangnya.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Denah sawah Pak Tono</figcaption><svg class=\"dg\" viewBox=\"0 0 340 336\" role=\"img\" aria-label=\"Sawah A persegi panjang 30 m kali 20 m. Sawah B segitiga siku-siku dengan alas 40 m dan tinggi 20 m\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"336\" rx=\"14\" fill=\"#FDF6E3\"/><rect x=\"52\" y=\"16\" width=\"198\" height=\"105.6\" fill=\"#B9DD8E\" stroke=\"#17322F\" stroke-width=\"2\"/><text x=\"151\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Sawah A</text><path d=\"M52 134L250 134M52 130v8M250 130v8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"151\" y=\"153\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">30 m</text><path d=\"M38 16L38 121.6M34 16h8M34 121.6h8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"38\" y=\"68.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\"></text><g transform=\"rotate(-90 26 74)\"><text x=\"26\" y=\"74\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">20 m</text></g><path d=\"M52 178v105.6h264z\" fill=\"#E5D27A\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"52\" y=\"271.6\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\"/><text x=\"131.2\" y=\"256\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Sawah B</text><path d=\"M52 297L316 297M52 293v8M316 293v8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"184\" y=\"317\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">40 m</text><path d=\"M38 178L38 283.6M34 178h8M34 283.6h8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"38\" y=\"230.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\"></text><g transform=\"rotate(-90 26 236)\"><text x=\"26\" y=\"236\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">20 m</text></g></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -4249,19 +4250,19 @@
    "nomor": 14,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Peti kemas berbentuk kubus disusun di dermaga. Lapisan bawah 3 × 3 peti. Lapisan kedua 2 × 2 peti. Lapisan paling atas 1 peti. Banyak peti seluruhnya adalah ….",
+   "pertanyaan": "Peti berbentuk kubus disusun di dermaga tanpa rongga. Petugas akan menambah peti sampai tumpukan itu menjadi kubus besar berukuran 3 × 3 × 3 peti.\nBerapa peti yang harus ditambahkan?",
    "pilihan": [
+    "13",
     "14",
     "9",
-    "12",
     "27"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "3 × 3 = 9, 2 × 2 = 4, dan 1. Jumlahnya 9 + 4 + 1 = 14 peti.\n9 adalah persegi yang tampak dari atas.\n**Trik:** hitung setiap lapisan sendiri-sendiri.",
-   "gambar": null,
+   "pembahasan": "Lapisan bawah 9 peti, lapisan tengah 4 peti, dan lapisan atas 1 peti. Jumlahnya 14 peti. Kubus besar berisi 3 × 3 × 3 = 27 peti. Yang harus ditambahkan 27 − 14 = 13 peti.\n**Trik:** hitung per lapisan dari bawah.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Tumpukan peti di dermaga</figcaption><svg class=\"dg\" viewBox=\"0 0 340 232\" role=\"img\" aria-label=\"Tumpukan peti kubus. Lapisan bawah 3 kali 3 peti, lapisan tengah 2 kali 2 peti, lapisan atas 1 peti\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"232\" rx=\"14\" fill=\"#CDE9F5\"/><path d=\"M170 80L201.3 98L170 116L138.7 98z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M138.7 98L170 116L170 152L138.7 134z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M201.3 98L170 116L170 152L201.3 134z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M170 44L201.3 62L170 80L138.7 62z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M138.7 62L170 80L170 116L138.7 98z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M201.3 62L170 80L170 116L201.3 98z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M170 8L201.3 26L170 44L138.7 26z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M138.7 26L170 44L170 80L138.7 62z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M201.3 26L170 44L170 80L201.3 62z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M201.3 98L232.6 116L201.3 134L170 116z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M170 116L201.3 134L201.3 170L170 152z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M232.6 116L201.3 134L201.3 170L232.6 152z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M201.3 62L232.6 80L201.3 98L170 80z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M170 80L201.3 98L201.3 134L170 116z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M232.6 80L201.3 98L201.3 134L232.6 116z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M138.7 98L170 116L138.7 134L107.4 116z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M107.4 116L138.7 134L138.7 170L107.4 152z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M170 116L138.7 134L138.7 170L170 152z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M138.7 62L170 80L138.7 98L107.4 80z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M107.4 80L138.7 98L138.7 134L107.4 116z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M170 80L138.7 98L138.7 134L170 116z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M232.6 116L264 134L232.6 152L201.3 134z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M201.3 134L232.6 152L232.6 188L201.3 170z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M264 134L232.6 152L232.6 188L264 170z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M170 116L201.3 134L170 152L138.7 134z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M138.7 134L170 152L170 188L138.7 170z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M201.3 134L170 152L170 188L201.3 170z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M170 80L201.3 98L170 116L138.7 98z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M138.7 98L170 116L170 152L138.7 134z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M201.3 98L170 116L170 152L201.3 134z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M107.4 116L138.7 134L107.4 152L76 134z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M76 134L107.4 152L107.4 188L76 170z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M138.7 134L107.4 152L107.4 188L138.7 170z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M201.3 134L232.6 152L201.3 170L170 152z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M170 152L201.3 170L201.3 206L170 188z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M232.6 152L201.3 170L201.3 206L232.6 188z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M138.7 134L170 152L138.7 170L107.4 152z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M107.4 152L138.7 170L138.7 206L107.4 188z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M170 152L138.7 170L138.7 206L170 188z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M170 152L201.3 170L170 188L138.7 170z\" fill=\"#FFE09A\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M138.7 170L170 188L170 224L138.7 206z\" fill=\"#F2A93B\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M201.3 170L170 188L170 224L201.3 206z\" fill=\"#C97A1C\" stroke=\"#17322F\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -4297,13 +4298,13 @@
    "nomor": 16,
    "tipe": "PGK_KATEGORI",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kapal A menempuh 60 km dalam 2 jam. Kapal B menempuh 105 km dalam 3 jam.\nTentukan Benar atau Salah setiap pernyataan!",
+   "pertanyaan": "Dua kapal berangkat bersama dari dermaga menuju Pulau Kelapa. Kapal Merah lewat Pulau Mangga tanpa berhenti dengan kecepatan rata-rata 30 km/jam. Kapal Biru langsung ke Pulau Kelapa dengan kecepatan rata-rata 25 km/jam.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "Kecepatan rata-rata kapal A 30 km/jam.",
-    "Kapal B lebih cepat daripada kapal A.",
-    "Dalam 4 jam, kapal A menempuh 140 km."
+    "Kapal Merah menempuh jarak 105 km.",
+    "Kapal Merah tiba lebih dahulu daripada Kapal Biru.",
+    "Selisih waktu tiba kedua kapal 30 menit."
    ],
    "label": [
     "Benar",
@@ -4311,11 +4312,11 @@
    ],
    "kunci": [
     0,
-    0,
-    1
+    1,
+    0
    ],
-   "pembahasan": "Kapal A 60 : 2 = 30 km/jam (benar). Kapal B 105 : 3 = 35 km/jam, lebih cepat (benar). Dalam 4 jam kapal A menempuh 120 km (salah).\n**Trik:** bandingkan jarak yang ditempuh dalam satu jam.",
-   "gambar": null,
+   "pembahasan": "Jarak Kapal Merah 60 + 45 = 105 km, waktunya 105 : 30 = 3,5 jam. Jarak Kapal Biru 75 km, waktunya 75 : 25 = 3 jam. Kapal Biru tiba lebih dahulu dengan selisih 0,5 jam = 30 menit.\n**Trik:** kapal yang lebih cepat belum tentu tiba lebih dahulu. Lihat jaraknya juga.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Peta jalur kapal</figcaption><svg class=\"dg\" viewBox=\"0 0 340 250\" role=\"img\" aria-label=\"Kapal Merah berlayar dari Dermaga ke Pulau Mangga 60 km lalu ke Pulau Kelapa 45 km. Kapal Biru berlayar langsung dari Dermaga ke Pulau Kelapa 75 km\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"250\" rx=\"14\" fill=\"#CDE9F5\"/><path d=\"M64 160Q90 90 146 58\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"7 6\"/><path d=\"M194 58Q250 90 280 148\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"7 6\"/><path d=\"M82 176H258\" fill=\"none\" stroke=\"#1C4F8C\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"2 7\"/><path d=\"M0 118q170-60 340-70M0 118v0\" fill=\"none\"/><ellipse cx=\"52\" cy=\"176\" rx=\"27\" ry=\"14\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\"/><rect x=\"44\" y=\"166\" width=\"4\" height=\"9.6\" fill=\"#8A5A33\"/><circle cx=\"46\" cy=\"161.2\" r=\"8.8\" fill=\"#4F9E67\"/><text x=\"52\" y=\"212\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Dermaga</text><ellipse cx=\"170\" cy=\"48\" rx=\"27\" ry=\"14\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\"/><rect x=\"162\" y=\"38\" width=\"4\" height=\"9.6\" fill=\"#8A5A33\"/><circle cx=\"164\" cy=\"33.2\" r=\"8.8\" fill=\"#4F9E67\"/><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Pulau Mangga</text><ellipse cx=\"288\" cy=\"166\" rx=\"27\" ry=\"14\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\"/><rect x=\"280\" y=\"156\" width=\"4\" height=\"9.6\" fill=\"#8A5A33\"/><circle cx=\"282\" cy=\"151.2\" r=\"8.8\" fill=\"#4F9E67\"/><text x=\"282\" y=\"206\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Pulau Kelapa</text><text x=\"66\" y=\"92\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#8F2410\">60 km</text><text x=\"284\" y=\"92\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#8F2410\">45 km</text><text x=\"170\" y=\"168\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1C4F8C\">75 km</text><path d=\"M20 232h28\" fill=\"none\" stroke=\"#D9482B\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"7 6\"/><text x=\"56\" y=\"237\" text-anchor=\"start\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Kapal Merah</text><path d=\"M180 232h28\" fill=\"none\" stroke=\"#1C4F8C\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"2 7\"/><text x=\"216\" y=\"237\" text-anchor=\"start\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Kapal Biru</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -4698,19 +4699,19 @@
    "nomor": 1,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Urutan bilangan berikut dari yang **terkecil** adalah ….\n1 1/4; 1,2; 130%; 1 1/3",
+   "pertanyaan": "Empat anak mengikuti lomba lompat jauh. Hasil lompatan mereka tertulis pada papan. Juri akan menuliskan urutan dari juara 1 sampai juara 4.\nUrutan yang benar adalah ….",
    "pilihan": [
-    "1 1/3; 1 1/4; 1,2; 130%",
-    "1 1/4; 1,2; 130%; 1 1/3",
-    "1,2; 1 1/4; 130%; 1 1/3",
-    "1,2; 1 1/4; 1 1/3; 130%"
+    "Gita; Hana; Tari; Fani",
+    "Hana; Tari; Gita; Fani",
+    "Hana; Gita; Tari; Fani",
+    "Fani; Tari; Gita; Hana"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Ubah ke desimal: 1 1/4 = 1,25; 130% = 1,3; 1 1/3 ≈ 1,33. Dari terkecil: 1,2 → 1,25 → 1,3 → 1,33.\n**Trik:** semua lebih dari 1, jadi bandingkan bagian di belakangnya saja.",
-   "gambar": null,
+   "pembahasan": "Ubah semua ke cm: Tari 1 1/4 m = 125 cm, Fani 1,2 m = 120 cm, Gita 130 cm, Hana 1 1/3 m = 133,3… cm. Juara 1 adalah lompatan terjauh. Urutannya Hana; Gita; Tari; Fani.\n**Trik:** samakan satuannya menjadi cm.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Hasil lompat jauh</figcaption><svg class=\"dg\" viewBox=\"0 0 340 152\" role=\"img\" aria-label=\"Tari melompat 1 1/4 m, Fani 1,2 m, Gita 130 cm, dan Hana 1 1/3 m\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"152\" rx=\"14\" fill=\"#EAF6F4\"/><rect x=\"0\" y=\"118\" width=\"340\" height=\"34\" fill=\"#F0CD93\"/><text x=\"45\" y=\"22\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Tari</text><path d=\"M32 86v-14a13 13 0 0 1 26 0v14z\" fill=\"#FFC94D\"/><rect x=\"36\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><rect x=\"47\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><circle cx=\"45\" cy=\"45\" r=\"12\" fill=\"#E8B48A\"/><path d=\"M32.5 44a12.5 12.5 0 0 1 25 0q-12-8-25 0z\" fill=\"#33231A\"/><circle cx=\"41\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><circle cx=\"49\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><path d=\"M41.5 51q3.5 3 7 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"10\" y=\"113\" width=\"70\" height=\"28\" rx=\"6\" fill=\"#fff\" stroke=\"#8A5A33\" stroke-width=\"2\"/><text x=\"45\" y=\"133\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">1 1/4 m</text><text x=\"128\" y=\"22\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Fani</text><path d=\"M115 86v-14a13 13 0 0 1 26 0v14z\" fill=\"#8CCB9B\"/><rect x=\"119\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><rect x=\"130\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><circle cx=\"128\" cy=\"45\" r=\"12\" fill=\"#E8B48A\"/><path d=\"M115.5 44a12.5 12.5 0 0 1 25 0q-12-8-25 0z\" fill=\"#33231A\"/><circle cx=\"124\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><circle cx=\"132\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><path d=\"M124.5 51q3.5 3 7 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"93\" y=\"113\" width=\"70\" height=\"28\" rx=\"6\" fill=\"#fff\" stroke=\"#8A5A33\" stroke-width=\"2\"/><text x=\"128\" y=\"133\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">1,2 m</text><text x=\"211\" y=\"22\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Gita</text><path d=\"M198 86v-14a13 13 0 0 1 26 0v14z\" fill=\"#6FB7DE\"/><rect x=\"202\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><rect x=\"213\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><circle cx=\"211\" cy=\"45\" r=\"12\" fill=\"#E8B48A\"/><path d=\"M198.5 44a12.5 12.5 0 0 1 25 0q-12-8-25 0z\" fill=\"#33231A\"/><circle cx=\"207\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><circle cx=\"215\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><path d=\"M207.5 51q3.5 3 7 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"176\" y=\"113\" width=\"70\" height=\"28\" rx=\"6\" fill=\"#fff\" stroke=\"#8A5A33\" stroke-width=\"2\"/><text x=\"211\" y=\"133\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">130 cm</text><text x=\"294\" y=\"22\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Hana</text><path d=\"M281 86v-14a13 13 0 0 1 26 0v14z\" fill=\"#F29BB4\"/><rect x=\"285\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><rect x=\"296\" y=\"86\" width=\"7\" height=\"15\" fill=\"#35527A\"/><circle cx=\"294\" cy=\"45\" r=\"12\" fill=\"#E8B48A\"/><path d=\"M281.5 44a12.5 12.5 0 0 1 25 0q-12-8-25 0z\" fill=\"#33231A\"/><circle cx=\"290\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><circle cx=\"298\" cy=\"47\" r=\"1.4\" fill=\"#17322F\"/><path d=\"M290.5 51q3.5 3 7 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"259\" y=\"113\" width=\"70\" height=\"28\" rx=\"6\" fill=\"#fff\" stroke=\"#8A5A33\" stroke-width=\"2\"/><text x=\"294\" y=\"133\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">1 1/3 m</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -5055,19 +5056,19 @@
    "nomor": 15,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Sebuah persegi mempunyai luas 81 cm². Keliling persegi itu adalah … cm.",
+   "pertanyaan": "Taman bermain dan kolam renang terletak berdampingan. Taman bermain berbentuk persegi dengan luas 81 m². Kolam renang berbentuk persegi panjang. Pagar dipasang di **tepi luar** seluruh area, tidak di antara keduanya.\nBerapa panjang pagar yang diperlukan?",
    "pilihan": [
-    "9",
-    "36",
-    "18",
-    "40,5"
+    "46 m",
+    "64 m",
+    "73 m",
+    "82 m"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Panjang sisi 9 cm karena 9 × 9 = 81. Kelilingnya 4 × 9 = 36 cm.\n9 baru panjang sisinya.\n**Trik:** cari sisinya dulu sebelum menghitung keliling.",
-   "gambar": null,
+   "pembahasan": "Sisi taman bermain adalah 9 m, karena 9 × 9 = 81. Panjang seluruh area 9 + 14 = 23 m dan lebarnya 9 m. Kelilingnya 2 × (23 + 9) = 64 m.\n**Trik:** 82 m salah karena sisi di antara keduanya ikut dihitung dua kali.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Denah area bermain</figcaption><svg class=\"dg\" viewBox=\"0 0 340 166\" role=\"img\" aria-label=\"Taman bermain persegi seluas 81 meter persegi menempel dengan kolam renang yang panjangnya 14 m\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"166\" rx=\"14\" fill=\"#FDF6E3\"/><rect x=\"38\" y=\"18\" width=\"103.5\" height=\"103.5\" fill=\"#A8D8AE\" stroke=\"#17322F\" stroke-width=\"2\"/><rect x=\"141.5\" y=\"18\" width=\"161\" height=\"103.5\" fill=\"#6FB7DE\" stroke=\"#17322F\" stroke-width=\"2\"/><text x=\"89.8\" y=\"60\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Taman</text><text x=\"89.8\" y=\"84\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">81 m²</text><text x=\"222\" y=\"60\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Kolam</text><path d=\"M176 82q8-8 16 0t16 0 16 0 16 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M141.5 136L302.5 136M141.5 132v8M302.5 132v8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"222\" y=\"156\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">14 m</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -5205,15 +5206,15 @@
    "nomor": 21,
    "tipe": "PGK_MCMA",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Panjang tali pramuka 0,8 dam.\nPilih **semua** ukuran yang sama!",
+   "pertanyaan": "Tari berdiri di depan papan petunjuk perkemahan. Arah papan menunjukkan arah jalan. Jalannya lurus.\nPilih **semua** pernyataan yang benar!",
    "pilihan": [
-    "8 m",
-    "80 dm",
-    "800 cm",
-    "80 m",
-    "0,08 km"
+    "Tari berjalan ke mata air lalu kembali ke papan. Jaraknya 900 m.",
+    "Dapur adalah tempat yang paling dekat dari papan.",
+    "Jarak tenda ke dapur 550 m.",
+    "Jarak mata air ke Pos 1 adalah 350 m.",
+    "Tenda lebih jauh daripada mata air."
    ],
    "label": null,
    "kunci": [
@@ -5221,8 +5222,8 @@
     1,
     2
    ],
-   "pembahasan": "1 dam = 10 m, jadi 0,8 dam = 8 m = 80 dm = 800 cm (benar). 80 m dan 0,08 km = 80 m, sepuluh kali lebih panjang (salah).\n**Trik:** ubah semua ke meter dulu.",
-   "gambar": null,
+   "pembahasan": "Samakan ke meter: tenda 0,3 km = 300 m, Pos 1 800 m, mata air 450 m, dapur 250 m. Pergi-pulang ke mata air 2 × 450 = 900 m. Tenda dan dapur berlawanan arah: 300 + 250 = 550 m. Mata air dan Pos 1 juga berlawanan arah: 1.250 m, bukan 350 m.\n**Trik:** lihat arah panahnya sebelum menghitung.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Papan petunjuk perkemahan</figcaption><svg class=\"dg\" viewBox=\"0 0 340 290\" role=\"img\" aria-label=\"Papan petunjuk. Ke kiri: Tenda 0,3 km dan Mata Air 4,5 hm. Ke kanan: Pos 1 800 m dan Dapur 25 dam\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"290\" rx=\"14\" fill=\"#EAF6F4\"/><rect x=\"0\" y=\"264\" width=\"340\" height=\"26\" fill=\"#8CCB9B\"/><rect x=\"163\" y=\"14\" width=\"14\" height=\"264\" fill=\"#8A5A33\"/><path d=\"M300 24h-176l-24 23 24 23h176z\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"208\" y=\"44\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Tenda</text><text x=\"208\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">0,3 km</text><path d=\"M40 82h176l24 23-24 23h-176z\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"132\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Pos 1</text><text x=\"132\" y=\"120\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">800 m</text><path d=\"M300 140h-176l-24 23 24 23h176z\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"208\" y=\"160\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Mata Air</text><text x=\"208\" y=\"178\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">4,5 hm</text><path d=\"M40 198h176l24 23-24 23h-176z\" fill=\"#F0CD93\" stroke=\"#8A5A33\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"132\" y=\"218\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17322F\">Dapur</text><text x=\"132\" y=\"236\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7A2E12\">25 dam</text></svg></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -5613,20 +5614,22 @@
    "elemen": "A.2 Identifikasi objek",
    "level": null,
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Kerja Sama di Sarang Lebah</p>\n<p>(1) Lebah madu hidup berkelompok. Satu sarang dihuni ribuan lebah. Setiap lebah mempunyai tugas. Ratu lebah bertugas bertelur. Lebah pekerja mengurus hampir semua hal lain. Semua lebah pekerja adalah betina.</p>\n<p>(2) Tugas lebah pekerja berganti sesuai umurnya. Lebah muda membersihkan sarang. Setelah itu, ia memberi makan larva. Larva adalah anak lebah yang baru menetas. Lebah yang lebih tua menjaga pintu sarang. Lebah tertua terbang mencari makanan.</p>\n<p>(3) Lebah pencari makan mengisap nektar bunga. Nektar adalah cairan manis pada bunga. Nektar itu dibawa pulang ke sarang. Di sana, nektar diolah menjadi madu. Madu disimpan sebagai cadangan makanan. Cadangan itu dipakai saat bunga jarang mekar.</p>\n<p>(4) Lebah juga pandai berbagi kabar. Seekor lebah menemukan kebun bunga. Ia pulang lalu menari di sarang. Gerakan tarinya menunjukkan arah kebun itu. Lebah lain memperhatikan tarian tersebut. Kemudian, mereka terbang ke tempat yang sama.</p>\n<p>(5) Lebah berjasa bagi manusia. Saat hinggap, tubuhnya terkena serbuk sari. Serbuk sari itu terbawa ke bunga lain. Penyerbukan pun terjadi. Bunga lalu dapat berubah menjadi buah. Karena itu, jangan merusak sarang lebah.</p>",
-   "pertanyaan": "Pilih **semua** pernyataan yang tepat tentang **ratu lebah** dan **lebah pekerja**!",
+   "pertanyaan": "Dina membuat infografis setelah membaca teks. Pilih **semua** nomor yang keterangannya **sesuai** dengan teks!",
    "pilihan": [
-    "Ratu lebah bertugas bertelur.",
-    "Lebah pekerja semuanya betina.",
-    "Ratu lebah mencari nektar setiap hari.",
-    "Tugas lebah pekerja selalu sama sepanjang hidupnya."
+    "Nomor 1",
+    "Nomor 2",
+    "Nomor 3",
+    "Nomor 4",
+    "Nomor 5"
    ],
    "label": null,
    "kunci": [
     0,
-    1
+    2,
+    3
    ],
-   "pembahasan": "Paragraf (1) menyebut ratu bertelur dan semua lebah pekerja betina. Nektar dicari lebah pekerja tertua. Tugas lebah pekerja berganti sesuai umurnya.\n**Trik:** buat dua kolom: ratu dan pekerja.",
-   "gambar": null,
+   "pembahasan": "Nomor 1 sesuai dengan paragraf (1), nomor 3 dengan paragraf (3), dan nomor 4 dengan paragraf (4). Nomor 2 tidak sesuai karena semua lebah pekerja adalah betina. Nomor 5 tidak sesuai karena cairan manis pada bunga disebut nektar.\n**Trik:** tandai kata kunci setiap keterangan, lalu cari di teks.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Infografis</figcaption><div class=\"edaran\"><p class=\"kop\"><b>MENGENAL LEBAH MADU</b></p><svg class=\"dg\" viewBox=\"0 0 312 140\" role=\"img\" aria-label=\"Gambar ratu lebah, lebah pekerja, sarang, dan bunga\"><rect x=\"0\" y=\"0\" width=\"312\" height=\"140\" rx=\"12\" fill=\"#EAF6F4\"/><path d=\"M276 72v34\" fill=\"none\" stroke=\"#3E8E5A\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"287\" cy=\"72\" r=\"8\" fill=\"#F29BB4\"/><circle cx=\"279.4\" cy=\"82.5\" r=\"8\" fill=\"#F29BB4\"/><circle cx=\"267.1\" cy=\"78.5\" r=\"8\" fill=\"#F29BB4\"/><circle cx=\"267.1\" cy=\"65.5\" r=\"8\" fill=\"#F29BB4\"/><circle cx=\"279.4\" cy=\"61.5\" r=\"8\" fill=\"#F29BB4\"/><circle cx=\"276\" cy=\"72\" r=\"7\" fill=\"#FFC94D\"/><path d=\"M171 74L163.5 87L148.5 87L141 74L148.5 61L163.5 61z\" fill=\"#F6B93B\" stroke=\"#A66A10\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M194 87L186.5 100L171.5 100L164 87L171.5 74L186.5 74z\" fill=\"#F6B93B\" stroke=\"#A66A10\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M148 87L140.5 100L125.5 100L118 87L125.5 74L140.5 74z\" fill=\"#F6B93B\" stroke=\"#A66A10\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M171 100L163.5 113L148.5 113L141 100L148.5 87L163.5 87z\" fill=\"#F6B93B\" stroke=\"#A66A10\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M194 61L186.5 74L171.5 74L164 61L171.5 48L186.5 48z\" fill=\"#F6B93B\" stroke=\"#A66A10\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M148 61L140.5 74L125.5 74L118 61L125.5 48L140.5 48z\" fill=\"#F6B93B\" stroke=\"#A66A10\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M171 48L163.5 61L148.5 61L141 48L148.5 35L163.5 35z\" fill=\"#F6B93B\" stroke=\"#A66A10\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g transform=\"translate(62 44) scale(1)\"><ellipse cx=\"-6\" cy=\"-20\" rx=\"11\" ry=\"20\" fill=\"#DDF1FA\" stroke=\"#17322F\" stroke-width=\"2\" transform=\"rotate(-25 -6 -20)\"/><ellipse cx=\"12\" cy=\"-20\" rx=\"11\" ry=\"20\" fill=\"#DDF1FA\" stroke=\"#17322F\" stroke-width=\"2\" transform=\"rotate(20 12 -20)\"/><ellipse cx=\"0\" cy=\"0\" rx=\"27\" ry=\"16\" fill=\"#FFC94D\" stroke=\"#17322F\" stroke-width=\"2\"/><path d=\"M-6-15q5 15 0 30M6-15q5 15 0 29\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-28\" cy=\"-2\" r=\"10\" fill=\"#17322F\"/><circle cx=\"-31\" cy=\"-4\" r=\"2.4\" fill=\"#fff\"/><path d=\"M-33-11q-5-9-11-8M-28-12q-1-9-7-12\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-37-14l2-11 6 6 5-8 3 9 7-3-3 10z\" fill=\"#F0A500\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g transform=\"translate(66 108) scale(0.8)\"><ellipse cx=\"-6\" cy=\"-20\" rx=\"11\" ry=\"20\" fill=\"#DDF1FA\" stroke=\"#17322F\" stroke-width=\"2\" transform=\"rotate(-25 -6 -20)\"/><ellipse cx=\"12\" cy=\"-20\" rx=\"11\" ry=\"20\" fill=\"#DDF1FA\" stroke=\"#17322F\" stroke-width=\"2\" transform=\"rotate(20 12 -20)\"/><ellipse cx=\"0\" cy=\"0\" rx=\"27\" ry=\"16\" fill=\"#FFC94D\" stroke=\"#17322F\" stroke-width=\"2\"/><path d=\"M-6-15q5 15 0 30M6-15q5 15 0 29\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-28\" cy=\"-2\" r=\"10\" fill=\"#17322F\"/><circle cx=\"-31\" cy=\"-4\" r=\"2.4\" fill=\"#fff\"/><path d=\"M-33-11q-5-9-11-8M-28-12q-1-9-7-12\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g transform=\"translate(236 42) scale(0.62)\"><ellipse cx=\"-6\" cy=\"-20\" rx=\"11\" ry=\"20\" fill=\"#DDF1FA\" stroke=\"#17322F\" stroke-width=\"2\" transform=\"rotate(-25 -6 -20)\"/><ellipse cx=\"12\" cy=\"-20\" rx=\"11\" ry=\"20\" fill=\"#DDF1FA\" stroke=\"#17322F\" stroke-width=\"2\" transform=\"rotate(20 12 -20)\"/><ellipse cx=\"0\" cy=\"0\" rx=\"27\" ry=\"16\" fill=\"#FFC94D\" stroke=\"#17322F\" stroke-width=\"2\"/><path d=\"M-6-15q5 15 0 30M6-15q5 15 0 29\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"-28\" cy=\"-2\" r=\"10\" fill=\"#17322F\"/><circle cx=\"-31\" cy=\"-4\" r=\"2.4\" fill=\"#fff\"/><path d=\"M-33-11q-5-9-11-8M-28-12q-1-9-7-12\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><circle cx=\"20\" cy=\"24\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"20\" y=\"29.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">1</text><circle cx=\"20\" cy=\"110\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"20\" y=\"115.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">2</text><circle cx=\"156\" cy=\"122\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"156\" y=\"127.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">3</text><circle cx=\"200\" cy=\"84\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"200\" y=\"89.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">4</text><circle cx=\"296\" cy=\"122\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"296\" y=\"127.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">5</text></svg><ol><li>Ratu lebah bertugas bertelur.</li><li>Lebah pekerja terdiri atas jantan dan betina.</li><li>Madu di sarang disimpan sebagai cadangan makanan.</li><li>Lebah menunjukkan arah kebun bunga dengan menari.</li><li>Serbuk sari adalah cairan manis yang diisap lebah.</li></ol></div></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -6536,22 +6539,22 @@
    "elemen": "A.2 Identifikasi objek",
    "level": null,
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Hutan Bakau, Pelindung Pantai</p>\n<p>(1) Hutan bakau tumbuh di tepi pantai. Tanahnya berlumpur dan airnya payau. Air payau adalah campuran air tawar dan air laut. Tidak banyak pohon mampu hidup di sana. Bakau mampu karena akarnya istimewa.</p>\n<p>(2) Akar bakau mencuat dari dalam lumpur. Bentuknya seperti kaki yang banyak. Akar itu menopang pohon agar tidak roboh. Akar juga membantu pohon bernapas. Lumpur mengandung sangat sedikit udara. Karena itu, sebagian akar muncul di permukaan.</p>\n<p>(3) Hutan bakau melindungi pantai dari ombak. Ombak yang datang tertahan oleh akar. Kekuatan ombak pun berkurang. Tanah pantai tidak mudah terkikis. Pengikisan pantai oleh air laut disebut abrasi. Desa di dekat hutan bakau menjadi lebih aman.</p>\n<p>(4) Banyak hewan bergantung pada hutan bakau. Ikan kecil bersembunyi di sela akar. Kepiting menggali lubang di lumpur. Burung bersarang di dahan yang tinggi. Nelayan juga ikut merasakan manfaatnya. Ikan di sekitar hutan bakau menjadi banyak.</p>\n<p>(5) Sayangnya, sebagian hutan bakau telah rusak. Pohonnya ditebang untuk kayu bakar. Lahannya diubah menjadi tambak. Sampah plastik juga menutupi akarnya. Kini banyak warga menanam bakau kembali. Pelajar pun sering ikut menanam. Bibit kecil itu perlu dijaga bertahun-tahun.</p>",
-   "pertanyaan": "Pilih **semua** kegunaan akar bakau menurut teks!",
+   "pertanyaan": "Dina membuat infografis setelah membaca teks. Pilih **semua** nomor yang keterangannya **sesuai** dengan teks!",
    "pilihan": [
-    "menopang pohon agar tidak roboh",
-    "membantu pohon bernapas",
-    "menahan ombak",
-    "mengubah air laut menjadi air tawar",
-    "menjadi tempat burung bertelur"
+    "Nomor 1",
+    "Nomor 2",
+    "Nomor 3",
+    "Nomor 4",
+    "Nomor 5"
    ],
    "label": null,
    "kunci": [
     0,
     1,
-    2
+    3
    ],
-   "pembahasan": "Paragraf (2) menyebut akar menopang pohon dan membantu bernapas. Paragraf (3) menyebut ombak tertahan oleh akar. Burung bersarang di dahan, bukan di akar.\n**Trik:** kumpulkan informasi dari beberapa paragraf.",
-   "gambar": null,
+   "pembahasan": "Nomor 1 sesuai dengan paragraf (1), nomor 2 dengan paragraf (2), dan nomor 4 dengan paragraf (4). Menurut teks, yang bersembunyi di sela akar adalah ikan kecil. Burung bersarang di dahan yang tinggi, bukan di akar.\n**Trik:** periksa kata kecil yang diubah, seperti \"besar\" dan \"akar\".",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Infografis</figcaption><div class=\"edaran\"><p class=\"kop\"><b>HUTAN BAKAU</b></p><svg class=\"dg\" viewBox=\"0 0 312 160\" role=\"img\" aria-label=\"Gambar pohon bakau dengan akar mencuat dari lumpur, ikan, kepiting, dan burung\"><rect x=\"0\" y=\"0\" width=\"312\" height=\"160\" rx=\"12\" fill=\"#EAF6F4\"/><rect x=\"0\" y=\"96\" width=\"312\" height=\"64\" fill=\"#9ED3E6\"/><path d=\"M0 124q80-16 160 0t152 0v36H0z\" fill=\"#8B6B4A\"/><circle cx=\"156\" cy=\"38\" r=\"30\" fill=\"#4F9E67\"/><circle cx=\"124\" cy=\"50\" r=\"22\" fill=\"#5FAE77\"/><circle cx=\"190\" cy=\"50\" r=\"22\" fill=\"#5FAE77\"/><rect x=\"150\" y=\"60\" width=\"12\" height=\"34\" fill=\"#8A5A33\"/><path d=\"M154 88q-26 10-32 44M156 88q-8 20-8 48M158 88q8 20 10 48M160 88q28 10 34 44\" fill=\"none\" stroke=\"#8A5A33\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M70 126l11-7v14z\" fill=\"#F0A500\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"60\" cy=\"126\" rx=\"13\" ry=\"7\" fill=\"#F0A500\" stroke=\"#17322F\" stroke-width=\"2\"/><circle cx=\"53\" cy=\"124\" r=\"1.6\" fill=\"#17322F\"/><ellipse cx=\"250\" cy=\"134\" rx=\"13\" ry=\"8\" fill=\"#D9482B\" stroke=\"#17322F\" stroke-width=\"2\"/><path d=\"M238 130l-9-8M262 130l9-8\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M196 20q7-9 13 0 7-9 13 0\" fill=\"none\" stroke=\"#17322F\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"108\" cy=\"24\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"108\" y=\"29.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">1</text><circle cx=\"210\" cy=\"102\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"210\" y=\"107.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">2</text><circle cx=\"36\" cy=\"102\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"36\" y=\"107.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">3</text><circle cx=\"284\" cy=\"112\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"284\" y=\"117.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">4</text><circle cx=\"240\" cy=\"30\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"240\" y=\"35.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">5</text></svg><ol><li>Pohon bakau hidup di air payau, campuran air tawar dan air laut.</li><li>Akar bakau menopang pohon dan membantunya bernapas.</li><li>Ikan besar mencari mangsa di sela akar.</li><li>Kepiting menggali lubang di lumpur.</li><li>Burung bertelur di antara akar bakau.</li></ol></div></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -7116,20 +7119,22 @@
    "elemen": "A.2 Identifikasi objek",
    "level": null,
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Penyu Pulang untuk Bertelur</p>\n<p>(1) Penyu hijau hidup di laut luas. Tubuhnya dilindungi cangkang yang keras. Kakinya berbentuk seperti dayung. Kaki itu membantunya berenang jauh. Penyu bernapas dengan paru-paru. Karena itu, ia sering muncul ke permukaan.</p>\n<p>(2) Penyu betina bertelur di pantai berpasir. Biasanya, ia kembali ke pantai kelahirannya. Ia naik ke darat pada malam hari. Kaki belakangnya menggali lubang yang dalam. Sekitar seratus telur diletakkan di sana. Lubang itu lalu ditutup dengan pasir.</p>\n<p>(3) Telur menetas setelah kira-kira dua bulan. Bayi penyu disebut tukik. Tukik keluar dari pasir bersama-sama. Mereka berlari menuju laut. Cahaya di atas laut menjadi petunjuk arah. Lampu terang di pantai dapat membuat mereka tersesat.</p>\n<p>(4) Perjalanan tukik penuh bahaya. Kepiting dan burung menunggu di pantai. Ikan besar menunggu di dalam laut. Hanya sedikit tukik yang tumbuh dewasa. Manusia juga mengambil telur penyu. Sampah plastik pun sering termakan penyu.</p>\n<p>(5) Kini banyak orang menjaga penyu. Telur dipindahkan ke tempat yang aman. Tempat itu disebut penangkaran. Setelah menetas, tukik dilepas ke laut. Pengunjung boleh ikut melepas tukik. Mereka tidak boleh menyalakan lampu kilat.</p>",
-   "pertanyaan": "Pilih **semua** ciri tubuh penyu yang disebutkan dalam teks!",
+   "pertanyaan": "Dina membuat infografis setelah membaca teks. Pilih **semua** nomor yang keterangannya **sesuai** dengan teks!",
    "pilihan": [
-    "cangkangnya keras",
-    "kakinya seperti dayung",
-    "bernapas dengan insang",
-    "tubuhnya ditutupi bulu"
+    "Nomor 1",
+    "Nomor 2",
+    "Nomor 3",
+    "Nomor 4",
+    "Nomor 5"
    ],
    "label": null,
    "kunci": [
     0,
-    1
+    1,
+    3
    ],
-   "pembahasan": "Paragraf (1) menyebut cangkang yang keras dan kaki seperti dayung. Penyu bernapas dengan paru-paru, bukan insang. Bulu tidak disebutkan.\n**Trik:** ciri tubuh biasanya ada di paragraf awal.",
-   "gambar": null,
+   "pembahasan": "Nomor 1 dan 2 sesuai dengan paragraf (1), dan nomor 4 dengan paragraf (3). Penyu bernapas dengan paru-paru, bukan insang. Telurnya menetas setelah kira-kira dua bulan, bukan dua minggu.\n**Trik:** teliti angka dan satuan waktunya.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Infografis</figcaption><div class=\"edaran\"><p class=\"kop\"><b>PENYU HIJAU</b></p><svg class=\"dg\" viewBox=\"0 0 312 164\" role=\"img\" aria-label=\"Gambar penyu hijau dari samping dan tiga tukik di pasir\"><rect x=\"0\" y=\"0\" width=\"312\" height=\"164\" rx=\"12\" fill=\"#CDE9F5\"/><path d=\"M0 128q90-14 170 0t142-4v40H0z\" fill=\"#F0CD93\"/><ellipse cx=\"156\" cy=\"70\" rx=\"62\" ry=\"36\" fill=\"#5FA777\" stroke=\"#17322F\" stroke-width=\"2\"/><path d=\"M126 46l30-8 30 8 14 24-14 24-30 8-30-8-14-24zM156 38v64M112 70h88\" fill=\"none\" stroke=\"#2F6B45\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"234\" cy=\"64\" rx=\"20\" ry=\"14\" fill=\"#A9D5A0\" stroke=\"#17322F\" stroke-width=\"2\"/><circle cx=\"240\" cy=\"60\" r=\"2.6\" fill=\"#17322F\"/><path d=\"M194 92q22 22 40 18-12-20-28-28zM118 92q-20 24-40 22 8-22 26-34zM196 44q16-20 34-18-4 16-22 26z\" fill=\"#A9D5A0\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"130\" cy=\"146\" rx=\"11\" ry=\"8\" fill=\"#6E8F63\" stroke=\"#17322F\" stroke-width=\"2\"/><circle cx=\"143\" cy=\"145\" r=\"4.5\" fill=\"#A9D5A0\" stroke=\"#17322F\" stroke-width=\"2\"/><ellipse cx=\"170\" cy=\"150\" rx=\"11\" ry=\"8\" fill=\"#6E8F63\" stroke=\"#17322F\" stroke-width=\"2\"/><circle cx=\"183\" cy=\"149\" r=\"4.5\" fill=\"#A9D5A0\" stroke=\"#17322F\" stroke-width=\"2\"/><ellipse cx=\"210\" cy=\"144\" rx=\"11\" ry=\"8\" fill=\"#6E8F63\" stroke=\"#17322F\" stroke-width=\"2\"/><circle cx=\"223\" cy=\"143\" r=\"4.5\" fill=\"#A9D5A0\" stroke=\"#17322F\" stroke-width=\"2\"/><circle cx=\"156\" cy=\"24\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"156\" y=\"29.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">1</text><circle cx=\"84\" cy=\"130\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"84\" y=\"135.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">2</text><circle cx=\"282\" cy=\"62\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"282\" y=\"67.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">3</text><circle cx=\"248\" cy=\"148\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"248\" y=\"153.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">4</text><circle cx=\"28\" cy=\"146\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"28\" y=\"151.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">5</text></svg><ol><li>Tubuhnya dilindungi cangkang yang keras.</li><li>Kakinya berbentuk seperti dayung.</li><li>Penyu bernapas dengan insang.</li><li>Bayi penyu disebut tukik.</li><li>Telur menetas setelah kira-kira dua minggu.</li></ol></div></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -8097,22 +8102,22 @@
    "elemen": "A.2 Identifikasi objek",
    "level": null,
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Tanah Subur di Kaki Gunung</p>\n<p>(1) Indonesia mempunyai banyak gunung berapi. Gunung berapi dapat meletus. Letusannya mengeluarkan abu, batu, dan lava. Lava adalah cairan batu yang sangat panas. Letusan besar membahayakan penduduk. Karena itu, penduduk harus siap mengungsi.</p>\n<p>(2) Namun, gunung berapi juga membawa manfaat. Abu letusan jatuh ke lahan di sekitarnya. Abu itu mengandung zat hara. Zat hara adalah makanan bagi tumbuhan. Setelah bertahun-tahun, abu menyatu dengan tanah. Tanah pun menjadi subur.</p>\n<p>(3) Banyak petani tinggal di kaki gunung. Mereka menanam kubis, wortel, dan kentang. Udara sejuk cocok untuk tanaman itu. Air dari mata air mengalir sepanjang tahun. Hasil panen dijual ke kota.</p>\n<p>(4) Gunung berapi juga menarik wisatawan. Mereka datang melihat kawah dan matahari terbit. Sebagian berendam di kolam air panas. Penduduk membuka warung dan penginapan. Pendapatan mereka pun bertambah. Pasir gunung dipakai untuk membangun rumah.</p>\n<p>(5) Petugas mengawasi gunung setiap hari. Mereka memakai alat pencatat getaran. Getaran yang sering terjadi adalah tanda bahaya. Petugas lalu memberi peringatan. Warga diminta menjauh dari kawah. Dengan begitu, banyak nyawa dapat diselamatkan. Warga juga berlatih mengungsi setiap tahun. Mereka mengenali jalan yang aman. Anak-anak belajar memakai masker. Hidup di kaki gunung memerlukan kewaspadaan.</p>",
-   "pertanyaan": "Pilih **semua** bahan yang dikeluarkan letusan gunung menurut teks!",
+   "pertanyaan": "Dina membuat infografis setelah membaca teks. Pilih **semua** nomor yang keterangannya **sesuai** dengan teks!",
    "pilihan": [
-    "abu",
-    "batu",
-    "lava",
-    "kubis",
-    "mata air"
+    "Nomor 1",
+    "Nomor 2",
+    "Nomor 3",
+    "Nomor 4",
+    "Nomor 5"
    ],
    "label": null,
    "kunci": [
     0,
-    1,
-    2
+    2,
+    3
    ],
-   "pembahasan": "Paragraf (1) menyebut abu, batu, dan lava. Kubis adalah tanaman petani, sedangkan mata air mengaliri lahan.\n**Trik:** pertanyaan ini cukup dijawab dari satu kalimat.",
-   "gambar": null,
+   "pembahasan": "Nomor 1 sesuai dengan paragraf (1), nomor 3 dengan paragraf (3), dan nomor 4 dengan paragraf (4). Lava adalah cairan batu yang sangat panas. Petugas mengawasi gunung setiap hari; yang setahun sekali adalah latihan mengungsi.\n**Trik:** dua hal yang mirip di teks sering ditukar.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Infografis</figcaption><div class=\"edaran\"><p class=\"kop\"><b>GUNUNG BERAPI: BAHAYA DAN MANFAAT</b></p><svg class=\"dg\" viewBox=\"0 0 312 160\" role=\"img\" aria-label=\"Gambar gunung berapi mengeluarkan abu dan lava, lahan pertanian, dan rumah di kaki gunung\"><rect x=\"0\" y=\"0\" width=\"312\" height=\"160\" rx=\"12\" fill=\"#EAF6F4\"/><path d=\"M50 160L134 44h44l84 116z\" fill=\"#7E8F7A\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M134 44h44l14 20-18 8-14-8-18 10-20-10z\" fill=\"#D9482B\"/><circle cx=\"156\" cy=\"26\" r=\"17\" fill=\"#B9BDB8\"/><circle cx=\"136\" cy=\"18\" r=\"13\" fill=\"#CDD1CC\"/><circle cx=\"178\" cy=\"16\" r=\"14\" fill=\"#CDD1CC\"/><path d=\"M0 160q60-30 120-6t192-14v20z\" fill=\"#8CCB9B\"/><path d=\"M24 156l5-12 5 12z\" fill=\"#3E8E5A\"/><path d=\"M44 156l5-12 5 12z\" fill=\"#3E8E5A\"/><path d=\"M64 156l5-12 5 12z\" fill=\"#3E8E5A\"/><path d=\"M250 156l5-12 5 12z\" fill=\"#3E8E5A\"/><path d=\"M270 156l5-12 5 12z\" fill=\"#3E8E5A\"/><path d=\"M290 156l5-12 5 12z\" fill=\"#3E8E5A\"/><rect x=\"250\" y=\"108\" width=\"32\" height=\"24\" fill=\"#FFF3D0\" stroke=\"#17322F\" stroke-width=\"2\"/><path d=\"M244 108l22-16 22 16z\" fill=\"#D9482B\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"206\" cy=\"34\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"206\" y=\"39.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">1</text><circle cx=\"112\" cy=\"66\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"112\" y=\"71.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">2</text><circle cx=\"38\" cy=\"126\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"38\" y=\"131.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">3</text><circle cx=\"296\" cy=\"92\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"296\" y=\"97.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">4</text><circle cx=\"156\" cy=\"126\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"156\" y=\"131.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">5</text></svg><ol><li>Letusan mengeluarkan abu, batu, dan lava.</li><li>Lava adalah batu dingin yang keras.</li><li>Petani menanam kubis, wortel, dan kentang di kaki gunung.</li><li>Penduduk membuka warung dan penginapan bagi wisatawan.</li><li>Petugas mengawasi gunung setahun sekali.</li></ol></div></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -8674,21 +8679,22 @@
    "elemen": "A.2 Identifikasi objek",
    "level": null,
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Angklung, Musik dari Bambu</p>\n<p>(1) Angklung adalah alat musik dari Jawa Barat. Alat musik ini terbuat dari bambu. Bagiannya berupa tabung dan bingkai. Tabung bambu digantung pada bingkainya. Angklung berbunyi ketika digoyangkan.</p>\n<p>(2) Satu angklung menghasilkan satu nada. Karena itu, sebuah lagu memerlukan banyak pemain. Setiap pemain memegang satu atau dua angklung. Mereka harus menggoyangkannya pada waktu yang tepat. Pemain belajar bekerja sama dan saling mendengarkan.</p>\n<p>(3) Pembuatan angklung memerlukan kesabaran. Perajin memilih bambu yang cukup tua. Perajin adalah orang yang membuat kerajinan. Bambu dikeringkan selama berbulan-bulan. Bambu kering tidak mudah dimakan serangga. Setelah itu, tabung diraut sampai nadanya tepat.</p>\n<p>(4) Dahulu, angklung dimainkan saat upacara panen. Masyarakat bersyukur atas hasil padi. Kini angklung tampil di sekolah dan panggung besar. Lagu daerah dan lagu modern dapat dimainkan. Penonton sering diajak bermain bersama.</p>\n<p>(5) Angklung sudah dikenal di banyak negara. Pada tahun 2010, UNESCO mengakuinya sebagai warisan budaya dunia. Pengakuan itu membuat kita bangga. Namun, kebanggaan saja tidak cukup. Kita perlu mempelajari dan memainkannya. Sekolah dapat membentuk kelompok angklung. Anak-anak dapat berlatih seminggu sekali. Dengan begitu, bunyi angklung tidak akan hilang.</p>",
-   "pertanyaan": "Pilih **semua** ciri angklung menurut teks!",
+   "pertanyaan": "Dina membuat infografis setelah membaca teks. Pilih **semua** nomor yang keterangannya **sesuai** dengan teks!",
    "pilihan": [
-    "terbuat dari bambu",
-    "dibunyikan dengan digoyangkan",
-    "mempunyai tabung dan bingkai",
-    "dibunyikan dengan ditiup"
+    "Nomor 1",
+    "Nomor 2",
+    "Nomor 3",
+    "Nomor 4",
+    "Nomor 5"
    ],
    "label": null,
    "kunci": [
     0,
-    1,
-    2
+    2,
+    3
    ],
-   "pembahasan": "Ketiga ciri pertama ada pada paragraf (1). Angklung tidak ditiup.\n**Trik:** cocokkan kata kerja: digoyangkan, bukan ditiup.",
-   "gambar": null,
+   "pembahasan": "Nomor 1 dan 3 sesuai dengan paragraf (1), dan nomor 4 dengan paragraf (2). Perajin memilih bambu yang cukup tua. Tahun 2010 adalah tahun pengakuan UNESCO, bukan pertama kali angklung dimainkan.\n**Trik:** tanyakan, \"Angka ini tentang apa di dalam teks?\"",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Infografis</figcaption><div class=\"edaran\"><p class=\"kop\"><b>ANGKLUNG</b></p><svg class=\"dg\" viewBox=\"0 0 312 160\" role=\"img\" aria-label=\"Gambar angklung dengan tabung bambu yang tergantung pada bingkai\"><rect x=\"0\" y=\"0\" width=\"312\" height=\"160\" rx=\"12\" fill=\"#EAF6F4\"/><path d=\"M80 150V24M236 150V30M70 40H246M74 138H242\" fill=\"none\" stroke=\"#8A5A33\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"104\" y=\"40\" width=\"15\" height=\"92\" rx=\"6\" fill=\"#E5C26B\" stroke=\"#8A5A33\" stroke-width=\"2\"/><rect x=\"121\" y=\"62\" width=\"11\" height=\"70\" rx=\"5\" fill=\"#EFD794\" stroke=\"#8A5A33\" stroke-width=\"2\"/><rect x=\"150\" y=\"56\" width=\"15\" height=\"76\" rx=\"6\" fill=\"#E5C26B\" stroke=\"#8A5A33\" stroke-width=\"2\"/><rect x=\"167\" y=\"78\" width=\"11\" height=\"54\" rx=\"5\" fill=\"#EFD794\" stroke=\"#8A5A33\" stroke-width=\"2\"/><rect x=\"198\" y=\"72\" width=\"15\" height=\"60\" rx=\"6\" fill=\"#E5C26B\" stroke=\"#8A5A33\" stroke-width=\"2\"/><rect x=\"215\" y=\"94\" width=\"11\" height=\"38\" rx=\"5\" fill=\"#EFD794\" stroke=\"#8A5A33\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"90\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"54\" y=\"95.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">1</text><circle cx=\"134\" cy=\"24\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"134\" y=\"29.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">2</text><circle cx=\"262\" cy=\"90\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"262\" y=\"95.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">3</text><circle cx=\"196\" cy=\"24\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"196\" y=\"29.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">4</text><circle cx=\"156\" cy=\"146\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"156\" y=\"151.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">5</text></svg><ol><li>Bingkai menjadi tempat menggantung tabung.</li><li>Tabung dibuat dari bambu yang masih muda.</li><li>Angklung berbunyi ketika digoyangkan.</li><li>Satu angklung menghasilkan satu nada.</li><li>Angklung pertama kali dimainkan pada tahun 2010.</li></ol></div></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -9453,12 +9459,13 @@
    "elemen": "A.2 Identifikasi objek",
    "level": null,
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Semut yang Bekerja Sama</p>\n<p>(1) Semut adalah serangga yang hidup berkelompok. Kelompok semut disebut koloni. Satu koloni dapat berisi ribuan semut. Mereka tinggal di dalam sarang. Sarang semut mempunyai banyak lorong dan kamar.</p>\n<p>(2) Setiap semut mempunyai tugas. Ratu semut bertugas bertelur. Semut pekerja mencari makanan. Mereka juga merawat telur dan membersihkan sarang. Sebagian semut menjaga pintu sarang. Musuh yang datang akan digigit bersama-sama.</p>\n<p>(3) Semut tidak berbicara seperti manusia. Mereka berkomunikasi dengan bau. Semut yang menemukan makanan meninggalkan jejak bau. Semut lain mengikuti jejak itu. Karena itu, semut sering berjalan berbaris. Jejak bau hilang jika terhapus air. Barisan semut pun menjadi kacau.</p>\n<p>(4) Semut mempunyai tubuh yang kuat. Ia dapat mengangkat beban yang lebih berat dari tubuhnya. Makanan besar dibawa beramai-ramai. Dengan cara itu, pekerjaan menjadi ringan. Makanan lalu disimpan di dalam sarang.</p>\n<p>(5) Semut berguna bagi alam. Lorong sarangnya membuat tanah menjadi gembur. Udara dan air mudah masuk ke tanah. Semut juga memakan sisa makhluk yang mati. Beberapa jenis semut membantu menyebarkan biji. Kita sering mengusir semut dari dapur. Simpanlah makanan di wadah tertutup. Semut tidak akan datang lagi. Kita tidak perlu membunuhnya.</p>",
-   "pertanyaan": "Pilih **semua** tugas semut pekerja menurut teks!",
+   "pertanyaan": "Dina membuat infografis setelah membaca teks. Pilih **semua** nomor yang keterangannya **sesuai** dengan teks!",
    "pilihan": [
-    "mencari makanan",
-    "merawat telur",
-    "membersihkan sarang",
-    "bertelur"
+    "Nomor 1",
+    "Nomor 2",
+    "Nomor 3",
+    "Nomor 4",
+    "Nomor 5"
    ],
    "label": null,
    "kunci": [
@@ -9466,8 +9473,8 @@
     1,
     2
    ],
-   "pembahasan": "Tiga tugas pertama ada pada paragraf (2). Yang bertelur adalah ratu semut.\n**Trik:** bedakan tugas ratu dan tugas pekerja.",
-   "gambar": null,
+   "pembahasan": "Nomor 1 dan 2 sesuai dengan paragraf (2), dan nomor 3 dengan paragraf (3). Musuh yang datang akan digigit bersama-sama. Semut hidup berkelompok, bukan sendiri.\n**Trik:** cocokkan nomor pada gambar dengan paragrafnya.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Infografis</figcaption><div class=\"edaran\"><p class=\"kop\"><b>KOLONI SEMUT</b></p><svg class=\"dg\" viewBox=\"0 0 312 170\" role=\"img\" aria-label=\"Gambar sarang semut di bawah tanah dengan lorong dan kamar, ratu semut, semut pekerja, dan semut penjaga\"><rect x=\"0\" y=\"0\" width=\"312\" height=\"170\" rx=\"12\" fill=\"#CDE9F5\"/><rect x=\"0\" y=\"60\" width=\"312\" height=\"110\" rx=\"12\" fill=\"#C79A6B\"/><path d=\"M156 58v40M156 98L84 122M156 98l76 26\" fill=\"none\" stroke=\"#6B4423\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"74\" cy=\"130\" rx=\"50\" ry=\"27\" fill=\"#F3E0C2\" stroke=\"#6B4423\" stroke-width=\"2\"/><ellipse cx=\"240\" cy=\"132\" rx=\"54\" ry=\"28\" fill=\"#F3E0C2\" stroke=\"#6B4423\" stroke-width=\"2\"/><g transform=\"translate(76 132) scale(1.1)\"><path d=\"M-6 6l-9 14M2 7v14M9 6l10 13M-14-6q-4-14-14-14M-14-7q2-14-6-20\" fill=\"none\" stroke=\"#4A2A1B\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"20\" cy=\"0\" rx=\"15\" ry=\"11\" fill=\"#7A4226\"/><ellipse cx=\"2\" cy=\"0\" rx=\"8\" ry=\"7\" fill=\"#7A4226\"/><circle cx=\"-13\" cy=\"-1\" r=\"9\" fill=\"#7A4226\"/><circle cx=\"-16\" cy=\"-3\" r=\"1.8\" fill=\"#fff\"/></g><g transform=\"translate(246 130) scale(0.75)\"><path d=\"M-6 6l-9 14M2 7v14M9 6l10 13M-14-6q-4-14-14-14M-14-7q2-14-6-20\" fill=\"none\" stroke=\"#4A2A1B\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"20\" cy=\"0\" rx=\"15\" ry=\"11\" fill=\"#7A4226\"/><ellipse cx=\"2\" cy=\"0\" rx=\"8\" ry=\"7\" fill=\"#7A4226\"/><circle cx=\"-13\" cy=\"-1\" r=\"9\" fill=\"#7A4226\"/><circle cx=\"-16\" cy=\"-3\" r=\"1.8\" fill=\"#fff\"/></g><g transform=\"translate(46 40) scale(0.7)\"><path d=\"M-6 6l-9 14M2 7v14M9 6l10 13M-14-6q-4-14-14-14M-14-7q2-14-6-20\" fill=\"none\" stroke=\"#4A2A1B\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"20\" cy=\"0\" rx=\"15\" ry=\"11\" fill=\"#7A4226\"/><ellipse cx=\"2\" cy=\"0\" rx=\"8\" ry=\"7\" fill=\"#7A4226\"/><circle cx=\"-13\" cy=\"-1\" r=\"9\" fill=\"#7A4226\"/><circle cx=\"-16\" cy=\"-3\" r=\"1.8\" fill=\"#fff\"/></g><g transform=\"translate(92 40) scale(0.7)\"><path d=\"M-6 6l-9 14M2 7v14M9 6l10 13M-14-6q-4-14-14-14M-14-7q2-14-6-20\" fill=\"none\" stroke=\"#4A2A1B\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"20\" cy=\"0\" rx=\"15\" ry=\"11\" fill=\"#7A4226\"/><ellipse cx=\"2\" cy=\"0\" rx=\"8\" ry=\"7\" fill=\"#7A4226\"/><circle cx=\"-13\" cy=\"-1\" r=\"9\" fill=\"#7A4226\"/><circle cx=\"-16\" cy=\"-3\" r=\"1.8\" fill=\"#fff\"/></g><circle cx=\"112\" cy=\"30\" r=\"5\" fill=\"#FFC94D\"/><g transform=\"translate(200 40) scale(0.85)\"><path d=\"M-6 6l-9 14M2 7v14M9 6l10 13M-14-6q-4-14-14-14M-14-7q2-14-6-20\" fill=\"none\" stroke=\"#4A2A1B\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"20\" cy=\"0\" rx=\"15\" ry=\"11\" fill=\"#7A4226\"/><ellipse cx=\"2\" cy=\"0\" rx=\"8\" ry=\"7\" fill=\"#7A4226\"/><circle cx=\"-13\" cy=\"-1\" r=\"9\" fill=\"#7A4226\"/><circle cx=\"-16\" cy=\"-3\" r=\"1.8\" fill=\"#fff\"/></g><circle cx=\"270\" cy=\"146\" r=\"4\" fill=\"#fff\"/><circle cx=\"280\" cy=\"144\" r=\"4\" fill=\"#fff\"/><circle cx=\"276\" cy=\"136\" r=\"4\" fill=\"#fff\"/><circle cx=\"20\" cy=\"104\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"20\" y=\"109.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">1</text><circle cx=\"292\" cy=\"104\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"292\" y=\"109.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">2</text><circle cx=\"18\" cy=\"22\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"18\" y=\"27.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">3</text><circle cx=\"244\" cy=\"24\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"244\" y=\"29.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">4</text><circle cx=\"156\" cy=\"146\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"156\" y=\"151.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">5</text></svg><ol><li>Ratu semut bertugas bertelur.</li><li>Semut pekerja merawat telur.</li><li>Semut berjalan berbaris karena mengikuti jejak bau.</li><li>Penjaga membiarkan musuh masuk ke sarang.</li><li>Setiap semut tinggal sendiri di lorongnya.</li></ol></div></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
@@ -10231,12 +10238,13 @@
    "elemen": "A.2 Identifikasi objek",
    "level": null,
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Candi Borobudur</p>\n<p>(1) Candi Borobudur berada di Magelang, Jawa Tengah. Candi ini dibangun lebih dari seribu tahun lalu. Bangunannya sangat besar dan megah. Borobudur adalah candi Buddha terbesar di dunia. Setiap tahun banyak orang mengunjunginya.</p>\n<p>(2) Candi ini tersusun dari batu gunung. Batu-batu itu dipotong lalu disusun. Para pekerja tidak memakai semen. Batu dibuat saling mengunci seperti mainan susun. Karena itu, bangunannya tetap kokoh.</p>\n<p>(3) Dinding candi penuh dengan relief. Relief adalah gambar yang dipahat pada batu. Relief itu menceritakan kehidupan masa lalu. Ada gambar kapal, petani, dan pemain musik. Pengunjung dapat membacanya seperti buku cerita. Pembuatannya memerlukan ketelitian yang tinggi.</p>\n<p>(4) Di bagian atas terdapat stupa. Bentuk stupa menyerupai lonceng. Stupa terbesar berada di puncak candi. Dari sana, pemandangan gunung terlihat indah. Banyak orang datang pada pagi hari.</p>\n<p>(5) Borobudur pernah tertimbun tanah dan semak. Candi itu ditemukan kembali pada tahun 1814. Setelah itu, candi dibersihkan dan diperbaiki. Pada tahun 1991, UNESCO menetapkannya sebagai warisan dunia. Pengunjung harus ikut merawatnya. Jangan mencoret atau memanjat stupa. Bawalah kembali sampahmu. Injakan kaki yang terlalu banyak membuat batu aus. Karena itu, jumlah pengunjung yang naik dibatasi. Dengan aturan itu, candi ini tetap terjaga.</p>",
-   "pertanyaan": "Pilih **semua** gambar pada relief yang disebutkan dalam teks!",
+   "pertanyaan": "Dina membuat infografis setelah membaca teks. Pilih **semua** nomor yang keterangannya **sesuai** dengan teks!",
    "pilihan": [
-    "kapal",
-    "petani",
-    "pemain musik",
-    "gunung meletus"
+    "Nomor 1",
+    "Nomor 2",
+    "Nomor 3",
+    "Nomor 4",
+    "Nomor 5"
    ],
    "label": null,
    "kunci": [
@@ -10244,8 +10252,8 @@
     1,
     2
    ],
-   "pembahasan": "Paragraf (3) menyebut kapal, petani, dan pemain musik. Gunung hanya disebut sebagai pemandangan.\n**Trik:** cari kalimat yang diawali \"Ada gambar\".",
-   "gambar": null,
+   "pembahasan": "Nomor 1 dan 3 sesuai dengan paragraf (4), dan nomor 2 dengan paragraf (3). Batu candi dibuat saling mengunci tanpa semen. Pengunjung dilarang memanjat stupa.\n**Trik:** \"banyak orang datang pada pagi hari\" tidak berarti boleh memanjat.",
+   "gambar": "<figure class=\"lt-fig\"><figcaption>Infografis</figcaption><div class=\"edaran\"><p class=\"kop\"><b>CANDI BOROBUDUR</b></p><svg class=\"dg\" viewBox=\"0 0 312 164\" role=\"img\" aria-label=\"Gambar candi Borobudur bertingkat dengan stupa besar di puncak dan stupa kecil di bawahnya\"><rect x=\"0\" y=\"0\" width=\"312\" height=\"164\" rx=\"12\" fill=\"#CDE9F5\"/><path d=\"M0 150q60-60 120-20t192-20v54H0z\" fill=\"#A8D8AE\"/><rect x=\"20\" y=\"130\" width=\"272\" height=\"18\" fill=\"#8F948C\" stroke=\"#17322F\" stroke-width=\"2\"/><rect x=\"48\" y=\"112\" width=\"216\" height=\"18\" fill=\"#9CA199\" stroke=\"#17322F\" stroke-width=\"2\"/><rect x=\"76\" y=\"94\" width=\"160\" height=\"18\" fill=\"#A9ADA6\" stroke=\"#17322F\" stroke-width=\"2\"/><g transform=\"translate(156 94) scale(1.15)\"><path d=\"M-26 0h52v-6h-8q0-30-14-32v-16h-8v16q-14 2-14 32h-8z\" fill=\"#A9ADA6\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-11-11l5-6 5 6-5 6zM2-11l5-6 5 6-5 6zM-4-22l5-6 5 6-5 6z\" fill=\"#17322F\"/></g><g transform=\"translate(96 112) scale(0.62)\"><path d=\"M-26 0h52v-6h-8q0-30-14-32v-16h-8v16q-14 2-14 32h-8z\" fill=\"#A9ADA6\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-11-11l5-6 5 6-5 6zM2-11l5-6 5 6-5 6zM-4-22l5-6 5 6-5 6z\" fill=\"#17322F\"/></g><g transform=\"translate(216 112) scale(0.62)\"><path d=\"M-26 0h52v-6h-8q0-30-14-32v-16h-8v16q-14 2-14 32h-8z\" fill=\"#A9ADA6\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-11-11l5-6 5 6-5 6zM2-11l5-6 5 6-5 6zM-4-22l5-6 5 6-5 6z\" fill=\"#17322F\"/></g><g transform=\"translate(48 130) scale(0.5)\"><path d=\"M-26 0h52v-6h-8q0-30-14-32v-16h-8v16q-14 2-14 32h-8z\" fill=\"#A9ADA6\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-11-11l5-6 5 6-5 6zM2-11l5-6 5 6-5 6zM-4-22l5-6 5 6-5 6z\" fill=\"#17322F\"/></g><g transform=\"translate(264 130) scale(0.5)\"><path d=\"M-26 0h52v-6h-8q0-30-14-32v-16h-8v16q-14 2-14 32h-8z\" fill=\"#A9ADA6\" stroke=\"#17322F\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-11-11l5-6 5 6-5 6zM2-11l5-6 5 6-5 6zM-4-22l5-6 5 6-5 6z\" fill=\"#17322F\"/></g><circle cx=\"192\" cy=\"28\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"192\" y=\"33.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">1</text><circle cx=\"156\" cy=\"121\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"156\" y=\"126.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">2</text><circle cx=\"52\" cy=\"84\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"52\" y=\"89.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">3</text><circle cx=\"290\" cy=\"104\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"290\" y=\"109.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">4</text><circle cx=\"24\" cy=\"146\" r=\"13\" fill=\"#17322F\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"24\" y=\"151.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">5</text></svg><ol><li>Stupa terbesar berada di puncak candi.</li><li>Relief pada dinding menceritakan kehidupan masa lalu.</li><li>Bentuk stupa menyerupai lonceng.</li><li>Batu-batu candi direkatkan dengan semen.</li><li>Pengunjung boleh memanjat stupa pada pagi hari.</li></ol></div></figure>",
    "status": "DRAFT",
    "telaah": null,
    "sumber": "Disusun sendiri mengacu pada kerangka TKA SD Pusmendik; bukan soal TKA resmi"
