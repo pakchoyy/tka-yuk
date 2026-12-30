@@ -461,3 +461,7 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 
 ## Bahasa Indonesia paket 4-7 dinaikkan (disetujui pemilik)
 - 41 dari 72 soal pilihan ganda ditulis ulang (`scripts/paket/naik_bi.py`): menyimpulkan, mengurutkan, menerapkan, dan menggabungkan teks dengan tabel. Bacaannya tetap. Belum ditelaah guru.
+
+## Kelompok kesiapan siswa di halaman kelas (disetujui pemilik)
+- `src/guru/kesiapan.ts`: Perlu didampingi (<50), Hampir siap (50-74), Siap (75+ dan sudah mencoba paket 4 ke atas di kedua mapel), Belum cukup data. Rata-rata 3 paket terakhir per mapel, mengikuti mapel terendah; tryout dengan kurang dari 15 jawaban tidak dihitung.
+- Batas nilai adalah pilihan sendiri, bukan ketentuan resmi. Hanya guru pemilik kelas yang melihat. Tanpa perubahan database.

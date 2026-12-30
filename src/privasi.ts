@@ -27,7 +27,7 @@ ${bagian("Penggunaan dan pihak lain", [
   "Pengembang bisa melihat nama panggilan anak, nama orang tuanya, dan hasil latihannya untuk mengelola aplikasi dan membantu kendala.",
   "Nomor WhatsApp hanya dilihat pengembang, untuk membantu kendala dan memberi kabar tentang TKA Yuk. Info aplikasi lain hanya dikirim kalau Anda mencentang izinnya, dan izin itu bisa dicabut di Akun, Data diri.",
   "Halaman guru memuat tautan ke aplikasi lain buatan pengembang. Tautan itu tidak membawa data Anda.",
-  "Guru hanya melihat nama panggilan, progres misi, dan skor tryout anak yang orang tuanya memasukkan kode kelas dan menyetujui. Orang tua bisa keluar dari kelas kapan saja.",
+  "Guru hanya melihat nama panggilan, progres misi, dan skor tryout (termasuk kelompok kesiapan yang dihitung dari skor itu) anak yang orang tuanya memasukkan kode kelas dan menyetujui. Orang tua bisa keluar dari kelas kapan saja.",
   "Server dan database memakai Cloudflare. Masuk akun memakai Google.",
 ])}
 ${bagian("Menghapus data", [
