@@ -1,0 +1,101 @@
+1-02 | kira-kira satu bulan | kira-kira tiga hari | kira-kira satu minggu | kira-kira tiga bulan
+1-06 | Air menggenang sehingga akarnya membusuk. | Pot terlalu sering dipindahkan ke halaman. | Bibit yang ditanam Raka sudah terlalu tua. | Tanahnya kering karena jarang disiram Raka.
+1-07 | pandai merawat tanaman | sabar menunggu hasil panen | rajin membantu tetangga | berani mencoba hal baru
+1-09 | dari putus asa menjadi mau belajar | dari malas menyiram menjadi rajin memupuk | dari takut kepada Kakek menjadi akrab | dari yakin berhasil menjadi mudah kecewa
+1-10 | Belajarlah dari kesalahan dan cobalah lagi. | Serahkan pekerjaan sulit kepada orang tua. | Pilihlah pot yang paling mahal untuk tanaman. | Siramlah tanaman sebanyak mungkin setiap hari.
+1-11 | Nilai Edo kurang, lalu ia memperbaiki cara belajarnya. | Dina meminta Kakek mengerjakan tugas menggambarnya. | Sari berganti hobi setelah gagal membuat kue pertama. | Tono membeli tanaman baru untuk menghias halaman rumah.
+1-13 | Raka gagal karena potnya tidak berlubang. Ia memperbaikinya dan berhasil. | Raka gagal karena bibitnya buruk. Kakek memberinya bibit baru dan berhasil. | Raka gagal karena jarang menyiram. Kakek lalu merawat cabainya setiap hari. | Raka gagal dua kali menanam cabai. Ia akhirnya berhenti berkebun di rumah.
+1-17 | Sabun membantu melepaskan kotoran dan kuman. | Sabun membuat air mengalir lebih lama. | Air hanya dapat membersihkan telapak tangan. | Air yang mengalir membawa lebih banyak kuman.
+1-18 | Tangan yang kotor dapat membawa penyakit. | Gagang pintu dan uang penuh dengan kuman. | Kuman sangat kecil sehingga tidak terlihat. | Diare adalah salah satu penyakit karena kuman.
+1-24 | dari malam yang hujan menjadi pagi yang cerah | dari pagi yang cerah menjadi malam yang hujan | dari siang yang panas menjadi sore yang mendung | dari malam yang cerah menjadi pagi yang berkabut
+1-25 | Bersyukurlah atas hujan dan sinar matahari. | Berangkatlah ke sekolah meskipun hari hujan. | Dengarkanlah burung bernyanyi setiap pagi hari. | Berhati-hatilah melewati jalan yang tergenang.
+1-28 | wali kelas masing-masing | panitia di aula sekolah | petugas perpustakaan sekolah | guru di ruang kelas 6
+2-01 | Celahnya tertutup tanah longsor. | Airnya sudah kering karena kemarau. | Letaknya dijaga oleh burung rangkong. | Batunya terlalu tinggi untuk dipanjat.
+2-02 | tidak mau menolong Tupai | malu melihat wajah Tupai | sedang mencari arah angin | tidak mendengar suara Tupai
+2-04 | dari sombong menjadi suka menolong | dari penakut menjadi pemberani sekali | dari suka menolong menjadi sombong | dari pemarah menjadi penyabar sekali
+2-05 | Gunakan kelebihan kita untuk menolong orang lain. | Simpanlah makanan sebelum musim kemarau tiba. | Jagalah keindahan tubuh agar disukai banyak teman. | Mintalah bantuan kepada teman yang paling kuat.
+2-09 | Yoga yang pandai matematika mengajari temannya. | Dodi yang pandai melukis memamerkan gambarnya. | Rani yang pandai menari menolak tampil di kelas. | Sinta yang pandai berenang berlatih sendirian.
+2-13 | terbentuknya awan melalui kondensasi | naiknya uap air melalui evaporasi | dinginnya udara di tempat yang tinggi | jatuhnya titik air melalui presipitasi
+2-14 | Titik air makin banyak dan berat. | Titik air menguap karena panas matahari. | Titik air meresap ke dalam tanah. | Titik air didorong angin sampai ke laut.
+2-19 | memberi tahu warga sekolah tentang acara literasi | mengajak warga sekolah menyumbangkan buku bekas | mengumumkan nama pemenang lomba membaca puisi | meminta warga sekolah membersihkan aula bersama
+2-26 | daun pohon yang rimbun meneduhi lapangan | siswa memakai payung hijau di lapangan | daun pohon yang hijau gugur ke lapangan | pohon itu tumbuh lebih tinggi dari payung
+2-27 | dahulu rimbun, kini dahannya mulai rapuh | dahulu kecil, kini tumbuh tinggi dan kuat | dahulu kering, kini daunnya lebat kembali | dahulu rapuh, kini akarnya memeluk bumi
+2-28 | Hargailah pohon yang memberi manfaat kepada kita. | Tanamlah pohon baru untuk mengganti pohon yang tua. | Bermainlah di bawah pohon ketika matahari terik. | Tebanglah pohon tua yang dahannya sudah rapuh.
+3-01 | Laras selalu duduk sendirian saat istirahat. | Laras menolak berbagi payung dengan Sinta. | Laras tidak menjawab ketika Sinta menyapanya. | Laras sering membanggakan kota asalnya, Kupang.
+3-02 | Sinta tahu bahwa Laras sebenarnya pemalu. | Laras baru pindah dan merindukan Kupang. | Sinta dan Laras berbagi payung yang sempit. | Laras bercerita karena pipi Sinta memerah.
+3-06 | dari berprasangka buruk menjadi akrab | dari suka menolong menjadi tidak peduli | dari malu berkenalan menjadi suka bercerita | dari akrab menjadi jarang mengajak bicara
+3-07 | Kenalilah orang lain sebelum menilainya. | Bawalah payung setiap kali musim hujan tiba. | Pilihlah teman yang rumahnya searah denganmu. | Balaslah kebaikan teman dengan hadiah yang indah.
+3-09 | Rani mengira tetangganya galak, ternyata ia ramah. | Dodi mengira payungnya hilang, ternyata dipinjam Ayah. | Budi mengira hari akan cerah, ternyata hujan turun deras. | Tia mengira soal ujiannya mudah, ternyata sulit sekali.
+3-13 | menghubungkan dua sudut yang berhadapan | menghubungkan dua sisi yang berhadapan | membagi kertas menjadi dua persegi panjang | mengelilingi keempat sisi kertas persegi
+3-17 | Letak sungai lebih rendah daripada sawah. | Sungai di desa itu kering setiap kemarau. | Air sungai terlalu kotor untuk mengairi sawah. | Letak sungai sangat jauh dari rumah warga.
+3-20 | dari memikul air menjadi tidak perlu memikulnya | dari memakai pompa menjadi kembali memakai ember | dari menggarap sawah menjadi pembuat pompa bambu | dari mengambil air di sungai menjadi menggali sumur
+3-21 | memperbaiki prakarya yang gagal sampai berhasil | membuat prakarya dengan bahan yang paling mahal | mengerjakan prakarya sendiri tanpa berbagi ilmu | mengganti prakarya yang gagal dengan buatan teman
+3-26 | dari gugup menjadi bangga | dari senang menjadi kecewa | dari percaya diri menjadi gugup | dari takut menjadi marah
+4-01 | tugas lebah pekerja berganti sesuai umurnya | lebah muda membersihkan sarang setiap hari | lebah tertua terbang jauh mencari makanan | larva diberi makan setelah sarang dibersihkan
+4-07 | membiarkan sarang lebah yang jauh dari rumah | memindahkan sarang lebah ke dalam kelas | mengambil semua madu sebelum bunga mekar | menebang pohon yang menjadi tempat sarang lebah
+4-08 | berlari kecil lalu tersandung batu | mengejar layang-layang yang putus | terburu-buru karena pasar akan tutup | membawa nampan yang terlalu berat
+4-12 | dari kurang hati-hati menjadi hati-hati | dari suka membantu menjadi enggan membantu | dari takut mengaku menjadi suka berbohong | dari senang bermain menjadi senang berjualan
+4-14 | Akuilah kesalahan dan perbaikilah. | Kerjakan tugas orang tua dengan cepat. | Tutupilah kesalahan agar tidak dimarahi. | Bermainlah setelah semua kue habis terjual.
+4-15 | Danu ingin bersembunyi setelah nampan jatuh | Danu mengayak tepung dan mengaduk adonan kue | Nenek mengusap kepala Danu setelah ia mengaku | Danu membawa nampan lagi pada Sabtu berikutnya
+4-16 | haluskan kertas dengan blender | keringkan kertas di atas kain | tambahkan kelopak bunga kering | siapkan ember dan saringan datar
+4-22 | kerja keras seorang ayah untuk keluarganya | keindahan pantai ketika matahari mulai naik | cara seorang nelayan menebar jala di laut | kecemasan seorang anak menunggu ayahnya pulang
+4-23 | angin laut terasa sangat dingin | angin laut bertiup sangat pelan | angin laut membawa bau garam | angin laut membuat perahu bocor
+4-27 | menghitung stiker dari pengunjung | menjumlahkan nilai dari para guru | menghitung pengunjung setiap kelas | melihat hasil lomba hari pertama
+5-01 | pernah diajari Ayah memperbaiki sepeda | pernah melihat Roni memperbaiki sepeda | membaca petunjuk di dalam tas kecilnya | dibantu teman yang bekerja di bengkel
+5-04 | menunjukkan rasa tidak senang | menahan rasa takut kepada Ayah | menyembunyikan rasa malu sekali | menunjukkan rasa kasihan kepada Ayah
+5-07 | rawat dan hargailah barang yang kamu miliki | belilah barang baru jika barang lama sudah kusam | bawalah peralatan lengkap ketika bersepeda jauh | mintalah hadiah sepeda jika nilaimu sudah bagus
+5-08 | meminjamkan pensil kepada teman yang lupa membawanya | meminjam pensil teman karena pensil sendiri patah | membeli pensil baru yang sama dengan milik teman | menyimpan pensil cadangan agar tidak dipinjam teman
+5-09 | hutan bakau bermanfaat bagi banyak makhluk hidup | hutan bakau menjadi tempat burung membuat sarang | nelayan menangkap ikan kecil di sela akar bakau | kepiting dan ikan bersembunyi di dalam lumpur bakau
+5-10 | lumpur mengandung sedikit udara | lumpur terkikis ombak setiap hari | air payau merusak akar di dalam tanah | kepiting menggali lubang di sekitarnya
+5-21 | kesenangan membaca buku di perpustakaan | keinginan pergi ke bulan dengan pesawat | kesedihan karena perpustakaan sangat sepi | kebiasaan merapikan buku sebelum lonceng pulang
+5-22 | buku yang memberi banyak pengetahuan | ruangan dengan banyak jendela besar | peta yang menunjukkan negara di dunia | karcis untuk pergi ke tempat yang jauh
+5-25 | ibunya tidak sempat menyiapkan bekal | uang jajannya lebih banyak daripada Sari | makanan di kantin lebih murah daripada bekal | ia tidak dapat membuat roti isi sendiri
+6-01 | bahaya yang mengancam penyu | hewan pemangsa tukik di pantai | cara tukik mencapai laut lepas | sampah plastik yang termakan penyu
+6-02 | bernapas dengan paru-paru | mencari cahaya di atas laut | menghindari ikan yang besar | mencari pantai untuk bertelur
+6-07 | Penyu bertelur di pantai. Banyak bahaya mengancamnya sehingga perlu dijaga. | Penyu mempunyai cangkang keras. Kakinya seperti dayung untuk berenang jauh. | Penyu menggali lubang di pantai. Ia meletakkan seratus telur lalu menutupnya. | Penyu hidup di penangkaran. Pengunjung boleh ikut melepas tukik ke laut.
+6-12 | dari pemalu menjadi percaya diri | dari pendiam menjadi suka membantah | dari malas berlatih menjadi rajin sekali | dari percaya diri menjadi mudah gugup
+6-15 | berlatih berenang di kolam dangkal lebih dahulu | langsung berenang di kolam yang paling dalam | meminta teman menggantikan lomba berenangnya | menunggu sampai rasa takut hilang dengan sendirinya
+6-16 | tempelkan tutup botol sebagai kaki | masukkan uang lewat lubang botol | tempelkan mata di tutup botol besar | keringkan botol yang baru dicuci
+6-22 | rasa terima kasih anak atas perjuangan ibunya | keinginan anak membantu ibunya menumbuk kunyit | kesedihan anak karena ibunya pulang siang hari | kebanggaan ibu karena jamunya paling harum
+6-23 | hasil kerja Ibu dipakai membeli buku | buku itu basah oleh keringat Ibu | Ibu mencatat hasil jualannya di buku | Ibu bercerita tentang isi sebuah buku
+6-27 | selokan penuh sampah menjelang musim hujan | jalan utama sudah meluap karena hujan deras | tanaman di taman bermain perlu disiram warga | bank sampah memerlukan banyak daun kering
+7-05 | kasar menjadi menghargai | sabar menjadi mudah marah | tidak peduli menjadi curiga | menyayangi menjadi iri hati
+7-08 | mencari dan bertanya dulu dengan sopan | meminta teman sebangku mengganti pensilmu | memeriksa tas semua teman tanpa meminta izin | melaporkan teman yang terakhir meminjam pensil
+7-09 | abu letusan membuat tanah menjadi subur | zat hara adalah makanan bagi tumbuhan | letusan gunung merusak lahan di sekitarnya | abu letusan jatuh di lahan sekitar gunung
+7-10 | getaran yang sering terjadi | air panas di kolam wisata | abu yang menyatu dengan tanah | udara sejuk di sekitar kawah
+7-15 | Gunung berapi berbahaya, tetapi juga bermanfaat. Penduduk perlu waspada. | Gunung berapi menyuburkan tanah. Petani menanam kubis, wortel, dan kentang. | Gunung berapi menarik wisatawan. Penduduk membuka warung dan penginapan. | Gunung berapi diawasi petugas. Warga berlatih mengungsi setiap tahun.
+7-21 | tanam benih dengan jarak yang cukup | rendam benih selama satu malam | cabut rumput yang tumbuh di sekitarnya | potong batangnya tanpa mencabut akar
+7-22 | mengeluarkan air berlebih | memasukkan benih kangkung | mengalirkan udara ke tunas | memudahkan panen kangkung
+7-27 | kegembiraan karena hujan turun di sawah | kecemasan karena hujan merusak tanaman padi | kelelahan Kakek setelah seharian mencangkul | kerinduan seorang cucu kepada sawah Kakek
+7-30 | tenang dan penuh harapan | sunyi dan menakutkan | ramai dan penuh kesibukan | sedih dan putus asa
+8-01 | pembuatan angklung memerlukan kesabaran | bambu untuk angklung harus dikeringkan | serangga menyukai bambu yang masih basah | perajin membuat berbagai kerajinan bambu
+8-02 | satu angklung menghasilkan satu nada | angklung biasa dimainkan saat upacara | penonton sering diajak bermain bersama | satu angklung dipegang oleh dua pemain
+8-07 | Angklung adalah alat musik bambu yang diakui dunia dan perlu dilestarikan. | Angklung adalah alat musik yang dahulu hanya dimainkan saat upacara panen. | Angklung dibuat dari bambu tua yang dikeringkan selama berbulan-bulan. | Angklung berbunyi ketika tabung bambu pada bingkainya digoyangkan pemain.
+8-08 | jasa guru yang selalu dikenang murid | kebiasaan guru menulis dengan kapur putih | keinginan murid terbang jauh dengan pesawat | rasa malu murid ketika menjawab pertanyaan
+8-09 | membuat murid menjadi mengerti | membuat ruang kelas lebih terang | mengajak murid belajar malam hari | menulis huruf dengan kapur putih
+8-11 | hormat dan berterima kasih | malu dan ingin menghindar | bangga dan merasa paling pandai | rindu dan menyesal berpisah
+8-15 | merasa iba dan ingin menolong | merasa takut dan ingin pergi | merasa kesal karena menunggu | merasa bangga kepada Fajar
+8-16 | dari takut manusia menjadi jinak | dari jinak menjadi suka mencakar | dari lincah bermain menjadi pendiam | dari suka makan menjadi sulit makan
+8-18 | Tolonglah makhluk hidup yang membutuhkan. | Jauhilah hewan liar yang mungkin mencakar. | Peliharalah kucing agar rumah menjadi ramai. | Selesaikan permainan sebelum menolong hewan.
+8-19 | mengembalikan anak burung ke sarangnya | memotret anak burung untuk tugas sekolah | memelihara anak burung di dalam sangkar | memberi tahu teman letak sarang burung
+8-24 | sisa bahan yang sudah diambil sarinya | bagian bahan yang belum selesai direbus | gula yang mengendap di dasar gelas | air rebusan yang tertinggal di panci
+9-01 | semut berkomunikasi dengan bau | semut berjalan berbaris rapi | semut mencari makanan bersama | semut kehilangan jejak karena air
+9-03 | kelompok semut | lorong di dalam sarang | barisan semut pekerja | tempat menyimpan makanan
+9-07 | Semut hidup berkelompok dan berbagi tugas. Semut juga berguna bagi alam. | Semut mencari makanan dengan jejak bau. Jejak itu hilang jika terkena air. | Semut mempunyai tubuh yang kuat. Makanan besar dibawa beramai-ramai. | Semut sering masuk ke dapur. Makanan harus disimpan di wadah tertutup.
+9-09 | bertanggung jawab | ingin segera dipuji | gemar bekerja di toko | takut kepada Pak Wira
+9-11 | merasa malu dan bersalah | merasa marah kepada Kakek | merasa lelah setelah bekerja | merasa bangga kepada Nenek
+9-12 | menganggapnya tidak berguna menjadi menghargainya | menyukai bunyinya menjadi terganggu oleh bunyinya | ingin memperbaikinya menjadi ingin segera menjualnya | menganggapnya mahal menjadi menganggapnya murah
+9-16 | letakkan piring di tempat terbuka | geser piring mengikuti matahari | catat hasil pengamatan di buku | tandai letak piring keesokan hari
+9-22 | kesetiaan lampu jalan menerangi orang lain | ketakutan anak ketika melewati jalan gelap | kerusakan lampu jalan karena hujan dan angin | kesepian penjaga malam di sebuah tikungan
+9-25 | kagum dan berterima kasih | takut dan ingin segera pulang | kasihan dan ingin menolong | sedih dan merasa kesepian
+9-27 | setelah sarapan dan sebelum tidur | saat mandi pagi dan mandi sore | setelah makan siang dan makan malam | sebelum sarapan dan sesudah bermain
+10-01 | batu candi disusun saling mengunci | batu candi direkatkan dengan semen | batu candi dipotong oleh pekerja | batu candi berasal dari gunung
+10-02 | injakan kaki membuat batu aus | pengunjung sering mencoret relief | bagian atas candi sudah miring | puncak candi masih tertimbun tanah
+10-07 | Borobudur adalah candi besar yang penuh relief dan perlu dirawat bersama. | Borobudur adalah candi yang pernah tertimbun tanah dan ditemukan kembali. | Borobudur mempunyai stupa besar di puncak dengan pemandangan yang indah. | Borobudur mempunyai relief yang menceritakan kapal, petani, dan pemusik.
+10-08 | Yoga di depan dan Sidik di belakang | Yoga di belakang dan Sidik di depan | Yoga dan Sidik sama-sama menyerang | Yoga dan Sidik bergantian mengejar bola
+10-11 | saling melengkapi kekurangan | bergantian beristirahat di lapangan | saling bersaing mencetak angka | bergantian memakai raket yang sama
+10-12 | dari meremehkan menjadi menghargai Sidik | dari mengagumi menjadi iri kepada Sidik | dari akrab menjadi menjauhi Sidik | dari takut menjadi berani melawan Sidik
+10-14 | Jangan menilai orang dari barangnya. | Jangan meminjamkan barang kepada teman. | Pilihlah pasangan yang raketnya bagus. | Bawalah raket cadangan saat bertanding.
+10-22 | persahabatan jarak jauh melalui surat | perjalanan dua sahabat menaiki kapal | pertemuan dua sahabat di ujung dermaga | keindahan laut dan kabut di pegunungan
+10-23 | surat itu berisi cerita tentang laut | surat itu dikirim lewat jalan laut | amplop itu bergambar laut yang biru | kertas surat itu basah terkena air laut
+10-25 | berharap dapat segera bertemu | cemas karena kapalnya terlambat | sedih karena suratnya tidak dibalas | ragu karena belum mengenal tulisannya

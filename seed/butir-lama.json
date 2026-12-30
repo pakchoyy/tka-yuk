@@ -57,18 +57,18 @@
    "nomor": 3,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Hasil dari 2 1/4 − 3/4 adalah ….",
+   "pertanyaan": "Bu Sari mempunyai 2 1/4 liter santan. Ia memakai 3/4 liter untuk sayur dan 1/2 liter untuk kolak. Sore harinya, Bu Sari membeli lagi 1 1/4 liter santan. Untuk membuat rendang, ia memerlukan 3 liter santan.\nBerapa liter santan yang masih kurang?",
    "pilihan": [
-    "1 1/4",
-    "1 1/2",
-    "1 3/4",
-    "2"
+    "1 liter",
+    "3/4 liter",
+    "2 liter",
+    "2 1/4 liter"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Ubah ke pecahan biasa: 2 1/4 = 9/4. Lalu 9/4 − 3/4 = 6/4 = 1 2/4 = 1 1/2.\n**Trik:** penyebut sudah sama, cukup kurangkan pembilangnya.",
+   "pembahasan": "Sisa setelah memasak: 2 1/4 − 3/4 − 1/2 = 1 liter. Setelah membeli: 1 + 1 1/4 = 2 1/4 liter. Kekurangannya 3 − 2 1/4 = 3/4 liter.\n**Trik:** catat isi santan setiap kali berubah.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -81,18 +81,18 @@
    "nomor": 4,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Hasil dari 2/3 × 18 adalah ….",
+   "pertanyaan": "Perpustakaan menerima 90 buku baru. Sebanyak 2/3 dari buku itu adalah buku cerita. Dari semua buku cerita, 1/4 bagian adalah cerita rakyat. Buku cerita yang lain adalah cerita anak.\nBerapa banyak buku cerita anak?",
    "pilihan": [
-    "6",
-    "9",
-    "10",
-    "12"
+    "15 buku",
+    "30 buku",
+    "60 buku",
+    "45 buku"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "2/3 × 18 = (18 : 3) × 2 = 6 × 2 = 12.\n**Trik:** bagi dulu dengan penyebut, baru kalikan pembilang. Angkanya jadi kecil dan mudah.",
+   "pembahasan": "Buku cerita 2/3 × 90 = 60. Cerita rakyat 1/4 × 60 = 15. Cerita anak 60 − 15 = 45 buku.\n**Trik:** 1/4 bagian dihitung dari buku cerita, bukan dari 90 buku.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -105,18 +105,18 @@
    "nomor": 5,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Setiap botol berisi 3/4 liter jus jeruk. Banyak jus untuk mengisi 12 botol adalah … liter.",
+   "pertanyaan": "Panitia lomba menyiapkan jus jeruk untuk 48 peserta. Setiap peserta mendapat 1/4 liter jus. Jus dijual dalam botol besar berisi 1 1/2 liter. Harga satu botol Rp18.000.\nBerapa uang yang diperlukan untuk membeli jus?",
    "pilihan": [
-    "8",
-    "9",
-    "10",
-    "16"
+    "Rp108.000",
+    "Rp144.000",
+    "Rp216.000",
+    "Rp864.000"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Modelkan ceritanya: 3/4 × 12 = (12 : 4) × 3 = 9 liter.\n**Trik:** kata \"setiap … untuk … botol\" berarti perkalian.",
+   "pembahasan": "Jus yang diperlukan 48 × 1/4 = 12 liter. Banyak botol 12 : 1 1/2 = 8. Uangnya 8 × Rp18.000 = Rp144.000.\n**Trik:** cari liternya dulu, lalu botolnya, baru harganya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -129,18 +129,18 @@
    "nomor": 6,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Ibu membeli 3/4 kg keju di toko. Keju itu dibagi sama rata kepada 3 anaknya. Setiap anak mendapat … kg keju.",
+   "pertanyaan": "Ibu membeli 2 1/4 kg keju. Sebanyak 3/4 kg dipakai untuk membuat kue. Sisanya dibagi sama rata ke dalam 6 wadah. Ibu memberikan 2 wadah kepada Nenek.\nBerapa berat keju yang diterima Nenek?",
    "pilihan": [
-    "9/4",
-    "1/12",
-    "1/3",
-    "1/4"
+    "1/4 kg",
+    "3/4 kg",
+    "1 1/2 kg",
+    "1/2 kg"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "3/4 : 3 = 3/4 × 1/3 = 3/12 = 1/4 kg.\n9/4 salah karena dikalikan 3, bukan dibagi. 1/12 salah karena hanya penyebut yang dikali 3 tanpa memperhatikan pembilang 3.\n**Trik:** \"dibagi sama rata\" → bagi; cek apakah hasilnya masuk akal: tiga kali 1/4 = 3/4.",
+   "pembahasan": "Sisa keju 2 1/4 − 3/4 = 1 1/2 kg. Isi satu wadah 1 1/2 : 6 = 1/4 kg. Dua wadah berisi 2 × 1/4 = 1/2 kg.\n**Trik:** 2 dari 6 wadah sama dengan 1/3 dari sisa keju.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -153,18 +153,18 @@
    "nomor": 7,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Di toko buku, sebuah buku cerita berharga Rp24.000 dan mendapat diskon 25%. Uang yang harus dibayar untuk buku itu adalah ….",
+   "pertanyaan": "Toko Cerdas memberi diskon 25% untuk semua buku. Harga komik sebelum diskon Rp24.000. Harga kamus sebelum diskon 2 1/2 kali harga komik. Rafi membeli satu komik dan satu kamus. Ia membayar dengan selembar uang Rp100.000.\nBerapa uang kembalian Rafi?",
    "pilihan": [
-    "Rp18.000",
-    "Rp6.000",
-    "Rp19.000",
-    "Rp20.000"
+    "Rp37.000",
+    "Rp16.000",
+    "Rp63.000",
+    "Rp79.000"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Diskon = 25% × 24.000 = 24.000 : 4 = Rp6.000. Harga bayar = 24.000 − 6.000 = Rp18.000.\nRp6.000 adalah besar diskonnya, bukan harga yang dibayar.\n**Trik:** 25% = 1/4; atau langsung hitung 75% × 24.000 = 18.000.",
+   "pembahasan": "Harga kamus 2 1/2 × Rp24.000 = Rp60.000. Jumlahnya Rp84.000. Diskon 25% dari Rp84.000 = Rp21.000, jadi Rafi membayar Rp63.000. Kembaliannya Rp100.000 − Rp63.000 = Rp37.000.\n**Trik:** diskon sama untuk semua barang, jadi jumlahkan dulu harganya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -235,18 +235,18 @@
    "nomor": 10,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Bus A berangkat dari terminal setiap 15 menit, bus B setiap 20 menit. Keduanya berangkat bersamaan pukul 06.00. Keduanya akan berangkat bersamaan lagi pukul ….",
+   "pertanyaan": "Bus A berangkat dari terminal setiap 15 menit. Bus B berangkat setiap 20 menit. Keduanya berangkat bersamaan pukul 06.00. Dewi akan naik bus A dan adiknya naik bus B. Mereka ingin berangkat pada waktu yang sama. Dewi tiba di terminal pukul 07.05. Adiknya tiba 10 menit kemudian.\nPaling cepat mereka dapat berangkat bersamaan pukul ….",
    "pilihan": [
-    "06.35",
-    "06.45",
-    "07.00",
-    "07.20"
+    "07.15",
+    "07.20",
+    "08.00",
+    "07.30"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "\"Bersamaan lagi\" = KPK. KPK(15, 20) = 60 menit. 06.00 + 60 menit = 07.00.\n06.35 salah karena 15 + 20 dijumlah; itu bukan kelipatan persekutuan.\n**Trik:** \"bersamaan lagi\" → KPK; \"dibagi sama banyak\" → FPB.",
+   "pembahasan": "KPK dari 15 dan 20 adalah 60, jadi kedua bus berangkat bersama setiap 60 menit: 06.00, 07.00, 08.00. Adik tiba pukul 07.15, sehingga waktu bersama yang paling cepat pukul 08.00.\n**Trik:** daftar dulu waktu berangkat bersama, lalu pilih yang sesudah keduanya tiba.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -421,18 +421,18 @@
    "nomor": 17,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Sebuah film dimulai pukul 13.45 dan berlangsung 1 jam 50 menit. Film selesai pukul ….",
+   "pertanyaan": "Nina masuk bioskop pukul 13.45. Iklan diputar selama 10 menit. Setelah itu, film diputar selama 1 jam 50 menit. Begitu film selesai, Nina makan selama 35 menit. Perjalanan pulangnya 25 menit.\nPukul berapa Nina tiba di rumah?",
    "pilihan": [
-    "14.35",
-    "15.25",
-    "15.35",
-    "15.45"
+    "15.45",
+    "16.20",
+    "16.45",
+    "16.35"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "13.45 + 1 jam = 14.45. Lalu 14.45 + 50 menit = 15.35 (ingat: 60 menit = 1 jam).\n**Trik:** tambahkan jamnya dulu, baru menitnya.",
+   "pembahasan": "13.45 + 10 menit = 13.55. Ditambah 1 jam 50 menit = 15.45. Ditambah 35 menit = 16.20. Ditambah 25 menit = 16.45.\n**Trik:** jumlahkan semua lama waktunya: 180 menit = 3 jam.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -469,18 +469,18 @@
    "nomor": 19,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Paman naik sepeda motor selama 2 jam 30 menit dan menempuh jarak 100 km. Kecepatan rata-rata Paman adalah … km/jam.",
+   "pertanyaan": "Paman naik sepeda motor ke rumah Nenek yang jaraknya 100 km. Ia berangkat pukul 07.15. Di perjalanan, Paman berhenti 30 menit untuk sarapan. Ia tiba pukul 10.15.\nBerapa kecepatan rata-rata Paman selama motornya berjalan?",
    "pilihan": [
-    "25",
-    "40",
-    "50",
-    "250"
+    "25 km/jam",
+    "40 km/jam",
+    "30 km/jam",
+    "50 km/jam"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Kecepatan = jarak : waktu. 2 jam 30 menit = 2,5 jam. 100 : 2,5 = 40 km/jam.\n50 salah karena 30 menit dianggap tidak ada (100 : 2).\n**Trik:** ubah menit ke jam dulu (30 menit = 0,5 jam).",
+   "pembahasan": "Dari 07.15 sampai 10.15 = 3 jam. Dikurangi berhenti 30 menit, motor berjalan 2 1/2 jam. Kecepatannya 100 : 2 1/2 = 40 km/jam.\n**Trik:** waktu berhenti tidak ikut dihitung.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -817,18 +817,18 @@
    "nomor": 2,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Di pasar, Pak Darto membawa 24 ikat bayam dan sudah terjual 18 ikat. Pecahan paling sederhana yang menyatakan bagian bayam yang terjual adalah ….",
+   "pertanyaan": "Pak Darto membawa 48 ikat bayam dan 32 ikat kangkung ke pasar. Sampai siang, bayam terjual 30 ikat dan kangkung terjual 18 ikat. Sisa sayurnya dibagikan kepada tetangga.\nPecahan paling sederhana yang menyatakan bagian sayur yang **terjual** adalah ….",
    "pilihan": [
-    "2/3",
-    "3/4",
-    "4/6",
-    "6/9"
+    "2/5",
+    "3/5",
+    "5/8",
+    "9/16"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Bagian terjual = 18/24. FPB(18, 24) = 6, jadi 18/24 = (18 : 6)/(24 : 6) = 3/4.\n2/3, 4/6, dan 6/9 semuanya bernilai sama (≈ 0,67), bukan 0,75.\n**Trik:** sederhanakan dengan membagi pembilang dan penyebut dengan FPB-nya.",
+   "pembahasan": "Sayur seluruhnya 48 + 32 = 80 ikat. Yang terjual 30 + 18 = 48 ikat. Bagiannya 48/80 = 3/5.\n**Trik:** 5/8 hanya bagian bayam dan 9/16 hanya bagian kangkung. Gabungkan dulu.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -841,18 +841,18 @@
    "nomor": 3,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Ibu membeli 3 1/2 kg bawang merah di pasar. Sebanyak 1 3/4 kg dipakai untuk membuat bumbu. Sisa bawang merah Ibu adalah … kg.",
+   "pertanyaan": "Ibu membeli 3 1/2 kg bawang merah. Pada hari Senin, Ibu memakai 1 1/4 kg. Pada hari Selasa, Ibu memakai 3/4 kg **lebih sedikit** daripada hari Senin.\nBerapa sisa bawang merah Ibu?",
    "pilihan": [
-    "1 1/4",
-    "1 1/2",
-    "1 3/4",
-    "2 1/4"
+    "1/4 kg",
+    "1 1/2 kg",
+    "1 3/4 kg",
+    "2 1/4 kg"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "3 1/2 = 14/4 dan 1 3/4 = 7/4. Sisa = 14/4 − 7/4 = 7/4 = 1 3/4 kg.\nJawaban 2 1/4 muncul jika 3 − 1 dan 3/4 − 1/2 dihitung terpisah dengan urutan terbalik.\n**Trik:** ubah bilangan campuran ke pecahan biasa berpenyebut sama, baru kurangkan.",
+   "pembahasan": "Hari Selasa dipakai 1 1/4 − 3/4 = 1/2 kg. Sisanya 3 1/2 − 1 1/4 − 1/2 = 1 3/4 kg.\n**Trik:** \"3/4 kg lebih sedikit\" bukan berarti dipakai 3/4 kg.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -865,18 +865,18 @@
    "nomor": 4,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Di koperasi sekolah, harga sebuah pensil Rp2.500 dan sebuah buku tulis Rp4.000. Siti membeli 3 pensil dan 2 buku tulis, lalu membayar dengan uang Rp20.000. Uang kembalian Siti adalah ….",
+   "pertanyaan": "Di koperasi, harga pensil Rp2.500, buku tulis Rp4.000, dan penghapus Rp1.500. Siti membawa 3 lembar uang sepuluh ribuan. Ia membeli 3 pensil dan 2 buku tulis. Sisa uangnya dipakai membeli penghapus sebanyak mungkin.\nBerapa penghapus yang dapat dibeli Siti?",
    "pilihan": [
-    "Rp3.500",
-    "Rp4.000",
-    "Rp5.500",
-    "Rp4.500"
+    "8",
+    "10",
+    "20",
+    "9"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "3 pensil = 3 × Rp2.500 = Rp7.500. 2 buku = 2 × Rp4.000 = Rp8.000. Total = Rp15.500.\nKembalian = Rp20.000 − Rp15.500 = Rp4.500.\n**Trik:** hitung total belanja dulu, baru kurangkan dari uang yang dibayarkan.",
+   "pembahasan": "Belanja pertama 3 × Rp2.500 + 2 × Rp4.000 = Rp15.500. Sisa uang Rp30.000 − Rp15.500 = Rp14.500. Rp14.500 : Rp1.500 = 9 sisa Rp1.000, jadi 9 penghapus.\n**Trik:** uang yang tersisa tidak cukup untuk penghapus ke-10.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -889,18 +889,18 @@
    "nomor": 5,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Dimas berlatih renang setiap 4 hari sekali, sedangkan Eko setiap 6 hari sekali. Pada tanggal 1 Juli mereka berlatih bersama. Mereka akan berlatih bersama lagi pada tanggal ….",
+   "pertanyaan": "Dimas berlatih renang setiap 4 hari sekali. Eko berlatih setiap 6 hari sekali. Fajar berlatih setiap 9 hari sekali. Hari ini ketiganya berlatih bersama.\nSebelum ketiganya berlatih bersama lagi, berapa kali Dimas dan Eko berlatih bersama **tanpa** Fajar?",
    "pilihan": [
-    "7 Juli",
-    "10 Juli",
-    "13 Juli",
-    "25 Juli"
+    "1 kali",
+    "3 kali",
+    "2 kali",
+    "6 kali"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "\"Bersama lagi\" = KPK. Kelipatan 4: 4, 8, 12, …; kelipatan 6: 6, 12, …. KPK(4, 6) = 12.\n1 Juli + 12 hari = 13 Juli. Jawaban 25 Juli memakai 4 × 6 = 24 (kelipatan persekutuan, tetapi bukan yang terkecil).\n**Trik:** \"bersamaan lagi\" → KPK; jangan langsung mengalikan kedua bilangan.",
+   "pembahasan": "KPK dari 4, 6, dan 9 adalah 36. KPK dari 4 dan 6 adalah 12. Dimas dan Eko bertemu pada hari ke-12, ke-24, dan ke-36. Pada hari ke-36 Fajar ikut, jadi tanpa Fajar 2 kali.\n**Trik:** cari KPK tiga orang dulu, lalu KPK dua orang.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1001,18 +1001,18 @@
    "nomor": 9,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Setiap pohon jeruk di kebun diberi pupuk 2/5 kg. Banyak pupuk yang diperlukan untuk 15 pohon adalah … kg.",
+   "pertanyaan": "Pak Rudi mempunyai 15 pohon jeruk dan 10 pohon mangga. Setiap pohon jeruk diberi 2/5 kg pupuk. Setiap pohon mangga diberi 3/4 kg pupuk. Pupuk dijual dalam karung berisi 5 kg.\nPaling sedikit berapa karung pupuk yang harus dibeli?",
    "pilihan": [
-    "5",
-    "6",
-    "7 1/2",
-    "9"
+    "2 karung",
+    "3 karung",
+    "4 karung",
+    "14 karung"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "2/5 × 15 = (15 : 5) × 2 = 3 × 2 = 6 kg.\n**Trik:** bagi dulu dengan penyebut, baru kalikan pembilang.",
+   "pembahasan": "Pupuk jeruk 15 × 2/5 = 6 kg. Pupuk mangga 10 × 3/4 = 7 1/2 kg. Jumlahnya 13 1/2 kg. Dua karung hanya 10 kg, jadi perlu 3 karung.\n**Trik:** jika tidak pas, jumlah karung dibulatkan ke atas.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1055,18 +1055,18 @@
    "nomor": 11,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Hasil dari 1.250 + 375 × 4 − 600 adalah ….",
+   "pertanyaan": "Pabrik roti membuat 1.250 roti pada pagi hari. Pada siang hari, 4 mesin masing-masing membuat 375 roti. Sebanyak 110 roti rusak dan tidak dijual. Roti yang baik dimasukkan ke dalam kotak berisi 24 roti.\nBerapa kotak yang terisi?",
    "pilihan": [
-    "2.150",
-    "1.900",
-    "5.900",
-    "6.500"
+    "110 kotak",
+    "63 kotak",
+    "106 kotak",
+    "114 kotak"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Kerjakan perkalian dulu: 375 × 4 = 1.500. Lalu dari kiri: 1.250 + 1.500 = 2.750; 2.750 − 600 = 2.150.\nJawaban 5.900 muncul jika 1.250 + 375 dijumlahkan dulu, lalu dikali 4.\n**Trik:** kali dan bagi lebih dulu daripada tambah dan kurang.",
+   "pembahasan": "Roti siang 4 × 375 = 1.500. Seluruhnya 1.250 + 1.500 = 2.750. Roti yang baik 2.750 − 110 = 2.640. Banyak kotak 2.640 : 24 = 110.\n**Trik:** kurangi roti rusak dulu, baru dibagi.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1290,18 +1290,18 @@
    "nomor": 20,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pada latihan olahraga, Andi berlari sejauh 3 km dalam waktu 20 menit. Kecepatan rata-rata Andi adalah … km/jam.",
+   "pertanyaan": "Andi berlari 3 km dalam waktu 20 menit. Beni berlari 5 km dalam waktu 30 menit. Keduanya berlari dengan kecepatan tetap. Mereka mulai bersama dari tempat yang sama dan berlari ke arah yang sama selama 1 jam.\nBerapa jarak antara Andi dan Beni setelah 1 jam?",
    "pilihan": [
-    "6",
-    "12",
-    "15",
-    "9"
+    "2 km",
+    "4 km",
+    "10 km",
+    "1 km"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "20 menit = 1/3 jam. Kecepatan = 3 : 1/3 = 9 km/jam.\nCara lain: 60 menit adalah 3 kali 20 menit, jadi dalam 1 jam Andi menempuh 3 × 3 = 9 km.\n**Trik:** cari berapa kali waktu tersebut muat dalam 60 menit.",
+   "pembahasan": "Dalam 60 menit, Andi berlari 3 × 3 km = 9 km. Beni berlari 2 × 5 km = 10 km. Jarak keduanya 10 − 9 = 1 km.\n**Trik:** samakan waktunya menjadi 1 jam.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1314,18 +1314,18 @@
    "nomor": 21,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Koperasi sekolah membeli 2,5 kg tepung, 750 g gula, dan 15 ons garam. Berat seluruh belanjaan adalah … gram.",
+   "pertanyaan": "Koperasi sekolah membeli 2,5 kg tepung, 750 g gula, dan 15 ons garam. Semua barang dimasukkan ke dalam kardus yang beratnya 250 g. Kardus itu hanya kuat menahan berat sampai 6 kg, termasuk berat kardusnya.\nBerapa gram barang yang masih dapat ditambahkan?",
    "pilihan": [
-    "4.750",
-    "3.400",
-    "3.265",
-    "4.250"
+    "1.000 g",
+    "500 g",
+    "1.250 g",
+    "2.350 g"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "2,5 kg = 2.500 g. 15 ons = 15 × 100 g = 1.500 g.\nJumlah = 2.500 + 750 + 1.500 = 4.750 g.\nJawaban 3.265 muncul jika 15 ons dianggap 15 g (2.500 + 750 + 15).\n**Trik:** samakan satuannya dulu (1 kg = 1.000 g, 1 ons = 100 g).",
+   "pembahasan": "Dalam gram: 2.500 + 750 + 1.500 + 250 = 5.000 g. Batasnya 6.000 g. Masih dapat ditambah 1.000 g.\n**Trik:** 1 ons = 100 g, dan berat kardus ikut dihitung.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1580,18 +1580,18 @@
    "nomor": 1,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Empat anak mengukur tinggi tanaman cabai dalam meter: 0,35; 2/5; 38%; 3/8.\nUrutan dari yang **terkecil** adalah ….",
+   "pertanyaan": "Empat anak menabung untuk membeli buku yang harganya sama. Tabungan Adi sudah 2/5 dari harga buku. Tabungan Bayu 38% dari harga buku. Tabungan Citra 0,35 dari harga buku. Tabungan Dewi masih **kurang** 9/16 dari harga buku.\nSiapa yang tabungannya paling banyak?",
    "pilihan": [
-    "0,35; 3/8; 38%; 2/5",
-    "0,35; 38%; 3/8; 2/5",
-    "3/8; 0,35; 2/5; 38%",
-    "2/5; 38%; 3/8; 0,35"
+    "Dewi",
+    "Adi",
+    "Bayu",
+    "Citra"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Ubah semua ke desimal: 0,35; 2/5 = 0,4; 38% = 0,38; 3/8 = 0,375.\nUrut: 0,35 < 0,375 < 0,38 < 0,4, yaitu 0,35; 3/8; 38%; 2/5.\nJebakan: 3/8 = 0,375 sedikit lebih kecil dari 0,38.\n**Trik:** tulis semua dengan tiga angka di belakang koma (0,350; 0,375; 0,380; 0,400) agar mudah dibandingkan.",
+   "pembahasan": "Tabungan Dewi 1 − 9/16 = 7/16 = 0,4375. Adi 2/5 = 0,4. Bayu 38% = 0,38. Citra 0,35. Jadi, tabungan Dewi paling banyak.\n**Trik:** \"masih kurang 9/16\" berarti yang sudah terkumpul 7/16.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1628,18 +1628,18 @@
    "nomor": 3,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Satu adonan roti memerlukan 2/3 cangkir gula. Ibu membuat 9 adonan untuk bazar. Gula yang diperlukan adalah … cangkir.",
+   "pertanyaan": "Satu adonan roti memerlukan 2/3 cangkir gula dan 2 1/2 cangkir tepung. Ibu akan membuat 9 adonan untuk bazar. Di dapur sudah ada 4 cangkir gula dan 20 cangkir tepung.\nBahan yang masih harus dibeli Ibu adalah ….",
    "pilihan": [
-    "3",
-    "5",
-    "6",
-    "27"
+    "2 cangkir gula dan 1 1/2 cangkir tepung",
+    "4 cangkir gula dan 2 1/2 cangkir tepung",
+    "2 cangkir gula dan 2 1/2 cangkir tepung",
+    "6 cangkir gula dan 22 1/2 cangkir tepung"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "2/3 × 9 = (9 : 3) × 2 = 3 × 2 = 6 cangkir.\nJawaban 3 hanya 9 : 3 (belum dikali 2); 27 = 9 × 3 (terbalik).\n**Trik:** bagi dulu dengan penyebut, baru kalikan pembilang.",
+   "pembahasan": "Gula 9 × 2/3 = 6 cangkir, kurang 6 − 4 = 2 cangkir. Tepung 9 × 2 1/2 = 22 1/2 cangkir, kurang 22 1/2 − 20 = 2 1/2 cangkir.\n**Trik:** hitung kebutuhannya dulu, lalu kurangi dengan yang sudah ada.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1652,18 +1652,18 @@
    "nomor": 4,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Di dapur ada 2 1/2 kg beras. Ibu memasak 3/4 kg, lalu membeli lagi 1 1/4 kg. Beras di dapur sekarang … kg.",
+   "pertanyaan": "Di dapur ada 2 1/2 kg beras. Pada hari Senin dan Selasa, Ibu memasak masing-masing 3/4 kg. Pada hari Rabu, Ibu membeli 1 1/4 kg beras, lalu memasak 1/2 kg.\nBerapa beras di dapur sekarang?",
    "pilihan": [
-    "2 1/2",
-    "2 3/4",
-    "3 1/4",
-    "3"
+    "1 1/4 kg",
+    "2 1/4 kg",
+    "2 1/2 kg",
+    "1 3/4 kg"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Ubah ke perempat: 2 1/2 = 10/4, 1 1/4 = 5/4.\n10/4 − 3/4 + 5/4 = 12/4 = 3 kg.\n**Trik:** samakan semua penyebut sejak awal, lalu kerjakan dari kiri ke kanan.",
+   "pembahasan": "Dua hari dimasak 2 × 3/4 = 1 1/2 kg, sisa 1 kg. Setelah membeli: 1 + 1 1/4 = 2 1/4 kg. Setelah dimasak 1/2 kg, sisa 1 3/4 kg.\n**Trik:** \"masing-masing\" berarti 3/4 kg dipakai dua kali.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1676,18 +1676,18 @@
    "nomor": 5,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pada pembukaan festival, drum dipukul setiap 8 detik, gong setiap 12 detik, dan lonceng setiap 18 detik. Ketiganya berbunyi bersamaan pukul 19.00.00. Ketiganya akan berbunyi bersamaan lagi pukul ….",
+   "pertanyaan": "Pada pembukaan festival, drum dipukul setiap 8 detik. Gong dipukul setiap 12 detik. Lonceng berbunyi setiap 18 detik. Ketiganya berbunyi bersamaan pukul 19.00.00. Pertunjukan bunyi itu berlangsung selama 5 menit.\nSetelah pukul 19.00.00, berapa kali lagi ketiganya berbunyi bersamaan?",
    "pilihan": [
-    "19.00.36",
-    "19.01.12",
-    "19.02.24",
-    "19.03.36"
+    "3 kali",
+    "4 kali",
+    "5 kali",
+    "6 kali"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "\"Bersamaan lagi\" = KPK. 8 = 2³, 12 = 2² × 3, 18 = 2 × 3². KPK = 2³ × 3² = 72 detik = 1 menit 12 detik.\n19.00.00 + 1 menit 12 detik = 19.01.12.\n19.00.36 adalah KPK(12, 18) saja, drum belum ikut.\n**Trik:** KPK = faktor prima dengan pangkat tertinggi; jangan lupa 60 detik = 1 menit.",
+   "pembahasan": "KPK dari 8, 12, dan 18 adalah 72. Ketiganya berbunyi bersama setiap 72 detik. Lima menit = 300 detik. 300 : 72 = 4 sisa 12, jadi 4 kali lagi.\n**Trik:** ubah menit menjadi detik sebelum membagi.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1700,23 +1700,23 @@
    "nomor": 6,
    "tipe": "PGK_MCMA",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Penjaga kebun binatang akan menata 36 bangku menjadi beberapa baris. Setiap baris berisi bangku sama banyak dan tidak ada sisa.\nPilih **semua** banyak baris yang mungkin!",
+   "pertanyaan": "Penjaga kebun binatang akan menata 36 bangku lama dan 24 bangku baru menjadi beberapa baris. Setiap baris berisi bangku lama sama banyak dan bangku baru sama banyak. Tidak ada bangku yang tersisa.\nPilih **semua** banyak baris yang mungkin!",
    "pilihan": [
     "4 baris",
     "8 baris",
     "9 baris",
     "12 baris",
-    "10 baris"
+    "6 baris"
    ],
    "label": null,
    "kunci": [
     0,
-    2,
-    3
+    3,
+    4
    ],
-   "pembahasan": "Banyak baris harus faktor dari 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. Jadi 4, 9, dan 12 mungkin. 36 : 8 dan 36 : 10 masih bersisa.\n**Trik:** faktor selalu berpasangan, misalnya 4 × 9 = 36.",
+   "pembahasan": "Banyak baris harus faktor dari 36 **dan** faktor dari 24. Faktor persekutuannya 1, 2, 3, 4, 6, dan 12. Jadi 4, 6, dan 12 baris mungkin. 36 tidak habis dibagi 8, dan 24 tidak habis dibagi 9.\n**Trik:** periksa kedua jenis bangku, jangan hanya satu.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1790,12 +1790,11 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Saat membantu di dapur, Lala menulis beberapa hasil hitungan.\nTentukan Benar atau Salah setiap hasil hitungan Lala!",
+   "pertanyaan": "Lala membuat 3 loyang puding. Setiap loyang dipotong menjadi 8 bagian yang sama besar. Adik makan 6 potong, Ayah makan 1/4 loyang, dan Kakak makan 1/2 loyang. Sisa puding dibagikan sama banyak kepada 3 tetangga.\nTentukan Benar atau Salah setiap pernyataan!",
    "pilihan": [
-    "5/6 − 1/3 = 1/2",
-    "3/4 × 12 = 9",
-    "2/5 : 2 = 4/5",
-    "1/2 + 1/3 = 2/5"
+    "Adik makan 3/4 loyang puding.",
+    "Sisa puding sebelum dibagikan 1 1/2 loyang.",
+    "Setiap tetangga menerima 1/4 loyang puding."
    ],
    "label": [
     "Benar",
@@ -1804,10 +1803,9 @@
    "kunci": [
     0,
     0,
-    1,
     1
    ],
-   "pembahasan": "5/6 − 2/6 = 3/6 = 1/2 (benar).\n3/4 × 12 = 3 × 3 = 9 (benar).\n2/5 : 2 = 1/5; membagi dengan 2 membuat hasilnya lebih kecil, bukan lebih besar (salah).\n1/2 + 1/3 = 3/6 + 2/6 = 5/6; pembilang dan penyebut tidak boleh dijumlah langsung (salah).\n**Trik:** periksa masuk akalnya: dibagi 2 pasti lebih kecil; 1/2 + 1/3 pasti lebih dari 1/2.",
+   "pembahasan": "6 potong dari 8 potong = 6/8 = 3/4 loyang (benar). Yang dimakan 3/4 + 1/4 + 1/2 = 1 1/2 loyang, jadi sisanya 3 − 1 1/2 = 1 1/2 loyang (benar). Setiap tetangga menerima 1 1/2 : 3 = 1/2 loyang, bukan 1/4 (salah).\n**Trik:** 1/2 loyang sama dengan 4 potong.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2056,18 +2054,18 @@
    "nomor": 19,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Berat seekor gajah 3,2 ton dan berat seekor badak 18 kuintal. Selisih berat keduanya adalah … kg.",
+   "pertanyaan": "Sebuah truk dapat mengangkut muatan paling berat 8 ton. Truk itu sudah memuat seekor gajah yang beratnya 3,2 ton dan seekor badak yang beratnya 18 kuintal. Petugas ingin menambahkan karung pakan. Berat setiap karung 50 kg.\nPaling banyak berapa karung yang dapat ditambahkan?",
    "pilihan": [
-    "140",
-    "302",
-    "3.182",
-    "1.400"
+    "96 karung",
+    "124 karung",
+    "160 karung",
+    "60 karung"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "3,2 ton = 3.200 kg dan 18 kuintal = 1.800 kg. Selisihnya 3.200 − 1.800 = 1.400 kg.\n3.182 salah karena 18 kuintal dianggap 18 kg.\n**Trik:** 1 ton = 1.000 kg dan 1 kuintal = 100 kg.",
+   "pembahasan": "Dalam kg: gajah 3.200 kg dan badak 1.800 kg, jumlahnya 5.000 kg. Sisa muatan 8.000 − 5.000 = 3.000 kg. Banyak karung 3.000 : 50 = 60.\n**Trik:** ubah ton dan kuintal menjadi kg.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2397,10 +2395,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Membuat Kompos dari Sampah Dapur</p>\n<p>(1) Setiap hari dapur menghasilkan banyak sampah. Ada kulit buah dan sisa sayur. Jangan langsung membuangnya. Sampah itu dapat diolah menjadi pupuk kompos. Kompos membuat tanah menjadi gembur. Akar tanaman mudah menyerap air. Tanaman akhirnya tumbuh subur.</p>\n<p>(2) Cara membuat kompos cukup mudah. Siapkan ember yang dasarnya berlubang. Lubang itu mengalirkan air berlebih. Pertama, sampah dipotong kecil-kecil. Potongan kecil lebih cepat membusuk. Kedua, sampah dimasukkan ke dalam ember. Setelah itu, sampah ditaburi tanah. Lalu, sampah disiram sedikit air. Jangan menyiramnya terlalu banyak. Terakhir, ember ditutup rapat. Isinya diaduk setiap tiga hari. Gunakan kayu panjang untuk mengaduknya.</p>\n<p>(3) Simpan ember di tempat teduh. Jauhkan ember dari sinar matahari. Setelah kira-kira satu bulan, sampah berubah menjadi kompos. Warnanya cokelat kehitaman. Kompos yang jadi tidak berbau. Kompos itu siap dipakai. Campurkan kompos dengan tanah di pot. Tanaman di rumah akan tumbuh sehat. Sampah dapur pun berkurang. Lingkungan rumah menjadi lebih bersih. Kamu juga bisa mencobanya di sekolah. Ajaklah teman-temanmu membuat kompos bersama.</p>",
    "pertanyaan": "Berapa lama sampah berubah menjadi kompos?",
    "pilihan": [
-    "tiga hari",
-    "satu minggu",
+    "kira-kira tiga hari",
+    "kira-kira satu minggu",
     "kira-kira satu bulan",
-    "tiga bulan"
+    "kira-kira tiga bulan"
    ],
    "label": null,
    "kunci": 2,
@@ -2504,10 +2502,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Pot Cabai Raka</p>\n<p>(1) Raka kesal. Tanaman cabainya layu lagi. Tanaman itu ada di pot depan rumah. Sudah dua kali ia menanam. Dua kali pula tanamannya mati. \"Aku memang tidak berbakat berkebun,\" gerutunya. Ia menendang kerikil di halaman.</p>\n<p>(2) Kakek melihatnya dan tersenyum. Ia duduk di samping Raka. \"Kakek dulu juga sering gagal,\" katanya. \"Kakek terus mencoba dan belajar. Sekarang tetangga menyebut Kakek bertangan dingin.\" Raka mendengarkan dengan saksama. \"Coba periksa potnya,\" kata Kakek. Raka mengangkat pot itu. Ternyata dasar pot itu tidak berlubang. Air menggenang di dalam pot. Akibatnya, akar cabai membusuk. \"Jadi, ini penyebabnya!\" seru Raka. Kakek mengangguk pelan.</p>\n<p>(3) Esok harinya, Raka menyiapkan pot baru. Ia melubangi dasar pot itu. Lalu, ia menanam bibit cabai lagi. Raka menyiramnya secukupnya setiap sore. Ia juga memeriksa tanahnya setiap hari. Tiga minggu kemudian, daun cabai tumbuh segar. Warnanya hijau dan lebat. Raka tersenyum lebar. \"Ternyata aku hanya perlu belajar dari kesalahan,\" katanya. Kakek menepuk bahunya dengan bangga.</p>",
    "pertanyaan": "Mengapa tanaman cabai Raka layu dan mati?",
    "pilihan": [
-    "Raka lupa menyiramnya setiap sore.",
-    "Pot cabai terkena tendangan kerikil.",
-    "Bibit cabai yang ditanam Raka sudah tua.",
-    "Dasar pot tidak berlubang sehingga air menggenang dan akarnya membusuk."
+    "Pot terlalu sering dipindahkan ke halaman.",
+    "Bibit yang ditanam Raka sudah terlalu tua.",
+    "Tanahnya kering karena jarang disiram Raka.",
+    "Air menggenang sehingga akarnya membusuk."
    ],
    "label": null,
    "kunci": 3,
@@ -2528,10 +2526,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Pot Cabai Raka</p>\n<p>(1) Raka kesal. Tanaman cabainya layu lagi. Tanaman itu ada di pot depan rumah. Sudah dua kali ia menanam. Dua kali pula tanamannya mati. \"Aku memang tidak berbakat berkebun,\" gerutunya. Ia menendang kerikil di halaman.</p>\n<p>(2) Kakek melihatnya dan tersenyum. Ia duduk di samping Raka. \"Kakek dulu juga sering gagal,\" katanya. \"Kakek terus mencoba dan belajar. Sekarang tetangga menyebut Kakek bertangan dingin.\" Raka mendengarkan dengan saksama. \"Coba periksa potnya,\" kata Kakek. Raka mengangkat pot itu. Ternyata dasar pot itu tidak berlubang. Air menggenang di dalam pot. Akibatnya, akar cabai membusuk. \"Jadi, ini penyebabnya!\" seru Raka. Kakek mengangguk pelan.</p>\n<p>(3) Esok harinya, Raka menyiapkan pot baru. Ia melubangi dasar pot itu. Lalu, ia menanam bibit cabai lagi. Raka menyiramnya secukupnya setiap sore. Ia juga memeriksa tanahnya setiap hari. Tiga minggu kemudian, daun cabai tumbuh segar. Warnanya hijau dan lebat. Raka tersenyum lebar. \"Ternyata aku hanya perlu belajar dari kesalahan,\" katanya. Kakek menepuk bahunya dengan bangga.</p>",
    "pertanyaan": "Makna ungkapan **bertangan dingin** pada paragraf (2) adalah ….",
    "pilihan": [
-    "tangannya selalu terasa dingin",
-    "pandai merawat tanaman sehingga tumbuh subur",
-    "tidak mau membantu orang lain",
-    "suka bekerja pada malam hari"
+    "sabar menunggu hasil panen",
+    "pandai merawat tanaman",
+    "rajin membantu tetangga",
+    "berani mencoba hal baru"
    ],
    "label": null,
    "kunci": 1,
@@ -2579,10 +2577,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Pot Cabai Raka</p>\n<p>(1) Raka kesal. Tanaman cabainya layu lagi. Tanaman itu ada di pot depan rumah. Sudah dua kali ia menanam. Dua kali pula tanamannya mati. \"Aku memang tidak berbakat berkebun,\" gerutunya. Ia menendang kerikil di halaman.</p>\n<p>(2) Kakek melihatnya dan tersenyum. Ia duduk di samping Raka. \"Kakek dulu juga sering gagal,\" katanya. \"Kakek terus mencoba dan belajar. Sekarang tetangga menyebut Kakek bertangan dingin.\" Raka mendengarkan dengan saksama. \"Coba periksa potnya,\" kata Kakek. Raka mengangkat pot itu. Ternyata dasar pot itu tidak berlubang. Air menggenang di dalam pot. Akibatnya, akar cabai membusuk. \"Jadi, ini penyebabnya!\" seru Raka. Kakek mengangguk pelan.</p>\n<p>(3) Esok harinya, Raka menyiapkan pot baru. Ia melubangi dasar pot itu. Lalu, ia menanam bibit cabai lagi. Raka menyiramnya secukupnya setiap sore. Ia juga memeriksa tanahnya setiap hari. Tiga minggu kemudian, daun cabai tumbuh segar. Warnanya hijau dan lebat. Raka tersenyum lebar. \"Ternyata aku hanya perlu belajar dari kesalahan,\" katanya. Kakek menepuk bahunya dengan bangga.</p>",
    "pertanyaan": "Perubahan sikap Raka dari awal sampai akhir cerita adalah ….",
    "pilihan": [
-    "dari sabar menjadi pemarah",
-    "dari rajin menjadi malas berkebun",
-    "dari mudah putus asa menjadi mau belajar dari kesalahan",
-    "dari senang menjadi sedih"
+    "dari malas menyiram menjadi rajin memupuk",
+    "dari takut kepada Kakek menjadi akrab",
+    "dari putus asa menjadi mau belajar",
+    "dari yakin berhasil menjadi mudah kecewa"
    ],
    "label": null,
    "kunci": 2,
@@ -2603,10 +2601,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Pot Cabai Raka</p>\n<p>(1) Raka kesal. Tanaman cabainya layu lagi. Tanaman itu ada di pot depan rumah. Sudah dua kali ia menanam. Dua kali pula tanamannya mati. \"Aku memang tidak berbakat berkebun,\" gerutunya. Ia menendang kerikil di halaman.</p>\n<p>(2) Kakek melihatnya dan tersenyum. Ia duduk di samping Raka. \"Kakek dulu juga sering gagal,\" katanya. \"Kakek terus mencoba dan belajar. Sekarang tetangga menyebut Kakek bertangan dingin.\" Raka mendengarkan dengan saksama. \"Coba periksa potnya,\" kata Kakek. Raka mengangkat pot itu. Ternyata dasar pot itu tidak berlubang. Air menggenang di dalam pot. Akibatnya, akar cabai membusuk. \"Jadi, ini penyebabnya!\" seru Raka. Kakek mengangguk pelan.</p>\n<p>(3) Esok harinya, Raka menyiapkan pot baru. Ia melubangi dasar pot itu. Lalu, ia menanam bibit cabai lagi. Raka menyiramnya secukupnya setiap sore. Ia juga memeriksa tanahnya setiap hari. Tiga minggu kemudian, daun cabai tumbuh segar. Warnanya hijau dan lebat. Raka tersenyum lebar. \"Ternyata aku hanya perlu belajar dari kesalahan,\" katanya. Kakek menepuk bahunya dengan bangga.</p>",
    "pertanyaan": "Amanat yang terkandung dalam Teks 2 adalah ….",
    "pilihan": [
-    "Rajinlah menanam cabai di pot.",
-    "Hormatilah kakek dan nenek.",
-    "Jangan menendang kerikil sembarangan.",
-    "Jangan mudah menyerah, belajarlah dari kesalahan."
+    "Serahkan pekerjaan sulit kepada orang tua.",
+    "Pilihlah pot yang paling mahal untuk tanaman.",
+    "Siramlah tanaman sebanyak mungkin setiap hari.",
+    "Belajarlah dari kesalahan dan cobalah lagi."
    ],
    "label": null,
    "kunci": 3,
@@ -2627,14 +2625,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Pot Cabai Raka</p>\n<p>(1) Raka kesal. Tanaman cabainya layu lagi. Tanaman itu ada di pot depan rumah. Sudah dua kali ia menanam. Dua kali pula tanamannya mati. \"Aku memang tidak berbakat berkebun,\" gerutunya. Ia menendang kerikil di halaman.</p>\n<p>(2) Kakek melihatnya dan tersenyum. Ia duduk di samping Raka. \"Kakek dulu juga sering gagal,\" katanya. \"Kakek terus mencoba dan belajar. Sekarang tetangga menyebut Kakek bertangan dingin.\" Raka mendengarkan dengan saksama. \"Coba periksa potnya,\" kata Kakek. Raka mengangkat pot itu. Ternyata dasar pot itu tidak berlubang. Air menggenang di dalam pot. Akibatnya, akar cabai membusuk. \"Jadi, ini penyebabnya!\" seru Raka. Kakek mengangguk pelan.</p>\n<p>(3) Esok harinya, Raka menyiapkan pot baru. Ia melubangi dasar pot itu. Lalu, ia menanam bibit cabai lagi. Raka menyiramnya secukupnya setiap sore. Ia juga memeriksa tanahnya setiap hari. Tiga minggu kemudian, daun cabai tumbuh segar. Warnanya hijau dan lebat. Raka tersenyum lebar. \"Ternyata aku hanya perlu belajar dari kesalahan,\" katanya. Kakek menepuk bahunya dengan bangga.</p>",
    "pertanyaan": "Peristiwa Raka dalam Teks 2 relevan dengan kehidupan sehari-hari, yaitu ….",
    "pilihan": [
-    "Seorang siswa memperbaiki cara belajarnya setelah nilainya kurang, lalu nilainya membaik.",
-    "Seorang anak membeli cabai di pasar bersama kakeknya.",
-    "Seorang petani memanen cabai di sawah.",
-    "Seorang anak menendang bola di halaman rumah."
+    "Nilai Edo kurang, lalu ia memperbaiki cara belajarnya.",
+    "Dina meminta Kakek mengerjakan tugas menggambarnya.",
+    "Sari berganti hobi setelah gagal membuat kue pertama.",
+    "Tono membeli tanaman baru untuk menghias halaman rumah."
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Inti peristiwa Raka: gagal, mencari penyebab, lalu memperbaiki diri. Pilihan A punya sikap yang sama. Pilihan lain hanya memakai benda atau tempat yang mirip (cabai, kakek) tanpa sikap yang sama.\n**Trik:** benda atau tempat yang sama belum tentu relevan; cari sikap atau nilai yang sama.",
+   "pembahasan": "Inti peristiwa Raka: gagal, mencari penyebab, lalu memperbaiki diri. Edo melakukan hal yang sama. Pilihan lain tentang menyerahkan tugas, berhenti mencoba, atau hanya mirip bendanya. **Trik:** benda atau tempat yang sama belum tentu relevan; cari sikap atau nilai yang sama.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2681,14 +2679,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Pot Cabai Raka</p>\n<p>(1) Raka kesal. Tanaman cabainya layu lagi. Tanaman itu ada di pot depan rumah. Sudah dua kali ia menanam. Dua kali pula tanamannya mati. \"Aku memang tidak berbakat berkebun,\" gerutunya. Ia menendang kerikil di halaman.</p>\n<p>(2) Kakek melihatnya dan tersenyum. Ia duduk di samping Raka. \"Kakek dulu juga sering gagal,\" katanya. \"Kakek terus mencoba dan belajar. Sekarang tetangga menyebut Kakek bertangan dingin.\" Raka mendengarkan dengan saksama. \"Coba periksa potnya,\" kata Kakek. Raka mengangkat pot itu. Ternyata dasar pot itu tidak berlubang. Air menggenang di dalam pot. Akibatnya, akar cabai membusuk. \"Jadi, ini penyebabnya!\" seru Raka. Kakek mengangguk pelan.</p>\n<p>(3) Esok harinya, Raka menyiapkan pot baru. Ia melubangi dasar pot itu. Lalu, ia menanam bibit cabai lagi. Raka menyiramnya secukupnya setiap sore. Ia juga memeriksa tanahnya setiap hari. Tiga minggu kemudian, daun cabai tumbuh segar. Warnanya hijau dan lebat. Raka tersenyum lebar. \"Ternyata aku hanya perlu belajar dari kesalahan,\" katanya. Kakek menepuk bahunya dengan bangga.</p>",
    "pertanyaan": "Ikhtisar yang tepat untuk Teks 2 adalah ….",
    "pilihan": [
-    "Raka membeli pupuk mahal sehingga cabainya tumbuh subur.",
-    "Raka gagal menanam cabai karena dasar pot tidak berlubang, lalu memperbaikinya dan berhasil.",
-    "Kakek menanam cabai untuk Raka karena Raka tidak berbakat berkebun.",
-    "Raka berhenti berkebun karena tanamannya selalu mati."
+    "Raka gagal karena bibitnya buruk. Kakek memberinya bibit baru dan berhasil.",
+    "Raka gagal karena potnya tidak berlubang. Ia memperbaikinya dan berhasil.",
+    "Raka gagal karena jarang menyiram. Kakek lalu merawat cabainya setiap hari.",
+    "Raka gagal dua kali menanam cabai. Ia akhirnya berhenti berkebun di rumah."
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Ikhtisar memuat pokok isi tanpa menambah informasi. A menambah informasi (pupuk mahal), C dan D bertentangan dengan isi teks.\n**Trik:** ikhtisar tidak boleh menambah hal yang tidak ada di teks.",
+   "pembahasan": "Ikhtisar memuat pokok isi tanpa mengubahnya. Penyebab kegagalan Raka adalah dasar pot yang tidak berlubang, dan pada akhirnya ia berhasil. Pilihan lain mengubah penyebab atau akhir ceritanya. **Trik:** periksa sebab dan akhir cerita di setiap pilihan.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2783,14 +2781,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Tangan Bersih, Tubuh Sehat</p>\n<p>(1) Setiap hari tangan kita menyentuh banyak benda. Contohnya gagang pintu, uang, dan mainan. Benda-benda itu dapat ditempeli kuman. Kuman tidak terlihat oleh mata. Tangan yang kotor membawa kuman ke mulut. Kuman lalu masuk ke dalam tubuh. Akibatnya, kita dapat terserang penyakit. Salah satu contohnya adalah diare.</p>\n<p>(2) Cara mencegahnya sangat mudah. Cucilah tangan dengan sabun dan air mengalir. Air saja tidak cukup. Sabun membantu melepaskan kotoran dan kuman dari kulit. Gosoklah kedua telapak tangan. Gosok juga sela jari dan kuku. Lakukan setidaknya selama 20 detik. Kamu dapat menghitungnya sambil bernyanyi. Nyanyikan lagu \"Selamat Ulang Tahun\" dua kali. Setelah itu, bilaslah sampai bersih. Keringkan tangan dengan lap bersih.</p>\n<p>(3) Kapan kita perlu mencuci tangan? Cucilah tangan sebelum makan. Cucilah tangan setelah dari toilet. Lakukan juga setelah bermain di luar. Jangan lupa setelah batuk atau bersin. Ajaklah teman melakukan hal yang sama. Kebiasaan kecil ini besar manfaatnya. Kita dapat terhindar dari penyakit. Orang di sekitar kita juga terlindungi.</p>\n<figure class=\"lt-fig\"><figcaption>Poster · Ayo Cuci Tangan Pakai Sabun</figcaption><div class=\"edaran\"><p class=\"kop\"><b>AYO CUCI TANGAN PAKAI SABUN!</b></p><ol class=\"kartu6\"><li><svg viewBox=\"28 50 64 60\" aria-hidden=\"true\"><path d=\"M46 68 C53 78 53 86 46 86 C39 86 39 78 46 68Z\" fill=\"#2563EB\"/><path d=\"M60 62 C67 72 67 80 60 80 C53 80 53 72 60 62Z\" fill=\"#2563EB\"/><path d=\"M74 68 C81 78 81 86 74 86 C67 86 67 78 74 68Z\" fill=\"#2563EB\"/></svg><span>Basahi tangan dengan air</span></li><li><svg viewBox=\"140 50 64 60\" aria-hidden=\"true\"><rect x=\"154\" y=\"72\" width=\"36\" height=\"18\" rx=\"5\" fill=\"#F472B6\"/><circle cx=\"164\" cy=\"64\" r=\"5\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"178\" cy=\"60\" r=\"4\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"188\" cy=\"67\" r=\"3\" fill=\"none\" stroke=\"currentColor\"/></svg><span>Tuang sabun ke telapak</span></li><li><svg viewBox=\"252 50 64 60\" aria-hidden=\"true\"><ellipse cx=\"275\" cy=\"78\" rx=\"12\" ry=\"18\" fill=\"#F59E0B\" fill-opacity=\".75\"/><ellipse cx=\"293\" cy=\"78\" rx=\"12\" ry=\"18\" fill=\"#F59E0B\" fill-opacity=\".45\" stroke=\"currentColor\"/></svg><span>Gosok kedua telapak tangan</span></li><li><svg viewBox=\"28 160 64 60\" aria-hidden=\"true\"><rect x=\"41\" y=\"176.5\" width=\"8\" height=\"25.5\" rx=\"4\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\" stroke-width=\".8\"/><rect x=\"51\" y=\"173.5\" width=\"8\" height=\"28.5\" rx=\"4\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\" stroke-width=\".8\"/><rect x=\"61\" y=\"173.5\" width=\"8\" height=\"28.5\" rx=\"4\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\" stroke-width=\".8\"/><rect x=\"71\" y=\"176.5\" width=\"8\" height=\"25.5\" rx=\"4\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\" stroke-width=\".8\"/></svg><span>Gosok sela-sela jari dan kuku</span></li><li><svg viewBox=\"140 160 64 60\" aria-hidden=\"true\"><path d=\"M150 170 H178 V182\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M178 184 C185 194 185 202 178 202 C171 202 171 194 178 184Z\" fill=\"#2563EB\"/><path d=\"M178 198 C185 208 185 216 178 216 C171 216 171 208 178 198Z\" fill=\"#2563EB\"/></svg><span>Bilas dengan air mengalir</span></li><li><svg viewBox=\"252 160 64 60\" aria-hidden=\"true\"><rect x=\"264\" y=\"172\" width=\"40\" height=\"32\" rx=\"3\" fill=\"#10B981\"/><line x1=\"264\" x2=\"304\" y1=\"196\" y2=\"196\" stroke=\"#fff\" stroke-width=\"2\"/><line x1=\"264\" x2=\"304\" y1=\"200\" y2=\"200\" stroke=\"#fff\" stroke-width=\"2\"/></svg><span>Keringkan dengan lap bersih</span></li></ol><p class=\"infoq\">Gosok tangan minimal 20 detik!</p></div></figure>",
    "pertanyaan": "Menurut Teks 4, mengapa mencuci tangan tidak cukup hanya dengan air?",
    "pilihan": [
-    "Sabun membantu melepaskan kotoran dan kuman dari kulit.",
-    "Air membuat tangan cepat kering.",
-    "Air mengalir sulit didapat di sekolah.",
-    "Sabun membuat tangan berbau harum."
+    "Sabun membantu melepaskan kotoran dan kuman.",
+    "Sabun membuat air mengalir lebih lama.",
+    "Air hanya dapat membersihkan telapak tangan.",
+    "Air yang mengalir membawa lebih banyak kuman."
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Paragraf (2) menulis: \"Air saja tidak cukup. Sabun membantu melepaskan kotoran dan kuman dari kulit.\" Pilihan D masuk akal, tetapi tidak tertulis di teks.\n**Trik:** \"masuk akal\" tetapi tidak tertulis = pengecoh.",
+   "pembahasan": "Paragraf (2) menulis: \"Air saja tidak cukup. Sabun membantu melepaskan kotoran dan kuman dari kulit.\" Pilihan lain tidak tertulis di teks. **Trik:** pilih alasan yang benar-benar ada di teks.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2807,14 +2805,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Tangan Bersih, Tubuh Sehat</p>\n<p>(1) Setiap hari tangan kita menyentuh banyak benda. Contohnya gagang pintu, uang, dan mainan. Benda-benda itu dapat ditempeli kuman. Kuman tidak terlihat oleh mata. Tangan yang kotor membawa kuman ke mulut. Kuman lalu masuk ke dalam tubuh. Akibatnya, kita dapat terserang penyakit. Salah satu contohnya adalah diare.</p>\n<p>(2) Cara mencegahnya sangat mudah. Cucilah tangan dengan sabun dan air mengalir. Air saja tidak cukup. Sabun membantu melepaskan kotoran dan kuman dari kulit. Gosoklah kedua telapak tangan. Gosok juga sela jari dan kuku. Lakukan setidaknya selama 20 detik. Kamu dapat menghitungnya sambil bernyanyi. Nyanyikan lagu \"Selamat Ulang Tahun\" dua kali. Setelah itu, bilaslah sampai bersih. Keringkan tangan dengan lap bersih.</p>\n<p>(3) Kapan kita perlu mencuci tangan? Cucilah tangan sebelum makan. Cucilah tangan setelah dari toilet. Lakukan juga setelah bermain di luar. Jangan lupa setelah batuk atau bersin. Ajaklah teman melakukan hal yang sama. Kebiasaan kecil ini besar manfaatnya. Kita dapat terhindar dari penyakit. Orang di sekitar kita juga terlindungi.</p>\n<figure class=\"lt-fig\"><figcaption>Poster · Ayo Cuci Tangan Pakai Sabun</figcaption><div class=\"edaran\"><p class=\"kop\"><b>AYO CUCI TANGAN PAKAI SABUN!</b></p><ol class=\"kartu6\"><li><svg viewBox=\"28 50 64 60\" aria-hidden=\"true\"><path d=\"M46 68 C53 78 53 86 46 86 C39 86 39 78 46 68Z\" fill=\"#2563EB\"/><path d=\"M60 62 C67 72 67 80 60 80 C53 80 53 72 60 62Z\" fill=\"#2563EB\"/><path d=\"M74 68 C81 78 81 86 74 86 C67 86 67 78 74 68Z\" fill=\"#2563EB\"/></svg><span>Basahi tangan dengan air</span></li><li><svg viewBox=\"140 50 64 60\" aria-hidden=\"true\"><rect x=\"154\" y=\"72\" width=\"36\" height=\"18\" rx=\"5\" fill=\"#F472B6\"/><circle cx=\"164\" cy=\"64\" r=\"5\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"178\" cy=\"60\" r=\"4\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"188\" cy=\"67\" r=\"3\" fill=\"none\" stroke=\"currentColor\"/></svg><span>Tuang sabun ke telapak</span></li><li><svg viewBox=\"252 50 64 60\" aria-hidden=\"true\"><ellipse cx=\"275\" cy=\"78\" rx=\"12\" ry=\"18\" fill=\"#F59E0B\" fill-opacity=\".75\"/><ellipse cx=\"293\" cy=\"78\" rx=\"12\" ry=\"18\" fill=\"#F59E0B\" fill-opacity=\".45\" stroke=\"currentColor\"/></svg><span>Gosok kedua telapak tangan</span></li><li><svg viewBox=\"28 160 64 60\" aria-hidden=\"true\"><rect x=\"41\" y=\"176.5\" width=\"8\" height=\"25.5\" rx=\"4\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\" stroke-width=\".8\"/><rect x=\"51\" y=\"173.5\" width=\"8\" height=\"28.5\" rx=\"4\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\" stroke-width=\".8\"/><rect x=\"61\" y=\"173.5\" width=\"8\" height=\"28.5\" rx=\"4\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\" stroke-width=\".8\"/><rect x=\"71\" y=\"176.5\" width=\"8\" height=\"25.5\" rx=\"4\" fill=\"#F59E0B\" fill-opacity=\".7\" stroke=\"currentColor\" stroke-width=\".8\"/></svg><span>Gosok sela-sela jari dan kuku</span></li><li><svg viewBox=\"140 160 64 60\" aria-hidden=\"true\"><path d=\"M150 170 H178 V182\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M178 184 C185 194 185 202 178 202 C171 202 171 194 178 184Z\" fill=\"#2563EB\"/><path d=\"M178 198 C185 208 185 216 178 216 C171 216 171 208 178 198Z\" fill=\"#2563EB\"/></svg><span>Bilas dengan air mengalir</span></li><li><svg viewBox=\"252 160 64 60\" aria-hidden=\"true\"><rect x=\"264\" y=\"172\" width=\"40\" height=\"32\" rx=\"3\" fill=\"#10B981\"/><line x1=\"264\" x2=\"304\" y1=\"196\" y2=\"196\" stroke=\"#fff\" stroke-width=\"2\"/><line x1=\"264\" x2=\"304\" y1=\"200\" y2=\"200\" stroke=\"#fff\" stroke-width=\"2\"/></svg><span>Keringkan dengan lap bersih</span></li></ol><p class=\"infoq\">Gosok tangan minimal 20 detik!</p></div></figure>",
    "pertanyaan": "Ide pokok paragraf (1) Teks 4 adalah ….",
    "pilihan": [
-    "Tangan menyentuh gagang pintu setiap hari.",
-    "Tangan yang kotor dapat membawa kuman penyebab penyakit ke dalam tubuh.",
-    "Cara mencuci tangan dengan sabun dan air mengalir.",
-    "Diare adalah penyakit yang paling berbahaya."
+    "Gagang pintu dan uang penuh dengan kuman.",
+    "Tangan yang kotor dapat membawa penyakit.",
+    "Kuman sangat kecil sehingga tidak terlihat.",
+    "Diare adalah salah satu penyakit karena kuman."
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Semua kalimat paragraf (1) membahas tangan yang menyentuh benda berkuman sehingga kuman bisa masuk ke tubuh dan menimbulkan penyakit. A terlalu sempit (hanya rincian), C adalah isi paragraf (2), dan D tidak tertulis (diare hanya contoh).\n**Trik:** ide pokok = hal yang dibahas oleh semua kalimat; terlalu sempit atau dari paragraf lain = salah.",
+   "pembahasan": "Semua kalimat paragraf (1) menjelaskan bagaimana tangan kotor membawa kuman hingga menimbulkan penyakit. Tiga pilihan lain hanya rincian: benda berkuman, ukuran kuman, dan contoh penyakit. **Trik:** ide pokok adalah hal yang dibahas oleh semua kalimat.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2969,10 +2967,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 5 · Puisi: Pagi Sehabis Hujan</p>\n<p>Semalam langit menangis panjang,<br>atap seng berdendang tak henti,<br>daun-daun menunduk basah,<br>jalan setapak penuh genangan.</p>\n<p>Kini matahari mengintip malu<br>di balik awan yang mulai biru,<br>burung-burung bernyanyi merdu<br>menyapa aku yang hendak ke sekolah.</p>\n<p>Terima kasih, hujan dan mentari,<br>kalian bergantian datang menemani,<br>membuat bumi subur berseri,<br>aku pun bersyukur setiap hari.</p>",
    "pertanyaan": "Perubahan latar dari bait pertama ke bait kedua puisi adalah ….",
    "pilihan": [
-    "dari malam yang hujan menjadi pagi yang mulai cerah",
+    "dari malam yang hujan menjadi pagi yang cerah",
     "dari pagi yang cerah menjadi malam yang hujan",
     "dari siang yang panas menjadi sore yang mendung",
-    "dari pagi yang hujan menjadi pagi yang tetap hujan"
+    "dari malam yang cerah menjadi pagi yang berkabut"
    ],
    "label": null,
    "kunci": 0,
@@ -2993,10 +2991,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 5 · Puisi: Pagi Sehabis Hujan</p>\n<p>Semalam langit menangis panjang,<br>atap seng berdendang tak henti,<br>daun-daun menunduk basah,<br>jalan setapak penuh genangan.</p>\n<p>Kini matahari mengintip malu<br>di balik awan yang mulai biru,<br>burung-burung bernyanyi merdu<br>menyapa aku yang hendak ke sekolah.</p>\n<p>Terima kasih, hujan dan mentari,<br>kalian bergantian datang menemani,<br>membuat bumi subur berseri,<br>aku pun bersyukur setiap hari.</p>",
    "pertanyaan": "Amanat puisi \"Pagi Sehabis Hujan\" adalah ….",
    "pilihan": [
-    "Janganlah bermain di bawah hujan.",
-    "Berangkatlah ke sekolah pagi-pagi.",
-    "Rawatlah burung peliharaan dengan baik.",
-    "Bersyukurlah atas hujan dan panas matahari yang menyuburkan bumi."
+    "Berangkatlah ke sekolah meskipun hari hujan.",
+    "Dengarkanlah burung bernyanyi setiap pagi hari.",
+    "Berhati-hatilah melewati jalan yang tergenang.",
+    "Bersyukurlah atas hujan dan sinar matahari."
    ],
    "label": null,
    "kunci": 3,
@@ -3074,10 +3072,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 6 · Pengumuman Pekan Literasi</p>\n<p>Halo, siswa SD Harapan Jaya! Pekan Literasi akan segera tiba. Acaranya berlangsung pada 9–11 Juni 2026. Semua siswa boleh ikut serta. Ada tiga lomba menarik tahun ini.</p>\n<p>Lomba membaca puisi diadakan hari Selasa. Tempatnya di aula. Peserta membawa satu puisi pilihan. Lomba bercerita diadakan hari Rabu. Tempatnya di perpustakaan. Peserta boleh membawa alat peraga. Pada hari yang sama, ada lomba menulis surat. Tempatnya di ruang kelas 6. Peserta membawa alat tulis sendiri.</p>\n<p>Puncak acara diadakan hari Kamis. Ada pameran karya siswa di halaman sekolah. Orang tua boleh datang melihat. Pemenang lomba juga diumumkan hari itu. Setiap pemenang akan mendapat buku cerita.</p>\n<p>Kamu berminat ikut lomba? Daftarlah kepada wali kelas masing-masing. Pendaftaran paling lambat hari Senin, 8 Juni 2026. Satu siswa boleh mengikuti dua lomba. Tulislah nama dan kelasmu dengan jelas. Siapkan dirimu dan berlatihlah setiap hari. Jangan takut mencoba hal baru. Ajaklah teman sekelasmu ikut serta. Mari kita ramaikan Pekan Literasi!</p>\n<figure class=\"lt-fig\"><figcaption>Tabel · Jadwal Pekan Literasi 2026</figcaption><table class=\"tbq k3\"><thead><tr><th scope=\"col\">Hari, Tanggal</th><th scope=\"col\">Kegiatan</th><th scope=\"col\">Tempat</th></tr></thead><tbody><tr><td>Selasa, 9 Juni</td><td>Lomba membaca puisi</td><td>Aula</td></tr><tr><td>Rabu, 10 Juni</td><td>Lomba bercerita</td><td>Perpustakaan</td></tr><tr><td>Rabu, 10 Juni</td><td>Lomba menulis surat</td><td>Ruang kelas 5</td></tr><tr><td>Kamis, 11 Juni</td><td>Pameran karya siswa</td><td>Halaman sekolah</td></tr></tbody></table></figure>",
    "pertanyaan": "Kepada siapa siswa mendaftar lomba Pekan Literasi?",
    "pilihan": [
-    "kepala sekolah",
+    "panitia di aula sekolah",
     "wali kelas masing-masing",
-    "petugas perpustakaan",
-    "panitia di aula"
+    "petugas perpustakaan sekolah",
+    "guru di ruang kelas 6"
    ],
    "label": null,
    "kunci": 1,
@@ -3157,10 +3155,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Asal Mula Pancuran Rangkong</p>\n<p>(1) Dahulu hiduplah seekor burung rangkong. Namanya Ronggo. Paruhnya besar dan berwarna jingga. Setiap pagi ia bertengger di dahan tertinggi pohon ara. Ia suka memamerkan paruhnya. \"Tidak ada paruh seindah milikku,\" katanya.</p>\n<p>(2) Suatu tahun, kemarau panjang datang. Sungai-sungai mengering. Hanya ada satu mata air yang tersisa. Letaknya di dekat batu besar di puncak bukit. Sayang, celahnya tertutup tanah longsor. Semut, tupai, dan kancil bergantian menggali. Namun, tanahnya sangat keras.</p>\n<p>(3) \"Ronggo, maukah kau membantu kami?\" pinta Tupai. Ronggo membuang muka. \"Paruhku terlalu indah untuk mengorek tanah,\" jawabnya. Ia lalu terbang menjauh.</p>\n<p>(4) Hari berganti. Tenggorokan Ronggo makin kering. Buah ara pun layu. Ia tidak punya makanan lagi. Dengan lemas, ia hinggap di dekat batu besar. Para hewan kecil masih menggali. Tubuh mereka gemetar kelelahan. Hati Ronggo terasa perih.</p>\n<p>(5) Tanpa berkata apa-apa, Ronggo mendekat. Ia mematuk tanah keras itu berulang kali. Tak lama kemudian, air jernih memancar. Semua hewan bersorak gembira. \"Ternyata paruhku paling berharga ketika dipakai untuk menolong,\" bisik Ronggo malu-malu.</p>\n<p>(6) Sejak itu, Ronggo suka menolong. Ia terbang paling dulu mencari pohon berbuah. Lalu, ia memanggil hewan lain. Mata air itu pun diberi nama. Orang menyebutnya Pancuran Rangkong.</p>",
    "pertanyaan": "Mengapa para hewan sulit mendapatkan air dari mata air di puncak bukit?",
    "pilihan": [
-    "Mata air itu dijaga oleh Ronggo.",
-    "Air di mata air itu sudah keruh dan kotor.",
-    "Celah mata air tertutup tanah longsor yang keras.",
-    "Mata air itu terlalu jauh dari sarang mereka."
+    "Airnya sudah kering karena kemarau.",
+    "Letaknya dijaga oleh burung rangkong.",
+    "Celahnya tertutup tanah longsor.",
+    "Batunya terlalu tinggi untuk dipanjat."
    ],
    "label": null,
    "kunci": 2,
@@ -3181,10 +3179,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Asal Mula Pancuran Rangkong</p>\n<p>(1) Dahulu hiduplah seekor burung rangkong. Namanya Ronggo. Paruhnya besar dan berwarna jingga. Setiap pagi ia bertengger di dahan tertinggi pohon ara. Ia suka memamerkan paruhnya. \"Tidak ada paruh seindah milikku,\" katanya.</p>\n<p>(2) Suatu tahun, kemarau panjang datang. Sungai-sungai mengering. Hanya ada satu mata air yang tersisa. Letaknya di dekat batu besar di puncak bukit. Sayang, celahnya tertutup tanah longsor. Semut, tupai, dan kancil bergantian menggali. Namun, tanahnya sangat keras.</p>\n<p>(3) \"Ronggo, maukah kau membantu kami?\" pinta Tupai. Ronggo membuang muka. \"Paruhku terlalu indah untuk mengorek tanah,\" jawabnya. Ia lalu terbang menjauh.</p>\n<p>(4) Hari berganti. Tenggorokan Ronggo makin kering. Buah ara pun layu. Ia tidak punya makanan lagi. Dengan lemas, ia hinggap di dekat batu besar. Para hewan kecil masih menggali. Tubuh mereka gemetar kelelahan. Hati Ronggo terasa perih.</p>\n<p>(5) Tanpa berkata apa-apa, Ronggo mendekat. Ia mematuk tanah keras itu berulang kali. Tak lama kemudian, air jernih memancar. Semua hewan bersorak gembira. \"Ternyata paruhku paling berharga ketika dipakai untuk menolong,\" bisik Ronggo malu-malu.</p>\n<p>(6) Sejak itu, Ronggo suka menolong. Ia terbang paling dulu mencari pohon berbuah. Lalu, ia memanggil hewan lain. Mata air itu pun diberi nama. Orang menyebutnya Pancuran Rangkong.</p>",
    "pertanyaan": "Ungkapan **membuang muka** pada paragraf (3) menunjukkan bahwa Ronggo ….",
    "pilihan": [
-    "tidak mau peduli dan menolak permintaan Tupai",
-    "sedang mencuci mukanya di sungai",
-    "malu karena paruhnya kotor",
-    "sedang mencari arah terbang"
+    "tidak mau menolong Tupai",
+    "malu melihat wajah Tupai",
+    "sedang mencari arah angin",
+    "tidak mendengar suara Tupai"
    ],
    "label": null,
    "kunci": 0,
@@ -3233,10 +3231,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Asal Mula Pancuran Rangkong</p>\n<p>(1) Dahulu hiduplah seekor burung rangkong. Namanya Ronggo. Paruhnya besar dan berwarna jingga. Setiap pagi ia bertengger di dahan tertinggi pohon ara. Ia suka memamerkan paruhnya. \"Tidak ada paruh seindah milikku,\" katanya.</p>\n<p>(2) Suatu tahun, kemarau panjang datang. Sungai-sungai mengering. Hanya ada satu mata air yang tersisa. Letaknya di dekat batu besar di puncak bukit. Sayang, celahnya tertutup tanah longsor. Semut, tupai, dan kancil bergantian menggali. Namun, tanahnya sangat keras.</p>\n<p>(3) \"Ronggo, maukah kau membantu kami?\" pinta Tupai. Ronggo membuang muka. \"Paruhku terlalu indah untuk mengorek tanah,\" jawabnya. Ia lalu terbang menjauh.</p>\n<p>(4) Hari berganti. Tenggorokan Ronggo makin kering. Buah ara pun layu. Ia tidak punya makanan lagi. Dengan lemas, ia hinggap di dekat batu besar. Para hewan kecil masih menggali. Tubuh mereka gemetar kelelahan. Hati Ronggo terasa perih.</p>\n<p>(5) Tanpa berkata apa-apa, Ronggo mendekat. Ia mematuk tanah keras itu berulang kali. Tak lama kemudian, air jernih memancar. Semua hewan bersorak gembira. \"Ternyata paruhku paling berharga ketika dipakai untuk menolong,\" bisik Ronggo malu-malu.</p>\n<p>(6) Sejak itu, Ronggo suka menolong. Ia terbang paling dulu mencari pohon berbuah. Lalu, ia memanggil hewan lain. Mata air itu pun diberi nama. Orang menyebutnya Pancuran Rangkong.</p>",
    "pertanyaan": "Perubahan watak Ronggo dari awal hingga akhir cerita adalah ….",
    "pilihan": [
-    "dari penolong menjadi sombong",
-    "dari rajin menjadi malas",
-    "dari penakut menjadi pemberani",
-    "dari sombong menjadi rendah hati dan suka menolong"
+    "dari penakut menjadi pemberani sekali",
+    "dari suka menolong menjadi sombong",
+    "dari pemarah menjadi penyabar sekali",
+    "dari sombong menjadi suka menolong"
    ],
    "label": null,
    "kunci": 3,
@@ -3257,10 +3255,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Asal Mula Pancuran Rangkong</p>\n<p>(1) Dahulu hiduplah seekor burung rangkong. Namanya Ronggo. Paruhnya besar dan berwarna jingga. Setiap pagi ia bertengger di dahan tertinggi pohon ara. Ia suka memamerkan paruhnya. \"Tidak ada paruh seindah milikku,\" katanya.</p>\n<p>(2) Suatu tahun, kemarau panjang datang. Sungai-sungai mengering. Hanya ada satu mata air yang tersisa. Letaknya di dekat batu besar di puncak bukit. Sayang, celahnya tertutup tanah longsor. Semut, tupai, dan kancil bergantian menggali. Namun, tanahnya sangat keras.</p>\n<p>(3) \"Ronggo, maukah kau membantu kami?\" pinta Tupai. Ronggo membuang muka. \"Paruhku terlalu indah untuk mengorek tanah,\" jawabnya. Ia lalu terbang menjauh.</p>\n<p>(4) Hari berganti. Tenggorokan Ronggo makin kering. Buah ara pun layu. Ia tidak punya makanan lagi. Dengan lemas, ia hinggap di dekat batu besar. Para hewan kecil masih menggali. Tubuh mereka gemetar kelelahan. Hati Ronggo terasa perih.</p>\n<p>(5) Tanpa berkata apa-apa, Ronggo mendekat. Ia mematuk tanah keras itu berulang kali. Tak lama kemudian, air jernih memancar. Semua hewan bersorak gembira. \"Ternyata paruhku paling berharga ketika dipakai untuk menolong,\" bisik Ronggo malu-malu.</p>\n<p>(6) Sejak itu, Ronggo suka menolong. Ia terbang paling dulu mencari pohon berbuah. Lalu, ia memanggil hewan lain. Mata air itu pun diberi nama. Orang menyebutnya Pancuran Rangkong.</p>",
    "pertanyaan": "Amanat yang paling tepat dari Teks 1 adalah ….",
    "pilihan": [
-    "Rawatlah mata air agar tidak kering.",
-    "Kelebihan yang kita miliki paling berharga bila dipakai untuk menolong sesama.",
-    "Jangan bertengger di dahan yang terlalu tinggi.",
-    "Carilah makanan sebelum musim kemarau datang."
+    "Simpanlah makanan sebelum musim kemarau tiba.",
+    "Gunakan kelebihan kita untuk menolong orang lain.",
+    "Jagalah keindahan tubuh agar disukai banyak teman.",
+    "Mintalah bantuan kepada teman yang paling kuat."
    ],
    "label": null,
    "kunci": 1,
@@ -3361,14 +3359,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Asal Mula Pancuran Rangkong</p>\n<p>(1) Dahulu hiduplah seekor burung rangkong. Namanya Ronggo. Paruhnya besar dan berwarna jingga. Setiap pagi ia bertengger di dahan tertinggi pohon ara. Ia suka memamerkan paruhnya. \"Tidak ada paruh seindah milikku,\" katanya.</p>\n<p>(2) Suatu tahun, kemarau panjang datang. Sungai-sungai mengering. Hanya ada satu mata air yang tersisa. Letaknya di dekat batu besar di puncak bukit. Sayang, celahnya tertutup tanah longsor. Semut, tupai, dan kancil bergantian menggali. Namun, tanahnya sangat keras.</p>\n<p>(3) \"Ronggo, maukah kau membantu kami?\" pinta Tupai. Ronggo membuang muka. \"Paruhku terlalu indah untuk mengorek tanah,\" jawabnya. Ia lalu terbang menjauh.</p>\n<p>(4) Hari berganti. Tenggorokan Ronggo makin kering. Buah ara pun layu. Ia tidak punya makanan lagi. Dengan lemas, ia hinggap di dekat batu besar. Para hewan kecil masih menggali. Tubuh mereka gemetar kelelahan. Hati Ronggo terasa perih.</p>\n<p>(5) Tanpa berkata apa-apa, Ronggo mendekat. Ia mematuk tanah keras itu berulang kali. Tak lama kemudian, air jernih memancar. Semua hewan bersorak gembira. \"Ternyata paruhku paling berharga ketika dipakai untuk menolong,\" bisik Ronggo malu-malu.</p>\n<p>(6) Sejak itu, Ronggo suka menolong. Ia terbang paling dulu mencari pohon berbuah. Lalu, ia memanggil hewan lain. Mata air itu pun diberi nama. Orang menyebutnya Pancuran Rangkong.</p>",
    "pertanyaan": "Peristiwa dalam kehidupan sehari-hari yang paling relevan dengan sikap Ronggo di akhir cerita adalah ….",
    "pilihan": [
-    "Dodi memamerkan sepatu barunya kepada teman sekelas.",
-    "Sinta membeli air minum di kantin saat cuaca panas.",
-    "Rani menggambar burung rangkong untuk tugas sekolah.",
-    "Yoga yang pandai matematika mengajari temannya yang kesulitan menjelang ujian."
+    "Dodi yang pandai melukis memamerkan gambarnya.",
+    "Rani yang pandai menari menolak tampil di kelas.",
+    "Sinta yang pandai berenang berlatih sendirian.",
+    "Yoga yang pandai matematika mengajari temannya."
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Di akhir cerita Ronggo memakai kelebihannya (paruh kuat) untuk menolong. Yoga memakai kelebihannya (pandai matematika) untuk menolong teman. Pilihan A justru mirip sikap Ronggo di awal; B dan C hanya mirip benda (burung, air).\n**Trik:** cari kesamaan sikap, bukan kesamaan benda atau tempat.",
+   "pembahasan": "Di akhir cerita, Ronggo memakai kelebihannya untuk menolong. Yoga juga memakai kepandaiannya untuk menolong teman. Dodi, Rani, dan Sinta punya kelebihan, tetapi tidak memakainya untuk menolong. **Trik:** cari kesamaan sikap, bukan sekadar sama-sama pandai.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3470,14 +3468,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Mengapa Hujan Turun?</p>\n<p>(1) Air di bumi selalu berputar. Perputaran ini disebut siklus air.</p>\n<p>(2) Matahari memanaskan laut, sungai, dan danau. Air berubah menjadi uap. Uap itu naik ke udara. Peristiwa ini disebut evaporasi atau penguapan. Tumbuhan juga melepaskan uap air melalui daunnya. Peristiwa ini disebut transpirasi.</p>\n<p>(3) Semakin tinggi, udara semakin dingin. Uap air pun ikut mendingin. Uap berubah menjadi titik-titik air kecil. Titik-titik air itu berkumpul membentuk awan. Peristiwa ini disebut kondensasi atau pengembunan.</p>\n<p>(4) Titik air di dalam awan makin banyak dan berat. Angin mendorong awan ke daerah lain. Akhirnya, titik-titik air jatuh ke bumi sebagai hujan. Peristiwa ini disebut presipitasi.</p>\n<p>(5) Sebagian air hujan meresap ke dalam tanah. Sebagian lagi mengalir ke sungai. Air sungai lalu kembali ke laut. Siklus pun berulang.</p>\n<p>(6) Banyaknya air hujan disebut curah hujan. Satuannya milimeter (mm). Di Indonesia, curah hujan tinggi pada November sampai Maret. Curah hujan rendah pada Juni sampai September. Berikut catatan sebuah kota. Curah hujan Januari 320 mm. Curah hujan Maret 260 mm. Curah hujan Mei 140 mm. Curah hujan Juli 40 mm. Curah hujan September 60 mm. Curah hujan November 280 mm.</p>",
    "pertanyaan": "Ide pokok paragraf (3) Teks 2 adalah ….",
    "pilihan": [
-    "proses terbentuknya awan melalui kondensasi",
-    "udara di tempat tinggi terasa panas",
-    "awan didorong angin ke pegunungan",
-    "air hujan meresap ke dalam tanah"
+    "terbentuknya awan melalui kondensasi",
+    "naiknya uap air melalui evaporasi",
+    "dinginnya udara di tempat yang tinggi",
+    "jatuhnya titik air melalui presipitasi"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Seluruh paragraf (3) menjelaskan uap air yang mendingin, menjadi titik air, lalu berkumpul membentuk awan, yang disebut kondensasi. B bertentangan dengan teks (udara makin dingin); C dan D isi paragraf lain.\n**Trik:** ide pokok mencakup seluruh isi paragraf, bukan satu detail kecil.",
+   "pembahasan": "Paragraf (3) menjelaskan uap air yang mendingin, menjadi titik air, lalu berkumpul membentuk awan, yang disebut kondensasi. Evaporasi dan presipitasi dibahas di paragraf lain. Udara dingin hanya satu rincian. **Trik:** ide pokok mencakup seluruh isi paragraf.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3494,10 +3492,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Mengapa Hujan Turun?</p>\n<p>(1) Air di bumi selalu berputar. Perputaran ini disebut siklus air.</p>\n<p>(2) Matahari memanaskan laut, sungai, dan danau. Air berubah menjadi uap. Uap itu naik ke udara. Peristiwa ini disebut evaporasi atau penguapan. Tumbuhan juga melepaskan uap air melalui daunnya. Peristiwa ini disebut transpirasi.</p>\n<p>(3) Semakin tinggi, udara semakin dingin. Uap air pun ikut mendingin. Uap berubah menjadi titik-titik air kecil. Titik-titik air itu berkumpul membentuk awan. Peristiwa ini disebut kondensasi atau pengembunan.</p>\n<p>(4) Titik air di dalam awan makin banyak dan berat. Angin mendorong awan ke daerah lain. Akhirnya, titik-titik air jatuh ke bumi sebagai hujan. Peristiwa ini disebut presipitasi.</p>\n<p>(5) Sebagian air hujan meresap ke dalam tanah. Sebagian lagi mengalir ke sungai. Air sungai lalu kembali ke laut. Siklus pun berulang.</p>\n<p>(6) Banyaknya air hujan disebut curah hujan. Satuannya milimeter (mm). Di Indonesia, curah hujan tinggi pada November sampai Maret. Curah hujan rendah pada Juni sampai September. Berikut catatan sebuah kota. Curah hujan Januari 320 mm. Curah hujan Maret 260 mm. Curah hujan Mei 140 mm. Curah hujan Juli 40 mm. Curah hujan September 60 mm. Curah hujan November 280 mm.</p>",
    "pertanyaan": "Menurut Teks 2, apa yang terjadi pada titik-titik air di awan sehingga hujan turun?",
    "pilihan": [
-    "Titik air menguap kembali karena panas matahari.",
-    "Titik air berubah menjadi uap yang ringan.",
-    "Titik air makin banyak dan berat sehingga jatuh ke bumi.",
-    "Titik air meresap ke dalam awan yang lain."
+    "Titik air menguap karena panas matahari.",
+    "Titik air meresap ke dalam tanah.",
+    "Titik air makin banyak dan berat.",
+    "Titik air didorong angin sampai ke laut."
    ],
    "label": null,
    "kunci": 2,
@@ -3627,10 +3625,10 @@
    "stimulus": "<figure class=\"lt-fig\"><figcaption>Teks 3 · Pengumuman di majalah dinding sekolah</figcaption><div class=\"edaran\"><p class=\"kop\">Pengumuman · SD Negeri Cempaka 3<b>PEKAN LITERASI &amp; BAZAR BUKU</b></p><p><i>\"Satu buku, seribu jendela dunia\"</i></p><p><b>Hari/tanggal:</b> Senin–Rabu, 18–20 Januari 2027<br><b>Waktu:</b> pukul 07.30–11.00<br><b>Tempat:</b> aula dan halaman sekolah</p><p><b>Kegiatan:</b></p><ul><li>Lomba membaca puisi (khusus kelas 4–6)</li><li>Bazar buku murah mulai Rp5.000</li><li>Tukar buku: bawa 1 buku layak baca, tukar dengan 1 buku lain</li></ul><p><b>Pendaftaran lomba</b> paling lambat Jumat, 15 Januari 2027, kepada Bu Ratna (wali kelas 6A).</p><p class=\"ttd\">Panitia Pekan Literasi</p></div></figure>\n<p><b>Catatan panitia:</b> Halo, teman-teman! Pekan Literasi segera tiba. Pengumuman di atas memuat informasi lengkapnya. Bacalah setiap bagian dengan teliti. Kalian boleh datang bersama teman sekelas. Bawalah uang secukupnya untuk bazar. Siapkan juga buku untuk ditukar. Pilihlah buku yang masih bagus. Tulislah namamu saat mendaftar lomba. Datanglah tepat waktu, ya. Jagalah kebersihan selama acara. Buanglah sampah pada tempatnya. Tanyakan kepada panitia jika bingung. Kami menunggu kalian di Pekan Literasi. Sampai jumpa di acara nanti! Salam literasi!</p>",
    "pertanyaan": "Tujuan utama pengumuman tersebut adalah ….",
    "pilihan": [
-    "memberi tahu warga sekolah tentang kegiatan Pekan Literasi dan Bazar Buku",
-    "menjual buku-buku bekas milik Bu Ratna",
-    "mengumumkan pemenang lomba membaca puisi",
-    "mengajak siswa membersihkan aula sekolah"
+    "memberi tahu warga sekolah tentang acara literasi",
+    "mengajak warga sekolah menyumbangkan buku bekas",
+    "mengumumkan nama pemenang lomba membaca puisi",
+    "meminta warga sekolah membersihkan aula bersama"
    ],
    "label": null,
    "kunci": 0,
@@ -3817,10 +3815,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 5 · Pohon Tua di Halaman Sekolah</p>\n<p>Di sudut halaman sekolahku<br>berdiri pohon tua yang setia<br>daunnya melambai menyapa pagi<br>akarnya memeluk bumi dengan erat</p>\n<p>Saat terik membakar lapangan<br>ia membentangkan payung hijaunya<br>kami berteduh di bawah naungnya<br>tertawa, bercerita, melepas lelah</p>\n<p>Kini dahannya mulai rapuh<br>satu per satu daunnya luruh<br>namun ia tetap berdiri teguh<br>seperti guru yang tak kenal jemu</p>\n<p>Wahai pohon tua, terima kasih<br>untuk teduh yang kau beri tanpa pamrih</p>",
    "pertanyaan": "Makna larik **ia membentangkan payung hijaunya** dalam puisi adalah ….",
    "pilihan": [
-    "pohon itu memakai payung berwarna hijau",
+    "siswa memakai payung hijau di lapangan",
     "daun pohon yang rimbun meneduhi lapangan",
-    "siswa membawa payung saat hujan",
-    "dahan pohon patah tertiup angin"
+    "daun pohon yang hijau gugur ke lapangan",
+    "pohon itu tumbuh lebih tinggi dari payung"
    ],
    "label": null,
    "kunci": 1,
@@ -3841,10 +3839,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 5 · Pohon Tua di Halaman Sekolah</p>\n<p>Di sudut halaman sekolahku<br>berdiri pohon tua yang setia<br>daunnya melambai menyapa pagi<br>akarnya memeluk bumi dengan erat</p>\n<p>Saat terik membakar lapangan<br>ia membentangkan payung hijaunya<br>kami berteduh di bawah naungnya<br>tertawa, bercerita, melepas lelah</p>\n<p>Kini dahannya mulai rapuh<br>satu per satu daunnya luruh<br>namun ia tetap berdiri teguh<br>seperti guru yang tak kenal jemu</p>\n<p>Wahai pohon tua, terima kasih<br>untuk teduh yang kau beri tanpa pamrih</p>",
    "pertanyaan": "Perubahan keadaan pohon yang digambarkan dalam puisi adalah ….",
    "pilihan": [
-    "dahulu rimbun dan meneduhi, kini dahannya rapuh dan daunnya berguguran",
-    "dahulu kecil, kini tumbuh tinggi dan berbuah",
+    "dahulu rimbun, kini dahannya mulai rapuh",
+    "dahulu kecil, kini tumbuh tinggi dan kuat",
     "dahulu kering, kini daunnya lebat kembali",
-    "dahulu berdiri di halaman, kini dipindahkan ke kebun"
+    "dahulu rapuh, kini akarnya memeluk bumi"
    ],
    "label": null,
    "kunci": 0,
@@ -3865,14 +3863,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 5 · Pohon Tua di Halaman Sekolah</p>\n<p>Di sudut halaman sekolahku<br>berdiri pohon tua yang setia<br>daunnya melambai menyapa pagi<br>akarnya memeluk bumi dengan erat</p>\n<p>Saat terik membakar lapangan<br>ia membentangkan payung hijaunya<br>kami berteduh di bawah naungnya<br>tertawa, bercerita, melepas lelah</p>\n<p>Kini dahannya mulai rapuh<br>satu per satu daunnya luruh<br>namun ia tetap berdiri teguh<br>seperti guru yang tak kenal jemu</p>\n<p>Wahai pohon tua, terima kasih<br>untuk teduh yang kau beri tanpa pamrih</p>",
    "pertanyaan": "Pesan yang ingin disampaikan penyair melalui puisi tersebut adalah ….",
    "pilihan": [
-    "Tebanglah pohon tua agar tidak membahayakan.",
-    "Bermainlah di lapangan saat cuaca terik.",
-    "Hargai dan syukuri jasa pohon yang memberi manfaat tanpa pamrih.",
-    "Rajinlah menyiram tanaman setiap pagi."
+    "Tanamlah pohon baru untuk mengganti pohon yang tua.",
+    "Bermainlah di bawah pohon ketika matahari terik.",
+    "Hargailah pohon yang memberi manfaat kepada kita.",
+    "Tebanglah pohon tua yang dahannya sudah rapuh."
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Bait terakhir berisi ucapan terima kasih \"untuk teduh yang kau beri tanpa pamrih\". Pohon juga diibaratkan guru yang tak kenal jemu. Pilihan A bertentangan dengan isi puisi; B dan D tidak dibahas.\n**Trik:** amanat puisi sering tersimpan di bait terakhir.",
+   "pembahasan": "Bait terakhir berisi ucapan terima kasih \"untuk teduh yang kau beri tanpa pamrih\". Jadi, pesannya adalah menghargai pohon. Menebang bertentangan dengan isi puisi, dan menanam pohon baru tidak dibahas. **Trik:** amanat puisi sering tersimpan di bait terakhir.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3952,13 +3950,13 @@
    "pertanyaan": "Mengapa Sinta mengira Laras sombong?",
    "pilihan": [
     "Laras selalu duduk sendirian saat istirahat.",
-    "Laras tidak mau meminjamkan payungnya.",
-    "Laras berasal dari Kupang.",
-    "Laras tidak pernah menjawab sapaan Sinta."
+    "Laras menolak berbagi payung dengan Sinta.",
+    "Laras tidak menjawab ketika Sinta menyapanya.",
+    "Laras sering membanggakan kota asalnya, Kupang."
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Paragraf (2): \"Menurutnya, Laras sombong. Laras selalu duduk sendirian saat istirahat.\" Laras justru menawarkan payungnya (B salah). Asal Kupang bukan alasan Sinta (C), dan teks tidak menyebut Laras menolak sapaan (D).\n**Trik:** alasan sering ditulis tepat setelah dugaan tokoh, walaupun tanpa kata \"karena\".",
+   "pembahasan": "Paragraf (2): \"Menurutnya, Laras sombong. Laras selalu duduk sendirian saat istirahat.\" Laras justru menawarkan payungnya. Teks tidak menyebut Laras menolak sapaan atau membanggakan Kupang. **Trik:** alasan sering ditulis tepat setelah dugaan tokoh, walaupun tanpa kata \"karena\".",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3975,14 +3973,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Payung Kuning</p>\n<p>(1) Bel pulang berbunyi. Hujan turun deras sekali. Air menggenang di halaman sekolah. Sinta berdiri di teras kelas. Ia lupa membawa payung. Laras berdiri di sampingnya. Laras adalah murid baru yang pendiam. Ia membuka payung kuningnya.</p>\n<p>(2) Selama ini, Sinta jarang mengajak Laras bicara. Menurutnya, Laras sombong. Laras selalu duduk sendirian saat istirahat. \"Mau pulang bersama?\" tanya Laras pelan. \"Rumah kita searah.\" Sinta ragu sejenak. Akhirnya, ia mengangguk.</p>\n<p>(3) Payung itu sempit. Keduanya berjalan berdempetan. Laras bercerita tentang dirinya. Ia baru pindah dari Kupang. Ia masih malu dan belum punya teman. Sinta tertegun mendengarnya. Ternyata Laras bukan sombong, melainkan pemalu. Pipi Sinta terasa panas. Ia sudah berprasangka buruk kepada Laras.</p>\n<p>(4) Keesokan harinya, Sinta menarik kursinya. Ia duduk di samping Laras. \"Kita makan bekal bersama, ya,\" ajaknya. Laras tersenyum lebar. Sejak hari itu, mereka selalu bersama. Laras yang ringan tangan sering membantu Sinta. Ia menjelaskan soal pecahan dengan sabar. Sebaliknya, Sinta mengajari Laras menari. Mereka bagai aur dengan tebing.</p>",
    "pertanyaan": "Ide pokok paragraf (3) adalah ….",
    "pilihan": [
-    "Sinta dan Laras berjalan berdempetan di bawah payung.",
-    "Sinta menyadari bahwa Laras bukan sombong, melainkan pemalu.",
-    "Laras pindah dari Kupang ke sekolah Sinta.",
-    "Payung Laras terlalu sempit untuk berdua."
+    "Laras baru pindah dan merindukan Kupang.",
+    "Sinta tahu bahwa Laras sebenarnya pemalu.",
+    "Sinta dan Laras berbagi payung yang sempit.",
+    "Laras bercerita karena pipi Sinta memerah."
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Seluruh kalimat paragraf (3) mengarah pada kesadaran Sinta: Laras bercerita, Sinta tertegun, lalu tahu Laras pemalu. A, C, dan D hanya rincian pendukung.\n**Trik:** ide pokok adalah hal yang dibahas oleh semua kalimat, bukan satu rincian kecil.",
+   "pembahasan": "Seluruh kalimat paragraf (3) mengarah pada kesadaran Sinta: Laras bercerita, Sinta tertegun, lalu tahu bahwa Laras pemalu. Pilihan lain hanya rincian atau tidak sesuai teks. **Trik:** ide pokok adalah hal yang dibahas oleh semua kalimat.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4076,14 +4074,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Payung Kuning</p>\n<p>(1) Bel pulang berbunyi. Hujan turun deras sekali. Air menggenang di halaman sekolah. Sinta berdiri di teras kelas. Ia lupa membawa payung. Laras berdiri di sampingnya. Laras adalah murid baru yang pendiam. Ia membuka payung kuningnya.</p>\n<p>(2) Selama ini, Sinta jarang mengajak Laras bicara. Menurutnya, Laras sombong. Laras selalu duduk sendirian saat istirahat. \"Mau pulang bersama?\" tanya Laras pelan. \"Rumah kita searah.\" Sinta ragu sejenak. Akhirnya, ia mengangguk.</p>\n<p>(3) Payung itu sempit. Keduanya berjalan berdempetan. Laras bercerita tentang dirinya. Ia baru pindah dari Kupang. Ia masih malu dan belum punya teman. Sinta tertegun mendengarnya. Ternyata Laras bukan sombong, melainkan pemalu. Pipi Sinta terasa panas. Ia sudah berprasangka buruk kepada Laras.</p>\n<p>(4) Keesokan harinya, Sinta menarik kursinya. Ia duduk di samping Laras. \"Kita makan bekal bersama, ya,\" ajaknya. Laras tersenyum lebar. Sejak hari itu, mereka selalu bersama. Laras yang ringan tangan sering membantu Sinta. Ia menjelaskan soal pecahan dengan sabar. Sebaliknya, Sinta mengajari Laras menari. Mereka bagai aur dengan tebing.</p>",
    "pertanyaan": "Perubahan sikap Sinta kepada Laras dari awal sampai akhir cerita adalah ….",
    "pilihan": [
-    "dari menjauhi dan berprasangka buruk menjadi akrab dan peduli",
-    "dari akrab menjadi menjauhi",
-    "dari pemalu menjadi pemberani",
-    "dari sombong menjadi pendiam"
+    "dari berprasangka buruk menjadi akrab",
+    "dari suka menolong menjadi tidak peduli",
+    "dari malu berkenalan menjadi suka bercerita",
+    "dari akrab menjadi jarang mengajak bicara"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Awalnya Sinta jarang mengajak Laras bicara dan menganggapnya sombong. Di akhir, Sinta pindah duduk di samping Laras dan mengajaknya makan bekal bersama. C keliru karena \"pemalu\" adalah sifat Laras, bukan Sinta.\n**Trik:** bandingkan sikap tokoh di paragraf awal dengan paragraf akhir.",
+   "pembahasan": "Awalnya Sinta jarang mengajak Laras bicara dan menganggapnya sombong. Di akhir, Sinta duduk di samping Laras dan mengajaknya makan bersama. Malu berkenalan adalah sifat Laras, bukan Sinta. **Trik:** pastikan perubahan itu milik tokoh yang ditanyakan.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4100,14 +4098,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Payung Kuning</p>\n<p>(1) Bel pulang berbunyi. Hujan turun deras sekali. Air menggenang di halaman sekolah. Sinta berdiri di teras kelas. Ia lupa membawa payung. Laras berdiri di sampingnya. Laras adalah murid baru yang pendiam. Ia membuka payung kuningnya.</p>\n<p>(2) Selama ini, Sinta jarang mengajak Laras bicara. Menurutnya, Laras sombong. Laras selalu duduk sendirian saat istirahat. \"Mau pulang bersama?\" tanya Laras pelan. \"Rumah kita searah.\" Sinta ragu sejenak. Akhirnya, ia mengangguk.</p>\n<p>(3) Payung itu sempit. Keduanya berjalan berdempetan. Laras bercerita tentang dirinya. Ia baru pindah dari Kupang. Ia masih malu dan belum punya teman. Sinta tertegun mendengarnya. Ternyata Laras bukan sombong, melainkan pemalu. Pipi Sinta terasa panas. Ia sudah berprasangka buruk kepada Laras.</p>\n<p>(4) Keesokan harinya, Sinta menarik kursinya. Ia duduk di samping Laras. \"Kita makan bekal bersama, ya,\" ajaknya. Laras tersenyum lebar. Sejak hari itu, mereka selalu bersama. Laras yang ringan tangan sering membantu Sinta. Ia menjelaskan soal pecahan dengan sabar. Sebaliknya, Sinta mengajari Laras menari. Mereka bagai aur dengan tebing.</p>",
    "pertanyaan": "Amanat yang paling tepat dari Teks 1 adalah ….",
    "pilihan": [
-    "Selalu bawalah payung ketika musim hujan.",
-    "Pilihlah teman yang rumahnya searah.",
-    "Jangan menilai orang lain sebelum mengenalnya.",
-    "Belajarlah menari agar punya banyak teman."
+    "Bawalah payung setiap kali musim hujan tiba.",
+    "Pilihlah teman yang rumahnya searah denganmu.",
+    "Kenalilah orang lain sebelum menilainya.",
+    "Balaslah kebaikan teman dengan hadiah yang indah."
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Konflik cerita adalah prasangka Sinta yang ternyata keliru setelah ia mengenal Laras. A, B, dan D hanya diambil dari benda atau kejadian kecil di cerita.\n**Trik:** amanat berasal dari masalah utama cerita dan berlaku bagi banyak orang.",
+   "pembahasan": "Masalah cerita adalah prasangka Sinta yang ternyata keliru setelah ia mengenal Laras. Pilihan lain hanya diambil dari benda atau kejadian kecil di cerita. **Trik:** amanat berasal dari masalah utama cerita dan berlaku bagi banyak orang.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4156,14 +4154,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Payung Kuning</p>\n<p>(1) Bel pulang berbunyi. Hujan turun deras sekali. Air menggenang di halaman sekolah. Sinta berdiri di teras kelas. Ia lupa membawa payung. Laras berdiri di sampingnya. Laras adalah murid baru yang pendiam. Ia membuka payung kuningnya.</p>\n<p>(2) Selama ini, Sinta jarang mengajak Laras bicara. Menurutnya, Laras sombong. Laras selalu duduk sendirian saat istirahat. \"Mau pulang bersama?\" tanya Laras pelan. \"Rumah kita searah.\" Sinta ragu sejenak. Akhirnya, ia mengangguk.</p>\n<p>(3) Payung itu sempit. Keduanya berjalan berdempetan. Laras bercerita tentang dirinya. Ia baru pindah dari Kupang. Ia masih malu dan belum punya teman. Sinta tertegun mendengarnya. Ternyata Laras bukan sombong, melainkan pemalu. Pipi Sinta terasa panas. Ia sudah berprasangka buruk kepada Laras.</p>\n<p>(4) Keesokan harinya, Sinta menarik kursinya. Ia duduk di samping Laras. \"Kita makan bekal bersama, ya,\" ajaknya. Laras tersenyum lebar. Sejak hari itu, mereka selalu bersama. Laras yang ringan tangan sering membantu Sinta. Ia menjelaskan soal pecahan dengan sabar. Sebaliknya, Sinta mengajari Laras menari. Mereka bagai aur dengan tebing.</p>",
    "pertanyaan": "Peristiwa dalam kehidupan sehari-hari yang paling relevan dengan Teks 1 adalah ….",
    "pilihan": [
-    "Dodi meminjam payung temannya lalu lupa mengembalikannya.",
-    "Rani mengira tetangga barunya galak, ternyata setelah berkenalan tetangga itu ramah.",
-    "Budi membeli payung kuning baru di toko.",
-    "Tia pindah sekolah karena orang tuanya bekerja di kota lain."
+    "Dodi mengira payungnya hilang, ternyata dipinjam Ayah.",
+    "Rani mengira tetangganya galak, ternyata ia ramah.",
+    "Budi mengira hari akan cerah, ternyata hujan turun deras.",
+    "Tia mengira soal ujiannya mudah, ternyata sulit sekali."
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Inti Teks 1: dugaan buruk tentang seseorang ternyata salah setelah saling mengenal. Pilihan B memiliki inti yang sama. Pilihan lain hanya mirip bendanya (payung) atau kejadiannya (pindah).\n**Trik:** cari peristiwa yang sama nilai atau masalahnya, bukan yang sama bendanya.",
+   "pembahasan": "Semua pilihan berisi dugaan yang keliru. Namun, hanya Rani yang salah menilai **sifat seseorang** sebelum mengenalnya, seperti Sinta. **Trik:** cari peristiwa yang masalahnya sama, bukan hanya kalimatnya yang mirip.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4258,9 +4256,9 @@
    "pertanyaan": "Kata **diagonal** pada langkah 1 berarti garis yang ….",
    "pilihan": [
     "menghubungkan dua sudut yang berhadapan",
-    "sejajar dengan sisi bawah kertas",
-    "melengkung seperti busur",
-    "dibuat di tepi kertas"
+    "menghubungkan dua sisi yang berhadapan",
+    "membagi kertas menjadi dua persegi panjang",
+    "mengelilingi keempat sisi kertas persegi"
    ],
    "label": null,
    "kunci": 0,
@@ -4369,14 +4367,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 3 · Pak Darmo, Penemu Pompa Bambu</p>\n<p>(1) Darmo Sutejo lahir di Desa Watugede pada tahun 1948. Sejak kecil ia gemar membongkar mainan. Ia ingin melihat isinya. Darmo bersekolah sampai kelas enam. Setelah itu, ia membantu orang tuanya di ladang.</p>\n<p>(2) Setiap kemarau, warga Watugede kesulitan air. Sungai mengalir di bawah bukit. Sawah berada di atas bukit. Warga harus memikul ember setiap pagi. Mereka berjalan naik-turun bukit.</p>\n<p>(3) Pada tahun 1979, Darmo mulai membuat pompa. Bahannya kayu dan bambu di sekitarnya. Ia membuat roda kayu besar. Arus sungai memutar roda itu. Di pinggir roda ada tabung-tabung bambu. Tabung itu menyendok air dari sungai. Air lalu tumpah ke talang di atas. Dari talang, air mengalir ke sawah.</p>\n<p>(4) Percobaannya tidak langsung berhasil. Roda pertamanya patah diterjang banjir. Beberapa warga menertawakannya. \"Usahamu seperti membuang garam ke laut,\" kata mereka. Darmo tidak patah arang. Ia memperkuat rodanya dengan kayu jati. Lalu, ia mencobanya lagi.</p>\n<p>(5) Tiga tahun setelah tahun 1979, pompa itu berhasil. Pompa bambu itu mengairi sepuluh hektare sawah. Warga tidak perlu lagi memikul air. Pada tahun 1990, Darmo menerima penghargaan dari pemerintah daerah. Kini, ia mengajari pemuda dari desa lain. Ia tidak memungut bayaran.</p>",
    "pertanyaan": "Mengapa warga Watugede kesulitan air pada musim kemarau?",
    "pilihan": [
-    "Sungai di desa itu kering sepanjang tahun.",
-    "Air sungai kotor sehingga tidak dapat dipakai.",
-    "Roda kayu Pak Darmo patah diterjang banjir.",
-    "Sungai berada di bawah bukit, sedangkan sawah berada di atas."
+    "Sungai di desa itu kering setiap kemarau.",
+    "Air sungai terlalu kotor untuk mengairi sawah.",
+    "Letak sungai sangat jauh dari rumah warga.",
+    "Letak sungai lebih rendah daripada sawah."
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Paragraf (2): \"Sungai mengalir di bawah bukit. Sawah berada di atas bukit.\" Akibatnya warga harus memikul air naik-turun bukit. Teks tidak menyebut sungai kering atau kotor; roda patah terjadi kemudian dan bukan penyebab awal.\n**Trik:** jawaban harus tertulis di teks, bukan dugaan yang terdengar masuk akal.",
+   "pembahasan": "Paragraf (2): \"Sungai mengalir di bawah bukit. Sawah berada di atas bukit.\" Akibatnya, warga harus memikul air naik-turun bukit. Teks tidak menyebut sungai kering atau kotor. **Trik:** jawaban harus tertulis di teks, bukan dugaan yang terdengar masuk akal.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4446,10 +4444,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 3 · Pak Darmo, Penemu Pompa Bambu</p>\n<p>(1) Darmo Sutejo lahir di Desa Watugede pada tahun 1948. Sejak kecil ia gemar membongkar mainan. Ia ingin melihat isinya. Darmo bersekolah sampai kelas enam. Setelah itu, ia membantu orang tuanya di ladang.</p>\n<p>(2) Setiap kemarau, warga Watugede kesulitan air. Sungai mengalir di bawah bukit. Sawah berada di atas bukit. Warga harus memikul ember setiap pagi. Mereka berjalan naik-turun bukit.</p>\n<p>(3) Pada tahun 1979, Darmo mulai membuat pompa. Bahannya kayu dan bambu di sekitarnya. Ia membuat roda kayu besar. Arus sungai memutar roda itu. Di pinggir roda ada tabung-tabung bambu. Tabung itu menyendok air dari sungai. Air lalu tumpah ke talang di atas. Dari talang, air mengalir ke sawah.</p>\n<p>(4) Percobaannya tidak langsung berhasil. Roda pertamanya patah diterjang banjir. Beberapa warga menertawakannya. \"Usahamu seperti membuang garam ke laut,\" kata mereka. Darmo tidak patah arang. Ia memperkuat rodanya dengan kayu jati. Lalu, ia mencobanya lagi.</p>\n<p>(5) Tiga tahun setelah tahun 1979, pompa itu berhasil. Pompa bambu itu mengairi sepuluh hektare sawah. Warga tidak perlu lagi memikul air. Pada tahun 1990, Darmo menerima penghargaan dari pemerintah daerah. Kini, ia mengajari pemuda dari desa lain. Ia tidak memungut bayaran.</p>",
    "pertanyaan": "Perubahan keadaan warga Watugede sebelum dan sesudah ada pompa bambu adalah ….",
    "pilihan": [
-    "dari harus memikul air naik-turun bukit menjadi tidak perlu memikul air lagi",
-    "dari kebanjiran menjadi kekeringan",
-    "dari petani menjadi pembuat pompa",
-    "dari tidak sekolah menjadi bersekolah"
+    "dari memikul air menjadi tidak perlu memikulnya",
+    "dari memakai pompa menjadi kembali memakai ember",
+    "dari menggarap sawah menjadi pembuat pompa bambu",
+    "dari mengambil air di sungai menjadi menggali sumur"
    ],
    "label": null,
    "kunci": 0,
@@ -4470,14 +4468,14 @@
    "stimulus": "<p class=\"lt-tt\">Teks 3 · Pak Darmo, Penemu Pompa Bambu</p>\n<p>(1) Darmo Sutejo lahir di Desa Watugede pada tahun 1948. Sejak kecil ia gemar membongkar mainan. Ia ingin melihat isinya. Darmo bersekolah sampai kelas enam. Setelah itu, ia membantu orang tuanya di ladang.</p>\n<p>(2) Setiap kemarau, warga Watugede kesulitan air. Sungai mengalir di bawah bukit. Sawah berada di atas bukit. Warga harus memikul ember setiap pagi. Mereka berjalan naik-turun bukit.</p>\n<p>(3) Pada tahun 1979, Darmo mulai membuat pompa. Bahannya kayu dan bambu di sekitarnya. Ia membuat roda kayu besar. Arus sungai memutar roda itu. Di pinggir roda ada tabung-tabung bambu. Tabung itu menyendok air dari sungai. Air lalu tumpah ke talang di atas. Dari talang, air mengalir ke sawah.</p>\n<p>(4) Percobaannya tidak langsung berhasil. Roda pertamanya patah diterjang banjir. Beberapa warga menertawakannya. \"Usahamu seperti membuang garam ke laut,\" kata mereka. Darmo tidak patah arang. Ia memperkuat rodanya dengan kayu jati. Lalu, ia mencobanya lagi.</p>\n<p>(5) Tiga tahun setelah tahun 1979, pompa itu berhasil. Pompa bambu itu mengairi sepuluh hektare sawah. Warga tidak perlu lagi memikul air. Pada tahun 1990, Darmo menerima penghargaan dari pemerintah daerah. Kini, ia mengajari pemuda dari desa lain. Ia tidak memungut bayaran.</p>",
    "pertanyaan": "Sikap Pak Darmo yang paling relevan untuk diteladani siswa dalam kehidupan sehari-hari adalah ….",
    "pilihan": [
-    "berhenti sekolah agar dapat membantu orang tua",
-    "membongkar barang milik orang lain",
-    "menertawakan teman yang gagal",
-    "terus mencoba memperbaiki prakarya yang gagal sampai berhasil"
+    "membuat prakarya dengan bahan yang paling mahal",
+    "mengerjakan prakarya sendiri tanpa berbagi ilmu",
+    "mengganti prakarya yang gagal dengan buatan teman",
+    "memperbaiki prakarya yang gagal sampai berhasil"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Teladan utama Pak Darmo adalah tidak patah arang: gagal, memperbaiki, lalu berhasil. Pilihan D menerapkan sikap itu. A adalah keadaan terpaksa, bukan teladan; B dan C adalah perilaku yang tidak baik (C justru sikap warga yang menertawakan).\n**Trik:** relevansi diambil dari nilai positif tokoh, bukan dari semua kejadian dalam hidupnya.",
+   "pembahasan": "Teladan utama Pak Darmo adalah tidak patah arang: gagal, memperbaiki, lalu berhasil. Bahannya juga sederhana dan ilmunya dibagikan, jadi dua pilihan lain bertentangan dengan teks. **Trik:** cocokkan setiap pilihan dengan perbuatan tokoh.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4608,9 +4606,9 @@
    "pertanyaan": "Perubahan perasaan Dimas dalam lomba membaca puisi yang diceritakan pada paragraf (1) adalah ….",
    "pilihan": [
     "dari senang menjadi kecewa",
-    "dari gugup menjadi gembira karena berhasil",
-    "dari marah menjadi tenang",
-    "dari bangga menjadi takut"
+    "dari gugup menjadi bangga",
+    "dari percaya diri menjadi gugup",
+    "dari takut menjadi marah"
    ],
    "label": null,
    "kunci": 1,

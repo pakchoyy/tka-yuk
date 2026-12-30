@@ -56,18 +56,18 @@
    "nomor": 3,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Hasil dari 5/6 − 1/4 adalah ….",
+   "pertanyaan": "Pada pagi hari, tandon air terisi 5/6 bagian. Siang harinya, air dipakai 1/4 bagian tandon. Sore harinya, hujan menambah air 1/6 bagian tandon. Malam harinya, air dipakai lagi 1/3 bagian tandon.\nBerapa bagian tandon yang masih berisi air?",
    "pilihan": [
-    "4/2",
-    "1/3",
-    "13/12",
-    "7/12"
+    "1/4",
+    "7/12",
+    "3/4",
+    "5/12"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Samakan penyebut menjadi 12: 5/6 = 10/12 dan 1/4 = 3/12. Lalu 10/12 − 3/12 = 7/12.\n13/12 adalah hasil penjumlahannya.\n**Trik:** penyebut bersama didapat dari KPK kedua penyebut.",
+   "pembahasan": "Samakan penyebut menjadi 12: 10/12 − 3/12 + 2/12 − 4/12 = 5/12.\n**Trik:** air dipakai berarti dikurangi, hujan berarti ditambah.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -80,18 +80,18 @@
    "nomor": 4,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Hasil dari 36 × 25 + 144 : 12 adalah ….",
+   "pertanyaan": "Panitia menyusun 36 baris kursi. Setiap baris berisi 25 kursi. Panitia juga menaruh 144 kursi di dalam 12 tenda, sama banyak di setiap tenda. Tamu yang datang 870 orang dan semuanya duduk.\nBerapa banyak kursi yang kosong?",
    "pilihan": [
-    "87",
-    "912",
-    "900",
-    "924"
+    "30 kursi",
+    "174 kursi",
+    "42 kursi",
+    "144 kursi"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Kerjakan kali dan bagi dulu: 36 × 25 = 900 dan 144 : 12 = 12. Lalu 900 + 12 = 912.\n87 muncul jika dihitung dari kiri tanpa mendahulukan pembagian.\n**Trik:** 36 × 25 sama dengan 9 × 100.",
+   "pembahasan": "Kursi baris 36 × 25 = 900. Ditambah kursi di tenda: 900 + 144 = 1.044. Kursi kosong 1.044 − 870 = 174.\n**Trik:** 144 adalah kursi di semua tenda, jadi angka 12 tidak diperlukan.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -104,18 +104,18 @@
    "nomor": 5,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kelas 6 mempunyai 24 siswa. Sebanyak 5/8 dari mereka mengikuti lomba tari di desa wisata. Banyak siswa yang mengikuti lomba tari adalah … siswa.",
+   "pertanyaan": "Kelas 6A mempunyai 24 siswa dan kelas 6B mempunyai 32 siswa. Sebanyak 5/8 siswa kelas 6A dan 3/4 siswa kelas 6B mengikuti lomba tari. Siswa lainnya menjadi panitia.\nBerapa banyak siswa yang menjadi panitia?",
    "pilihan": [
-    "3",
-    "15",
-    "9",
-    "16"
+    "15 siswa",
+    "17 siswa",
+    "24 siswa",
+    "39 siswa"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "5/8 × 24 = (24 : 8) × 5 = 3 × 5 = 15 siswa.\n3 baru seperdelapannya; 9 adalah siswa yang tidak ikut.\n**Trik:** bagi dengan penyebut, lalu kalikan dengan pembilang.",
+   "pembahasan": "Panitia dari 6A: 3/8 × 24 = 9. Panitia dari 6B: 1/4 × 32 = 8. Jumlahnya 17 siswa.\n**Trik:** hitung langsung bagian yang **tidak** menari.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -128,18 +128,18 @@
    "nomor": 6,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Bu Komang mempunyai 4/5 liter madu. Madu itu dituang sama rata ke dalam 6 botol kecil. Isi setiap botol adalah … liter.",
+   "pertanyaan": "Bu Komang mempunyai 4/5 liter madu. Ia membeli lagi 1 liter madu. Semua madu dituang sama rata ke dalam 6 botol kecil. Dua botol diberikan kepada tetangganya.\nBerapa liter madu yang masih dimiliki Bu Komang?",
    "pilihan": [
-    "24/5",
-    "2/3",
-    "4/11",
-    "2/15"
+    "3/10 liter",
+    "3/5 liter",
+    "1 4/5 liter",
+    "1 1/5 liter"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "4/5 : 6 = 4/5 × 1/6 = 4/30 = 2/15 liter.\n24/5 salah karena dikalikan 6, padahal madunya dibagi.\n**Trik:** membagi dengan 6 sama dengan mengalikan dengan 1/6.",
+   "pembahasan": "Madu seluruhnya 1 4/5 liter = 9/5 liter. Isi satu botol 9/5 : 6 = 3/10 liter. Tersisa 4 botol: 4 × 3/10 = 12/10 = 1 1/5 liter.\n**Trik:** pertanyaannya tentang 4 botol yang tersisa, bukan 2 botol yang diberikan.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -152,18 +152,18 @@
    "nomor": 7,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Harga sepasang sepatu Rp150.000. Toko memberi diskon 30%. Harga yang harus dibayar adalah ….",
+   "pertanyaan": "Harga sepasang sepatu di Toko A dan Toko B sama, yaitu Rp150.000. Toko A memberi diskon 30%. Toko B memberi diskon 20%, lalu memberi potongan lagi Rp20.000.\nToko mana yang lebih murah dan berapa selisihnya?",
    "pilihan": [
-    "Rp105.000",
-    "Rp45.000",
-    "Rp120.000",
-    "Rp115.000"
+    "Toko B, selisih Rp5.000",
+    "Toko A, selisih Rp5.000",
+    "Toko A, selisih Rp15.000",
+    "Toko B, selisih Rp20.000"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Diskon = 30% × Rp150.000 = Rp45.000. Harga bayar = Rp150.000 − Rp45.000 = Rp105.000.\nRp45.000 adalah besar diskonnya. Rp120.000 salah karena diskon dianggap Rp30.000.\n**Trik:** diskon 30% berarti membayar 70%.",
+   "pembahasan": "Toko A: 30% × Rp150.000 = Rp45.000, jadi bayar Rp105.000. Toko B: diskon Rp30.000 dan potongan Rp20.000, jadi bayar Rp100.000. Toko B lebih murah Rp5.000.\n**Trik:** hitung harga akhirnya, jangan hanya membandingkan persennya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -176,18 +176,18 @@
    "nomor": 8,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Lampu merah berkedip setiap 10 detik. Lampu biru berkedip setiap 12 detik. Keduanya berkedip bersamaan pukul 19.00.00. Keduanya akan berkedip bersamaan lagi pukul ….",
+   "pertanyaan": "Lampu merah berkedip setiap 10 detik. Lampu biru berkedip setiap 12 detik. Lampu hijau berkedip setiap 15 detik. Ketiganya berkedip bersamaan pukul 19.00.00. Adi baru datang pukul 19.02.20.\nPaling cepat Adi melihat ketiga lampu berkedip bersamaan pukul ….",
    "pilihan": [
-    "19.00.22",
-    "19.00.30",
-    "19.01.00",
-    "19.02.00"
+    "19.02.30",
+    "19.03.20",
+    "19.03.00",
+    "19.04.00"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "KPK dari 10 dan 12 adalah 60. Jadi keduanya bersamaan lagi setelah 60 detik = 1 menit, yaitu pukul 19.01.00.\n19.00.22 salah karena 10 dan 12 dijumlahkan. 19.02.00 juga bersamaan, tetapi bukan yang pertama.\n**Trik:** \"bersamaan lagi\" berarti KPK.",
+   "pembahasan": "KPK dari 10, 12, dan 15 adalah 60. Ketiganya berkedip bersama setiap 1 menit: 19.01.00, 19.02.00, 19.03.00. Sesudah 19.02.20, yang paling cepat adalah 19.03.00.\n**Trik:** 60 detik = 1 menit.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -420,18 +420,18 @@
    "nomor": 17,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kereta berangkat pukul 09.35 dan tiba pukul 13.10. Lama perjalanan kereta itu adalah ….",
+   "pertanyaan": "Kereta dijadwalkan berangkat pukul 09.35 dan tiba pukul 13.10. Hari ini kereta terlambat berangkat 25 menit. Karena hujan, perjalanannya juga 20 menit lebih lama daripada biasanya.\nPukul berapa kereta tiba hari ini?",
    "pilihan": [
-    "4 jam 25 menit",
-    "3 jam 25 menit",
-    "3 jam 35 menit",
-    "4 jam 35 menit"
+    "13.30",
+    "13.35",
+    "13.55",
+    "14.10"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Dari 09.35 ke 12.35 ada 3 jam. Dari 12.35 ke 13.10 ada 35 menit. Jadi 3 jam 35 menit.\n4 jam 25 menit salah karena menghitung 13 − 9 dan 35 − 10 terpisah.\n**Trik:** maju per jam dulu, sisanya dihitung dalam menit.",
+   "pembahasan": "Keterlambatan seluruhnya 25 + 20 = 45 menit. 13.10 + 45 menit = 13.55.\n**Trik:** lama perjalanan tidak perlu dihitung, cukup geser jam tibanya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -468,18 +468,18 @@
    "nomor": 19,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Bus wisata melaju dengan kecepatan rata-rata 72 km/jam selama 1 jam 15 menit. Jarak yang ditempuh bus adalah … km.",
+   "pertanyaan": "Bus wisata melaju dengan kecepatan rata-rata 72 km/jam selama 1 jam 15 menit. Setelah itu, bus berhenti 30 menit. Bus lalu melanjutkan perjalanan dengan kecepatan rata-rata 45 km/jam selama 1 jam.\nBerapa jarak yang ditempuh bus seluruhnya?",
    "pilihan": [
-    "72",
-    "87",
-    "90",
-    "108"
+    "117 km",
+    "126 km",
+    "135 km",
+    "171 km"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "1 jam 15 menit = 1 1/4 jam. Jarak = 72 × 1 1/4 = 72 + 18 = 90 km.\n87 salah karena 72 langsung ditambah 15.\n**Trik:** 15 menit = 1/4 jam, jadi tambah seperempat dari 72.",
+   "pembahasan": "Bagian pertama 72 × 1 1/4 = 90 km. Saat berhenti, jaraknya tidak bertambah. Bagian kedua 45 km. Jumlahnya 135 km.\n**Trik:** 15 menit = 1/4 jam.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -492,18 +492,18 @@
    "nomor": 20,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Ibu mencampur 3,5 liter air dengan 750 ml sirup. Volume campuran seluruhnya adalah … ml.",
+   "pertanyaan": "Ibu mencampur 3,5 liter air dengan 750 ml sirup. Campuran itu dituang ke dalam gelas berisi 250 ml. Ada 15 tamu dan setiap tamu mendapat satu gelas penuh.\nBerapa sisa campuran sirup itu?",
    "pilihan": [
-    "1.100",
-    "4.250",
-    "3.575",
-    "4.150"
+    "250 ml",
+    "500 ml",
+    "750 ml",
+    "1.250 ml"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "3,5 liter = 3.500 ml. Lalu 3.500 + 750 = 4.250 ml.\n1.100 salah karena 3,5 liter dianggap 350 ml.\n**Trik:** 1 liter = 1.000 ml, jadi dari liter ke ml dikali 1.000.",
+   "pembahasan": "Campuran 3.500 ml + 750 ml = 4.250 ml. Untuk tamu 15 × 250 ml = 3.750 ml. Sisanya 500 ml.\n**Trik:** 3,5 liter = 3.500 ml.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -839,18 +839,18 @@
    "nomor": 3,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Hasil dari 1 2/3 + 3/4 adalah ….",
+   "pertanyaan": "Rombongan siswa berjalan ke air terjun yang jaraknya 3 1/2 km. Dari tempat parkir ke pos 1 jaraknya 1 2/3 km. Dari pos 1 ke pos 2 jaraknya 3/4 km. Sekarang mereka beristirahat di pos 2.\nBerapa jarak yang masih harus ditempuh?",
    "pilihan": [
-    "1 5/7",
-    "1 5/12",
-    "2 1/12",
-    "2 5/12"
+    "1 5/6 km",
+    "2 5/12 km",
+    "2 3/4 km",
+    "1 1/12 km"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "1 2/3 = 20/12 dan 3/4 = 9/12. Jumlahnya 29/12 = 2 5/12.\n1 5/7 salah karena pembilang dan penyebut dijumlahkan langsung.\n**Trik:** samakan penyebut dulu, baru jumlahkan pembilangnya.",
+   "pembahasan": "Jarak yang sudah ditempuh 1 8/12 + 9/12 = 2 5/12 km. Sisanya 3 6/12 − 2 5/12 = 1 1/12 km.\n**Trik:** ubah semua ke penyebut 12.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -863,18 +863,18 @@
    "nomor": 4,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pedagang menerima 15 karung jeruk. Setiap karung berisi 48 jeruk. Sebanyak 35 jeruk busuk dibuang. Sisanya dimasukkan sama banyak ke dalam 5 keranjang. Isi setiap keranjang adalah … jeruk.",
+   "pertanyaan": "Pedagang menerima 15 karung jeruk. Setiap karung berisi 48 jeruk. Sebanyak 36 jeruk busuk dan dibuang. Sisanya dimasukkan ke dalam plastik berisi 12 jeruk. Setiap plastik dijual seharga Rp15.000.\nBerapa uang yang diterima jika semua plastik terjual?",
    "pilihan": [
-    "144",
-    "137",
-    "151",
-    "685"
+    "Rp540.000",
+    "Rp855.000",
+    "Rp684.000",
+    "Rp900.000"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "15 × 48 = 720 jeruk. 720 − 35 = 685 jeruk. 685 : 5 = 137 jeruk.\n144 salah karena jeruk busuk belum dikurangkan. 685 belum dibagi 5.\n**Trik:** kerjakan sesuai urutan cerita: kali, kurang, lalu bagi.",
+   "pembahasan": "Jeruk seluruhnya 15 × 48 = 720. Yang baik 720 − 36 = 684. Banyak plastik 684 : 12 = 57. Uangnya 57 × Rp15.000 = Rp855.000.\n**Trik:** 57 × 15 = 50 × 15 + 7 × 15.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -887,18 +887,18 @@
    "nomor": 5,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Panitia pasar malam menyiapkan 60 kursi. Sebanyak 7/10 kursi sudah terisi. Banyak kursi yang sudah terisi adalah … kursi.",
+   "pertanyaan": "Panitia pasar malam menyiapkan 60 kursi untuk orang dewasa dan 80 kursi untuk anak-anak. Sebanyak 7/10 kursi dewasa dan 3/5 kursi anak sudah terisi. Kemudian datang lagi 25 anak yang langsung duduk di kursi anak.\nBerapa kursi anak yang masih kosong?",
    "pilihan": [
-    "6",
-    "42",
-    "18",
-    "53"
+    "18 kursi",
+    "7 kursi",
+    "25 kursi",
+    "32 kursi"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "7/10 × 60 = (60 : 10) × 7 = 6 × 7 = 42 kursi.\n18 adalah kursi yang masih kosong.\n**Trik:** cek yang ditanya: kursi terisi atau kursi kosong.",
+   "pembahasan": "Kursi anak yang terisi 3/5 × 80 = 48. Sisa kosong 80 − 48 = 32. Setelah 25 anak datang, tersisa 32 − 25 = 7 kursi.\n**Trik:** kursi dewasa tidak ditanyakan, jadi abaikan.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -911,18 +911,18 @@
    "nomor": 6,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pita sepanjang 5/6 m dipotong menjadi 5 bagian sama panjang. Panjang setiap potong adalah … m.",
+   "pertanyaan": "Pita sepanjang 5/6 m dipotong menjadi 5 bagian yang sama panjang. Satu hiasan bunga memerlukan 2 potong pita seperti itu. Rini akan membuat 9 hiasan bunga.\nBerapa panjang pita yang diperlukan Rini seluruhnya?",
    "pilihan": [
-    "25/6",
-    "1/5",
-    "5/11",
-    "1/6"
+    "1 1/2 m",
+    "7 1/2 m",
+    "9 m",
+    "3 m"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "5/6 : 5 = 5/6 × 1/5 = 5/30 = 1/6 m.\n25/6 salah karena dikalikan 5.\n**Trik:** 5/6 berarti lima buah 1/6, jadi dibagi 5 hasilnya satu buah 1/6.",
+   "pembahasan": "Panjang satu potong 5/6 : 5 = 1/6 m. Sembilan hiasan memerlukan 9 × 2 = 18 potong. Panjangnya 18 × 1/6 = 3 m.\n**Trik:** cari panjang satu potong dulu.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -935,18 +935,18 @@
    "nomor": 7,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Dari 60 siswa, 45 siswa mengikuti wisata ke pantai. Persentase siswa yang mengikuti wisata adalah ….",
+   "pertanyaan": "Kelas 6A dan 6B masing-masing mempunyai 30 siswa. Sebanyak 45 siswa dari kedua kelas mengikuti wisata ke pantai. Di antara mereka, 27 siswa berasal dari kelas 6A.\nBerapa persen siswa kelas 6B yang mengikuti wisata?",
    "pilihan": [
-    "75%",
-    "15%",
-    "45%",
-    "80%"
+    "60%",
+    "18%",
+    "40%",
+    "75%"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "45/60 = 3/4 = 75%.\n45% salah karena banyak siswa langsung diberi tanda persen. 15 adalah banyak siswa yang tidak ikut.\n**Trik:** sederhanakan pecahannya dulu, lalu ubah ke persen.",
+   "pembahasan": "Siswa 6B yang ikut 45 − 27 = 18 orang. Persentasenya 18/30 = 6/10 = 60%.\n**Trik:** pembaginya 30 siswa kelas 6B, bukan 60 siswa.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -959,18 +959,18 @@
    "nomor": 8,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Rudi mempunyai dua tali, masing-masing 45 cm dan 60 cm. Kedua tali dipotong menjadi bagian yang sama panjang tanpa sisa. Panjang terbesar setiap potong adalah … cm.",
+   "pertanyaan": "Rudi mempunyai dua tali, masing-masing sepanjang 45 cm dan 60 cm. Kedua tali dipotong menjadi bagian yang sama panjang tanpa sisa. Setiap potong dibuat sepanjang mungkin. Satu potong tali dipakai untuk mengikat satu kado. Rudi mempunyai 10 kado.\nBerapa kado yang **belum** mendapat tali?",
    "pilihan": [
-    "5",
-    "12",
-    "15",
-    "30"
+    "4 kado",
+    "5 kado",
+    "3 kado",
+    "7 kado"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Faktor persekutuan terbesar dari 45 dan 60 adalah 15.\n5 dapat membagi keduanya, tetapi bukan yang terbesar. 30 tidak dapat membagi 45.\n**Trik:** \"terpanjang tanpa sisa\" berarti FPB.",
+   "pembahasan": "FPB dari 45 dan 60 adalah 15, jadi setiap potong 15 cm. Banyak potong 45 : 15 + 60 : 15 = 3 + 4 = 7. Kado yang belum mendapat tali 10 − 7 = 3.\n**Trik:** \"sepanjang mungkin tanpa sisa\" berarti FPB.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1202,18 +1202,18 @@
    "nomor": 17,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Rombongan berangkat pukul 07.50. Perjalanan ke kebun teh memakan waktu 2 jam 45 menit. Rombongan tiba pukul ….",
+   "pertanyaan": "Rombongan harus tiba di kebun teh pukul 10.30. Lama perjalanannya 2 jam 45 menit, belum termasuk istirahat 20 menit di jalan. Semua peserta harus berkumpul 15 menit sebelum bus berangkat.\nPaling lambat peserta berkumpul pukul ….",
    "pilihan": [
-    "09.95",
-    "10.25",
-    "10.35",
-    "11.35"
+    "07.25",
+    "07.30",
+    "07.10",
+    "07.45"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "07.50 + 2 jam = 09.50. Lalu 09.50 + 45 menit = 10.35.\n09.95 salah karena 1 jam hanya 60 menit.\n**Trik:** 45 menit = 10 menit sampai 10.00, lalu tambah 35 menit.",
+   "pembahasan": "Perjalanan dan istirahat 2 jam 45 menit + 20 menit = 3 jam 5 menit. Bus berangkat pukul 10.30 − 3 jam 5 menit = 07.25. Berkumpul 15 menit sebelumnya, yaitu 07.10.\n**Trik:** hitung mundur dari jam tiba.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1250,18 +1250,18 @@
    "nomor": 19,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Jarak kota ke pantai 150 km. Mobil melaju dengan kecepatan rata-rata 60 km/jam. Lama perjalanan mobil itu adalah ….",
+   "pertanyaan": "Jarak kota ke pantai 150 km. Sebuah mobil berjalan dengan kecepatan rata-rata 60 km/jam. Sebuah bus berjalan dengan kecepatan rata-rata 50 km/jam. Keduanya berangkat dari kota pukul 07.00.\nBerapa menit mobil tiba lebih dahulu daripada bus?",
    "pilihan": [
-    "2 jam 5 menit",
-    "2 jam 50 menit",
-    "2 jam 30 menit",
-    "3 jam 30 menit"
+    "10 menit",
+    "20 menit",
+    "30 menit",
+    "50 menit"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Waktu = jarak : kecepatan = 150 : 60 = 2,5 jam = 2 jam 30 menit.\n2 jam 5 menit salah karena 0,5 jam dianggap 5 menit.\n**Trik:** 0,5 jam = 30 menit.",
+   "pembahasan": "Waktu mobil 150 : 60 = 2 1/2 jam. Waktu bus 150 : 50 = 3 jam. Selisihnya 1/2 jam = 30 menit.\n**Trik:** selisih kecepatan bukan selisih waktu.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1620,18 +1620,18 @@
    "nomor": 3,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Hasil dari 3 1/3 − 1 1/2 adalah ….",
+   "pertanyaan": "Setiap hari sebuah kandang memerlukan 3 1/3 kg pakan. Pagi ini kandang diberi 1 1/2 kg dan siang tadi diberi 5/6 kg. Sisa kebutuhan akan diberikan sore nanti. Pakan di gudang tinggal 3/4 kg.\nBerapa kg kekurangan pakan untuk sore nanti?",
    "pilihan": [
-    "2 1/6",
-    "1 1/6",
-    "2 5/6",
-    "1 5/6"
+    "1/2 kg",
+    "3/4 kg",
+    "1 kg",
+    "1/4 kg"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "3 1/3 = 20/6 dan 1 1/2 = 9/6. Lalu 20/6 − 9/6 = 11/6 = 1 5/6.\n2 1/6 muncul jika 1/2 − 1/3 dihitung terbalik.\n**Trik:** ubah pecahan campuran menjadi pecahan biasa dulu.",
+   "pembahasan": "Pakan yang sudah diberikan 1 1/2 + 5/6 = 2 1/3 kg. Kebutuhan sore 3 1/3 − 2 1/3 = 1 kg. Kekurangannya 1 − 3/4 = 1/4 kg.\n**Trik:** cari dulu kebutuhan sore, baru bandingkan dengan isi gudang.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1644,18 +1644,18 @@
    "nomor": 4,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Hasil dari 840 : 7 − 15 × 6 adalah ….",
+   "pertanyaan": "Peternak mengumpulkan 840 telur dalam 7 hari. Banyak telur setiap hari sama. Setiap hari, 15 pelanggan datang dan masing-masing membeli 6 telur. Telur yang tidak terjual disimpan.\nBerapa telur yang tersimpan setelah 7 hari?",
    "pilihan": [
-    "630",
-    "30",
-    "210",
-    "105"
+    "30 telur",
+    "210 telur",
+    "90 telur",
+    "750 telur"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Kerjakan bagi dan kali dulu: 840 : 7 = 120 dan 15 × 6 = 90. Lalu 120 − 90 = 30.\n630 salah karena 120 − 15 dihitung dulu, baru dikali 6.\n**Trik:** beri garis bawah pada bagian kali dan bagi.",
+   "pembahasan": "Telur setiap hari 840 : 7 = 120. Terjual setiap hari 15 × 6 = 90. Tersimpan setiap hari 30 telur. Dalam 7 hari 7 × 30 = 210 telur.\n**Trik:** pelanggan membeli **setiap hari**, bukan sekali saja.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1668,18 +1668,18 @@
    "nomor": 5,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pak Rahmat memelihara 48 ekor ayam. Sebanyak 5/6 dari ayam itu adalah ayam betina. Banyak ayam jantan Pak Rahmat adalah … ekor.",
+   "pertanyaan": "Pak Rahmat memelihara 48 ekor ayam. Sebanyak 5/6 dari ayam itu adalah ayam betina. Hari ini 3/4 dari ayam betina bertelur.\nBerapa ekor ayam betina yang **tidak** bertelur hari ini?",
    "pilihan": [
-    "40",
-    "8",
-    "6",
-    "42"
+    "8 ekor",
+    "10 ekor",
+    "18 ekor",
+    "30 ekor"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Ayam betina 5/6 × 48 = 40 ekor. Ayam jantan 48 − 40 = 8 ekor.\n40 adalah banyak ayam betina.\n**Trik:** langsung hitung sisanya: 1/6 × 48 = 8.",
+   "pembahasan": "Ayam betina 5/6 × 48 = 40 ekor. Yang bertelur 3/4 × 40 = 30 ekor. Yang tidak bertelur 40 − 30 = 10 ekor.\n**Trik:** 3/4 dihitung dari ayam betina saja.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1692,18 +1692,18 @@
    "nomor": 6,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Sebanyak 6/7 kg pakan dibagi sama rata untuk 3 kandang. Setiap kandang mendapat pakan … kg.",
+   "pertanyaan": "Pak Rahmat mempunyai 4 1/2 kg pakan. Pakan itu dibagi sama rata untuk 3 kandang. Setiap kandang berisi 6 ekor ayam. Setiap ayam mendapat pakan sama banyak.\nBerapa kg pakan untuk setiap ayam?",
    "pilihan": [
-    "18/7",
-    "6/10",
-    "3/7",
-    "2/7"
+    "1/3 kg",
+    "3/4 kg",
+    "1 1/2 kg",
+    "1/4 kg"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "6/7 : 3 = 6/7 × 1/3 = 6/21 = 2/7 kg.\n18/7 salah karena dikalikan 3.\n**Trik:** jika pembilang habis dibagi, bagi saja pembilangnya: 6 : 3 = 2.",
+   "pembahasan": "Pakan setiap kandang 4 1/2 : 3 = 1 1/2 kg. Pakan setiap ayam 1 1/2 : 6 = 1/4 kg.\n**Trik:** ada 3 × 6 = 18 ayam, jadi dapat juga dihitung 4 1/2 : 18.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1716,18 +1716,18 @@
    "nomor": 7,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Harga sebuah kandang burung Rp120.000. Toko memberi diskon 15%. Harga yang harus dibayar adalah ….",
+   "pertanyaan": "Harga sebuah kandang burung Rp120.000. Toko memberi diskon 15%. Pembeli yang barangnya dikirim harus menambah ongkos Rp12.000. Pembeli yang mengambil sendiri tidak membayar ongkos. Pak Rahmat meminta kandangnya dikirim.\nBerapa yang harus dibayar Pak Rahmat?",
    "pilihan": [
+    "Rp114.000",
     "Rp102.000",
-    "Rp18.000",
-    "Rp105.000",
-    "Rp100.000"
+    "Rp117.000",
+    "Rp132.000"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "10% dari 120.000 = 12.000 dan 5% = 6.000. Diskonnya 18.000. Harga bayar 120.000 − 18.000 = Rp102.000.\nRp105.000 salah karena 15% dianggap Rp15.000.\n**Trik:** 15% = 10% + setengah dari 10%.",
+   "pembahasan": "Diskon 15% × Rp120.000 = Rp18.000. Harga kandang Rp102.000. Ditambah ongkos Rp12.000 menjadi Rp114.000.\n**Trik:** diskon 15% bukan potongan Rp15.000.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1740,18 +1740,18 @@
    "nomor": 8,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kandang A dibersihkan setiap 9 hari dan kandang B setiap 12 hari. Hari ini kedua kandang dibersihkan bersama. Keduanya akan dibersihkan bersama lagi … hari kemudian.",
+   "pertanyaan": "Kandang A dibersihkan setiap 9 hari. Kandang B dibersihkan setiap 12 hari. Hari ini, hari Senin, kedua kandang dibersihkan bersama.\nPada hari apa kedua kandang akan dibersihkan bersama lagi?",
    "pilihan": [
-    "21",
-    "3",
-    "36",
-    "108"
+    "Senin",
+    "Rabu",
+    "Selasa",
+    "Minggu"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "KPK dari 9 dan 12 adalah 36.\n21 salah karena dijumlahkan. 3 adalah FPB-nya. 108 kelipatan bersama, tetapi bukan yang pertama.\n**Trik:** tulis kelipatan 12: 12, 24, 36. Yang pertama habis dibagi 9 adalah 36.",
+   "pembahasan": "KPK dari 9 dan 12 adalah 36, jadi 36 hari lagi. 36 : 7 = 5 sisa 1. Satu hari setelah Senin adalah Selasa.\n**Trik:** setiap 7 hari namanya kembali sama, jadi cukup lihat sisanya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -1983,18 +1983,18 @@
    "nomor": 17,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Rapat wali murid dimulai pukul 08.45 dan selesai pukul 11.20. Lama rapat itu adalah ….",
+   "pertanyaan": "Rapat wali murid dimulai pukul 08.45 dan selesai pukul 11.20. Selama rapat ada dua kali istirahat, masing-masing 10 menit. Sisa waktunya dipakai untuk tiga acara yang sama lama.\nBerapa lama setiap acara?",
    "pilihan": [
-    "3 jam 35 menit",
-    "2 jam 25 menit",
-    "2 jam 35 menit",
-    "3 jam 25 menit"
+    "35 menit",
+    "50 menit",
+    "45 menit",
+    "55 menit"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Dari 08.45 ke 10.45 ada 2 jam. Dari 10.45 ke 11.20 ada 35 menit. Jadi 2 jam 35 menit.\n**Trik:** 08.45 + 3 jam = 11.45, sudah lewat. Jadi jamnya hanya 2.",
+   "pembahasan": "Dari 08.45 sampai 11.20 = 2 jam 35 menit = 155 menit. Dikurangi istirahat 20 menit = 135 menit. Setiap acara 135 : 3 = 45 menit.\n**Trik:** ubah semuanya menjadi menit.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2031,18 +2031,18 @@
    "nomor": 19,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Bu Sinta bersepeda sejauh 24 km dalam waktu 1 jam 30 menit. Kecepatan rata-ratanya adalah … km/jam.",
+   "pertanyaan": "Bu Sinta bersepeda ke rumah saudaranya yang berjarak 24 km. Ia berangkat pukul 07.00 dan tiba pukul 08.30. Sore harinya, ia pulang melalui jalan yang sama dengan kecepatan rata-rata 12 km/jam.\nBerapa menit perjalanan pulang lebih lama daripada perjalanan berangkat?",
    "pilihan": [
-    "18",
-    "20",
-    "16",
-    "36"
+    "15 menit",
+    "45 menit",
+    "30 menit",
+    "60 menit"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "1 jam 30 menit = 1,5 jam. Kecepatan = 24 : 1,5 = 16 km/jam.\n36 salah karena 24 dikali 1,5.\n**Trik:** 30 menit ditempuh 8 km, jadi 1 jam 16 km.",
+   "pembahasan": "Waktu berangkat 1 jam 30 menit = 90 menit. Waktu pulang 24 : 12 = 2 jam = 120 menit. Selisihnya 30 menit.\n**Trik:** jarak pulang sama dengan jarak berangkat.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2055,18 +2055,18 @@
    "nomor": 20,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Induk sapi menghasilkan 12 liter susu. Susu itu dimasukkan ke botol berisi 750 ml. Banyak botol yang terisi penuh adalah ….",
+   "pertanyaan": "Induk sapi menghasilkan 12 liter susu. Sebanyak 1,5 liter diberikan kepada anak sapi. Sisanya dimasukkan ke dalam botol berisi 750 ml. Setiap botol dijual seharga Rp9.000.\nBerapa uang yang diterima jika semua botol terjual?",
    "pilihan": [
-    "9",
-    "16",
-    "12",
-    "160"
+    "Rp94.500",
+    "Rp126.000",
+    "Rp108.000",
+    "Rp144.000"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "12 liter = 12.000 ml. Lalu 12.000 : 750 = 16 botol.\n**Trik:** 4 botol berisi 3.000 ml = 3 liter. Jadi 12 liter mengisi 4 × 4 = 16 botol.",
+   "pembahasan": "Susu yang dijual 12 − 1,5 = 10,5 liter = 10.500 ml. Banyak botol 10.500 : 750 = 14. Uangnya 14 × Rp9.000 = Rp126.000.\n**Trik:** 1,5 liter sama dengan 2 botol.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2402,18 +2402,18 @@
    "nomor": 3,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Hasil dari 7/8 + 5/12 adalah ….",
+   "pertanyaan": "Kakak dan Adik mengecat pagar. Pada hari pertama, Kakak mengecat 3/8 bagian pagar. Pada hari kedua, Kakak mengecat 1/4 bagian pagar lagi. Setelah itu, Adik mengecat **setengah dari sisanya**.\nBerapa bagian pagar yang belum dicat?",
    "pilihan": [
-    "12/20",
-    "1 1/4",
-    "1 1/24",
-    "1 7/24"
+    "5/16",
+    "3/8",
+    "5/8",
+    "3/16"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Samakan penyebut menjadi 24: 7/8 = 21/24 dan 5/12 = 10/24. Jumlahnya 31/24 = 1 7/24.\n12/20 salah karena pembilang dan penyebut dijumlahkan.\n**Trik:** KPK dari 8 dan 12 adalah 24, tidak perlu 96.",
+   "pembahasan": "Kakak mengecat 3/8 + 2/8 = 5/8 bagian. Sisanya 3/8 bagian. Adik mengecat setengahnya, jadi yang belum dicat 1/2 × 3/8 = 3/16 bagian.\n**Trik:** setengah dari sisa, bukan setengah dari seluruh pagar.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2426,18 +2426,18 @@
    "nomor": 4,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Koki membuat 18 loyang roti. Setiap loyang berisi 24 roti. Roti itu dibagikan sama banyak kepada 12 panti asuhan. Setiap panti asuhan menerima … roti.",
+   "pertanyaan": "Koki membuat 18 loyang roti. Setiap loyang berisi 24 roti. Sebanyak 12 roti gosong dan tidak dibagikan. Roti yang baik dibagikan sama banyak kepada 10 panti asuhan. Di setiap panti ada 35 anak dan setiap anak makan satu roti.\nBerapa sisa roti di setiap panti?",
    "pilihan": [
-    "42",
-    "36",
-    "432",
-    "9"
+    "5 roti",
+    "7 roti",
+    "12 roti",
+    "42 roti"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "18 × 24 = 432 roti. 432 : 12 = 36 roti.\n432 belum dibagi 12.\n**Trik:** 24 : 12 = 2, jadi cukup hitung 18 × 2 = 36.",
+   "pembahasan": "Roti seluruhnya 18 × 24 = 432. Yang baik 432 − 12 = 420. Setiap panti menerima 420 : 10 = 42 roti. Sisanya 42 − 35 = 7 roti.\n**Trik:** 42 roti adalah yang diterima panti, bukan sisanya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2450,18 +2450,18 @@
    "nomor": 5,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Setiap porsi bubur memerlukan 3/8 liter santan. Santan untuk 20 porsi adalah … liter.",
+   "pertanyaan": "Seporsi bubur memerlukan 3/8 liter santan. Satu butir kelapa menghasilkan 3/4 liter santan. Penjual akan membuat 20 porsi bubur. Ia sudah mempunyai 4 butir kelapa.\nBerapa butir kelapa lagi yang harus dibeli?",
    "pilihan": [
-    "6",
-    "7 1/2",
-    "20 3/8",
-    "60"
+    "4 butir",
+    "6 butir",
+    "10 butir",
+    "16 butir"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "20 × 3/8 = 60/8 = 7 1/2 liter.\n60 baru pembilangnya, belum dibagi 8.\n**Trik:** 8 porsi memerlukan 3 liter, 16 porsi 6 liter, 4 porsi lagi 1 1/2 liter.",
+   "pembahasan": "Santan yang diperlukan 20 × 3/8 = 7 1/2 liter. Banyak kelapa 7 1/2 : 3/4 = 10 butir. Yang harus dibeli 10 − 4 = 6 butir.\n**Trik:** satu kelapa cukup untuk dua porsi.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2474,18 +2474,18 @@
    "nomor": 6,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Sebotol sirup berisi 9/10 liter. Sirup itu habis dipakai dalam 6 hari, sama banyak setiap hari. Pemakaian setiap hari adalah … liter.",
+   "pertanyaan": "Sebotol sirup berisi 9/10 liter. Biasanya sirup itu habis dalam 6 hari, sama banyak setiap hari. Ibu ingin lebih hemat. Mulai besok, pemakaian setiap hari dikurangi 1/20 liter.\nDalam berapa hari sebotol sirup akan habis?",
    "pilihan": [
-    "54/10",
-    "9/16",
-    "3/10",
-    "3/20"
+    "5 hari",
+    "7 hari",
+    "12 hari",
+    "9 hari"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "9/10 : 6 = 9/60 = 3/20 liter.\n54/10 salah karena dikalikan 6.\n**Trik:** periksa: 6 × 3/20 = 18/20 = 9/10.",
+   "pembahasan": "Pemakaian biasa 9/10 : 6 = 3/20 liter per hari. Setelah dikurangi menjadi 3/20 − 1/20 = 2/20 = 1/10 liter. Sirup habis dalam 9/10 : 1/10 = 9 hari.\n**Trik:** pemakaian lebih sedikit berarti harinya lebih lama.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2498,18 +2498,18 @@
    "nomor": 7,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Dari 80 kue yang dibuat, 28 kue berisi cokelat. Persentase kue yang berisi cokelat adalah ….",
+   "pertanyaan": "Toko kue membuat 80 kue. Sebanyak 35% berisi cokelat dan 1/4 bagian berisi keju. Kue yang lain tidak berisi.\nBerapa selisih banyak kue yang tidak berisi dan kue yang berisi cokelat?",
    "pilihan": [
-    "35%",
-    "28%",
-    "52%",
-    "40%"
+    "4 kue",
+    "8 kue",
+    "12 kue",
+    "32 kue"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "28/80 = 7/20 = 35/100 = 35%.\n28% salah karena banyak kue langsung diberi tanda persen.\n**Trik:** 10% dari 80 adalah 8. Jadi 28 = 3,5 kali 8, yaitu 35%.",
+   "pembahasan": "Kue cokelat 35% × 80 = 28. Kue keju 1/4 × 80 = 20. Tidak berisi 80 − 28 − 20 = 32. Selisihnya 32 − 28 = 4 kue.\n**Trik:** 1/4 = 25%, jadi yang tidak berisi 40%. Selisihnya 5% dari 80.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2522,18 +2522,18 @@
    "nomor": 8,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Dina mempunyai 54 permen susu dan 72 permen buah. Ia membuat bungkusan dengan isi yang sama tanpa sisa. Banyak bungkusan **paling banyak** adalah ….",
+   "pertanyaan": "Dina mempunyai 54 permen susu dan 72 permen buah. Ia membuat bungkusan dengan isi yang sama tanpa sisa. Banyak bungkusan dibuat **sebanyak mungkin**. Setiap bungkus dijual seharga Rp2.500.\nBerapa uang yang diterima jika semua bungkus terjual?",
    "pilihan": [
-    "9",
-    "6",
-    "18",
-    "216"
+    "Rp17.500",
+    "Rp22.500",
+    "Rp45.000",
+    "Rp90.000"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "FPB dari 54 dan 72 adalah 18.\n9 dan 6 membagi keduanya, tetapi bukan yang terbesar. 216 adalah KPK-nya.\n**Trik:** selisih 72 − 54 = 18. FPB selalu membagi habis selisih kedua bilangan.",
+   "pembahasan": "FPB dari 54 dan 72 adalah 18, jadi ada 18 bungkus. Uangnya 18 × Rp2.500 = Rp45.000.\n**Trik:** isi setiap bungkus 7 permen, tetapi yang dijual adalah bungkusnya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2765,18 +2765,18 @@
    "nomor": 17,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kue dimasukkan ke oven pukul 14.35. Kue matang setelah 50 menit. Kue matang pukul ….",
+   "pertanyaan": "Kue ulang tahun dimasukkan ke oven pukul 14.35 dan dipanggang selama 50 menit. Setelah itu, kue didinginkan selama 45 menit, lalu dihias selama 40 menit. Acara dimulai pukul 17.15.\nBerapa menit waktu yang tersisa sebelum acara dimulai?",
    "pilihan": [
-    "14.85",
-    "15.15",
-    "15.25",
-    "15.35"
+    "15 menit",
+    "35 menit",
+    "25 menit",
+    "65 menit"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "14.35 + 25 menit = 15.00. Tambah 25 menit lagi menjadi 15.25.\n14.85 salah karena menit paling besar 59.\n**Trik:** pecah 50 menit menjadi 25 + 25.",
+   "pembahasan": "Lama pekerjaan 50 + 45 + 40 = 135 menit = 2 jam 15 menit. Kue siap pukul 14.35 + 2 jam 15 menit = 16.50. Dari 16.50 sampai 17.15 = 25 menit.\n**Trik:** jumlahkan semua lama waktunya dulu.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -2813,18 +2813,18 @@
    "nomor": 19,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kapal feri berlayar dengan kecepatan rata-rata 30 km/jam. Jarak penyeberangan 45 km. Kapal berangkat pukul 09.00. Kapal tiba pukul ….",
+   "pertanyaan": "Kapal feri menempuh penyeberangan sejauh 45 km dan berangkat pukul 09.00. Sejauh 30 km pertama, kecepatan rata-ratanya 30 km/jam. Karena ombak besar, sisa perjalanan ditempuh dengan kecepatan rata-rata 20 km/jam.\nPukul berapa kapal tiba?",
    "pilihan": [
-    "10.15",
-    "10.50",
     "10.30",
-    "11.30"
+    "10.50",
+    "10.45",
+    "11.15"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Waktu = 45 : 30 = 1,5 jam = 1 jam 30 menit. 09.00 + 1 jam 30 menit = 10.30.\n10.50 salah karena 1,5 jam dianggap 1 jam 50 menit.\n**Trik:** 30 km dalam 1 jam, sisa 15 km dalam setengah jam.",
+   "pembahasan": "Bagian pertama 30 : 30 = 1 jam. Sisa jarak 15 km ditempuh 15 : 20 = 3/4 jam = 45 menit. Kapal tiba pukul 10.45.\n**Trik:** hitung waktu setiap bagian sendiri-sendiri.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3184,18 +3184,18 @@
    "nomor": 3,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Hasil dari 4 − 1 3/8 adalah ….",
+   "pertanyaan": "Pak Tono mempunyai tali sepanjang 4 m. Ia memakai 1 3/8 m untuk mengikat bambu dan 3/4 m untuk mengikat pintu. Sisa tali dipotong menjadi 3 bagian yang sama panjang.\nBerapa panjang setiap potong?",
    "pilihan": [
-    "3 3/8",
-    "2 3/8",
-    "3 5/8",
-    "2 5/8"
+    "3/4 m",
+    "7/8 m",
+    "1 7/8 m",
+    "5/8 m"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "4 = 3 8/8. Lalu 3 8/8 − 1 3/8 = 2 5/8.\n3 5/8 salah karena angka 4 belum dipinjam satu.\n**Trik:** periksa: 2 5/8 + 1 3/8 = 4.",
+   "pembahasan": "Tali yang dipakai 1 3/8 + 6/8 = 2 1/8 m. Sisanya 4 − 2 1/8 = 1 7/8 m = 15/8 m. Setiap potong 15/8 : 3 = 5/8 m.\n**Trik:** ubah sisa menjadi pecahan biasa sebelum dibagi.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3208,18 +3208,18 @@
    "nomor": 4,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Koperasi tani mempunyai 2.400 kg gabah. Sebanyak 950 kg dijual. Sisanya dimasukkan ke karung berisi 50 kg. Banyak karung yang diperlukan adalah ….",
+   "pertanyaan": "Koperasi tani mempunyai 2.400 kg gabah. Sebanyak 950 kg sudah dijual. Sisanya akan disimpan di dalam karung. Satu karung dapat memuat paling banyak 60 kg gabah.\nPaling sedikit berapa karung yang diperlukan?",
    "pilihan": [
-    "19",
-    "29",
-    "48",
-    "67"
+    "24 karung",
+    "25 karung",
+    "29 karung",
+    "40 karung"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "2.400 − 950 = 1.450 kg. Lalu 1.450 : 50 = 29 karung.\n19 adalah karung untuk gabah yang dijual. 48 salah karena gabah yang dijual belum dikurangkan.\n**Trik:** bagi 50 sama dengan bagi 100, lalu kali 2.",
+   "pembahasan": "Sisa gabah 2.400 − 950 = 1.450 kg. 1.450 : 60 = 24 sisa 10. Sisa 10 kg tetap memerlukan karung, jadi 25 karung.\n**Trik:** dalam soal wadah, sisa berarti tambah satu wadah.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3232,18 +3232,18 @@
    "nomor": 5,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pak Tono memanen 135 kg tomat. Sebanyak 4/9 bagian dijual ke pasar. Tomat yang dijual ke pasar adalah … kg.",
+   "pertanyaan": "Pak Tono memanen 135 kg tomat. Sebanyak 4/9 bagian dijual ke pasar dengan harga Rp9.000 per kilogram. Sisanya dijual kepada tetangga dengan harga Rp8.000 per kilogram.\nBerapa uang yang diterima Pak Tono seluruhnya?",
    "pilihan": [
-    "15",
-    "60",
-    "75",
-    "108"
+    "Rp600.000",
+    "Rp1.140.000",
+    "Rp1.080.000",
+    "Rp1.215.000"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "4/9 × 135 = (135 : 9) × 4 = 15 × 4 = 60 kg.\n75 adalah tomat yang tidak dijual ke pasar.\n**Trik:** cari 1/9 bagian dulu.",
+   "pembahasan": "Dijual ke pasar 4/9 × 135 = 60 kg, uangnya Rp540.000. Dijual kepada tetangga 135 − 60 = 75 kg, uangnya Rp600.000. Jumlahnya Rp1.140.000.\n**Trik:** harganya berbeda, jadi hitung terpisah.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3256,18 +3256,18 @@
    "nomor": 6,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pupuk cair 3 1/2 liter dibagi sama banyak ke dalam 7 semprotan. Isi setiap semprotan adalah … liter.",
+   "pertanyaan": "Pupuk cair sebanyak 3 1/2 liter dibagi sama banyak ke dalam 7 semprotan. Isi satu semprotan habis dipakai untuk 4 baris tanaman. Setiap baris mendapat pupuk sama banyak.\nBerapa liter pupuk untuk satu baris tanaman?",
    "pilihan": [
-    "1/4",
-    "2",
-    "3/14",
-    "1/2"
+    "1/4 liter",
+    "1/2 liter",
+    "2 liter",
+    "1/8 liter"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "3 1/2 = 7/2. Lalu 7/2 : 7 = 1/2 liter.\n2 salah karena pembagiannya terbalik.\n**Trik:** 7/2 berarti tujuh buah setengah, dibagi 7 hasilnya satu buah setengah.",
+   "pembahasan": "Isi satu semprotan 3 1/2 : 7 = 1/2 liter. Untuk satu baris 1/2 : 4 = 1/8 liter.\n**Trik:** hasilnya harus lebih kecil daripada isi satu semprotan.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3280,18 +3280,18 @@
    "nomor": 7,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Harga 1 kg cabai Rp48.000. Pekan ini harganya naik 25%. Harga cabai sekarang adalah … per kilogram.",
+   "pertanyaan": "Harga 1 kg cabai pekan lalu Rp48.000. Pekan ini harganya naik 25%. Pekan depan, harganya diperkirakan turun 10% dari harga pekan ini.\nBerapa perkiraan harga 1 kg cabai pekan depan?",
    "pilihan": [
-    "Rp60.000",
-    "Rp12.000",
-    "Rp36.000",
-    "Rp73.000"
+    "Rp54.000",
+    "Rp43.200",
+    "Rp50.000",
+    "Rp55.200"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Kenaikan 25% × 48.000 = 12.000. Harga sekarang 48.000 + 12.000 = Rp60.000.\nRp36.000 salah karena harganya dikurangi.\n**Trik:** kata \"naik\" berarti ditambah.",
+   "pembahasan": "Harga pekan ini Rp48.000 + 25% × Rp48.000 = Rp60.000. Turun 10% × Rp60.000 = Rp6.000. Harga pekan depan Rp54.000.\n**Trik:** 10% dihitung dari harga baru, jadi 25% dan 10% tidak boleh langsung dikurangkan.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3304,18 +3304,18 @@
    "nomor": 8,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pak Tono akan menanam 84 bibit terung dan 60 bibit cabai. Setiap baris berisi satu jenis bibit. Banyak bibit setiap baris sama dan sebanyak-banyaknya. Banyak **baris** yang diperlukan adalah ….",
+   "pertanyaan": "Pak Tono akan menanam 84 bibit terung dan 56 bibit cabai. Setiap baris hanya berisi satu jenis bibit. Banyak bibit setiap baris sama dan sebanyak mungkin, tanpa sisa. Di kedua ujung setiap baris dipasang satu patok.\nBerapa patok yang diperlukan?",
    "pilihan": [
-    "7",
-    "5",
-    "12",
-    "144"
+    "5 patok",
+    "28 patok",
+    "10 patok",
+    "56 patok"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "FPB dari 84 dan 60 adalah 12 bibit per baris. Baris terung 84 : 12 = 7 dan baris cabai 60 : 12 = 5. Jumlahnya 12 baris.\n7 hanya baris terung.\n**Trik:** baca lagi yang ditanya: isi baris atau banyak baris.",
+   "pembahasan": "FPB dari 84 dan 56 adalah 28 bibit setiap baris. Banyak baris 84 : 28 + 56 : 28 = 3 + 2 = 5. Setiap baris 2 patok, jadi 5 × 2 = 10 patok.\n**Trik:** FPB di sini adalah isi setiap baris, bukan banyak barisnya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3546,18 +3546,18 @@
    "nomor": 17,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Pompa air dinyalakan pukul 06.20 selama 95 menit. Pompa dimatikan pukul ….",
+   "pertanyaan": "Pompa air dinyalakan pukul 06.20 selama 95 menit. Setelah itu, pompa diistirahatkan selama 40 menit. Pompa lalu dinyalakan lagi selama 1 jam 25 menit.\nPukul berapa pompa dimatikan untuk terakhir kali?",
    "pilihan": [
-    "07.15",
-    "08.05",
-    "07.55",
-    "07.95"
+    "09.20",
+    "09.35",
+    "10.00",
+    "10.20"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "95 menit = 1 jam 35 menit. 06.20 + 1 jam = 07.20. Tambah 35 menit menjadi 07.55.\n**Trik:** ubah menit menjadi jam dan menit dulu.",
+   "pembahasan": "06.20 + 95 menit = 07.55. Ditambah 40 menit = 08.35. Ditambah 1 jam 25 menit = 10.00.\n**Trik:** 95 menit = 1 jam 35 menit.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3594,18 +3594,18 @@
    "nomor": 19,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Traktor menempuh 9 km dalam waktu 45 menit. Kecepatan rata-rata traktor itu adalah … km/jam.",
+   "pertanyaan": "Sebuah traktor menempuh 9 km dalam waktu 45 menit. Traktor itu akan pergi ke sawah yang jaraknya 16 km dengan kecepatan yang sama.\nBerapa lama perjalanan traktor ke sawah?",
    "pilihan": [
-    "5",
-    "6,75",
-    "12",
-    "20"
+    "1 jam 10 menit",
+    "1 jam 30 menit",
+    "1 jam 20 menit",
+    "1 jam 45 menit"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "45 menit = 3/4 jam. Setiap 15 menit traktor menempuh 3 km. Dalam 60 menit: 4 × 3 = 12 km.\n5 salah karena 45 dibagi 9.\n**Trik:** cari jarak untuk 15 menit, lalu kalikan 4.",
+   "pembahasan": "Untuk 1 km diperlukan 45 : 9 = 5 menit. Untuk 16 km diperlukan 16 × 5 = 80 menit = 1 jam 20 menit.\n**Trik:** cari dulu waktu untuk 1 km.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3964,18 +3964,18 @@
    "nomor": 3,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Hasil dari 2 1/2 + 1 2/5 − 3/10 adalah ….",
+   "pertanyaan": "Nelayan menangkap 2 1/2 kg udang dan 1 2/5 kg cumi. Ia juga menangkap kepiting yang beratnya 3/10 kg **lebih ringan** daripada cumi.\nBerapa berat seluruh tangkapan nelayan itu?",
    "pilihan": [
-    "3 9/10",
-    "4 1/5",
-    "3 1/5",
-    "3 3/5"
+    "3 3/5 kg",
+    "4 1/5 kg",
+    "5 3/5 kg",
+    "5 kg"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Samakan penyebut menjadi 10: 2 5/10 + 1 4/10 − 3/10 = 3 6/10 = 3 3/5.\n3 9/10 belum dikurangi 3/10.\n**Trik:** jumlahkan bilangan bulatnya dulu, lalu pecahannya.",
+   "pembahasan": "Berat kepiting 1 4/10 − 3/10 = 1 1/10 kg. Jumlahnya 2 5/10 + 1 4/10 + 1 1/10 = 5 kg.\n**Trik:** 3/10 kg adalah selisihnya, bukan berat kepiting.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -3988,18 +3988,18 @@
    "nomor": 4,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kapal wisata mengangkut 45 penumpang setiap perjalanan. Dalam sehari kapal berlayar 8 kali dan selalu penuh. Harga tiket Rp15.000. Uang penjualan tiket sehari adalah ….",
+   "pertanyaan": "Kapal wisata mengangkut 45 penumpang setiap perjalanan. Dalam sehari, kapal berlayar 8 kali dan selalu penuh. Sepertiga penumpangnya adalah anak-anak. Harga tiket orang dewasa Rp15.000 dan tiket anak-anak Rp10.000.\nBerapa uang penjualan tiket dalam sehari?",
    "pilihan": [
-    "Rp675.000",
-    "Rp5.400.000",
-    "Rp360.000",
-    "Rp4.500.000"
+    "Rp600.000",
+    "Rp4.800.000",
+    "Rp4.200.000",
+    "Rp5.400.000"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "45 × 8 = 360 penumpang. 360 × 15.000 = Rp5.400.000.\nRp675.000 hanya untuk satu perjalanan.\n**Trik:** hitung 36 × 15 = 540, lalu tambahkan empat nol.",
+   "pembahasan": "Penumpang sehari 8 × 45 = 360. Anak-anak 1/3 × 360 = 120, uangnya Rp1.200.000. Dewasa 240, uangnya Rp3.600.000. Jumlahnya Rp4.800.000.\n**Trik:** Rp600.000 baru uang satu kali perjalanan.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4012,18 +4012,18 @@
    "nomor": 5,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Perahu nelayan membawa 64 kg ikan. Sebanyak 3/8 bagian adalah ikan tongkol. Berat ikan **selain** tongkol adalah … kg.",
+   "pertanyaan": "Perahu nelayan membawa 64 kg ikan dan udang. Sebanyak 3/8 bagian adalah ikan tongkol. Dari sisanya, 1/5 bagian adalah udang.\nBerapa berat udang yang dibawa perahu itu?",
    "pilihan": [
-    "24",
-    "40",
-    "8",
-    "56"
+    "12 kg",
+    "8 kg",
+    "24 kg",
+    "32 kg"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Tongkol 3/8 × 64 = 24 kg. Selain tongkol 64 − 24 = 40 kg.\n24 adalah berat tongkol.\n**Trik:** langsung hitung 5/8 × 64 = 40.",
+   "pembahasan": "Berat tongkol 3/8 × 64 = 24 kg. Sisanya 40 kg. Berat udang 1/5 × 40 = 8 kg.\n**Trik:** 1/5 dihitung dari sisa, bukan dari 64 kg.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4036,18 +4036,18 @@
    "nomor": 6,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Bensin 8/9 liter dipakai sama banyak untuk 4 kali perjalanan. Bensin untuk satu kali perjalanan adalah … liter.",
+   "pertanyaan": "Perahu Pak Amir memakai 8/9 liter bensin untuk 4 kali perjalanan. Bensin yang dipakai setiap perjalanan sama banyak. Sekarang bensinnya tersisa 2 liter.\nBerapa kali perjalanan lagi yang dapat dilakukan?",
    "pilihan": [
-    "32/9",
-    "8/13",
-    "4/9",
-    "2/9"
+    "4 kali",
+    "8 kali",
+    "18 kali",
+    "9 kali"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "8/9 : 4 = 2/9 liter.\n32/9 salah karena dikalikan 4.\n**Trik:** 8 dibagi 4 adalah 2, penyebutnya tetap 9.",
+   "pembahasan": "Bensin untuk satu perjalanan 8/9 : 4 = 2/9 liter. Dengan 2 liter, perahu dapat berlayar 2 : 2/9 = 9 kali.\n**Trik:** 2 liter = 18/9 liter, lalu bagi dengan 2/9.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4060,18 +4060,18 @@
    "nomor": 7,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Sebanyak 40% dari 150 penumpang kapal adalah anak-anak. Setengah dari anak-anak itu mendapat topi. Banyak anak yang mendapat topi adalah ….",
+   "pertanyaan": "Sebuah kapal membawa 150 penumpang. Sebanyak 40% dari mereka adalah anak-anak. Setengah dari anak-anak dan sepertiga dari orang dewasa mendapat topi. Awak kapal menyiapkan 75 topi.\nBerapa topi yang tersisa?",
    "pilihan": [
-    "30",
-    "60",
-    "75",
-    "20"
+    "15 topi",
+    "5 topi",
+    "30 topi",
+    "45 topi"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "40% × 150 = 60 anak. Setengahnya 30 anak.\n60 adalah banyak semua anak.\n**Trik:** setengah dari 40% adalah 20%, jadi 20% × 150 = 30.",
+   "pembahasan": "Anak-anak 40% × 150 = 60, yang mendapat topi 30. Orang dewasa 90, yang mendapat topi 30. Topi terpakai 60, jadi tersisa 75 − 60 = 15.\n**Trik:** hitung banyak orang dewasa dulu: 150 − 60.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4084,18 +4084,18 @@
    "nomor": 8,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Mercusuar A menyala setiap 15 detik dan mercusuar B setiap 25 detik. Keduanya baru saja menyala bersama. Dalam 5 menit berikutnya, keduanya menyala bersama lagi sebanyak … kali.",
+   "pertanyaan": "Mercusuar A menyala setiap 15 detik. Mercusuar B menyala setiap 25 detik. Keduanya baru saja menyala bersama.\nDalam 5 menit berikutnya, berapa kali mercusuar A menyala **tanpa** bersama mercusuar B?",
    "pilihan": [
-    "3",
-    "5",
-    "4",
-    "12"
+    "4 kali",
+    "8 kali",
+    "16 kali",
+    "20 kali"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "KPK dari 15 dan 25 adalah 75 detik. Lima menit = 300 detik. 300 : 75 = 4 kali.\n**Trik:** tulis waktunya: 75, 150, 225, 300 detik.",
+   "pembahasan": "Lima menit = 300 detik. Mercusuar A menyala 300 : 15 = 20 kali. KPK 15 dan 25 adalah 75, jadi keduanya menyala bersama 300 : 75 = 4 kali. A menyala sendiri 20 − 4 = 16 kali.\n**Trik:** kurangi semua nyala A dengan nyala bersama.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4327,18 +4327,18 @@
    "nomor": 17,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kapal berangkat hari Senin pukul 21.30 dan tiba hari Selasa pukul 05.15. Lama pelayaran kapal itu adalah ….",
+   "pertanyaan": "Kapal berangkat hari Senin pukul 21.30 dan tiba hari Selasa pukul 05.15. Selama perjalanan, kapal singgah di dua pelabuhan, masing-masing 40 menit.\nBerapa lama kapal benar-benar berlayar, tidak termasuk waktu singgah?",
    "pilihan": [
-    "8 jam 45 menit",
-    "16 jam 15 menit",
-    "7 jam 45 menit",
-    "7 jam 15 menit"
+    "6 jam 5 menit",
+    "7 jam 5 menit",
+    "6 jam 25 menit",
+    "7 jam 45 menit"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Dari 21.30 ke 24.00 ada 2 jam 30 menit. Dari 00.00 ke 05.15 ada 5 jam 15 menit. Jumlahnya 7 jam 45 menit.\n16 jam 15 menit salah karena 21.30 dikurangi 05.15.\n**Trik:** pisahkan waktu sebelum dan sesudah tengah malam.",
+   "pembahasan": "Dari 21.30 sampai 24.00 = 2 jam 30 menit. Ditambah 5 jam 15 menit = 7 jam 45 menit. Waktu singgah 2 × 40 = 80 menit = 1 jam 20 menit. Lama berlayar 6 jam 25 menit.\n**Trik:** hitung sampai tengah malam dulu.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4375,18 +4375,18 @@
    "nomor": 19,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Drum berisi 2 hl minyak. Minyak itu dituang ke jeriken berisi 25 liter. Banyak jeriken yang diperlukan adalah ….",
+   "pertanyaan": "Sebuah drum berisi 2 hl minyak. Minyak itu akan dituang ke dalam jeriken yang dapat memuat 25 liter. Supaya tidak tumpah, setiap jeriken hanya diisi 4/5 bagian.\nBerapa jeriken yang diperlukan?",
    "pilihan": [
-    "4",
-    "20",
-    "8",
-    "80"
+    "4 jeriken",
+    "8 jeriken",
+    "10 jeriken",
+    "16 jeriken"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "1 hl = 100 liter, jadi 2 hl = 200 liter. 200 : 25 = 8 jeriken.\n**Trik:** 4 jeriken berisi 100 liter, jadi 2 hl memerlukan 8 jeriken.",
+   "pembahasan": "2 hl = 200 liter. Isi setiap jeriken 4/5 × 25 = 20 liter. Banyak jeriken 200 : 20 = 10.\n**Trik:** 1 hl = 100 liter.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4746,18 +4746,18 @@
    "nomor": 3,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 1,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Hasil dari 9/10 − 3/4 adalah ….",
+   "pertanyaan": "Tari mempunyai kain putih sepanjang 9/10 m dan kain merah sepanjang 3/4 m. Kedua kain itu disambung dengan jahitan. Sambungan jahitannya menghabiskan kain 1/20 m.\nBerapa panjang kain setelah disambung?",
    "pilihan": [
-    "6/6",
-    "6/10",
-    "33/20",
-    "3/20"
+    "3/20 m",
+    "1 13/20 m",
+    "1 7/10 m",
+    "1 3/5 m"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "Samakan penyebut menjadi 20: 18/20 − 15/20 = 3/20.\n6/6 salah karena pembilang dan penyebut dikurangkan langsung. 33/20 adalah jumlahnya.\n**Trik:** 0,9 − 0,75 = 0,15 = 3/20.",
+   "pembahasan": "Samakan penyebut menjadi 20: 18/20 + 15/20 − 1/20 = 32/20 = 1 12/20 = 1 3/5 m.\n**Trik:** kain untuk jahitan mengurangi panjangnya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4770,18 +4770,18 @@
    "nomor": 4,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Perpustakaan mempunyai 6 rak. Setiap rak berisi 125 buku. Sebanyak 180 buku sedang dipinjam. Buku yang masih ada di rak adalah … buku.",
+   "pertanyaan": "Perpustakaan mempunyai 6 rak yang masing-masing berisi 125 buku. Sebanyak 180 buku dipinjam, lalu 30 buku dikembalikan. Semua buku yang ada kemudian dipindahkan ke 8 lemari, sama banyak.\nBerapa buku di setiap lemari?",
    "pilihan": [
-    "750",
-    "570",
-    "930",
-    "630"
+    "71 buku",
+    "75 buku",
+    "90 buku",
+    "94 buku"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "6 × 125 = 750 buku. 750 − 180 = 570 buku.\n750 adalah jumlah semua buku.\n**Trik:** 6 × 125 = 3 × 250 = 750.",
+   "pembahasan": "Buku seluruhnya 6 × 125 = 750. Yang ada sekarang 750 − 180 + 30 = 600. Setiap lemari 600 : 8 = 75 buku.\n**Trik:** dipinjam berarti dikurangi, dikembalikan berarti ditambah.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4794,18 +4794,18 @@
    "nomor": 5,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Tari membaca 2/5 dari 90 halaman pada hari pertama dan 24 halaman pada hari kedua. Halaman yang belum dibaca adalah … halaman.",
+   "pertanyaan": "Tari membaca buku setebal 90 halaman. Pada hari pertama, ia membaca 2/5 bagian. Pada hari kedua, ia membaca 1/3 dari halaman yang **tersisa**. Pada hari ketiga, ia menyelesaikan buku itu.\nBerapa halaman yang dibaca Tari pada hari ketiga?",
    "pilihan": [
-    "36",
-    "30",
-    "60",
-    "66"
+    "18 halaman",
+    "36 halaman",
+    "24 halaman",
+    "54 halaman"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Hari pertama 2/5 × 90 = 36 halaman. Yang sudah dibaca 36 + 24 = 60. Sisanya 90 − 60 = 30 halaman.\n60 adalah halaman yang sudah dibaca.\n**Trik:** beri tanda pada kata \"belum\".",
+   "pembahasan": "Hari pertama 2/5 × 90 = 36 halaman, sisa 54. Hari kedua 1/3 × 54 = 18 halaman. Hari ketiga 54 − 18 = 36 halaman.\n**Trik:** 1/3 dihitung dari 54 halaman, bukan dari 90.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4818,18 +4818,18 @@
    "nomor": 6,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Kain sepanjang 4 1/2 m dipotong menjadi 6 taplak yang sama panjang. Panjang setiap taplak adalah … m.",
+   "pertanyaan": "Ibu membeli kain sepanjang 4 1/2 m. Harga kain itu Rp40.000 per meter. Kain dipotong menjadi 6 taplak yang sama panjang tanpa sisa.\nBerapa harga kain untuk satu taplak?",
    "pilihan": [
-    "27",
-    "2/3",
-    "4/3",
-    "3/4"
+    "Rp24.000",
+    "Rp45.000",
+    "Rp180.000",
+    "Rp30.000"
    ],
    "label": null,
    "kunci": 3,
-   "pembahasan": "4 1/2 = 9/2. Lalu 9/2 : 6 = 9/12 = 3/4 m.\n4/3 salah karena pembagiannya terbalik.\n**Trik:** 4,5 : 6 = 0,75.",
+   "pembahasan": "Harga seluruh kain 4 1/2 × Rp40.000 = Rp180.000. Untuk satu taplak Rp180.000 : 6 = Rp30.000.\n**Trik:** dapat juga dicari panjang satu taplak dulu, yaitu 3/4 m.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4842,18 +4842,18 @@
    "nomor": 7,
    "tipe": "PG",
    "elemen": "Bilangan",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Harga jaket setelah diskon 20% adalah Rp144.000. Harga jaket **sebelum** diskon adalah ….",
+   "pertanyaan": "Sebuah jaket dijual dengan diskon 20% sehingga harganya menjadi Rp144.000. Pekan ini, toko mengubah diskonnya menjadi 35% dari **harga semula**.\nBerapa harga jaket itu sekarang?",
    "pilihan": [
-    "Rp180.000",
-    "Rp115.200",
-    "Rp172.800",
-    "Rp164.000"
+    "Rp117.000",
+    "Rp93.600",
+    "Rp122.400",
+    "Rp180.000"
    ],
    "label": null,
    "kunci": 0,
-   "pembahasan": "Setelah diskon 20%, yang dibayar 80%. Jadi 10% = 144.000 : 8 = 18.000 dan 100% = Rp180.000.\nRp172.800 salah karena 20% dihitung dari harga setelah diskon.\n**Trik:** periksa: 20% × 180.000 = 36.000 dan 180.000 − 36.000 = 144.000.",
+   "pembahasan": "Rp144.000 adalah 80% dari harga semula, jadi harga semula Rp144.000 : 80 × 100 = Rp180.000. Diskon 35% × Rp180.000 = Rp63.000. Harga sekarang Rp117.000.\n**Trik:** cari harga semula dulu.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -4868,16 +4868,16 @@
    "elemen": "Bilangan",
    "level": 3,
    "stimulus": null,
-   "pertanyaan": "Sebuah bilangan jika dibagi 4 bersisa 1. Jika dibagi 6 juga bersisa 1. Bilangan terkecil yang memenuhi dan lebih dari 1 adalah ….",
+   "pertanyaan": "Kakak mempunyai lebih dari 30 kelereng, tetapi kurang dari 45. Jika kelereng itu dibagi rata kepada 4 anak, tersisa 1. Jika dibagi rata kepada 6 anak, juga tersisa 1.\nBerapa banyak kelereng Kakak?",
    "pilihan": [
-    "11",
-    "24",
-    "13",
-    "25"
+    "31 kelereng",
+    "33 kelereng",
+    "37 kelereng",
+    "41 kelereng"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "KPK dari 4 dan 6 adalah 12. Tambahkan sisanya: 12 + 1 = 13. Periksa: 13 : 4 = 3 sisa 1 dan 13 : 6 = 2 sisa 1.\n25 juga memenuhi, tetapi bukan yang terkecil.\n**Trik:** sisa yang sama ditambahkan pada KPK.",
+   "pembahasan": "KPK dari 4 dan 6 adalah 12. Bilangannya selalu 1 lebih dari kelipatan 12: 13, 25, 37, 49. Yang berada di antara 30 dan 45 adalah 37.\n**Trik:** cari kelipatan KPK, lalu tambah 1.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -5109,18 +5109,18 @@
    "nomor": 17,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Bus sekolah berangkat pukul 06.25. Bus berhenti 4 kali, masing-masing 3 menit. Lama bus berjalan seluruhnya 28 menit. Bus tiba di sekolah pukul ….",
+   "pertanyaan": "Bus sekolah harus tiba di sekolah pukul 07.00. Biasanya lama bus berjalan seluruhnya 28 menit. Bus juga berhenti 4 kali untuk menjemput siswa, masing-masing 3 menit. Hari ini jalan macet sehingga perjalanan bertambah 10 menit.\nPaling lambat bus harus berangkat pukul ….",
    "pilihan": [
-    "06.53",
-    "06.56",
-    "07.05",
-    "07.15"
+    "06.19",
+    "06.20",
+    "06.10",
+    "06.22"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "Waktu berhenti 4 × 3 = 12 menit. Seluruhnya 28 + 12 = 40 menit. 06.25 + 40 menit = 07.05.\n06.53 salah karena waktu berhenti tidak dihitung.\n**Trik:** 35 menit lagi sampai 07.00, sisanya 5 menit.",
+   "pembahasan": "Waktu yang diperlukan 28 + 4 × 3 + 10 = 50 menit. 07.00 − 50 menit = 06.10.\n**Trik:** jumlahkan semua waktu, lalu hitung mundur dari 07.00.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -5157,18 +5157,18 @@
    "nomor": 19,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Ayah mengendarai mobil selama 2 jam dengan kecepatan rata-rata 55 km/jam, lalu 1 jam dengan kecepatan rata-rata 40 km/jam. Jarak seluruhnya adalah … km.",
+   "pertanyaan": "Ayah mengendarai mobil selama 2 jam dengan kecepatan rata-rata 55 km/jam. Lalu, Ayah melewati jalan sempit selama 1 jam 30 menit dengan kecepatan rata-rata 40 km/jam. Mobil itu memerlukan 1 liter bensin untuk setiap 10 km.\nBerapa liter bensin yang diperlukan?",
    "pilihan": [
-    "95",
-    "110",
-    "150",
-    "285"
+    "15 liter",
+    "19 liter",
+    "17 liter",
+    "20 liter"
    ],
    "label": null,
    "kunci": 2,
-   "pembahasan": "2 × 55 = 110 km dan 1 × 40 = 40 km. Jumlahnya 150 km.\n95 salah karena waktunya tidak dikalikan.\n**Trik:** hitung jarak setiap bagian perjalanan.",
+   "pembahasan": "Jarak pertama 2 × 55 = 110 km. Jarak kedua 1 1/2 × 40 = 60 km. Jumlahnya 170 km. Bensinnya 170 : 10 = 17 liter.\n**Trik:** hitung jarak setiap bagian, baru bensinnya.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -5181,18 +5181,18 @@
    "nomor": 20,
    "tipe": "PG",
    "elemen": "Geometri dan Pengukuran",
-   "level": 2,
+   "level": 3,
    "stimulus": null,
-   "pertanyaan": "Keran mengisi ember 6 liter dalam 2 menit. Waktu yang diperlukan untuk mengisi bak 90 liter adalah … menit.",
+   "pertanyaan": "Sebuah bak dapat memuat 90 liter air. Bak itu sudah terisi 1/3 bagian. Keran mengisi bak sebanyak 6 liter setiap 2 menit.\nBerapa menit lagi bak itu penuh?",
    "pilihan": [
-    "15",
-    "30",
-    "45",
-    "180"
+    "10 menit",
+    "20 menit",
+    "15 menit",
+    "30 menit"
    ],
    "label": null,
    "kunci": 1,
-   "pembahasan": "Dalam 1 menit keran mengisi 3 liter. 90 : 3 = 30 menit.\n15 salah karena 90 dibagi 6 tanpa mengalikan 2 menit.\n**Trik:** 90 liter = 15 ember, setiap ember 2 menit.",
+   "pembahasan": "Air yang sudah ada 1/3 × 90 = 30 liter. Yang harus diisi 60 liter. Keran mengisi 6 : 2 = 3 liter per menit. Waktunya 60 : 3 = 20 menit.\n**Trik:** hanya bagian yang kosong yang perlu diisi.",
    "gambar": null,
    "status": "DRAFT",
    "telaah": null,
@@ -5484,10 +5484,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Kerja Sama di Sarang Lebah</p>\n<p>(1) Lebah madu hidup berkelompok. Satu sarang dihuni ribuan lebah. Setiap lebah mempunyai tugas. Ratu lebah bertugas bertelur. Lebah pekerja mengurus hampir semua hal lain. Semua lebah pekerja adalah betina.</p>\n<p>(2) Tugas lebah pekerja berganti sesuai umurnya. Lebah muda membersihkan sarang. Setelah itu, ia memberi makan larva. Larva adalah anak lebah yang baru menetas. Lebah yang lebih tua menjaga pintu sarang. Lebah tertua terbang mencari makanan.</p>\n<p>(3) Lebah pencari makan mengisap nektar bunga. Nektar adalah cairan manis pada bunga. Nektar itu dibawa pulang ke sarang. Di sana, nektar diolah menjadi madu. Madu disimpan sebagai cadangan makanan. Cadangan itu dipakai saat bunga jarang mekar.</p>\n<p>(4) Lebah juga pandai berbagi kabar. Seekor lebah menemukan kebun bunga. Ia pulang lalu menari di sarang. Gerakan tarinya menunjukkan arah kebun itu. Lebah lain memperhatikan tarian tersebut. Kemudian, mereka terbang ke tempat yang sama.</p>\n<p>(5) Lebah berjasa bagi manusia. Saat hinggap, tubuhnya terkena serbuk sari. Serbuk sari itu terbawa ke bunga lain. Penyerbukan pun terjadi. Bunga lalu dapat berubah menjadi buah. Karena itu, jangan merusak sarang lebah.</p>",
    "pertanyaan": "Ide pokok paragraf (2) adalah ….",
    "pilihan": [
-    "cara lebah muda membersihkan sarang",
-    "larva yang baru menetas dari telur",
-    "pembagian tugas lebah pekerja menurut umur",
-    "lebah tertua yang mencari makanan"
+    "lebah muda membersihkan sarang setiap hari",
+    "lebah tertua terbang jauh mencari makanan",
+    "tugas lebah pekerja berganti sesuai umurnya",
+    "larva diberi makan setelah sarang dibersihkan"
    ],
    "label": null,
    "kunci": 2,
@@ -5642,10 +5642,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Kerja Sama di Sarang Lebah</p>\n<p>(1) Lebah madu hidup berkelompok. Satu sarang dihuni ribuan lebah. Setiap lebah mempunyai tugas. Ratu lebah bertugas bertelur. Lebah pekerja mengurus hampir semua hal lain. Semua lebah pekerja adalah betina.</p>\n<p>(2) Tugas lebah pekerja berganti sesuai umurnya. Lebah muda membersihkan sarang. Setelah itu, ia memberi makan larva. Larva adalah anak lebah yang baru menetas. Lebah yang lebih tua menjaga pintu sarang. Lebah tertua terbang mencari makanan.</p>\n<p>(3) Lebah pencari makan mengisap nektar bunga. Nektar adalah cairan manis pada bunga. Nektar itu dibawa pulang ke sarang. Di sana, nektar diolah menjadi madu. Madu disimpan sebagai cadangan makanan. Cadangan itu dipakai saat bunga jarang mekar.</p>\n<p>(4) Lebah juga pandai berbagi kabar. Seekor lebah menemukan kebun bunga. Ia pulang lalu menari di sarang. Gerakan tarinya menunjukkan arah kebun itu. Lebah lain memperhatikan tarian tersebut. Kemudian, mereka terbang ke tempat yang sama.</p>\n<p>(5) Lebah berjasa bagi manusia. Saat hinggap, tubuhnya terkena serbuk sari. Serbuk sari itu terbawa ke bunga lain. Penyerbukan pun terjadi. Bunga lalu dapat berubah menjadi buah. Karena itu, jangan merusak sarang lebah.</p>",
    "pertanyaan": "Sikap yang sesuai dengan pesan paragraf (5) adalah ….",
    "pilihan": [
-    "melempari sarang lebah agar madunya jatuh",
-    "membiarkan sarang lebah di pohon jauh dari rumah",
-    "memetik semua bunga di kebun sekolah",
-    "membakar sarang lebah di hutan"
+    "memindahkan sarang lebah ke dalam kelas",
+    "membiarkan sarang lebah yang jauh dari rumah",
+    "mengambil semua madu sebelum bunga mekar",
+    "menebang pohon yang menjadi tempat sarang lebah"
    ],
    "label": null,
    "kunci": 1,
@@ -5667,9 +5667,9 @@
    "pertanyaan": "Kue lapis Nenek jatuh karena Danu ….",
    "pilihan": [
     "mengejar layang-layang yang putus",
-    "tersandung batu ketika berlari kecil",
-    "membawa nampan yang terlalu panas",
-    "terpeleset di lantai dapur"
+    "berlari kecil lalu tersandung batu",
+    "terburu-buru karena pasar akan tutup",
+    "membawa nampan yang terlalu berat"
    ],
    "label": null,
    "kunci": 1,
@@ -5767,10 +5767,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Kue Lapis yang Pecah</p>\n<p>(1) Namaku Danu. Nenekku pandai membuat kue lapis. Setiap Sabtu, Nenek menjual kue di pasar. Hari itu, Nenek memintaku membantu. \"Bawalah nampan ini pelan-pelan,\" pesan Nenek. Aku mengangguk tanpa menoleh. Mataku sibuk melihat layang-layang.</p>\n<p>(2) Aku berjalan sambil berlari kecil. Kakiku tersandung batu. Nampan itu jatuh ke tanah. Kue lapis Nenek berantakan. Jantungku berdebar kencang. Wajahku pucat pasi. Aku ingin sekali bersembunyi.</p>\n<p>(3) Aku pulang dengan langkah berat. \"Nek, kuenya jatuh,\" kataku lirih. \"Aku tidak hati-hati. Maafkan aku.\" Nenek diam sebentar. Lalu, Nenek mengusap kepalaku. \"Terima kasih sudah jujur,\" ujar Nenek. \"Kue bisa dibuat lagi.\"</p>\n<p>(4) Kami kembali ke dapur. Aku mengayak tepung dan mengaduk adonan. Nenek menuang adonan selapis demi selapis. Ternyata, membuat kue lapis sangat lama. Setiap lapisan harus dikukus dulu. Tanganku pegal, tetapi aku tidak mengeluh.</p>\n<p>(5) Sabtu berikutnya, aku membawa nampan lagi. Kali ini aku berjalan perlahan. Mataku tertuju pada jalan. Layang-layang di langit tidak kuhiraukan. Kue itu tiba dengan selamat. Nenek tersenyum lebar. Dadaku terasa lapang.</p>",
    "pertanyaan": "Perubahan sikap Danu dari awal sampai akhir cerita adalah ….",
    "pilihan": [
-    "dari rajin menjadi malas",
-    "dari penakut menjadi pemarah",
+    "dari suka membantu menjadi enggan membantu",
+    "dari takut mengaku menjadi suka berbohong",
     "dari kurang hati-hati menjadi hati-hati",
-    "dari jujur menjadi suka berbohong"
+    "dari senang bermain menjadi senang berjualan"
    ],
    "label": null,
    "kunci": 2,
@@ -5821,10 +5821,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Kue Lapis yang Pecah</p>\n<p>(1) Namaku Danu. Nenekku pandai membuat kue lapis. Setiap Sabtu, Nenek menjual kue di pasar. Hari itu, Nenek memintaku membantu. \"Bawalah nampan ini pelan-pelan,\" pesan Nenek. Aku mengangguk tanpa menoleh. Mataku sibuk melihat layang-layang.</p>\n<p>(2) Aku berjalan sambil berlari kecil. Kakiku tersandung batu. Nampan itu jatuh ke tanah. Kue lapis Nenek berantakan. Jantungku berdebar kencang. Wajahku pucat pasi. Aku ingin sekali bersembunyi.</p>\n<p>(3) Aku pulang dengan langkah berat. \"Nek, kuenya jatuh,\" kataku lirih. \"Aku tidak hati-hati. Maafkan aku.\" Nenek diam sebentar. Lalu, Nenek mengusap kepalaku. \"Terima kasih sudah jujur,\" ujar Nenek. \"Kue bisa dibuat lagi.\"</p>\n<p>(4) Kami kembali ke dapur. Aku mengayak tepung dan mengaduk adonan. Nenek menuang adonan selapis demi selapis. Ternyata, membuat kue lapis sangat lama. Setiap lapisan harus dikukus dulu. Tanganku pegal, tetapi aku tidak mengeluh.</p>\n<p>(5) Sabtu berikutnya, aku membawa nampan lagi. Kali ini aku berjalan perlahan. Mataku tertuju pada jalan. Layang-layang di langit tidak kuhiraukan. Kue itu tiba dengan selamat. Nenek tersenyum lebar. Dadaku terasa lapang.</p>",
    "pertanyaan": "Amanat cerita tersebut adalah ….",
    "pilihan": [
-    "jangan pernah membantu orang tua berjualan",
-    "bermainlah sebelum menyelesaikan tugas",
-    "sembunyikan kesalahan agar tidak dimarahi",
-    "akuilah kesalahan dan perbaiki dengan sungguh-sungguh"
+    "Kerjakan tugas orang tua dengan cepat.",
+    "Tutupilah kesalahan agar tidak dimarahi.",
+    "Bermainlah setelah semua kue habis terjual.",
+    "Akuilah kesalahan dan perbaikilah."
    ],
    "label": null,
    "kunci": 3,
@@ -5845,10 +5845,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Kue Lapis yang Pecah</p>\n<p>(1) Namaku Danu. Nenekku pandai membuat kue lapis. Setiap Sabtu, Nenek menjual kue di pasar. Hari itu, Nenek memintaku membantu. \"Bawalah nampan ini pelan-pelan,\" pesan Nenek. Aku mengangguk tanpa menoleh. Mataku sibuk melihat layang-layang.</p>\n<p>(2) Aku berjalan sambil berlari kecil. Kakiku tersandung batu. Nampan itu jatuh ke tanah. Kue lapis Nenek berantakan. Jantungku berdebar kencang. Wajahku pucat pasi. Aku ingin sekali bersembunyi.</p>\n<p>(3) Aku pulang dengan langkah berat. \"Nek, kuenya jatuh,\" kataku lirih. \"Aku tidak hati-hati. Maafkan aku.\" Nenek diam sebentar. Lalu, Nenek mengusap kepalaku. \"Terima kasih sudah jujur,\" ujar Nenek. \"Kue bisa dibuat lagi.\"</p>\n<p>(4) Kami kembali ke dapur. Aku mengayak tepung dan mengaduk adonan. Nenek menuang adonan selapis demi selapis. Ternyata, membuat kue lapis sangat lama. Setiap lapisan harus dikukus dulu. Tanganku pegal, tetapi aku tidak mengeluh.</p>\n<p>(5) Sabtu berikutnya, aku membawa nampan lagi. Kali ini aku berjalan perlahan. Mataku tertuju pada jalan. Layang-layang di langit tidak kuhiraukan. Kue itu tiba dengan selamat. Nenek tersenyum lebar. Dadaku terasa lapang.</p>",
    "pertanyaan": "Bagian cerita yang paling membuat pembaca ikut merasa **cemas** adalah ketika ….",
    "pilihan": [
-    "nampan jatuh dan Danu ingin bersembunyi",
-    "Nenek tersenyum lebar di pasar",
-    "Danu mengayak tepung di dapur",
-    "kue tiba dengan selamat"
+    "Danu ingin bersembunyi setelah nampan jatuh",
+    "Danu mengayak tepung dan mengaduk adonan kue",
+    "Nenek mengusap kepala Danu setelah ia mengaku",
+    "Danu membawa nampan lagi pada Sabtu berikutnya"
    ],
    "label": null,
    "kunci": 0,
@@ -5869,10 +5869,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 3 · Mendaur Ulang Kertas Bekas</p>\n<p>(1) Kertas bekas jangan langsung dibuang. Kita dapat mengolahnya menjadi kertas baru. Cara ini mengurangi sampah. Hasilnya cocok untuk kartu ucapan. Kegiatan ini mudah dilakukan di rumah.</p>\n<p>(2) Siapkan kertas bekas, air, ember, dan blender. Siapkan juga saringan datar serta kain. Mintalah orang dewasa menemanimu. Blender adalah alat listrik. Pastikan tanganmu kering saat memakainya.</p>\n<p>(3) Pertama, sobek kertas menjadi potongan kecil. Kedua, rendam potongan itu semalaman. Kertas akan menjadi lunak. Ketiga, haluskan kertas dengan blender. Hasilnya disebut bubur kertas. Bubur kertas terlihat kental dan lembek.</p>\n<p>(4) Keempat, tuang bubur kertas ke saringan. Ratakan dengan tangan. Air akan menetes ke bawah. Kelima, balikkan saringan di atas kain. Tekan perlahan agar sisa air terserap. Terakhir, jemur sampai kering. Penjemuran perlu satu sampai dua hari.</p>\n<p>(5) Kertas daur ulang tidak seputih kertas pabrik. Permukaannya juga agak kasar. Namun, tampilannya unik. Kamu dapat menambahkan kelopak bunga kering. Taburkan kelopak itu sebelum kertas dijemur. Setiap lembar akan terlihat berbeda. Hadiahkan kartu buatanmu kepada teman. Temanmu pasti senang menerimanya.</p>\n<figure class=\"lt-fig\"><figcaption>Bagan · Urutan mendaur ulang kertas</figcaption><ol class=\"alurq\"><li><span>Sobek kertas</span></li><li><span>Rendam semalaman</span></li><li><span class=\"rumpang\" aria-label=\"belum diisi\">? ? ?</span></li><li><span>Tuang dan ratakan di saringan</span></li><li><span>Balik dan tekan di atas kain</span></li><li><span>Jemur sampai kering</span></li></ol></figure>",
    "pertanyaan": "Langkah yang tepat untuk mengisi kotak nomor 3 pada bagan adalah ….",
    "pilihan": [
-    "taburkan kelopak bunga kering",
+    "keringkan kertas di atas kain",
     "haluskan kertas dengan blender",
-    "siapkan saringan dan kain",
-    "buat kartu ucapan"
+    "tambahkan kelopak bunga kering",
+    "siapkan ember dan saringan datar"
    ],
    "label": null,
    "kunci": 1,
@@ -6026,10 +6026,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Puisi: Ayahku Nelayan</p>\n<p>Saat ayam belum berkokok,<br>Ayah sudah mendorong perahu.<br>Lampu kecil menari di ombak,<br>menemani Ayah menebar jala.</p>\n<p>Angin laut menggigit kulitnya,<br>namun Ayah tetap tersenyum.<br>Di matanya ada wajah kami,<br>yang menunggu di ujung pantai.</p>\n<p>Kini matahari naik perlahan,<br>perahu Ayah pulang membawa ikan.<br>Aku berlari menyambutnya,<br>kupeluk Ayah yang berbau garam.</p>",
    "pertanyaan": "Hal utama yang digambarkan dalam puisi adalah ….",
    "pilihan": [
-    "keindahan pantai pada siang hari",
-    "cara menangkap ikan dengan jala",
+    "keindahan pantai ketika matahari mulai naik",
+    "cara seorang nelayan menebar jala di laut",
     "kerja keras seorang ayah untuk keluarganya",
-    "ketakutan seorang anak pada ombak"
+    "kecemasan seorang anak menunggu ayahnya pulang"
    ],
    "label": null,
    "kunci": 2,
@@ -6050,10 +6050,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Puisi: Ayahku Nelayan</p>\n<p>Saat ayam belum berkokok,<br>Ayah sudah mendorong perahu.<br>Lampu kecil menari di ombak,<br>menemani Ayah menebar jala.</p>\n<p>Angin laut menggigit kulitnya,<br>namun Ayah tetap tersenyum.<br>Di matanya ada wajah kami,<br>yang menunggu di ujung pantai.</p>\n<p>Kini matahari naik perlahan,<br>perahu Ayah pulang membawa ikan.<br>Aku berlari menyambutnya,<br>kupeluk Ayah yang berbau garam.</p>",
    "pertanyaan": "Maksud baris \"Angin laut **menggigit** kulitnya\" adalah ….",
    "pilihan": [
-    "kulit Ayah digigit ikan",
+    "angin laut bertiup sangat pelan",
     "angin laut terasa sangat dingin",
-    "angin laut membawa serangga",
-    "Ayah terluka terkena jala"
+    "angin laut membawa bau garam",
+    "angin laut membuat perahu bocor"
    ],
    "label": null,
    "kunci": 1,
@@ -6153,9 +6153,9 @@
    "pertanyaan": "Cara menentukan karya favorit adalah dengan ….",
    "pilihan": [
     "menghitung stiker dari pengunjung",
-    "meminta penilaian Bu Rini",
-    "mengundi nama peserta",
-    "melihat hasil lomba roket air"
+    "menjumlahkan nilai dari para guru",
+    "menghitung pengunjung setiap kelas",
+    "melihat hasil lomba hari pertama"
    ],
    "label": null,
    "kunci": 0,
@@ -6265,10 +6265,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Sepeda Tua Ayah</p>\n<p>(1) Aku ingin sepeda baru. Semua temanku punya sepeda mengilap. Sepedaku dulunya milik Ayah. Catnya terkelupas dan loncengnya bisu. \"Sepeda ini masih kuat, Mira,\" kata Ayah. Aku hanya memasang wajah masam.</p>\n<p>(2) Minggu pagi, kami bersepeda ke bukit. Roni melaju paling depan. Sepeda barunya berwarna merah menyala. Aku tertinggal di belakang. Rasanya aku ingin pulang saja. Jalan mulai menanjak dan berbatu.</p>\n<p>(3) Tiba-tiba terdengar bunyi keras. Rantai sepeda Roni putus. Roni duduk lesu di tepi jalan. Teman-teman kebingungan. Aku teringat ajaran Ayah. Dulu, Ayah sering mengajakku memperbaiki sepeda. Aku membuka tas kecil di sadelku. Di dalamnya ada kunci dan sambungan rantai.</p>\n<p>(4) Aku memasang sambungan itu pelan-pelan. Tanganku hitam terkena oli. Roni membantu memegang roda. Tidak lama kemudian, rantai tersambung kembali. \"Hebat, Mira!\" seru Roni. \"Untung ada kamu dan tas ajaibmu.\" Teman-teman bertepuk tangan. Pipiku terasa hangat.</p>\n<p>(5) Sore itu, aku mencuci sepeda tua. Aku menggosok setiap bagiannya sampai bersih. Ayah datang membawa kaleng cat biru. Kami mengecatnya bersama-sama. Lonceng lama juga kami ganti. Kring! Bunyinya nyaring sekali. Kini aku tidak ingin menukarnya dengan sepeda mana pun.</p>",
    "pertanyaan": "Mira dapat memperbaiki rantai sepeda Roni karena ia ….",
    "pilihan": [
-    "membaca buku petunjuk sepeda baru",
-    "dibantu tukang bengkel di bukit",
+    "pernah melihat Roni memperbaiki sepeda",
+    "membaca petunjuk di dalam tas kecilnya",
     "pernah diajari Ayah memperbaiki sepeda",
-    "meminjam alat dari teman-temannya"
+    "dibantu teman yang bekerja di bengkel"
    ],
    "label": null,
    "kunci": 2,
@@ -6340,9 +6340,9 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Sepeda Tua Ayah</p>\n<p>(1) Aku ingin sepeda baru. Semua temanku punya sepeda mengilap. Sepedaku dulunya milik Ayah. Catnya terkelupas dan loncengnya bisu. \"Sepeda ini masih kuat, Mira,\" kata Ayah. Aku hanya memasang wajah masam.</p>\n<p>(2) Minggu pagi, kami bersepeda ke bukit. Roni melaju paling depan. Sepeda barunya berwarna merah menyala. Aku tertinggal di belakang. Rasanya aku ingin pulang saja. Jalan mulai menanjak dan berbatu.</p>\n<p>(3) Tiba-tiba terdengar bunyi keras. Rantai sepeda Roni putus. Roni duduk lesu di tepi jalan. Teman-teman kebingungan. Aku teringat ajaran Ayah. Dulu, Ayah sering mengajakku memperbaiki sepeda. Aku membuka tas kecil di sadelku. Di dalamnya ada kunci dan sambungan rantai.</p>\n<p>(4) Aku memasang sambungan itu pelan-pelan. Tanganku hitam terkena oli. Roni membantu memegang roda. Tidak lama kemudian, rantai tersambung kembali. \"Hebat, Mira!\" seru Roni. \"Untung ada kamu dan tas ajaibmu.\" Teman-teman bertepuk tangan. Pipiku terasa hangat.</p>\n<p>(5) Sore itu, aku mencuci sepeda tua. Aku menggosok setiap bagiannya sampai bersih. Ayah datang membawa kaleng cat biru. Kami mengecatnya bersama-sama. Lonceng lama juga kami ganti. Kring! Bunyinya nyaring sekali. Kini aku tidak ingin menukarnya dengan sepeda mana pun.</p>",
    "pertanyaan": "Ungkapan **memasang wajah masam** pada paragraf (1) berarti ….",
    "pilihan": [
-    "makan buah yang asam",
-    "memakai topeng yang lucu",
-    "menahan rasa kantuk",
+    "menahan rasa takut kepada Ayah",
+    "menyembunyikan rasa malu sekali",
+    "menunjukkan rasa kasihan kepada Ayah",
     "menunjukkan rasa tidak senang"
    ],
    "label": null,
@@ -6418,10 +6418,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Sepeda Tua Ayah</p>\n<p>(1) Aku ingin sepeda baru. Semua temanku punya sepeda mengilap. Sepedaku dulunya milik Ayah. Catnya terkelupas dan loncengnya bisu. \"Sepeda ini masih kuat, Mira,\" kata Ayah. Aku hanya memasang wajah masam.</p>\n<p>(2) Minggu pagi, kami bersepeda ke bukit. Roni melaju paling depan. Sepeda barunya berwarna merah menyala. Aku tertinggal di belakang. Rasanya aku ingin pulang saja. Jalan mulai menanjak dan berbatu.</p>\n<p>(3) Tiba-tiba terdengar bunyi keras. Rantai sepeda Roni putus. Roni duduk lesu di tepi jalan. Teman-teman kebingungan. Aku teringat ajaran Ayah. Dulu, Ayah sering mengajakku memperbaiki sepeda. Aku membuka tas kecil di sadelku. Di dalamnya ada kunci dan sambungan rantai.</p>\n<p>(4) Aku memasang sambungan itu pelan-pelan. Tanganku hitam terkena oli. Roni membantu memegang roda. Tidak lama kemudian, rantai tersambung kembali. \"Hebat, Mira!\" seru Roni. \"Untung ada kamu dan tas ajaibmu.\" Teman-teman bertepuk tangan. Pipiku terasa hangat.</p>\n<p>(5) Sore itu, aku mencuci sepeda tua. Aku menggosok setiap bagiannya sampai bersih. Ayah datang membawa kaleng cat biru. Kami mengecatnya bersama-sama. Lonceng lama juga kami ganti. Kring! Bunyinya nyaring sekali. Kini aku tidak ingin menukarnya dengan sepeda mana pun.</p>",
    "pertanyaan": "Pesan yang paling sesuai dengan cerita adalah ….",
    "pilihan": [
-    "belilah barang baru agar disukai teman",
-    "hargailah barang yang kamu miliki dan rawatlah",
-    "jangan bersepeda bersama teman",
-    "barang lama sebaiknya segera dibuang"
+    "belilah barang baru jika barang lama sudah kusam",
+    "rawat dan hargailah barang yang kamu miliki",
+    "bawalah peralatan lengkap ketika bersepeda jauh",
+    "mintalah hadiah sepeda jika nilaimu sudah bagus"
    ],
    "label": null,
    "kunci": 1,
@@ -6442,10 +6442,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Sepeda Tua Ayah</p>\n<p>(1) Aku ingin sepeda baru. Semua temanku punya sepeda mengilap. Sepedaku dulunya milik Ayah. Catnya terkelupas dan loncengnya bisu. \"Sepeda ini masih kuat, Mira,\" kata Ayah. Aku hanya memasang wajah masam.</p>\n<p>(2) Minggu pagi, kami bersepeda ke bukit. Roni melaju paling depan. Sepeda barunya berwarna merah menyala. Aku tertinggal di belakang. Rasanya aku ingin pulang saja. Jalan mulai menanjak dan berbatu.</p>\n<p>(3) Tiba-tiba terdengar bunyi keras. Rantai sepeda Roni putus. Roni duduk lesu di tepi jalan. Teman-teman kebingungan. Aku teringat ajaran Ayah. Dulu, Ayah sering mengajakku memperbaiki sepeda. Aku membuka tas kecil di sadelku. Di dalamnya ada kunci dan sambungan rantai.</p>\n<p>(4) Aku memasang sambungan itu pelan-pelan. Tanganku hitam terkena oli. Roni membantu memegang roda. Tidak lama kemudian, rantai tersambung kembali. \"Hebat, Mira!\" seru Roni. \"Untung ada kamu dan tas ajaibmu.\" Teman-teman bertepuk tangan. Pipiku terasa hangat.</p>\n<p>(5) Sore itu, aku mencuci sepeda tua. Aku menggosok setiap bagiannya sampai bersih. Ayah datang membawa kaleng cat biru. Kami mengecatnya bersama-sama. Lonceng lama juga kami ganti. Kring! Bunyinya nyaring sekali. Kini aku tidak ingin menukarnya dengan sepeda mana pun.</p>",
    "pertanyaan": "Tindakan yang paling mirip dengan perbuatan Mira terhadap Roni adalah ….",
    "pilihan": [
-    "menertawakan teman yang terjatuh",
-    "membeli tas baru yang sama dengan tas teman",
-    "meninggalkan teman yang berjalan lambat",
-    "meminjamkan pensil kepada teman yang pensilnya patah"
+    "meminjam pensil teman karena pensil sendiri patah",
+    "membeli pensil baru yang sama dengan milik teman",
+    "menyimpan pensil cadangan agar tidak dipinjam teman",
+    "meminjamkan pensil kepada teman yang lupa membawanya"
    ],
    "label": null,
    "kunci": 3,
@@ -6466,10 +6466,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Hutan Bakau, Pelindung Pantai</p>\n<p>(1) Hutan bakau tumbuh di tepi pantai. Tanahnya berlumpur dan airnya payau. Air payau adalah campuran air tawar dan air laut. Tidak banyak pohon mampu hidup di sana. Bakau mampu karena akarnya istimewa.</p>\n<p>(2) Akar bakau mencuat dari dalam lumpur. Bentuknya seperti kaki yang banyak. Akar itu menopang pohon agar tidak roboh. Akar juga membantu pohon bernapas. Lumpur mengandung sangat sedikit udara. Karena itu, sebagian akar muncul di permukaan.</p>\n<p>(3) Hutan bakau melindungi pantai dari ombak. Ombak yang datang tertahan oleh akar. Kekuatan ombak pun berkurang. Tanah pantai tidak mudah terkikis. Pengikisan pantai oleh air laut disebut abrasi. Desa di dekat hutan bakau menjadi lebih aman.</p>\n<p>(4) Banyak hewan bergantung pada hutan bakau. Ikan kecil bersembunyi di sela akar. Kepiting menggali lubang di lumpur. Burung bersarang di dahan yang tinggi. Nelayan juga ikut merasakan manfaatnya. Ikan di sekitar hutan bakau menjadi banyak.</p>\n<p>(5) Sayangnya, sebagian hutan bakau telah rusak. Pohonnya ditebang untuk kayu bakar. Lahannya diubah menjadi tambak. Sampah plastik juga menutupi akarnya. Kini banyak warga menanam bakau kembali. Pelajar pun sering ikut menanam. Bibit kecil itu perlu dijaga bertahun-tahun.</p>",
    "pertanyaan": "Ide pokok paragraf (4) adalah ….",
    "pilihan": [
-    "banyak makhluk hidup memperoleh manfaat dari hutan bakau",
-    "kepiting menggali lubang di lumpur",
-    "burung bersarang di dahan yang tinggi",
-    "nelayan menangkap ikan kecil"
+    "hutan bakau bermanfaat bagi banyak makhluk hidup",
+    "hutan bakau menjadi tempat burung membuat sarang",
+    "nelayan menangkap ikan kecil di sela akar bakau",
+    "kepiting dan ikan bersembunyi di dalam lumpur bakau"
    ],
    "label": null,
    "kunci": 0,
@@ -6490,10 +6490,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Hutan Bakau, Pelindung Pantai</p>\n<p>(1) Hutan bakau tumbuh di tepi pantai. Tanahnya berlumpur dan airnya payau. Air payau adalah campuran air tawar dan air laut. Tidak banyak pohon mampu hidup di sana. Bakau mampu karena akarnya istimewa.</p>\n<p>(2) Akar bakau mencuat dari dalam lumpur. Bentuknya seperti kaki yang banyak. Akar itu menopang pohon agar tidak roboh. Akar juga membantu pohon bernapas. Lumpur mengandung sangat sedikit udara. Karena itu, sebagian akar muncul di permukaan.</p>\n<p>(3) Hutan bakau melindungi pantai dari ombak. Ombak yang datang tertahan oleh akar. Kekuatan ombak pun berkurang. Tanah pantai tidak mudah terkikis. Pengikisan pantai oleh air laut disebut abrasi. Desa di dekat hutan bakau menjadi lebih aman.</p>\n<p>(4) Banyak hewan bergantung pada hutan bakau. Ikan kecil bersembunyi di sela akar. Kepiting menggali lubang di lumpur. Burung bersarang di dahan yang tinggi. Nelayan juga ikut merasakan manfaatnya. Ikan di sekitar hutan bakau menjadi banyak.</p>\n<p>(5) Sayangnya, sebagian hutan bakau telah rusak. Pohonnya ditebang untuk kayu bakar. Lahannya diubah menjadi tambak. Sampah plastik juga menutupi akarnya. Kini banyak warga menanam bakau kembali. Pelajar pun sering ikut menanam. Bibit kecil itu perlu dijaga bertahun-tahun.</p>",
    "pertanyaan": "Sebagian akar bakau muncul di permukaan karena ….",
    "pilihan": [
-    "air laut terlalu dingin",
-    "ombak menarik akar ke atas",
-    "lumpur mengandung sangat sedikit udara",
-    "kepiting menggali lubang"
+    "lumpur terkikis ombak setiap hari",
+    "air payau merusak akar di dalam tanah",
+    "lumpur mengandung sedikit udara",
+    "kepiting menggali lubang di sekitarnya"
    ],
    "label": null,
    "kunci": 2,
@@ -6780,10 +6780,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Puisi: Perpustakaan Kecil</p>\n<p>Di sudut sekolah yang sunyi,<br>ada ruang penuh jendela dunia.<br>Buku-buku berbaris rapi,<br>memanggilku dengan suara lembut.</p>\n<p>Kubuka satu halaman,<br>aku terbang ke bulan.<br>Kubuka halaman lain,<br>aku menyelam bersama ikan.</p>\n<p>Lonceng pulang membangunkanku,<br>kembali ke kursi kayu.<br>Besok aku datang lagi,<br>menjelajah tanpa membeli karcis.</p>",
    "pertanyaan": "Puisi tersebut menggambarkan ….",
    "pilihan": [
-    "perjalanan ke bulan dengan pesawat",
-    "kesedihan karena sekolah sepi",
+    "keinginan pergi ke bulan dengan pesawat",
+    "kesedihan karena perpustakaan sangat sepi",
     "kesenangan membaca buku di perpustakaan",
-    "cara merapikan buku"
+    "kebiasaan merapikan buku sebelum lonceng pulang"
    ],
    "label": null,
    "kunci": 2,
@@ -6804,10 +6804,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Puisi: Perpustakaan Kecil</p>\n<p>Di sudut sekolah yang sunyi,<br>ada ruang penuh jendela dunia.<br>Buku-buku berbaris rapi,<br>memanggilku dengan suara lembut.</p>\n<p>Kubuka satu halaman,<br>aku terbang ke bulan.<br>Kubuka halaman lain,<br>aku menyelam bersama ikan.</p>\n<p>Lonceng pulang membangunkanku,<br>kembali ke kursi kayu.<br>Besok aku datang lagi,<br>menjelajah tanpa membeli karcis.</p>",
    "pertanyaan": "**Jendela dunia** dalam puisi berarti ….",
    "pilihan": [
-    "kaca besar di dinding sekolah",
+    "ruangan dengan banyak jendela besar",
     "buku yang memberi banyak pengetahuan",
-    "peta dunia di ruang kelas",
-    "pintu untuk keluar ruangan"
+    "peta yang menunjukkan negara di dunia",
+    "karcis untuk pergi ke tempat yang jauh"
    ],
    "label": null,
    "kunci": 1,
@@ -6882,10 +6882,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 5 · Percakapan tentang Bekal</p>\n<p>(1) Siang itu, kelas 6 berdiskusi. Bu Tika bertanya tentang makan siang. \"Lebih baik membawa bekal atau jajan?\" tanya Bu Tika. Beberapa siswa mengangkat tangan. Bu Tika mempersilakan mereka bergantian.</p>\n<p>(2) \"Aku memilih bekal,\" kata Sari. \"Bekal dari rumah lebih bersih. Ibu tahu bahan yang dipakai. Uang jajanku juga bisa ditabung. Bulan lalu, tabunganku bertambah Rp60.000.\"</p>\n<p>(3) \"Aku lebih suka jajan,\" kata Yoga. \"Ibuku berangkat kerja pagi sekali. Ibu tidak sempat menyiapkan bekal. Di kantin, pilihan makanannya banyak. Aku memilih penjual yang bersih.\"</p>\n<p>(4) \"Menurutku, keduanya boleh,\" kata Lani. \"Kita dapat menyiapkan bekal sederhana. Aku sering membuat roti isi sendiri. Kalau tidak sempat, aku membeli nasi di kantin. Aku menghindari minuman yang terlalu manis.\"</p>\n<p>(5) Bu Tika tersenyum mendengarnya. \"Pendapat kalian disertai alasan,\" puji Bu Tika. \"Yang penting, makanannya bersih dan bergizi. Jangan lupa makan sayur dan buah.\" Bu Tika lalu menulis di papan tulis. Ia mencatat hasil pilihan seluruh kelas. Setiap siswa hanya boleh memilih satu. Diskusi selesai saat bel berbunyi. Para siswa pun membuka bekal mereka. Sebagian lainnya berjalan menuju kantin.</p>\n<figure class=\"lt-fig\"><figcaption>Tabel · Pilihan makan siang kelas 6</figcaption><table class=\"tbq k2\"><thead><tr><th scope=\"col\">Pilihan</th><th scope=\"col\">Banyak siswa</th></tr></thead><tbody><tr><td>Membawa bekal</td><td>14</td></tr><tr><td>Jajan di kantin</td><td>6</td></tr><tr><td>Keduanya bergantian</td><td>10</td></tr></tbody></table></figure>",
    "pertanyaan": "Alasan Yoga memilih jajan adalah ….",
    "pilihan": [
-    "ia ingin menabung uang jajan",
+    "uang jajannya lebih banyak daripada Sari",
     "ibunya tidak sempat menyiapkan bekal",
-    "ia tidak suka roti isi",
-    "bekal dari rumah kurang bersih"
+    "makanan di kantin lebih murah daripada bekal",
+    "ia tidak dapat membuat roti isi sendiri"
    ],
    "label": null,
    "kunci": 1,
@@ -7046,10 +7046,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Penyu Pulang untuk Bertelur</p>\n<p>(1) Penyu hijau hidup di laut luas. Tubuhnya dilindungi cangkang yang keras. Kakinya berbentuk seperti dayung. Kaki itu membantunya berenang jauh. Penyu bernapas dengan paru-paru. Karena itu, ia sering muncul ke permukaan.</p>\n<p>(2) Penyu betina bertelur di pantai berpasir. Biasanya, ia kembali ke pantai kelahirannya. Ia naik ke darat pada malam hari. Kaki belakangnya menggali lubang yang dalam. Sekitar seratus telur diletakkan di sana. Lubang itu lalu ditutup dengan pasir.</p>\n<p>(3) Telur menetas setelah kira-kira dua bulan. Bayi penyu disebut tukik. Tukik keluar dari pasir bersama-sama. Mereka berlari menuju laut. Cahaya di atas laut menjadi petunjuk arah. Lampu terang di pantai dapat membuat mereka tersesat.</p>\n<p>(4) Perjalanan tukik penuh bahaya. Kepiting dan burung menunggu di pantai. Ikan besar menunggu di dalam laut. Hanya sedikit tukik yang tumbuh dewasa. Manusia juga mengambil telur penyu. Sampah plastik pun sering termakan penyu.</p>\n<p>(5) Kini banyak orang menjaga penyu. Telur dipindahkan ke tempat yang aman. Tempat itu disebut penangkaran. Setelah menetas, tukik dilepas ke laut. Pengunjung boleh ikut melepas tukik. Mereka tidak boleh menyalakan lampu kilat.</p>",
    "pertanyaan": "Ide pokok paragraf (4) adalah ….",
    "pilihan": [
-    "kepiting dan burung hidup di pantai",
-    "ikan besar tinggal di dalam laut",
-    "banyaknya bahaya yang dihadapi penyu",
-    "manusia mengambil telur penyu"
+    "hewan pemangsa tukik di pantai",
+    "cara tukik mencapai laut lepas",
+    "bahaya yang mengancam penyu",
+    "sampah plastik yang termakan penyu"
    ],
    "label": null,
    "kunci": 2,
@@ -7071,9 +7071,9 @@
    "pertanyaan": "Penyu sering muncul ke permukaan laut karena ….",
    "pilihan": [
     "bernapas dengan paru-paru",
-    "mencari tempat bertelur",
-    "ingin melihat cahaya",
-    "menghindari ikan besar"
+    "mencari cahaya di atas laut",
+    "menghindari ikan yang besar",
+    "mencari pantai untuk bertelur"
    ],
    "label": null,
    "kunci": 0,
@@ -7203,10 +7203,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Penyu Pulang untuk Bertelur</p>\n<p>(1) Penyu hijau hidup di laut luas. Tubuhnya dilindungi cangkang yang keras. Kakinya berbentuk seperti dayung. Kaki itu membantunya berenang jauh. Penyu bernapas dengan paru-paru. Karena itu, ia sering muncul ke permukaan.</p>\n<p>(2) Penyu betina bertelur di pantai berpasir. Biasanya, ia kembali ke pantai kelahirannya. Ia naik ke darat pada malam hari. Kaki belakangnya menggali lubang yang dalam. Sekitar seratus telur diletakkan di sana. Lubang itu lalu ditutup dengan pasir.</p>\n<p>(3) Telur menetas setelah kira-kira dua bulan. Bayi penyu disebut tukik. Tukik keluar dari pasir bersama-sama. Mereka berlari menuju laut. Cahaya di atas laut menjadi petunjuk arah. Lampu terang di pantai dapat membuat mereka tersesat.</p>\n<p>(4) Perjalanan tukik penuh bahaya. Kepiting dan burung menunggu di pantai. Ikan besar menunggu di dalam laut. Hanya sedikit tukik yang tumbuh dewasa. Manusia juga mengambil telur penyu. Sampah plastik pun sering termakan penyu.</p>\n<p>(5) Kini banyak orang menjaga penyu. Telur dipindahkan ke tempat yang aman. Tempat itu disebut penangkaran. Setelah menetas, tukik dilepas ke laut. Pengunjung boleh ikut melepas tukik. Mereka tidak boleh menyalakan lampu kilat.</p>",
    "pertanyaan": "Ikhtisar yang paling tepat untuk teks tersebut adalah ….",
    "pilihan": [
-    "Penyu hijau mempunyai cangkang keras. Kakinya seperti dayung sehingga dapat berenang jauh.",
-    "Penyu hidup di laut dan bertelur di pantai. Tukiknya menghadapi banyak bahaya sehingga perlu dijaga.",
-    "Penyu betina menggali lubang. Ia meletakkan sekitar seratus telur, lalu menutupnya dengan pasir.",
-    "Pengunjung boleh ikut melepas tukik. Mereka tidak boleh menyalakan lampu kilat."
+    "Penyu mempunyai cangkang keras. Kakinya seperti dayung untuk berenang jauh.",
+    "Penyu bertelur di pantai. Banyak bahaya mengancamnya sehingga perlu dijaga.",
+    "Penyu menggali lubang di pantai. Ia meletakkan seratus telur lalu menutupnya.",
+    "Penyu hidup di penangkaran. Pengunjung boleh ikut melepas tukik ke laut."
    ],
    "label": null,
    "kunci": 1,
@@ -7328,10 +7328,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Suara Kecil Rani</p>\n<p>(1) Bu Dewi menunjuk Rani menjadi pembawa acara. Rani menelan ludah. Suaranya selalu mengecil di depan orang. \"Aku tidak bisa, Bu,\" katanya pelan. Bu Dewi tersenyum. \"Kita coba dulu sedikit demi sedikit,\" ujarnya.</p>\n<p>(2) Sore itu, Rani berlatih di kamar. Ia berbicara di depan cermin. Kalimat pertamanya terbata-bata. Kakaknya mengintip dari pintu. \"Bacalah untuk kucing kita,\" saran Kakak. Rani tertawa, tetapi ia mencobanya. Si Belang duduk mendengarkan dengan tenang.</p>\n<p>(3) Hari berikutnya, pendengarnya bertambah. Ada Ayah, Ibu, dan Nenek. Rani masih gugup. Namun, suaranya mulai terdengar jelas. Nenek memberinya tepuk tangan. Setiap sore, Rani berlatih sepuluh menit. Ia mencatat bagian yang sulit diucapkan.</p>\n<p>(4) Hari pentas pun tiba. Kursi aula penuh sesak. Lutut Rani gemetar di balik panggung. Ia menarik napas panjang. Ia membayangkan Si Belang di barisan depan. Rani melangkah maju. \"Selamat pagi, Bapak dan Ibu!\" serunya lantang.</p>\n<p>(5) Acara berjalan lancar. Penonton bertepuk tangan untuk Rani. Bu Dewi mengacungkan ibu jari. \"Suaramu sampai ke kursi belakang,\" puji Bu Dewi. Rani tersipu. Malamnya, ia memeluk Si Belang erat-erat. \"Terima kasih, pendengar pertamaku,\" bisiknya. Kini Rani ingin ikut lomba pidato.</p>",
    "pertanyaan": "Perubahan Rani dari awal sampai akhir cerita adalah ….",
    "pilihan": [
-    "dari ramah menjadi pendiam",
-    "dari rajin menjadi malas",
+    "dari pendiam menjadi suka membantah",
+    "dari malas berlatih menjadi rajin sekali",
     "dari pemalu menjadi percaya diri",
-    "dari berani menjadi penakut"
+    "dari percaya diri menjadi mudah gugup"
    ],
    "label": null,
    "kunci": 2,
@@ -7406,10 +7406,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Suara Kecil Rani</p>\n<p>(1) Bu Dewi menunjuk Rani menjadi pembawa acara. Rani menelan ludah. Suaranya selalu mengecil di depan orang. \"Aku tidak bisa, Bu,\" katanya pelan. Bu Dewi tersenyum. \"Kita coba dulu sedikit demi sedikit,\" ujarnya.</p>\n<p>(2) Sore itu, Rani berlatih di kamar. Ia berbicara di depan cermin. Kalimat pertamanya terbata-bata. Kakaknya mengintip dari pintu. \"Bacalah untuk kucing kita,\" saran Kakak. Rani tertawa, tetapi ia mencobanya. Si Belang duduk mendengarkan dengan tenang.</p>\n<p>(3) Hari berikutnya, pendengarnya bertambah. Ada Ayah, Ibu, dan Nenek. Rani masih gugup. Namun, suaranya mulai terdengar jelas. Nenek memberinya tepuk tangan. Setiap sore, Rani berlatih sepuluh menit. Ia mencatat bagian yang sulit diucapkan.</p>\n<p>(4) Hari pentas pun tiba. Kursi aula penuh sesak. Lutut Rani gemetar di balik panggung. Ia menarik napas panjang. Ia membayangkan Si Belang di barisan depan. Rani melangkah maju. \"Selamat pagi, Bapak dan Ibu!\" serunya lantang.</p>\n<p>(5) Acara berjalan lancar. Penonton bertepuk tangan untuk Rani. Bu Dewi mengacungkan ibu jari. \"Suaramu sampai ke kursi belakang,\" puji Bu Dewi. Rani tersipu. Malamnya, ia memeluk Si Belang erat-erat. \"Terima kasih, pendengar pertamaku,\" bisiknya. Kini Rani ingin ikut lomba pidato.</p>",
    "pertanyaan": "Tindakan yang paling sesuai dengan cara Rani mengatasi rasa takut adalah ….",
    "pilihan": [
-    "berlatih berenang di kolam dangkal sebelum ke kolam dalam",
-    "langsung melompat ke kolam yang dalam",
-    "tidak pernah mau belajar berenang",
-    "meminta teman berenang untuknya"
+    "berlatih berenang di kolam dangkal lebih dahulu",
+    "langsung berenang di kolam yang paling dalam",
+    "meminta teman menggantikan lomba berenangnya",
+    "menunggu sampai rasa takut hilang dengan sendirinya"
    ],
    "label": null,
    "kunci": 0,
@@ -7430,10 +7430,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 3 · Membuat Celengan dari Botol Bekas</p>\n<p>(1) Botol plastik bekas masih berguna. Kita dapat mengubahnya menjadi celengan. Celengan ini berbentuk babi yang lucu. Bahannya mudah ditemukan di rumah. Kamu juga ikut mengurangi sampah.</p>\n<p>(2) Siapkan satu botol plastik berukuran sedang. Siapkan pula empat tutup botol. Kamu memerlukan cat, kuas, lem, dan gunting. Sediakan sedikit kertas tebal. Alasi meja dengan koran bekas. Meja akan tetap bersih dari cat.</p>\n<p>(3) Pertama, cuci botol lalu keringkan. Cat tidak menempel pada botol basah. Kedua, buat lubang di badan botol. Panjangnya kira-kira empat sentimeter. Mintalah bantuan orang dewasa saat melubangi. Uang akan dimasukkan lewat lubang itu.</p>\n<p>(4) Ketiga, tempelkan empat tutup botol sebagai kaki. Tunggu sampai lemnya kering. Keempat, cat seluruh badan celengan. Pilih warna yang kamu sukai. Kelima, gunting kertas tebal menjadi dua telinga. Tempelkan telinga di dekat leher botol.</p>\n<p>(5) Terakhir, gambar mata dan hidungnya. Hidungnya berada di tutup botol besar. Celenganmu sudah jadi! Simpan di tempat yang aman. Isilah dengan uang sakumu setiap hari. Uang sedikit lama-lama menjadi banyak. Untuk mengambilnya, buka saja tutup botolnya. Celengan tidak perlu dipecahkan. Kamu dapat memakainya berkali-kali. Ajaklah adikmu membuat celengan juga.</p>\n<figure class=\"lt-fig\"><figcaption>Bagan · Urutan membuat celengan</figcaption><ol class=\"alurq\"><li><span>Cuci dan keringkan botol</span></li><li><span>Buat lubang di badan botol</span></li><li><span class=\"rumpang\" aria-label=\"belum diisi\">? ? ?</span></li><li><span>Cat seluruh badan</span></li><li><span>Tempelkan dua telinga</span></li><li><span>Gambar mata dan hidung</span></li></ol></figure>",
    "pertanyaan": "Kegiatan yang tepat untuk mengisi kotak nomor 3 pada bagan adalah ….",
    "pilihan": [
-    "alasi meja dengan koran bekas",
-    "tempelkan empat tutup botol sebagai kaki",
-    "isi celengan dengan uang saku",
-    "gunting kertas tebal menjadi telinga"
+    "masukkan uang lewat lubang botol",
+    "tempelkan tutup botol sebagai kaki",
+    "tempelkan mata di tutup botol besar",
+    "keringkan botol yang baru dicuci"
    ],
    "label": null,
    "kunci": 1,
@@ -7587,10 +7587,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Puisi: Ibu Penjual Jamu</p>\n<p>Sebelum matahari membuka mata,<br>Ibu menumbuk kunyit dan jahe.<br>Harumnya mengetuk kamarku,<br>membangunkan pagi yang dingin.</p>\n<p>Bakul di punggungnya berat,<br>namun langkahnya ringan.<br>Senyum Ibu lebih manis<br>daripada gula di dalam gelas.</p>\n<p>Siang ia pulang membawa cerita,<br>keringatnya berubah menjadi bukuku.<br>Ibu, kelak giliranku,<br>memikul bakul yang kaubawa.</p>",
    "pertanyaan": "Hal utama yang disampaikan puisi tersebut adalah ….",
    "pilihan": [
-    "cara membuat jamu yang manis",
-    "keindahan matahari terbit",
-    "perjuangan ibu dan rasa terima kasih anaknya",
-    "kesedihan anak karena ditinggal ibunya"
+    "keinginan anak membantu ibunya menumbuk kunyit",
+    "kesedihan anak karena ibunya pulang siang hari",
+    "rasa terima kasih anak atas perjuangan ibunya",
+    "kebanggaan ibu karena jamunya paling harum"
    ],
    "label": null,
    "kunci": 2,
@@ -7611,10 +7611,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Puisi: Ibu Penjual Jamu</p>\n<p>Sebelum matahari membuka mata,<br>Ibu menumbuk kunyit dan jahe.<br>Harumnya mengetuk kamarku,<br>membangunkan pagi yang dingin.</p>\n<p>Bakul di punggungnya berat,<br>namun langkahnya ringan.<br>Senyum Ibu lebih manis<br>daripada gula di dalam gelas.</p>\n<p>Siang ia pulang membawa cerita,<br>keringatnya berubah menjadi bukuku.<br>Ibu, kelak giliranku,<br>memikul bakul yang kaubawa.</p>",
    "pertanyaan": "Maksud baris \"**keringatnya berubah menjadi bukuku**\" adalah ….",
    "pilihan": [
-    "buku itu basah terkena keringat",
-    "hasil kerja Ibu dipakai untuk membeli buku",
-    "Ibu menulis buku tentang jamu",
-    "Ibu bekerja di toko buku"
+    "buku itu basah oleh keringat Ibu",
+    "hasil kerja Ibu dipakai membeli buku",
+    "Ibu mencatat hasil jualannya di buku",
+    "Ibu bercerita tentang isi sebuah buku"
    ],
    "label": null,
    "kunci": 1,
@@ -7714,9 +7714,9 @@
    "pertanyaan": "Alasan utama diadakannya kerja bakti adalah ….",
    "pilihan": [
     "selokan penuh sampah menjelang musim hujan",
-    "pos ronda perlu dicat ulang",
-    "taman bermain akan dibangun",
-    "bank sampah kekurangan plastik"
+    "jalan utama sudah meluap karena hujan deras",
+    "tanaman di taman bermain perlu disiram warga",
+    "bank sampah memerlukan banyak daun kering"
    ],
    "label": null,
    "kunci": 0,
@@ -7925,10 +7925,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Layang-Layang untuk Tio</p>\n<p>(1) Bagas membuat layang-layang besar. Ia merautnya dari bambu tua. Kertasnya berwarna merah dan kuning. Lomba layang-layang tinggal dua hari lagi. Bagas yakin akan menang. Adiknya, Tio, terus memandangi layang-layang itu.</p>\n<p>(2) \"Kak, boleh aku pegang?\" tanya Tio. \"Jangan! Nanti rusak,\" jawab Bagas ketus. Tio menunduk lalu pergi. Bagas kembali mengikat benang. Ia tidak melihat mata adiknya berkaca-kaca.</p>\n<p>(3) Keesokan harinya, layang-layang itu robek. Bagas menuduh Tio merusaknya. \"Pasti kamu!\" bentaknya. Tio menggeleng sambil menangis. Tiba-tiba terdengar suara dari atas lemari. Seekor tikus lari membawa potongan kertas. Rupanya, tikus menggigit kertas layang-layang itu.</p>\n<p>(4) Wajah Bagas memerah. Ia sudah salah menuduh. Bagas mendekati adiknya perlahan. \"Maafkan Kakak, ya,\" ucapnya. \"Kakak marah tanpa bertanya dulu.\" Tio mengusap air matanya. \"Aku punya kertas biru,\" katanya. \"Kita tambal bersama, Kak.\"</p>\n<p>(5) Mereka bekerja sampai sore. Tio memotong kertas berbentuk bintang. Bagas menempelkannya pada bagian yang robek. Layang-layang itu kini penuh bintang biru. Pada hari lomba, layang-layang mereka terbang tinggi. Mereka tidak menjadi juara pertama. Namun, juri memberi hadiah layang-layang terindah. Bagas mengangkat Tio ke bahunya. \"Ini piala kita berdua,\" serunya.</p>",
    "pertanyaan": "Sikap Bagas kepada Tio berubah dari ….",
    "pilihan": [
-    "ramah menjadi kasar",
+    "sabar menjadi mudah marah",
     "kasar menjadi menghargai",
-    "jujur menjadi curang",
-    "sabar menjadi pemarah"
+    "tidak peduli menjadi curiga",
+    "menyayangi menjadi iri hati"
    ],
    "label": null,
    "kunci": 1,
@@ -8003,9 +8003,9 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Layang-Layang untuk Tio</p>\n<p>(1) Bagas membuat layang-layang besar. Ia merautnya dari bambu tua. Kertasnya berwarna merah dan kuning. Lomba layang-layang tinggal dua hari lagi. Bagas yakin akan menang. Adiknya, Tio, terus memandangi layang-layang itu.</p>\n<p>(2) \"Kak, boleh aku pegang?\" tanya Tio. \"Jangan! Nanti rusak,\" jawab Bagas ketus. Tio menunduk lalu pergi. Bagas kembali mengikat benang. Ia tidak melihat mata adiknya berkaca-kaca.</p>\n<p>(3) Keesokan harinya, layang-layang itu robek. Bagas menuduh Tio merusaknya. \"Pasti kamu!\" bentaknya. Tio menggeleng sambil menangis. Tiba-tiba terdengar suara dari atas lemari. Seekor tikus lari membawa potongan kertas. Rupanya, tikus menggigit kertas layang-layang itu.</p>\n<p>(4) Wajah Bagas memerah. Ia sudah salah menuduh. Bagas mendekati adiknya perlahan. \"Maafkan Kakak, ya,\" ucapnya. \"Kakak marah tanpa bertanya dulu.\" Tio mengusap air matanya. \"Aku punya kertas biru,\" katanya. \"Kita tambal bersama, Kak.\"</p>\n<p>(5) Mereka bekerja sampai sore. Tio memotong kertas berbentuk bintang. Bagas menempelkannya pada bagian yang robek. Layang-layang itu kini penuh bintang biru. Pada hari lomba, layang-layang mereka terbang tinggi. Mereka tidak menjadi juara pertama. Namun, juri memberi hadiah layang-layang terindah. Bagas mengangkat Tio ke bahunya. \"Ini piala kita berdua,\" serunya.</p>",
    "pertanyaan": "Pensilmu hilang di kelas. Sikap yang sesuai dengan pesan cerita adalah ….",
    "pilihan": [
-    "menuduh teman sebangku",
-    "mengambil pensil teman lain",
-    "berteriak agar semua diam",
+    "meminta teman sebangku mengganti pensilmu",
+    "memeriksa tas semua teman tanpa meminta izin",
+    "melaporkan teman yang terakhir meminjam pensil",
     "mencari dan bertanya dulu dengan sopan"
    ],
    "label": null,
@@ -8028,9 +8028,9 @@
    "pertanyaan": "Ide pokok paragraf (2) adalah ….",
    "pilihan": [
     "abu letusan membuat tanah menjadi subur",
-    "letusan membahayakan penduduk",
-    "petani menanam kubis dan wortel",
-    "wisatawan melihat kawah gunung"
+    "zat hara adalah makanan bagi tumbuhan",
+    "letusan gunung merusak lahan di sekitarnya",
+    "abu letusan jatuh di lahan sekitar gunung"
    ],
    "label": null,
    "kunci": 0,
@@ -8051,10 +8051,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Tanah Subur di Kaki Gunung</p>\n<p>(1) Indonesia mempunyai banyak gunung berapi. Gunung berapi dapat meletus. Letusannya mengeluarkan abu, batu, dan lava. Lava adalah cairan batu yang sangat panas. Letusan besar membahayakan penduduk. Karena itu, penduduk harus siap mengungsi.</p>\n<p>(2) Namun, gunung berapi juga membawa manfaat. Abu letusan jatuh ke lahan di sekitarnya. Abu itu mengandung zat hara. Zat hara adalah makanan bagi tumbuhan. Setelah bertahun-tahun, abu menyatu dengan tanah. Tanah pun menjadi subur.</p>\n<p>(3) Banyak petani tinggal di kaki gunung. Mereka menanam kubis, wortel, dan kentang. Udara sejuk cocok untuk tanaman itu. Air dari mata air mengalir sepanjang tahun. Hasil panen dijual ke kota.</p>\n<p>(4) Gunung berapi juga menarik wisatawan. Mereka datang melihat kawah dan matahari terbit. Sebagian berendam di kolam air panas. Penduduk membuka warung dan penginapan. Pendapatan mereka pun bertambah. Pasir gunung dipakai untuk membangun rumah.</p>\n<p>(5) Petugas mengawasi gunung setiap hari. Mereka memakai alat pencatat getaran. Getaran yang sering terjadi adalah tanda bahaya. Petugas lalu memberi peringatan. Warga diminta menjauh dari kawah. Dengan begitu, banyak nyawa dapat diselamatkan. Warga juga berlatih mengungsi setiap tahun. Mereka mengenali jalan yang aman. Anak-anak belajar memakai masker. Hidup di kaki gunung memerlukan kewaspadaan.</p>",
    "pertanyaan": "Menurut teks, tanda bahaya gunung berapi adalah ….",
    "pilihan": [
-    "udara yang sejuk",
-    "air panas di kolam",
+    "air panas di kolam wisata",
+    "abu yang menyatu dengan tanah",
     "getaran yang sering terjadi",
-    "banyaknya wisatawan"
+    "udara sejuk di sekitar kawah"
    ],
    "label": null,
    "kunci": 2,
@@ -8186,10 +8186,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Tanah Subur di Kaki Gunung</p>\n<p>(1) Indonesia mempunyai banyak gunung berapi. Gunung berapi dapat meletus. Letusannya mengeluarkan abu, batu, dan lava. Lava adalah cairan batu yang sangat panas. Letusan besar membahayakan penduduk. Karena itu, penduduk harus siap mengungsi.</p>\n<p>(2) Namun, gunung berapi juga membawa manfaat. Abu letusan jatuh ke lahan di sekitarnya. Abu itu mengandung zat hara. Zat hara adalah makanan bagi tumbuhan. Setelah bertahun-tahun, abu menyatu dengan tanah. Tanah pun menjadi subur.</p>\n<p>(3) Banyak petani tinggal di kaki gunung. Mereka menanam kubis, wortel, dan kentang. Udara sejuk cocok untuk tanaman itu. Air dari mata air mengalir sepanjang tahun. Hasil panen dijual ke kota.</p>\n<p>(4) Gunung berapi juga menarik wisatawan. Mereka datang melihat kawah dan matahari terbit. Sebagian berendam di kolam air panas. Penduduk membuka warung dan penginapan. Pendapatan mereka pun bertambah. Pasir gunung dipakai untuk membangun rumah.</p>\n<p>(5) Petugas mengawasi gunung setiap hari. Mereka memakai alat pencatat getaran. Getaran yang sering terjadi adalah tanda bahaya. Petugas lalu memberi peringatan. Warga diminta menjauh dari kawah. Dengan begitu, banyak nyawa dapat diselamatkan. Warga juga berlatih mengungsi setiap tahun. Mereka mengenali jalan yang aman. Anak-anak belajar memakai masker. Hidup di kaki gunung memerlukan kewaspadaan.</p>",
    "pertanyaan": "Ikhtisar yang paling tepat untuk teks tersebut adalah ….",
    "pilihan": [
-    "Gunung berapi berbahaya, tetapi juga bermanfaat. Karena itu, penduduk harus tetap waspada.",
-    "Lava adalah cairan batu yang sangat panas. Lava keluar ketika gunung meletus.",
-    "Petani menanam kubis, wortel, dan kentang. Hasil panennya dijual ke kota.",
-    "Wisatawan datang melihat kawah. Penduduk lalu membuka warung dan penginapan."
+    "Gunung berapi berbahaya, tetapi juga bermanfaat. Penduduk perlu waspada.",
+    "Gunung berapi menyuburkan tanah. Petani menanam kubis, wortel, dan kentang.",
+    "Gunung berapi menarik wisatawan. Penduduk membuka warung dan penginapan.",
+    "Gunung berapi diawasi petugas. Warga berlatih mengungsi setiap tahun."
    ],
    "label": null,
    "kunci": 0,
@@ -8346,10 +8346,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Menanam Kangkung di Botol</p>\n<p>(1) Kangkung mudah ditanam di rumah. Kamu tidak memerlukan kebun yang luas. Botol plastik besar dapat menjadi potnya. Kangkung cepat tumbuh dan kaya gizi. Kamu dapat memanennya sendiri.</p>\n<p>(2) Siapkan satu botol besar dan gunting. Siapkan juga tanah gembur dan pupuk kandang. Pupuk kandang berasal dari kotoran hewan. Belilah benih kangkung di toko tani. Sediakan paku untuk membuat lubang.</p>\n<p>(3) Pertama, rendam benih selama satu malam. Benih yang baik akan tenggelam. Buanglah benih yang mengapung. Kedua, potong botol pada sisi panjangnya. Mintalah bantuan orang dewasa. Ketiga, buat beberapa lubang kecil di dasarnya. Air berlebih akan keluar dari lubang itu.</p>\n<p>(4) Keempat, isi botol dengan tanah dan pupuk. Campurlah sampai rata. Kelima, tanam benih sedalam satu sentimeter. Beri jarak antarbenih agar tidak berdesakan. Terakhir, siram dengan air secukupnya. Letakkan botol di tempat yang terkena matahari.</p>\n<p>(5) Tunas muncul setelah tiga atau empat hari. Siramlah setiap pagi dan sore. Cabut rumput yang tumbuh di sekitarnya. Kangkung dapat dipanen setelah empat minggu. Potong batangnya, jangan mencabut akarnya. Batang baru akan tumbuh lagi. Kamu dapat memanen beberapa kali. Cuci kangkung sebelum dimasak. Tumis kangkung buatanmu pasti terasa istimewa. Selamat berkebun di rumah!</p>\n<figure class=\"lt-fig\"><figcaption>Bagan · Urutan menanam kangkung</figcaption><ol class=\"alurq\"><li><span>Rendam benih semalam</span></li><li><span>Potong botol</span></li><li><span>Buat lubang di dasar botol</span></li><li><span>Isi tanah dan pupuk</span></li><li><span class=\"rumpang\" aria-label=\"belum diisi\">? ? ?</span></li><li><span>Siram dengan air</span></li></ol></figure>",
    "pertanyaan": "Kegiatan yang tepat untuk mengisi kotak nomor 5 pada bagan adalah ….",
    "pilihan": [
-    "tanam benih sedalam satu sentimeter",
-    "buang benih yang mengapung",
-    "cabut rumput di sekitarnya",
-    "cuci kangkung sebelum dimasak"
+    "tanam benih dengan jarak yang cukup",
+    "rendam benih selama satu malam",
+    "cabut rumput yang tumbuh di sekitarnya",
+    "potong batangnya tanpa mencabut akar"
    ],
    "label": null,
    "kunci": 0,
@@ -8370,10 +8370,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Menanam Kangkung di Botol</p>\n<p>(1) Kangkung mudah ditanam di rumah. Kamu tidak memerlukan kebun yang luas. Botol plastik besar dapat menjadi potnya. Kangkung cepat tumbuh dan kaya gizi. Kamu dapat memanennya sendiri.</p>\n<p>(2) Siapkan satu botol besar dan gunting. Siapkan juga tanah gembur dan pupuk kandang. Pupuk kandang berasal dari kotoran hewan. Belilah benih kangkung di toko tani. Sediakan paku untuk membuat lubang.</p>\n<p>(3) Pertama, rendam benih selama satu malam. Benih yang baik akan tenggelam. Buanglah benih yang mengapung. Kedua, potong botol pada sisi panjangnya. Mintalah bantuan orang dewasa. Ketiga, buat beberapa lubang kecil di dasarnya. Air berlebih akan keluar dari lubang itu.</p>\n<p>(4) Keempat, isi botol dengan tanah dan pupuk. Campurlah sampai rata. Kelima, tanam benih sedalam satu sentimeter. Beri jarak antarbenih agar tidak berdesakan. Terakhir, siram dengan air secukupnya. Letakkan botol di tempat yang terkena matahari.</p>\n<p>(5) Tunas muncul setelah tiga atau empat hari. Siramlah setiap pagi dan sore. Cabut rumput yang tumbuh di sekitarnya. Kangkung dapat dipanen setelah empat minggu. Potong batangnya, jangan mencabut akarnya. Batang baru akan tumbuh lagi. Kamu dapat memanen beberapa kali. Cuci kangkung sebelum dimasak. Tumis kangkung buatanmu pasti terasa istimewa. Selamat berkebun di rumah!</p>\n<figure class=\"lt-fig\"><figcaption>Bagan · Urutan menanam kangkung</figcaption><ol class=\"alurq\"><li><span>Rendam benih semalam</span></li><li><span>Potong botol</span></li><li><span>Buat lubang di dasar botol</span></li><li><span>Isi tanah dan pupuk</span></li><li><span class=\"rumpang\" aria-label=\"belum diisi\">? ? ?</span></li><li><span>Siram dengan air</span></li></ol></figure>",
    "pertanyaan": "Lubang kecil di dasar botol berguna untuk ….",
    "pilihan": [
-    "memasukkan benih",
-    "tempat tumbuhnya tunas",
+    "memasukkan benih kangkung",
+    "mengalirkan udara ke tunas",
     "mengeluarkan air berlebih",
-    "mengikat botol"
+    "memudahkan panen kangkung"
    ],
    "label": null,
    "kunci": 2,
@@ -8502,9 +8502,9 @@
    "stimulus": "<p class=\"lt-tt\">Teks 5 · Puisi: Hujan di Sawah Kakek</p>\n<p>Awan kelabu menunduk rendah,<br>menyapa sawah yang kehausan.<br>Rintik pertama jatuh di daun,<br>padi-padi menari kegirangan.</p>\n<p>Kakek berdiri di pematang,<br>tangannya menadah langit.<br>Kerut di dahinya menghilang,<br>seperti retak tanah yang tertutup air.</p>\n<p>Katak bernyanyi sepanjang malam,<br>kami tidur dengan perut tenang.<br>Besok, benih harapan<br>akan ditanam lagi.</p>",
    "pertanyaan": "Puisi tersebut terutama menceritakan ….",
    "pilihan": [
-    "kesedihan karena sawah kebanjiran",
-    "ketakutan mendengar suara katak",
-    "kelelahan Kakek mencangkul sawah",
+    "kecemasan karena hujan merusak tanaman padi",
+    "kelelahan Kakek setelah seharian mencangkul",
+    "kerinduan seorang cucu kepada sawah Kakek",
     "kegembiraan karena hujan turun di sawah"
    ],
    "label": null,
@@ -8581,8 +8581,8 @@
    "pertanyaan": "Suasana yang dirasakan pembaca pada bait terakhir adalah ….",
    "pilihan": [
     "tenang dan penuh harapan",
-    "mencekam dan menakutkan",
-    "ramai dan kacau",
+    "sunyi dan menakutkan",
+    "ramai dan penuh kesibukan",
     "sedih dan putus asa"
    ],
    "label": null,
@@ -8604,10 +8604,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Angklung, Musik dari Bambu</p>\n<p>(1) Angklung adalah alat musik dari Jawa Barat. Alat musik ini terbuat dari bambu. Bagiannya berupa tabung dan bingkai. Tabung bambu digantung pada bingkainya. Angklung berbunyi ketika digoyangkan.</p>\n<p>(2) Satu angklung menghasilkan satu nada. Karena itu, sebuah lagu memerlukan banyak pemain. Setiap pemain memegang satu atau dua angklung. Mereka harus menggoyangkannya pada waktu yang tepat. Pemain belajar bekerja sama dan saling mendengarkan.</p>\n<p>(3) Pembuatan angklung memerlukan kesabaran. Perajin memilih bambu yang cukup tua. Perajin adalah orang yang membuat kerajinan. Bambu dikeringkan selama berbulan-bulan. Bambu kering tidak mudah dimakan serangga. Setelah itu, tabung diraut sampai nadanya tepat.</p>\n<p>(4) Dahulu, angklung dimainkan saat upacara panen. Masyarakat bersyukur atas hasil padi. Kini angklung tampil di sekolah dan panggung besar. Lagu daerah dan lagu modern dapat dimainkan. Penonton sering diajak bermain bersama.</p>\n<p>(5) Angklung sudah dikenal di banyak negara. Pada tahun 2010, UNESCO mengakuinya sebagai warisan budaya dunia. Pengakuan itu membuat kita bangga. Namun, kebanggaan saja tidak cukup. Kita perlu mempelajari dan memainkannya. Sekolah dapat membentuk kelompok angklung. Anak-anak dapat berlatih seminggu sekali. Dengan begitu, bunyi angklung tidak akan hilang.</p>",
    "pertanyaan": "Ide pokok paragraf (3) adalah ….",
    "pilihan": [
-    "bambu dikeringkan berbulan-bulan",
-    "perajin membuat kerajinan",
+    "bambu untuk angklung harus dikeringkan",
+    "serangga menyukai bambu yang masih basah",
     "pembuatan angklung memerlukan kesabaran",
-    "serangga memakan bambu"
+    "perajin membuat berbagai kerajinan bambu"
    ],
    "label": null,
    "kunci": 2,
@@ -8629,9 +8629,9 @@
    "pertanyaan": "Sebuah lagu angklung memerlukan banyak pemain karena ….",
    "pilihan": [
     "satu angklung menghasilkan satu nada",
-    "angklung sangat berat",
-    "angklung dimainkan saat panen",
-    "tabung bambu mudah pecah"
+    "angklung biasa dimainkan saat upacara",
+    "penonton sering diajak bermain bersama",
+    "satu angklung dipegang oleh dua pemain"
    ],
    "label": null,
    "kunci": 0,
@@ -8762,10 +8762,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Angklung, Musik dari Bambu</p>\n<p>(1) Angklung adalah alat musik dari Jawa Barat. Alat musik ini terbuat dari bambu. Bagiannya berupa tabung dan bingkai. Tabung bambu digantung pada bingkainya. Angklung berbunyi ketika digoyangkan.</p>\n<p>(2) Satu angklung menghasilkan satu nada. Karena itu, sebuah lagu memerlukan banyak pemain. Setiap pemain memegang satu atau dua angklung. Mereka harus menggoyangkannya pada waktu yang tepat. Pemain belajar bekerja sama dan saling mendengarkan.</p>\n<p>(3) Pembuatan angklung memerlukan kesabaran. Perajin memilih bambu yang cukup tua. Perajin adalah orang yang membuat kerajinan. Bambu dikeringkan selama berbulan-bulan. Bambu kering tidak mudah dimakan serangga. Setelah itu, tabung diraut sampai nadanya tepat.</p>\n<p>(4) Dahulu, angklung dimainkan saat upacara panen. Masyarakat bersyukur atas hasil padi. Kini angklung tampil di sekolah dan panggung besar. Lagu daerah dan lagu modern dapat dimainkan. Penonton sering diajak bermain bersama.</p>\n<p>(5) Angklung sudah dikenal di banyak negara. Pada tahun 2010, UNESCO mengakuinya sebagai warisan budaya dunia. Pengakuan itu membuat kita bangga. Namun, kebanggaan saja tidak cukup. Kita perlu mempelajari dan memainkannya. Sekolah dapat membentuk kelompok angklung. Anak-anak dapat berlatih seminggu sekali. Dengan begitu, bunyi angklung tidak akan hilang.</p>",
    "pertanyaan": "Ikhtisar yang paling tepat untuk teks tersebut adalah ….",
    "pilihan": [
-    "Bambu yang tua dikeringkan berbulan-bulan. Setelah itu, bambu diraut sampai nadanya tepat.",
-    "Angklung adalah alat musik bambu yang dimainkan bersama. Alat musik ini sudah diakui dunia dan perlu dilestarikan.",
-    "Angklung dimainkan saat upacara panen. Masyarakat bersyukur atas hasil padi.",
-    "Tabung bambu digantung pada bingkai. Angklung berbunyi ketika digoyangkan."
+    "Angklung adalah alat musik yang dahulu hanya dimainkan saat upacara panen.",
+    "Angklung adalah alat musik bambu yang diakui dunia dan perlu dilestarikan.",
+    "Angklung dibuat dari bambu tua yang dikeringkan selama berbulan-bulan.",
+    "Angklung berbunyi ketika tabung bambu pada bingkainya digoyangkan pemain."
    ],
    "label": null,
    "kunci": 1,
@@ -8786,10 +8786,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Puisi: Guruku</p>\n<p>Kapur putih di jemarimu<br>menyalakan lampu di kepalaku.<br>Huruf demi huruf kaujahit<br>menjadi selimut ilmu.</p>\n<p>Kau tidak pernah lelah bertanya,<br>\"Siapa yang belum mengerti?\"<br>Tanganku yang malu-malu<br>kausambut dengan senyum.</p>\n<p>Suatu hari aku akan terbang,<br>jauh melewati gerbang sekolah.<br>Namun, di setiap langkahku,<br>ada suaramu yang menuntun.</p>",
    "pertanyaan": "Hal utama yang disampaikan puisi tersebut adalah ….",
    "pilihan": [
-    "cara menulis huruf dengan kapur",
+    "kebiasaan guru menulis dengan kapur putih",
     "jasa guru yang selalu dikenang murid",
-    "keinginan murid naik pesawat",
-    "rasa malu murid baru di sekolah"
+    "keinginan murid terbang jauh dengan pesawat",
+    "rasa malu murid ketika menjawab pertanyaan"
    ],
    "label": null,
    "kunci": 1,
@@ -8810,9 +8810,9 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Puisi: Guruku</p>\n<p>Kapur putih di jemarimu<br>menyalakan lampu di kepalaku.<br>Huruf demi huruf kaujahit<br>menjadi selimut ilmu.</p>\n<p>Kau tidak pernah lelah bertanya,<br>\"Siapa yang belum mengerti?\"<br>Tanganku yang malu-malu<br>kausambut dengan senyum.</p>\n<p>Suatu hari aku akan terbang,<br>jauh melewati gerbang sekolah.<br>Namun, di setiap langkahku,<br>ada suaramu yang menuntun.</p>",
    "pertanyaan": "Maksud baris \"**menyalakan lampu di kepalaku**\" adalah ….",
    "pilihan": [
-    "memasang lampu di kelas",
-    "membuat kepala murid panas",
-    "menyuruh murid belajar malam",
+    "membuat ruang kelas lebih terang",
+    "mengajak murid belajar malam hari",
+    "menulis huruf dengan kapur putih",
     "membuat murid menjadi mengerti"
    ],
    "label": null,
@@ -8865,9 +8865,9 @@
    "pertanyaan": "Perasaan murid kepada guru dalam puisi tersebut adalah ….",
    "pilihan": [
     "hormat dan berterima kasih",
-    "marah dan kecewa",
-    "takut dan ingin lari",
-    "iri dan curiga"
+    "malu dan ingin menghindar",
+    "bangga dan merasa paling pandai",
+    "rindu dan menyesal berpisah"
    ],
    "label": null,
    "kunci": 0,
@@ -8965,9 +8965,9 @@
    "pertanyaan": "Ungkapan \"**hatinya mulai tergerak**\" berarti Wulan mulai ….",
    "pilihan": [
     "merasa iba dan ingin menolong",
-    "merasa sakit di dadanya",
-    "ingin segera bermain bola",
-    "takut kepada kucing"
+    "merasa takut dan ingin pergi",
+    "merasa kesal karena menunggu",
+    "merasa bangga kepada Fajar"
    ],
    "label": null,
    "kunci": 0,
@@ -8988,10 +8988,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 3 · Kucing di Balik Gudang</p>\n<p>(1) Suara lirih terdengar dari balik gudang. Fajar mendekat dengan hati-hati. Seekor kucing kurus meringkuk di sana. Kakinya terluka dan berdarah. Kucing itu mendesis ketika didekati. Fajar mundur beberapa langkah.</p>\n<p>(2) \"Jangan dipegang, nanti dicakar,\" kata Wulan. \"Biarkan saja. Kita terlambat bermain bola.\" Fajar menggeleng. \"Ia kesakitan,\" jawabnya. Fajar berlari pulang mengambil air dan ikan. Ia meletakkannya agak jauh dari kucing itu.</p>\n<p>(3) Kucing itu tidak langsung makan. Fajar duduk diam menunggu. Sepuluh menit kemudian, kucing itu merangkak keluar. Ia makan dengan lahap. Wulan memperhatikan dari jauh. Hatinya mulai tergerak. Ia melepas syalnya untuk alas tidur kucing.</p>\n<p>(4) Mereka memanggil Bu Sinta, dokter hewan. Bu Sinta membersihkan luka kucing itu. \"Beri makan dua kali sehari,\" pesannya. \"Jangan paksa ia bermain dulu.\" Fajar dan Wulan membagi tugas. Fajar datang pagi, Wulan datang sore. Mereka mencatatnya di buku.</p>\n<p>(5) Tiga minggu berlalu. Luka kucing itu sembuh. Kini bulunya bersih dan mengilap. Kucing itu tidak lagi mendesis. Ia menggosokkan kepala ke kaki Wulan. \"Dulu aku ingin meninggalkannya,\" kata Wulan. \"Untung kamu tidak mau.\" Fajar tersenyum. Mereka menamai kucing itu Harapan.</p>",
    "pertanyaan": "Perubahan yang terjadi pada kucing dari awal sampai akhir cerita adalah ….",
    "pilihan": [
-    "dari gemuk menjadi kurus",
+    "dari jinak menjadi suka mencakar",
     "dari takut manusia menjadi jinak",
-    "dari jinak menjadi galak",
-    "dari sehat menjadi terluka"
+    "dari lincah bermain menjadi pendiam",
+    "dari suka makan menjadi sulit makan"
    ],
    "label": null,
    "kunci": 1,
@@ -9042,10 +9042,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 3 · Kucing di Balik Gudang</p>\n<p>(1) Suara lirih terdengar dari balik gudang. Fajar mendekat dengan hati-hati. Seekor kucing kurus meringkuk di sana. Kakinya terluka dan berdarah. Kucing itu mendesis ketika didekati. Fajar mundur beberapa langkah.</p>\n<p>(2) \"Jangan dipegang, nanti dicakar,\" kata Wulan. \"Biarkan saja. Kita terlambat bermain bola.\" Fajar menggeleng. \"Ia kesakitan,\" jawabnya. Fajar berlari pulang mengambil air dan ikan. Ia meletakkannya agak jauh dari kucing itu.</p>\n<p>(3) Kucing itu tidak langsung makan. Fajar duduk diam menunggu. Sepuluh menit kemudian, kucing itu merangkak keluar. Ia makan dengan lahap. Wulan memperhatikan dari jauh. Hatinya mulai tergerak. Ia melepas syalnya untuk alas tidur kucing.</p>\n<p>(4) Mereka memanggil Bu Sinta, dokter hewan. Bu Sinta membersihkan luka kucing itu. \"Beri makan dua kali sehari,\" pesannya. \"Jangan paksa ia bermain dulu.\" Fajar dan Wulan membagi tugas. Fajar datang pagi, Wulan datang sore. Mereka mencatatnya di buku.</p>\n<p>(5) Tiga minggu berlalu. Luka kucing itu sembuh. Kini bulunya bersih dan mengilap. Kucing itu tidak lagi mendesis. Ia menggosokkan kepala ke kaki Wulan. \"Dulu aku ingin meninggalkannya,\" kata Wulan. \"Untung kamu tidak mau.\" Fajar tersenyum. Mereka menamai kucing itu Harapan.</p>",
    "pertanyaan": "Pesan cerita tersebut adalah ….",
    "pilihan": [
-    "jangan pernah mendekati hewan apa pun",
-    "bermain lebih penting daripada menolong",
-    "sayangilah makhluk hidup yang membutuhkan pertolongan",
-    "serahkan semua tugas kepada orang lain"
+    "Jauhilah hewan liar yang mungkin mencakar.",
+    "Peliharalah kucing agar rumah menjadi ramai.",
+    "Tolonglah makhluk hidup yang membutuhkan.",
+    "Selesaikan permainan sebelum menolong hewan."
    ],
    "label": null,
    "kunci": 2,
@@ -9066,10 +9066,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 3 · Kucing di Balik Gudang</p>\n<p>(1) Suara lirih terdengar dari balik gudang. Fajar mendekat dengan hati-hati. Seekor kucing kurus meringkuk di sana. Kakinya terluka dan berdarah. Kucing itu mendesis ketika didekati. Fajar mundur beberapa langkah.</p>\n<p>(2) \"Jangan dipegang, nanti dicakar,\" kata Wulan. \"Biarkan saja. Kita terlambat bermain bola.\" Fajar menggeleng. \"Ia kesakitan,\" jawabnya. Fajar berlari pulang mengambil air dan ikan. Ia meletakkannya agak jauh dari kucing itu.</p>\n<p>(3) Kucing itu tidak langsung makan. Fajar duduk diam menunggu. Sepuluh menit kemudian, kucing itu merangkak keluar. Ia makan dengan lahap. Wulan memperhatikan dari jauh. Hatinya mulai tergerak. Ia melepas syalnya untuk alas tidur kucing.</p>\n<p>(4) Mereka memanggil Bu Sinta, dokter hewan. Bu Sinta membersihkan luka kucing itu. \"Beri makan dua kali sehari,\" pesannya. \"Jangan paksa ia bermain dulu.\" Fajar dan Wulan membagi tugas. Fajar datang pagi, Wulan datang sore. Mereka mencatatnya di buku.</p>\n<p>(5) Tiga minggu berlalu. Luka kucing itu sembuh. Kini bulunya bersih dan mengilap. Kucing itu tidak lagi mendesis. Ia menggosokkan kepala ke kaki Wulan. \"Dulu aku ingin meninggalkannya,\" kata Wulan. \"Untung kamu tidak mau.\" Fajar tersenyum. Mereka menamai kucing itu Harapan.</p>",
    "pertanyaan": "Perbuatan yang paling mirip dengan perbuatan Fajar adalah ….",
    "pilihan": [
-    "mengembalikan anak burung yang jatuh ke sarangnya",
-    "mengejar ayam tetangga",
-    "memotret kucing yang sakit lalu pergi",
-    "mengurung kupu-kupu dalam botol"
+    "mengembalikan anak burung ke sarangnya",
+    "memotret anak burung untuk tugas sekolah",
+    "memelihara anak burung di dalam sangkar",
+    "memberi tahu teman letak sarang burung"
    ],
    "label": null,
    "kunci": 0,
@@ -9196,9 +9196,9 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Membuat Wedang Jahe</p>\n<p>(1) Udara malam terasa dingin. Wedang jahe dapat menghangatkan badan. Wedang adalah minuman hangat dari Jawa. Bahannya mudah ditemukan di dapur. Mari membuat empat gelas wedang jahe!</p>\n<p>(2) Siapkan dua ruas jahe segar. Siapkan pula gula merah dan serai. Kamu memerlukan lima gelas air. Sediakan panci, saringan, dan sendok. Mintalah orang dewasa menyalakan kompor.</p>\n<p>(3) Pertama, cuci jahe sampai bersih. Kulitnya tidak perlu dikupas. Kedua, bakar jahe sebentar di atas api. Jahe bakar berbau lebih harum. Ketiga, memarkan jahe dan serai. Memarkan berarti memukul sampai pecah. Sari jahe akan mudah keluar.</p>\n<p>(4) Keempat, rebus air sampai mendidih. Masukkan jahe dan serai ke dalam panci. Kecilkan api, lalu tunggu lima belas menit. Air rebusan akan berubah kekuningan. Kelima, masukkan gula merah. Aduk perlahan sampai gula larut.</p>\n<p>(5) Terakhir, saring wedang ke dalam gelas. Ampas jahe tertinggal di saringan. Tunggu sebentar agar tidak terlalu panas. Wedang jahe siap diminum. Rasanya manis dan sedikit pedas. Perutmu akan terasa hangat. Sajikan bersama singkong rebus. Keluargamu pasti menyukainya. Simpan sisa wedang di dalam termos. Kamu masih bisa meminumnya nanti. Jangan lupa mencuci peralatan. Dapur bersih membuat Ibu senang.</p>\n<figure class=\"lt-fig\"><figcaption>Bagan · Urutan membuat wedang jahe</figcaption><ol class=\"alurq\"><li><span>Cuci jahe</span></li><li><span class=\"rumpang\" aria-label=\"belum diisi\">? ? ?</span></li><li><span>Memarkan jahe dan serai</span></li><li><span>Rebus jahe dan serai</span></li><li><span>Masukkan gula merah</span></li><li><span>Saring ke dalam gelas</span></li></ol></figure>",
    "pertanyaan": "Kata **ampas** pada paragraf (5) berarti ….",
    "pilihan": [
-    "air rebusan yang hangat",
-    "alat untuk menyaring",
-    "gula yang belum larut",
+    "bagian bahan yang belum selesai direbus",
+    "gula yang mengendap di dasar gelas",
+    "air rebusan yang tertinggal di panci",
     "sisa bahan yang sudah diambil sarinya"
    ],
    "label": null,
@@ -9383,10 +9383,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Semut yang Bekerja Sama</p>\n<p>(1) Semut adalah serangga yang hidup berkelompok. Kelompok semut disebut koloni. Satu koloni dapat berisi ribuan semut. Mereka tinggal di dalam sarang. Sarang semut mempunyai banyak lorong dan kamar.</p>\n<p>(2) Setiap semut mempunyai tugas. Ratu semut bertugas bertelur. Semut pekerja mencari makanan. Mereka juga merawat telur dan membersihkan sarang. Sebagian semut menjaga pintu sarang. Musuh yang datang akan digigit bersama-sama.</p>\n<p>(3) Semut tidak berbicara seperti manusia. Mereka berkomunikasi dengan bau. Semut yang menemukan makanan meninggalkan jejak bau. Semut lain mengikuti jejak itu. Karena itu, semut sering berjalan berbaris. Jejak bau hilang jika terhapus air. Barisan semut pun menjadi kacau.</p>\n<p>(4) Semut mempunyai tubuh yang kuat. Ia dapat mengangkat beban yang lebih berat dari tubuhnya. Makanan besar dibawa beramai-ramai. Dengan cara itu, pekerjaan menjadi ringan. Makanan lalu disimpan di dalam sarang.</p>\n<p>(5) Semut berguna bagi alam. Lorong sarangnya membuat tanah menjadi gembur. Udara dan air mudah masuk ke tanah. Semut juga memakan sisa makhluk yang mati. Beberapa jenis semut membantu menyebarkan biji. Kita sering mengusir semut dari dapur. Simpanlah makanan di wadah tertutup. Semut tidak akan datang lagi. Kita tidak perlu membunuhnya.</p>",
    "pertanyaan": "Ide pokok paragraf (3) adalah ….",
    "pilihan": [
-    "semut berjalan berbaris",
-    "air menghapus jejak semut",
+    "semut berjalan berbaris rapi",
+    "semut mencari makanan bersama",
     "semut berkomunikasi dengan bau",
-    "semut menemukan makanan"
+    "semut kehilangan jejak karena air"
    ],
    "label": null,
    "kunci": 2,
@@ -9431,9 +9431,9 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Semut yang Bekerja Sama</p>\n<p>(1) Semut adalah serangga yang hidup berkelompok. Kelompok semut disebut koloni. Satu koloni dapat berisi ribuan semut. Mereka tinggal di dalam sarang. Sarang semut mempunyai banyak lorong dan kamar.</p>\n<p>(2) Setiap semut mempunyai tugas. Ratu semut bertugas bertelur. Semut pekerja mencari makanan. Mereka juga merawat telur dan membersihkan sarang. Sebagian semut menjaga pintu sarang. Musuh yang datang akan digigit bersama-sama.</p>\n<p>(3) Semut tidak berbicara seperti manusia. Mereka berkomunikasi dengan bau. Semut yang menemukan makanan meninggalkan jejak bau. Semut lain mengikuti jejak itu. Karena itu, semut sering berjalan berbaris. Jejak bau hilang jika terhapus air. Barisan semut pun menjadi kacau.</p>\n<p>(4) Semut mempunyai tubuh yang kuat. Ia dapat mengangkat beban yang lebih berat dari tubuhnya. Makanan besar dibawa beramai-ramai. Dengan cara itu, pekerjaan menjadi ringan. Makanan lalu disimpan di dalam sarang.</p>\n<p>(5) Semut berguna bagi alam. Lorong sarangnya membuat tanah menjadi gembur. Udara dan air mudah masuk ke tanah. Semut juga memakan sisa makhluk yang mati. Beberapa jenis semut membantu menyebarkan biji. Kita sering mengusir semut dari dapur. Simpanlah makanan di wadah tertutup. Semut tidak akan datang lagi. Kita tidak perlu membunuhnya.</p>",
    "pertanyaan": "Istilah **koloni** dalam teks berarti ….",
    "pilihan": [
-    "pintu sarang",
-    "semut penjaga",
-    "jejak bau",
+    "lorong di dalam sarang",
+    "barisan semut pekerja",
+    "tempat menyimpan makanan",
     "kelompok semut"
    ],
    "label": null,
@@ -9541,10 +9541,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Semut yang Bekerja Sama</p>\n<p>(1) Semut adalah serangga yang hidup berkelompok. Kelompok semut disebut koloni. Satu koloni dapat berisi ribuan semut. Mereka tinggal di dalam sarang. Sarang semut mempunyai banyak lorong dan kamar.</p>\n<p>(2) Setiap semut mempunyai tugas. Ratu semut bertugas bertelur. Semut pekerja mencari makanan. Mereka juga merawat telur dan membersihkan sarang. Sebagian semut menjaga pintu sarang. Musuh yang datang akan digigit bersama-sama.</p>\n<p>(3) Semut tidak berbicara seperti manusia. Mereka berkomunikasi dengan bau. Semut yang menemukan makanan meninggalkan jejak bau. Semut lain mengikuti jejak itu. Karena itu, semut sering berjalan berbaris. Jejak bau hilang jika terhapus air. Barisan semut pun menjadi kacau.</p>\n<p>(4) Semut mempunyai tubuh yang kuat. Ia dapat mengangkat beban yang lebih berat dari tubuhnya. Makanan besar dibawa beramai-ramai. Dengan cara itu, pekerjaan menjadi ringan. Makanan lalu disimpan di dalam sarang.</p>\n<p>(5) Semut berguna bagi alam. Lorong sarangnya membuat tanah menjadi gembur. Udara dan air mudah masuk ke tanah. Semut juga memakan sisa makhluk yang mati. Beberapa jenis semut membantu menyebarkan biji. Kita sering mengusir semut dari dapur. Simpanlah makanan di wadah tertutup. Semut tidak akan datang lagi. Kita tidak perlu membunuhnya.</p>",
    "pertanyaan": "Ikhtisar yang paling tepat untuk teks tersebut adalah ….",
    "pilihan": [
-    "Semut mengikuti jejak bau. Jejak itu dapat hilang jika terhapus air.",
-    "Semut hidup berkelompok dan saling membagi tugas. Hewan kecil ini juga berguna bagi alam.",
-    "Ratu semut bertugas bertelur. Semut pekerja merawat telur itu.",
-    "Semut sering masuk ke dapur. Karena itu, makanan disimpan di wadah tertutup."
+    "Semut mencari makanan dengan jejak bau. Jejak itu hilang jika terkena air.",
+    "Semut hidup berkelompok dan berbagi tugas. Semut juga berguna bagi alam.",
+    "Semut mempunyai tubuh yang kuat. Makanan besar dibawa beramai-ramai.",
+    "Semut sering masuk ke dapur. Makanan harus disimpan di wadah tertutup."
    ],
    "label": null,
    "kunci": 1,
@@ -9589,9 +9589,9 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Jam Dinding Kakek</p>\n<p>(1) Jam dinding Kakek berhenti berdetak. Jarumnya diam di angka tiga. \"Buang saja, Kek,\" kata Dimas. \"Jam di ponsel lebih tepat.\" Kakek hanya tersenyum. Ia menurunkan jam itu perlahan.</p>\n<p>(2) \"Jam ini hadiah dari Nenek,\" kata Kakek. \"Nenek menabung dua tahun untuk membelinya.\" Dimas terdiam. Nenek sudah meninggal tahun lalu. Ia baru tahu cerita itu. Wajah Dimas terasa panas.</p>\n<p>(3) Esoknya, Dimas membawa jam itu ke Pak Wira. Pak Wira adalah tukang jam di pasar. \"Rodanya aus,\" kata Pak Wira. \"Biayanya lima puluh ribu rupiah.\" Uang Dimas hanya dua puluh ribu. Dimas berpikir sejenak. \"Bolehkah saya membantu di sini?\" tanyanya.</p>\n<p>(4) Selama enam hari, Dimas menyapu toko Pak Wira. Ia juga mengelap kaca lemari. Tangannya pegal, tetapi ia tidak mengeluh. Pada hari terakhir, Pak Wira mengajarinya memasang roda. Tik, tok, tik, tok. Jam itu berdetak lagi!</p>\n<p>(5) Dimas membungkus jam itu dengan rapi. Ia menyerahkannya kepada Kakek. Tangan Kakek gemetar membuka bungkusnya. Matanya basah ketika mendengar bunyi jam. \"Sekarang aku mengerti, Kek,\" kata Dimas. \"Barang ini tidak dapat diganti.\" Kakek memeluk Dimas lama sekali. Mereka menggantung jam itu bersama-sama. Setiap pagi, kini Dimas yang memutar kuncinya.</p>",
    "pertanyaan": "Dimas menyapu toko selama enam hari tanpa mengeluh. Hal itu menunjukkan bahwa ia ….",
    "pilihan": [
-    "suka pamer",
-    "mudah menyerah",
-    "ingin dipuji",
+    "ingin segera dipuji",
+    "gemar bekerja di toko",
+    "takut kepada Pak Wira",
     "bertanggung jawab"
    ],
    "label": null,
@@ -9642,9 +9642,9 @@
    "pertanyaan": "\"**Wajah Dimas terasa panas**\" pada paragraf (2) menunjukkan bahwa Dimas ….",
    "pilihan": [
     "merasa malu dan bersalah",
-    "sedang demam",
-    "kepanasan di dapur",
-    "marah kepada Kakek"
+    "merasa marah kepada Kakek",
+    "merasa lelah setelah bekerja",
+    "merasa bangga kepada Nenek"
    ],
    "label": null,
    "kunci": 0,
@@ -9665,10 +9665,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Jam Dinding Kakek</p>\n<p>(1) Jam dinding Kakek berhenti berdetak. Jarumnya diam di angka tiga. \"Buang saja, Kek,\" kata Dimas. \"Jam di ponsel lebih tepat.\" Kakek hanya tersenyum. Ia menurunkan jam itu perlahan.</p>\n<p>(2) \"Jam ini hadiah dari Nenek,\" kata Kakek. \"Nenek menabung dua tahun untuk membelinya.\" Dimas terdiam. Nenek sudah meninggal tahun lalu. Ia baru tahu cerita itu. Wajah Dimas terasa panas.</p>\n<p>(3) Esoknya, Dimas membawa jam itu ke Pak Wira. Pak Wira adalah tukang jam di pasar. \"Rodanya aus,\" kata Pak Wira. \"Biayanya lima puluh ribu rupiah.\" Uang Dimas hanya dua puluh ribu. Dimas berpikir sejenak. \"Bolehkah saya membantu di sini?\" tanyanya.</p>\n<p>(4) Selama enam hari, Dimas menyapu toko Pak Wira. Ia juga mengelap kaca lemari. Tangannya pegal, tetapi ia tidak mengeluh. Pada hari terakhir, Pak Wira mengajarinya memasang roda. Tik, tok, tik, tok. Jam itu berdetak lagi!</p>\n<p>(5) Dimas membungkus jam itu dengan rapi. Ia menyerahkannya kepada Kakek. Tangan Kakek gemetar membuka bungkusnya. Matanya basah ketika mendengar bunyi jam. \"Sekarang aku mengerti, Kek,\" kata Dimas. \"Barang ini tidak dapat diganti.\" Kakek memeluk Dimas lama sekali. Mereka menggantung jam itu bersama-sama. Setiap pagi, kini Dimas yang memutar kuncinya.</p>",
    "pertanyaan": "Pandangan Dimas terhadap jam itu berubah dari ….",
    "pilihan": [
-    "menyukainya menjadi membencinya",
-    "takut kepadanya menjadi berani",
+    "menyukai bunyinya menjadi terganggu oleh bunyinya",
+    "ingin memperbaikinya menjadi ingin segera menjualnya",
     "menganggapnya tidak berguna menjadi menghargainya",
-    "ingin menjualnya menjadi ingin membuangnya"
+    "menganggapnya mahal menjadi menganggapnya murah"
    ],
    "label": null,
    "kunci": 2,
@@ -9767,10 +9767,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 3 · Membuat Jam Matahari</p>\n<p>(1) Dahulu orang belum mempunyai jam tangan. Mereka melihat bayangan untuk mengetahui waktu. Alatnya disebut jam matahari. Kita dapat membuatnya dengan mudah. Alat ini hanya bekerja saat matahari bersinar.</p>\n<p>(2) Siapkan piring kertas dan sebatang pensil. Siapkan juga spidol dan tanah liat. Kamu memerlukan jam biasa sebagai pembanding. Pilihlah hari yang cerah. Mulailah kegiatan pada pagi hari.</p>\n<p>(3) Pertama, buat lubang di tengah piring. Lubangnya sebesar batang pensil. Kedua, masukkan pensil ke dalam lubang itu. Ketiga, tahan pensil dengan tanah liat. Pensil harus berdiri tegak. Pensil yang miring membuat bayangan keliru.</p>\n<p>(4) Keempat, letakkan piring di halaman yang terbuka. Tempat itu tidak boleh terhalang pohon. Kelima, beri tanda pada bayangan pensil pukul 08.00. Tulislah angka 8 di ujung bayangannya. Ulangi setiap satu jam sampai pukul 16.00.</p>\n<p>(5) Selama kegiatan, piring tidak boleh digeser. Tandai letaknya dengan batu kecil. Keesokan harinya, amati kembali bayangannya. Bayangan akan menunjuk angka yang tepat. Bayangan bergerak karena bumi berputar. Pada pagi dan sore, bayangan tampak panjang. Pada siang hari, bayangan menjadi pendek. Catatlah hasil pengamatanmu di buku. Bandingkan dengan catatan temanmu. Jam matahari tidak dapat dipakai pada malam hari. Alat sederhana ini mengajari kita tentang waktu.</p>\n<figure class=\"lt-fig\"><figcaption>Bagan · Urutan membuat jam matahari</figcaption><ol class=\"alurq\"><li><span>Buat lubang di tengah piring</span></li><li><span>Masukkan pensil</span></li><li><span>Tahan pensil dengan tanah liat</span></li><li><span class=\"rumpang\" aria-label=\"belum diisi\">? ? ?</span></li><li><span>Tandai bayangan pukul 08.00</span></li><li><span>Ulangi setiap satu jam</span></li></ol></figure>",
    "pertanyaan": "Kegiatan yang tepat untuk mengisi kotak nomor 4 pada bagan adalah ….",
    "pilihan": [
-    "amati bayangan keesokan harinya",
-    "letakkan piring di halaman terbuka",
-    "siapkan piring dan pensil",
-    "catat hasil pengamatan di buku"
+    "geser piring mengikuti matahari",
+    "letakkan piring di tempat terbuka",
+    "catat hasil pengamatan di buku",
+    "tandai letak piring keesokan hari"
    ],
    "label": null,
    "kunci": 1,
@@ -9923,10 +9923,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Puisi: Lampu Jalan</p>\n<p>Ia berdiri sendiri di tikungan,<br>tidak pernah meminta teman.<br>Saat semua pintu terkunci,<br>matanya tetap terjaga.</p>\n<p>Hujan memukul kepalanya,<br>angin menggoyang tubuhnya.<br>Ia hanya diam<br>dan terus membagi cahaya.</p>\n<p>Aku pulang mengaji malam itu,<br>jalan gelap menjadi jinak.<br>Terima kasih, penjaga sunyi,<br>aku ingin setia sepertimu.</p>",
    "pertanyaan": "Hal utama yang digambarkan puisi tersebut adalah ….",
    "pilihan": [
-    "ketakutan anak pada jalan gelap",
-    "kerusakan lampu karena hujan",
+    "ketakutan anak ketika melewati jalan gelap",
+    "kerusakan lampu jalan karena hujan dan angin",
     "kesetiaan lampu jalan menerangi orang lain",
-    "kesepian orang yang tinggal di tikungan"
+    "kesepian penjaga malam di sebuah tikungan"
    ],
    "label": null,
    "kunci": 2,
@@ -10001,9 +10001,9 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Puisi: Lampu Jalan</p>\n<p>Ia berdiri sendiri di tikungan,<br>tidak pernah meminta teman.<br>Saat semua pintu terkunci,<br>matanya tetap terjaga.</p>\n<p>Hujan memukul kepalanya,<br>angin menggoyang tubuhnya.<br>Ia hanya diam<br>dan terus membagi cahaya.</p>\n<p>Aku pulang mengaji malam itu,<br>jalan gelap menjadi jinak.<br>Terima kasih, penjaga sunyi,<br>aku ingin setia sepertimu.</p>",
    "pertanyaan": "Perasaan tokoh aku kepada lampu jalan adalah ….",
    "pilihan": [
-    "takut dan curiga",
-    "kesal dan bosan",
-    "sedih dan kecewa",
+    "takut dan ingin segera pulang",
+    "kasihan dan ingin menolong",
+    "sedih dan merasa kesepian",
     "kagum dan berterima kasih"
    ],
    "label": null,
@@ -10050,9 +10050,9 @@
    "pertanyaan": "Menurut Dokter Hana, waktu yang tepat untuk menyikat gigi adalah ….",
    "pilihan": [
     "setelah sarapan dan sebelum tidur",
-    "hanya waktu mandi pagi",
-    "setiap selesai makan permen",
-    "sebelum pergi ke puskesmas"
+    "saat mandi pagi dan mandi sore",
+    "setelah makan siang dan makan malam",
+    "sebelum sarapan dan sesudah bermain"
    ],
    "label": null,
    "kunci": 0,
@@ -10161,10 +10161,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Candi Borobudur</p>\n<p>(1) Candi Borobudur berada di Magelang, Jawa Tengah. Candi ini dibangun lebih dari seribu tahun lalu. Bangunannya sangat besar dan megah. Borobudur adalah candi Buddha terbesar di dunia. Setiap tahun banyak orang mengunjunginya.</p>\n<p>(2) Candi ini tersusun dari batu gunung. Batu-batu itu dipotong lalu disusun. Para pekerja tidak memakai semen. Batu dibuat saling mengunci seperti mainan susun. Karena itu, bangunannya tetap kokoh.</p>\n<p>(3) Dinding candi penuh dengan relief. Relief adalah gambar yang dipahat pada batu. Relief itu menceritakan kehidupan masa lalu. Ada gambar kapal, petani, dan pemain musik. Pengunjung dapat membacanya seperti buku cerita. Pembuatannya memerlukan ketelitian yang tinggi.</p>\n<p>(4) Di bagian atas terdapat stupa. Bentuk stupa menyerupai lonceng. Stupa terbesar berada di puncak candi. Dari sana, pemandangan gunung terlihat indah. Banyak orang datang pada pagi hari.</p>\n<p>(5) Borobudur pernah tertimbun tanah dan semak. Candi itu ditemukan kembali pada tahun 1814. Setelah itu, candi dibersihkan dan diperbaiki. Pada tahun 1991, UNESCO menetapkannya sebagai warisan dunia. Pengunjung harus ikut merawatnya. Jangan mencoret atau memanjat stupa. Bawalah kembali sampahmu. Injakan kaki yang terlalu banyak membuat batu aus. Karena itu, jumlah pengunjung yang naik dibatasi. Dengan aturan itu, candi ini tetap terjaga.</p>",
    "pertanyaan": "Ide pokok paragraf (2) adalah ….",
    "pilihan": [
-    "pekerja membawa semen",
-    "batu berasal dari puncak gunung",
+    "batu candi direkatkan dengan semen",
+    "batu candi dipotong oleh pekerja",
     "batu candi disusun saling mengunci",
-    "mainan susun terbuat dari batu"
+    "batu candi berasal dari gunung"
    ],
    "label": null,
    "kunci": 2,
@@ -10186,9 +10186,9 @@
    "pertanyaan": "Jumlah pengunjung yang naik ke candi dibatasi karena ….",
    "pilihan": [
     "injakan kaki membuat batu aus",
-    "stupa terlalu tinggi",
-    "candi tertimbun tanah",
-    "relief sulit dibaca"
+    "pengunjung sering mencoret relief",
+    "bagian atas candi sudah miring",
+    "puncak candi masih tertimbun tanah"
    ],
    "label": null,
    "kunci": 0,
@@ -10319,10 +10319,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 1 · Candi Borobudur</p>\n<p>(1) Candi Borobudur berada di Magelang, Jawa Tengah. Candi ini dibangun lebih dari seribu tahun lalu. Bangunannya sangat besar dan megah. Borobudur adalah candi Buddha terbesar di dunia. Setiap tahun banyak orang mengunjunginya.</p>\n<p>(2) Candi ini tersusun dari batu gunung. Batu-batu itu dipotong lalu disusun. Para pekerja tidak memakai semen. Batu dibuat saling mengunci seperti mainan susun. Karena itu, bangunannya tetap kokoh.</p>\n<p>(3) Dinding candi penuh dengan relief. Relief adalah gambar yang dipahat pada batu. Relief itu menceritakan kehidupan masa lalu. Ada gambar kapal, petani, dan pemain musik. Pengunjung dapat membacanya seperti buku cerita. Pembuatannya memerlukan ketelitian yang tinggi.</p>\n<p>(4) Di bagian atas terdapat stupa. Bentuk stupa menyerupai lonceng. Stupa terbesar berada di puncak candi. Dari sana, pemandangan gunung terlihat indah. Banyak orang datang pada pagi hari.</p>\n<p>(5) Borobudur pernah tertimbun tanah dan semak. Candi itu ditemukan kembali pada tahun 1814. Setelah itu, candi dibersihkan dan diperbaiki. Pada tahun 1991, UNESCO menetapkannya sebagai warisan dunia. Pengunjung harus ikut merawatnya. Jangan mencoret atau memanjat stupa. Bawalah kembali sampahmu. Injakan kaki yang terlalu banyak membuat batu aus. Karena itu, jumlah pengunjung yang naik dibatasi. Dengan aturan itu, candi ini tetap terjaga.</p>",
    "pertanyaan": "Ikhtisar yang paling tepat untuk teks tersebut adalah ….",
    "pilihan": [
-    "Stupa berbentuk seperti lonceng. Stupa terbesar berada di puncak candi.",
-    "Borobudur adalah candi besar yang disusun dari batu dan penuh relief. Warisan dunia ini harus dirawat bersama.",
-    "Borobudur pernah tertimbun tanah. Candi itu ditemukan kembali pada tahun 1814.",
-    "Relief adalah gambar yang dipahat. Relief itu menceritakan kehidupan masa lalu."
+    "Borobudur adalah candi yang pernah tertimbun tanah dan ditemukan kembali.",
+    "Borobudur adalah candi besar yang penuh relief dan perlu dirawat bersama.",
+    "Borobudur mempunyai stupa besar di puncak dengan pemandangan yang indah.",
+    "Borobudur mempunyai relief yang menceritakan kapal, petani, dan pemusik."
    ],
    "label": null,
    "kunci": 1,
@@ -10343,10 +10343,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Raket Tua dan Sahabat Baru</p>\n<p>(1) Yoga pemain bulu tangkis terbaik di kelasnya. Raketnya baru dan mahal. Suatu hari, Pak Guru membagi pasangan ganda. Yoga dipasangkan dengan Sidik. Yoga mengerutkan kening. Raket Sidik tua dan gagangnya dililit kain.</p>\n<p>(2) Pada latihan pertama, mereka kalah. Yoga mengejar semua bola sendirian. \"Kamu diam saja di belakang,\" perintahnya. Sidik menurut tanpa membantah. Tiga kali raket mereka hampir bertabrakan. Lawan mereka menang dengan mudah.</p>\n<p>(3) \"Boleh aku memberi usul?\" tanya Sidik. \"Kamu kuat di depan. Aku bisa menjaga bagian belakang.\" Yoga ragu, tetapi ia lelah kalah. Mereka mencoba cara itu. Sidik mengembalikan bola-bola sulit dengan tenang. Yoga tercengang melihatnya.</p>\n<p>(4) Hari pertandingan tiba. Senar raket Yoga putus di tengah permainan. Yoga panik. Ia tidak membawa raket cadangan. Sidik menyodorkan raket tuanya. \"Pakailah, aku meminjam milik Pak Guru,\" katanya. Yoga menerimanya dengan malu.</p>\n<p>(5) Mereka bermain saling mengisi. Yoga menyerang, Sidik bertahan. \"Bagus, Dik!\" teriak Yoga berkali-kali. Mereka menang dengan selisih dua angka. Yoga mengembalikan raket tua itu. \"Raketmu hebat, tetapi pemiliknya lebih hebat,\" kata Yoga. Sidik tertawa. Sejak itu, mereka selalu berlatih bersama. Yoga tidak lagi menilai orang dari barangnya.</p>",
    "pertanyaan": "Usul Sidik agar permainan mereka lebih baik adalah ….",
    "pilihan": [
-    "Yoga mengejar semua bola",
+    "Yoga di belakang dan Sidik di depan",
     "Yoga di depan dan Sidik di belakang",
-    "mereka membeli raket baru",
-    "Sidik diam saja di belakang"
+    "Yoga dan Sidik sama-sama menyerang",
+    "Yoga dan Sidik bergantian mengejar bola"
    ],
    "label": null,
    "kunci": 1,
@@ -10419,9 +10419,9 @@
    "pertanyaan": "Ungkapan \"mereka bermain **saling mengisi**\" berarti mereka ….",
    "pilihan": [
     "saling melengkapi kekurangan",
-    "menuangkan air bersama-sama",
-    "bergantian duduk di kursi",
-    "mencatat angka lawan"
+    "bergantian beristirahat di lapangan",
+    "saling bersaing mencetak angka",
+    "bergantian memakai raket yang sama"
    ],
    "label": null,
    "kunci": 0,
@@ -10442,10 +10442,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Raket Tua dan Sahabat Baru</p>\n<p>(1) Yoga pemain bulu tangkis terbaik di kelasnya. Raketnya baru dan mahal. Suatu hari, Pak Guru membagi pasangan ganda. Yoga dipasangkan dengan Sidik. Yoga mengerutkan kening. Raket Sidik tua dan gagangnya dililit kain.</p>\n<p>(2) Pada latihan pertama, mereka kalah. Yoga mengejar semua bola sendirian. \"Kamu diam saja di belakang,\" perintahnya. Sidik menurut tanpa membantah. Tiga kali raket mereka hampir bertabrakan. Lawan mereka menang dengan mudah.</p>\n<p>(3) \"Boleh aku memberi usul?\" tanya Sidik. \"Kamu kuat di depan. Aku bisa menjaga bagian belakang.\" Yoga ragu, tetapi ia lelah kalah. Mereka mencoba cara itu. Sidik mengembalikan bola-bola sulit dengan tenang. Yoga tercengang melihatnya.</p>\n<p>(4) Hari pertandingan tiba. Senar raket Yoga putus di tengah permainan. Yoga panik. Ia tidak membawa raket cadangan. Sidik menyodorkan raket tuanya. \"Pakailah, aku meminjam milik Pak Guru,\" katanya. Yoga menerimanya dengan malu.</p>\n<p>(5) Mereka bermain saling mengisi. Yoga menyerang, Sidik bertahan. \"Bagus, Dik!\" teriak Yoga berkali-kali. Mereka menang dengan selisih dua angka. Yoga mengembalikan raket tua itu. \"Raketmu hebat, tetapi pemiliknya lebih hebat,\" kata Yoga. Sidik tertawa. Sejak itu, mereka selalu berlatih bersama. Yoga tidak lagi menilai orang dari barangnya.</p>",
    "pertanyaan": "Perubahan sikap Yoga dalam cerita adalah ….",
    "pilihan": [
-    "dari ramah menjadi sombong",
-    "dari rajin menjadi malas",
+    "dari mengagumi menjadi iri kepada Sidik",
+    "dari akrab menjadi menjauhi Sidik",
     "dari meremehkan menjadi menghargai Sidik",
-    "dari percaya diri menjadi penakut"
+    "dari takut menjadi berani melawan Sidik"
    ],
    "label": null,
    "kunci": 2,
@@ -10496,10 +10496,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 2 · Raket Tua dan Sahabat Baru</p>\n<p>(1) Yoga pemain bulu tangkis terbaik di kelasnya. Raketnya baru dan mahal. Suatu hari, Pak Guru membagi pasangan ganda. Yoga dipasangkan dengan Sidik. Yoga mengerutkan kening. Raket Sidik tua dan gagangnya dililit kain.</p>\n<p>(2) Pada latihan pertama, mereka kalah. Yoga mengejar semua bola sendirian. \"Kamu diam saja di belakang,\" perintahnya. Sidik menurut tanpa membantah. Tiga kali raket mereka hampir bertabrakan. Lawan mereka menang dengan mudah.</p>\n<p>(3) \"Boleh aku memberi usul?\" tanya Sidik. \"Kamu kuat di depan. Aku bisa menjaga bagian belakang.\" Yoga ragu, tetapi ia lelah kalah. Mereka mencoba cara itu. Sidik mengembalikan bola-bola sulit dengan tenang. Yoga tercengang melihatnya.</p>\n<p>(4) Hari pertandingan tiba. Senar raket Yoga putus di tengah permainan. Yoga panik. Ia tidak membawa raket cadangan. Sidik menyodorkan raket tuanya. \"Pakailah, aku meminjam milik Pak Guru,\" katanya. Yoga menerimanya dengan malu.</p>\n<p>(5) Mereka bermain saling mengisi. Yoga menyerang, Sidik bertahan. \"Bagus, Dik!\" teriak Yoga berkali-kali. Mereka menang dengan selisih dua angka. Yoga mengembalikan raket tua itu. \"Raketmu hebat, tetapi pemiliknya lebih hebat,\" kata Yoga. Sidik tertawa. Sejak itu, mereka selalu berlatih bersama. Yoga tidak lagi menilai orang dari barangnya.</p>",
    "pertanyaan": "Amanat cerita tersebut adalah ….",
    "pilihan": [
-    "raket mahal selalu membawa kemenangan",
-    "bermainlah sendiri agar cepat menang",
-    "jangan pernah meminjam barang teman",
-    "jangan menilai orang dari barang miliknya"
+    "Jangan meminjamkan barang kepada teman.",
+    "Pilihlah pasangan yang raketnya bagus.",
+    "Bawalah raket cadangan saat bertanding.",
+    "Jangan menilai orang dari barangnya."
    ],
    "label": null,
    "kunci": 3,
@@ -10702,10 +10702,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Puisi: Sahabat Penaku</p>\n<p>Kita belum pernah berjumpa,<br>namun suratmu mengetuk pintuku.<br>Di dalam amplop biru itu<br>lautmu ikut terlipat rapi.</p>\n<p>Kaukirim suara ombak,<br>kubalas dengan kabut gunung.<br>Jarak yang panjang<br>kita lipat menjadi selembar kertas.</p>\n<p>Jika esok kapal membawaku,<br>tunggulah di ujung dermaga.<br>Aku akan mengenalimu<br>dari tulisanmu yang riang.</p>",
    "pertanyaan": "Puisi tersebut terutama menceritakan ….",
    "pilihan": [
-    "perjalanan kapal di tengah badai",
-    "kesedihan karena surat hilang",
+    "perjalanan dua sahabat menaiki kapal",
+    "pertemuan dua sahabat di ujung dermaga",
     "persahabatan jarak jauh melalui surat",
-    "keindahan kabut di pegunungan"
+    "keindahan laut dan kabut di pegunungan"
    ],
    "label": null,
    "kunci": 2,
@@ -10726,10 +10726,10 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Puisi: Sahabat Penaku</p>\n<p>Kita belum pernah berjumpa,<br>namun suratmu mengetuk pintuku.<br>Di dalam amplop biru itu<br>lautmu ikut terlipat rapi.</p>\n<p>Kaukirim suara ombak,<br>kubalas dengan kabut gunung.<br>Jarak yang panjang<br>kita lipat menjadi selembar kertas.</p>\n<p>Jika esok kapal membawaku,<br>tunggulah di ujung dermaga.<br>Aku akan mengenalimu<br>dari tulisanmu yang riang.</p>",
    "pertanyaan": "Maksud baris \"**lautmu ikut terlipat rapi**\" adalah ….",
    "pilihan": [
-    "amplop itu berisi air laut",
+    "surat itu dikirim lewat jalan laut",
     "surat itu berisi cerita tentang laut",
-    "kertas surat itu basah",
-    "laut di sana menjadi sempit"
+    "amplop itu bergambar laut yang biru",
+    "kertas surat itu basah terkena air laut"
    ],
    "label": null,
    "kunci": 1,
@@ -10780,9 +10780,9 @@
    "stimulus": "<p class=\"lt-tt\">Teks 4 · Puisi: Sahabat Penaku</p>\n<p>Kita belum pernah berjumpa,<br>namun suratmu mengetuk pintuku.<br>Di dalam amplop biru itu<br>lautmu ikut terlipat rapi.</p>\n<p>Kaukirim suara ombak,<br>kubalas dengan kabut gunung.<br>Jarak yang panjang<br>kita lipat menjadi selembar kertas.</p>\n<p>Jika esok kapal membawaku,<br>tunggulah di ujung dermaga.<br>Aku akan mengenalimu<br>dari tulisanmu yang riang.</p>",
    "pertanyaan": "Perasaan tokoh aku pada bait terakhir adalah ….",
    "pilihan": [
-    "takut naik kapal",
-    "marah karena menunggu",
-    "bosan menulis surat",
+    "cemas karena kapalnya terlambat",
+    "sedih karena suratnya tidak dibalas",
+    "ragu karena belum mengenal tulisannya",
     "berharap dapat segera bertemu"
    ],
    "label": null,

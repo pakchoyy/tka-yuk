@@ -104,3 +104,12 @@ test("latihan soal per materi: daftar materi, periksa di server, kunci tidak boc
   for (const q of ["b=5", "a=1_1", "a=x_x_x_x_x"]) assert.equal((await get(`${d}/selesai?${q}`)).headers.get("location"), `${d}/1`);
   assert.equal(tulisMis("1.1.100", "kpk-fpb", 1, 40), "1.1.100", "nilai terbaik disimpan");
 });
+test("tryout: panjang pilihan tidak membocorkan kunci, dan setiap paket Matematika punya cukup soal cerita", () => {
+  const kata = (s: string) => s.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
+  for (const [p, b] of PAKET) {
+    const pg = b.filter((x) => x.tipe === "PG");
+    const bocor = pg.filter((x) => { const n = x.pilihan.map((y) => y.length), k = n[x.kunci as number]; return n.every((v, i) => i === x.kunci || v < k); });
+    assert.ok(bocor.length <= 5, `${p}: kunci terpanjang pada ${bocor.length} soal`);
+    if (p.startsWith("matematika")) assert.ok(b.filter((x) => kata(x.pertanyaan) >= 30).length >= 7, `${p}: soal cerita kurang`);
+  }
+});

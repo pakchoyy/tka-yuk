@@ -441,3 +441,9 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 ## Panel admin: angka bisa dibuka
 - Empat kartu ringkasan menjadi tautan (`/app/admin/pengguna`, `/app/admin/aktivitas?t=anak|tryout|misi`) dan menampilkan tambahan hari ini (WIB).
 - Pencarian akun pindah ke halaman Pengguna (nama, email, nomor WA), termasuk tangguhkan akun. Kotak centang kosong tidak lagi bertanda centang. Kebijakan privasi menyebut akses pengembang. 62 tes lulus.
+
+## Soal didekatkan ke contoh Pusmendik (masukan penguji)
+- Pembanding: 30 contoh Matematika dan 30 contoh Bahasa Indonesia di halaman kerangka TKA SD Pusmendik.
+- Temuan: kunci menjadi pilihan terpanjang pada 107 dari 180 soal PG Bahasa Indonesia. Sekarang 10. Pengecoh ditulis ulang pada sekitar 100 soal.
+- Matematika: 81 soal di 10 paket diganti soal cerita 2–4 langkah. Kunci dihitung di `scripts/paket/revisi_mtk.py`; penerapan lewat `scripts/paket/revisi.py`. Uji otomatis menjaga keduanya.
+- Halaman depan memuat bagian Biaya (Rp0). Belum ditelaah guru.

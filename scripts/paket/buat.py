@@ -15,3 +15,4 @@ for (pk,j),(par,puisi) in bi.TEKS.items():
 for n in range(4,11): assert len({x["elemen"][:3] for x in out if x["paket"]==f"bahasa-indonesia-{n}"})==10,n
 assert len({x["pertanyaan"]+(x["stimulus"] or "")+str(x["pilihan"]) for x in out})==len(out)
 json.dump({"versi":1,"butir":out},open("seed/butir-baru.json","w"),ensure_ascii=False,indent=1); print(len(out))
+print("Lanjutkan dengan scripts/gambar/ubah.cjs lalu scripts/paket/revisi.py")
