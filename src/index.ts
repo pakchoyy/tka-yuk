@@ -7,6 +7,8 @@ import { TEMA } from "./tokens";
 import type { Env } from "./env";
 import { berandaKeluarga, pasangAkun } from "./akun/rute";
 import { pasangLatihanSoal, pasangTryout, UJIAN_JS, WAKTU_JS } from "./tryout/rute";
+import { pasangTes } from "./tes/rute";
+import { bersihkanTes } from "./tes/inti";
 import { pasangGuru } from "./guru/rute";
 import { tampilan } from "./slide/inti";
 import { pasangKampung } from "./kampung/rute";
@@ -177,6 +179,7 @@ app.use("/app/*", async (c, next) => {
 pasangLatihanSoal(app, progres);
 pasangMateri(app);
 pasangGuru(app);
+pasangTes(app);
 pasangKomunitas(app);
 pasangUlasan(app);
 pasangAdmin(app);
@@ -234,6 +237,6 @@ app.notFound((c) => (new URL(c.req.url).pathname.startsWith("/img/") ? c.text("T
 
 export default {
   fetch: app.fetch,
-  // Cron harian: hapus permanen profil anak yang sudah ditandai dihapus lebih dari 30 hari.
-  async scheduled(_e: unknown, env: Env) { if (env.DB) await bersihkanProfilTerhapus(env.DB, Date.now()); },
+  // Cron harian: hapus Tes di kelas yang berumur 90 hari, dan hapus permanen profil anak yang sudah ditandai dihapus lebih dari 30 hari.
+  async scheduled(_e: unknown, env: Env) { if (env.DB) { await bersihkanProfilTerhapus(env.DB, Date.now()); await bersihkanTes(env.DB, Date.now()); } },
 };

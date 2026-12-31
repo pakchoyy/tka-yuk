@@ -466,3 +466,10 @@ Dikerjakan tanpa database sungguhan; semua diuji dengan D1 palsu (`test/fake-d1.
 - `src/guru/kesiapan.ts`: Perlu didampingi (<50), Hampir siap (50-74), Siap (75+ dan sudah mencoba paket 4 ke atas di kedua mapel), Belum cukup data. Rata-rata 3 paket terakhir per mapel, mengikuti mapel terendah; tryout dengan kurang dari 15 jawaban tidak dihitung.
 - Batas nilai awal adalah pilihan sendiri, bukan ketentuan resmi. Hanya guru pemilik kelas yang melihat.
 - Guru bisa mengubah batas per kelas (Atur kelas, Batas nilai kesiapan; migrasi `0013_batas`). Ringkasan kelompok tampil di dasbor Kelas saya.
+
+## Tes di kelas (disetujui pemilik)
+- `src/tes/`: guru menulis nama panggilan (maks 60) dan memilih paket; murid membuka /app/tes/KODE, memilih nama, mengerjakan tanpa akun. Halaman soal dan hasil sama dengan tryout (`halamanSoal`, `isiHasil`).
+- Satu nama satu perangkat (kunci acak di cookie, server hanya menyimpan sidiknya). Guru bisa mengizinkan pindah HP atau mengulang.
+- Pembahasan untuk murid baru terbuka setelah tes ditutup. Laporan orang tua disusun dari nilai, tanpa AI.
+- Guru wajib menyatakan izin sekolah/orang tua. Terhapus otomatis 90 hari setelah dibuat (cron harian). Migrasi `0014_tes`. Privasi dan ketentuan diperbarui.
+- Diuji dengan akun tiruan di ukuran HP; belum dicoba di kelas sungguhan.

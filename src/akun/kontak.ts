@@ -31,7 +31,7 @@ export function pasangKontak(app: Hono<{ Bindings: Env }>) {
       const a = await bacaSesi(db, getCookie(c, "sesi"), Date.now());
       if (a && (a.peran.includes("admin") || adalahAdmin(c.env, a.email))) return c.redirect("/app/admin", 302);
     }
-    if (c.req.method !== "GET" || !db || !getCookie(c, "sesi") || /^\/app\/(admin|info|data|sinkron)(\/|$)/.test(p)) return next();
+    if (c.req.method !== "GET" || !db || !getCookie(c, "sesi") || /^\/app\/(admin|info|data|sinkron|tes)(\/|$)/.test(p)) return next();
     const u = await bacaSesi(db, getCookie(c, "sesi"), Date.now()); if (!u) return next();
     const k = await kontakDari(db, u.id), q = new URL(c.req.url).search;
     if (!k) return c.redirect(`/app/data?ke=${encodeURIComponent(p + q)}`, 302);

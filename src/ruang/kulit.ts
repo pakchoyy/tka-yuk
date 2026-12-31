@@ -8,7 +8,7 @@ export const adaRuang = (s: string | undefined): Ruang | undefined => (s === "gu
 // Halaman milik satu ruang menentukan ruangnya; Akun, Tanya, materi, dan sejenisnya mengikuti ruang terakhir.
 export function ruangDari(path: string, cookie: string | undefined): { ruang: Ruang; tetap: boolean } {
   if (/^\/app\/guru(\/|$)/.test(path)) return { ruang: "guru", tetap: true };
-  if (/^\/(traktir|app\/(profil|ulasan|diskusi|lapor|paket|materi|latihan|tempat))(\/|$)/.test(path)) return { ruang: adaRuang(cookie) ?? "keluarga", tetap: false };
+  if (/^\/(traktir|app\/(profil|tes|ulasan|diskusi|lapor|paket|materi|latihan|tempat))(\/|$)/.test(path)) return { ruang: adaRuang(cookie) ?? "keluarga", tetap: false };
   return { ruang: "keluarga", tetap: true };
 }
 export function pakaiKulit(html: string, ruang: Ruang, path: string): string {

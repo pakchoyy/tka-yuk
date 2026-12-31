@@ -11,12 +11,14 @@ ${bagian("Data yang disimpan di server", [
   "Anak: nama panggilan saja, tanpa tanggal lahir, foto, atau sekolah.",
   "Belajar: misi, jawaban benar atau belum, skor latihan, dan waktunya.",
   "Tryout: jawaban, skor latihan, dan waktu pengerjaan.",
+  "Tes di kelas: nama panggilan murid yang ditulis guru, jawaban, nilai, dan waktunya. Guru menyatakan sudah ada izin sekolah atau orang tua. Data ini terhapus otomatis 90 hari setelah tes dibuat.",
   "Laporan soal yang dikirim, beserta akun pengirimnya.",
   "Tulisan di ruang diskusi. Orang lain yang masuk melihat kata pertama nama akun penulis.",
   "Sertifikat: siapa pun yang punya kode atau QR bisa melihat nama panggilan, paket, dan tanggal.",
   "Catatan peristiwa akun, misalnya hapus profil dan pemindahan catatan.",
 ])}
 ${bagian("Data di perangkat", [
+  "Cookie penanda murid saat mengerjakan Tes di kelas.",
   "Cookie untuk sesi masuk, profil anak yang dipakai, catatan latihan, warna, dan tampilan terang atau gelap.",
   "Antrean catatan yang belum terkirim disimpan di peramban.",
   "Tanpa masuk, catatan latihan hanya ada di perangkat ini.",
@@ -28,9 +30,11 @@ ${bagian("Penggunaan dan pihak lain", [
   "Nomor WhatsApp hanya dilihat pengembang, untuk membantu kendala dan memberi kabar tentang TKA Yuk. Info aplikasi lain hanya dikirim kalau Anda mencentang izinnya, dan izin itu bisa dicabut di Akun, Data diri.",
   "Halaman guru memuat tautan ke aplikasi lain buatan pengembang. Tautan itu tidak membawa data Anda.",
   "Guru hanya melihat nama panggilan, progres misi, dan skor tryout (termasuk kelompok kesiapan yang dihitung dari skor itu) anak yang orang tuanya memasukkan kode kelas dan menyetujui. Orang tua bisa keluar dari kelas kapan saja.",
+  "Tes di kelas: hasilnya dilihat guru yang membuat tes. Siapa pun yang punya tautan tes bisa melihat daftar nama panggilan di tes itu, tetapi tidak bisa melihat nilai.",
   "Server dan database memakai Cloudflare. Masuk akun memakai Google.",
 ])}
 ${bagian("Menghapus data", [
+  "Guru bisa menghapus Tes di kelas kapan saja. Orang tua bisa meminta hasil anaknya dihapus lewat guru atau lewat WhatsApp di bawah.",
   "Orang tua bisa menghapus profil anak di halaman Profil. Data profil dan progresnya dihapus permanen setelah 30 hari.",
   "Penghapusan akun belum tersedia di aplikasi. Untuk minta hapus akun atau data, hubungi WhatsApp 0815701005745.",
 ])}
@@ -63,7 +67,8 @@ ${bagian("Penggunaan", [
 ${bagian("Ruang diskusi dan kelas", [
   "Tulis dengan sopan. Jangan menulis data pribadi anak, nomor telepon, atau alamat.",
   "Tulisan yang melanggar bisa dihapus admin. Akun yang menyalahgunakan layanan bisa ditangguhkan.",
-  "Guru hanya melihat nilai latihan anak yang orang tuanya sudah setuju bergabung ke kelas.",
+  "Di kelas, guru hanya melihat nilai latihan anak yang orang tuanya sudah setuju bergabung.",
+  "Tes di kelas hanya boleh dibuat guru untuk muridnya sendiri, dengan izin sekolah atau orang tua. Tulis nama panggilan saja, tanpa NISN atau nomor telepon.",
 ])}
 ${bagian("Isi dan layanan", [
   "Soal, materi, dan tampilan bisa diperbarui atau diperbaiki sewaktu-waktu.",
